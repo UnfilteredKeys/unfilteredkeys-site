@@ -13,3 +13,8 @@
 - [x] Add the exact supplied copy with Killeen-style sections, shared contacts, and FAQ schema.
 - [x] Register the route for automatic prerendering, add the sitemap entry, and link from the Houston mortgage VA section.
 - [x] Verify desktop/mobile layout, FAQ interaction, metadata, and links without publishing.
+
+# Second blog post
+- [x] Add exact military allotment post, FAQs, metadata, and reciprocal Read next links.
+- [x] Add sitemap URL and confirm automatic prerender inclusion.
+- [x] Verify newest-first listing, links, and desktop/mobile rendering without publishing.

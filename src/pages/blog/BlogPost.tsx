@@ -14,6 +14,7 @@ export default function BlogPost() {
   const post = getPost(slug);
   if (!post) return <NotFound />;
 
+  const readNext = post.readNextSlug ? getPost(post.readNextSlug) : undefined;
   const url = `${BASE}/blog/${post.slug}`;
   const blogPosting = {
     "@context": "https://schema.org",
@@ -50,6 +51,10 @@ export default function BlogPost() {
           {post.body.map((b, i) =>
             b.type === "h2" ? (
               <h2 key={i} className="pt-6 font-['Lora',serif] text-2xl font-bold leading-snug text-[#1a3a5c]">{b.text}</h2>
+            ) : b.type === "ul" ? (
+              <ul key={i} className="list-disc space-y-2 pl-6">
+                {b.items.map((item) => <li key={item}><PostRichText text={item} /></li>)}
+              </ul>
             ) : (
               <p key={i}><PostRichText text={b.text} /></p>
             ),
@@ -83,6 +88,12 @@ export default function BlogPost() {
             <a href={APPLY} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center justify-center rounded-md border border-[#faf8f4]/70 px-6 font-semibold text-[#faf8f4] hover:bg-[#faf8f4]/10">Apply Now</a>
           </div>
         </aside>
+
+        {readNext && (
+          <p className="mt-8">
+            <Link to={`/blog/${readNext.slug}`} className="font-semibold text-primary underline underline-offset-4 hover:text-primary/80">Read next: {readNext.title} →</Link>
+          </p>
+        )}
 
         <p className="mt-8">
           <Link to="/blog" className="font-semibold text-[#8a4a16] underline underline-offset-4 hover:text-[#b5621e]">← Back to the Blog</Link>
