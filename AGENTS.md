@@ -3,3 +3,5 @@
 - Scope page-specific semantic color and font tokens in src/index.css to avoid changing legacy global styling.
 - The prerender script derives real page paths from App.tsx; adding a page route automatically includes it without a separate react-snap list.
 - FAQ structured data and visible answers must use the same data array so their wording cannot diverge.
+- Keep planner branching, result rules, and submission encoding in a tested pure module; prioritize specific advice and cap advice at three cards plus the mandatory occupancy warning.
+- Planner inquiries use a separate Netlify form with a permanently rendered hidden detection form so prerendering registers fields before the quiz is completed.
