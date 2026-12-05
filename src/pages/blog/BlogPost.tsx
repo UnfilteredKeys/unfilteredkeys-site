@@ -96,7 +96,7 @@ export default function BlogPost() {
         )}
 
         <p className="mt-8">
-          <Link to="/blog" className="font-semibold text-[#8a4a16] underline underline-offset-4 hover:text-[#b5621e]">← Back to the Blog</Link>
+          <Link to="/blog" className="font-semibold text-[#8a4a16] underline underline-offset-4 hover:text-[#b5621e]">← More from Unfiltered Keys</Link>
         </p>
       </article>
     </div>

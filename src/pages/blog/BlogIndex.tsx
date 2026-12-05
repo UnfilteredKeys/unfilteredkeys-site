@@ -7,15 +7,15 @@ export default function BlogIndex() {
   return (
     <div className="bg-[#faf8f4] font-['Outfit',sans-serif] text-[#1c2630]">
       <SEO
-        title="The Keys by Shalanda Blog | Real Talk on VA Loans & Texas Homebuying"
-        description="Real talk on VA loans, buying in Texas, and the stuff lenders don't explain. Written by Shalanda Smith, NMLS #554554."
+        title="Unfiltered Keys | The Keys by Shalanda Blog on VA Loans & Texas Homebuying"
+        description="Unfiltered Keys is Shalanda Smith's blog: real talk on VA loans, manual underwrites, and buying a home in Texas. NMLS #554554."
         canonical="/blog"
       />
       <section className="bg-[#1a3a5c] text-[#faf8f4]">
         <div className="mx-auto max-w-[760px] px-6 py-14 md:py-20">
           <p className="font-['Fira_Mono',monospace] text-xs uppercase tracking-[0.18em] text-[#e0a36d]">Keys by Shalanda</p>
-          <h1 className="mt-3 font-['Lora',serif] text-4xl font-bold md:text-5xl">The Blog</h1>
-          <p className="mt-4 text-lg leading-relaxed text-[#faf8f4]/85">Real talk on VA loans and buying a home in Texas. No jargon, no runaround.</p>
+          <h1 className="mt-3 font-['Lora',serif] text-4xl font-bold md:text-5xl">Unfiltered Keys</h1>
+          <p className="mt-4 text-lg leading-relaxed text-[#faf8f4]/85">Real talk on VA loans and buying a home in Texas. The stuff lenders don't say out loud.</p>
         </div>
       </section>
       <section className="mx-auto max-w-[760px] px-6 py-12 md:py-16">
