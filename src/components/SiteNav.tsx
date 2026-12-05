@@ -40,6 +40,7 @@ const NAV: NavItem[] = [
       { to: "/calculators", label: "Mortgage Calculators" },
       { to: "/guide", label: "Consumer Guide" },
       { to: "/playbook", label: "90-Day Playbook" },
+      { to: "/blog", label: "Blog" },
       { to: "/about", label: "About Shalanda" },
     ],
   },

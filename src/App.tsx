@@ -57,6 +57,8 @@ const RentalPortfolioPlannerPage = lazy(() => import("@/pages/RentalPortfolioPla
 const MortgageReviewPage = lazy(() => import("@/pages/MortgageReview"));
 const MovingAbroadTexasHomePage = lazy(() => import("@/pages/MovingAbroadTexasHome"));
 const MovingAbroadPlannerPage = lazy(() => import("@/pages/MovingAbroadPlanner"));
+const BlogIndexPage = lazy(() => import("@/pages/blog/BlogIndex"));
+const BlogPostPage = lazy(() => import("@/pages/blog/BlogPost"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -88,6 +90,8 @@ export const AppRoutes = () => (
             <Route path="/refinance" element={<RefinancePage />} />
             <Route path="/loan-programs" element={<Navigate to="/buy" replace />} />
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/blog" element={<BlogIndexPage />} />
+            <Route path="/blog/:slug" element={<BlogPostPage />} />
             <Route path="/calculators" element={<CalculatorsPage />} />
             <Route path="/calculators/texas-mortgage-payment" element={<TexasMortgagePaymentCalculatorPage />} />
             <Route path="/calculators/homebuying-budget" element={<HomebuyingBudgetCalculatorPage />} />

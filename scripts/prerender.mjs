@@ -14,7 +14,11 @@ const { render } = await import(pathToFileURL(path.join(root, "dist-ssr/entry-se
 const appSrc = fs.readFileSync(path.join(root, "src/App.tsx"), "utf8");
 const routes = [...appSrc.matchAll(/<Route\s+path="([^"]+)"\s+element=\{<([A-Za-z]+)/g)]
   .filter(([, p, el]) => p !== "*" && el !== "Navigate")
-  .map(([, p]) => p);
+  .map(([, p]) => p)
+  .filter((p) => !p.includes(":"));
+// Blog post pages come from the slugs in src/content/posts.ts.
+const postsSrc = fs.readFileSync(path.join(root, "src/content/posts.ts"), "utf8");
+for (const [, slug] of postsSrc.matchAll(/^\s*slug:\s*"([^"]+)"/gm)) routes.push(`/blog/${slug}`);
 
 let template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 // Drop the sitewide fallback tags; each page now gets its own from <SEO />.
