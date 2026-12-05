@@ -55,6 +55,7 @@ const BahHousingBudgetCalculatorPage = lazy(() => import("@/pages/BahHousingBudg
 const RentalPortfolioPlannerPage = lazy(() => import("@/pages/RentalPortfolioPlanner"));
 const MortgageReviewPage = lazy(() => import("@/pages/MortgageReview"));
 const MovingAbroadTexasHomePage = lazy(() => import("@/pages/MovingAbroadTexasHome"));
+const MovingAbroadPlannerPage = lazy(() => import("@/pages/MovingAbroadPlanner"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -78,6 +79,7 @@ export const AppRoutes = () => (
             <Route path="/" element={<Index />} />
             <Route path="/mortgage-review" element={<MortgageReviewPage />} />
             <Route path="/moving-abroad-texas-home" element={<MovingAbroadTexasHomePage />} />
+            <Route path="/moving-abroad-planner" element={<MovingAbroadPlannerPage />} />
             <Route path="/thank-you" element={<ThankYou />} />
             <Route path="/guide" element={<Guide />} />
             <Route path="/playbook" element={<PlaybookPage />} />
