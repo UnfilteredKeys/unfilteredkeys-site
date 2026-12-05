@@ -88,3 +88,25 @@
 .mortgage-review section:first-of-type { background: hsl(210 52% 23%); }
 .mortgage-review section:first-of-type h1 { color: hsl(40 43% 97%); }
 .mortgage-review section:first-of-type p:not(.text-primary) { color: hsl(40 43% 97% / 0.85); }
+
+/* Moving abroad guide: scoped colors from the supplied page brief. */
+.moving-abroad {
+  --background: 40 43% 93%;
+  --foreground: 217 41% 18%;
+  --card: 0 0% 100%;
+  --card-foreground: 217 41% 18%;
+  --primary: 29 47% 45%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 217 41% 18%;
+  --secondary-foreground: 40 43% 93%;
+  --border: 217 41% 18% / 0.18;
+  --input: 217 41% 18% / 0.3;
+  --ring: 29 47% 45%;
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+  font-family: var(--font-sans);
+}
+.moving-abroad h1, .moving-abroad h2, .moving-abroad h3 {
+  font-family: var(--font-serif);
+}
+.moving-abroad summary::-webkit-details-marker { display: none; }
