@@ -8,3 +8,8 @@
 - [x] Add the route and sitemap entry with automatic prerender inclusion.
 - [x] Test every result rule and verify the mobile/desktop quiz and simulated submission states.
 - [ ] Verify a live inquiry in Netlify Forms after an approved Netlify deployment; blocked until the new form is deployed.
+
+# Houston VA loan guide
+- [x] Add the exact supplied copy with Killeen-style sections, shared contacts, and FAQ schema.
+- [x] Register the route for automatic prerendering, add the sitemap entry, and link from the Houston mortgage VA section.
+- [x] Verify desktop/mobile layout, FAQ interaction, metadata, and links without publishing.

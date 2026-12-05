@@ -267,6 +267,7 @@ const HoustonMortgage = () => {
                 </ul>
                 {p.note && <p style={{ color: textSecondary, fontSize: 13, lineHeight: 1.7, fontStyle: "italic", margin: "0 0 14px", padding: "12px 14px", background: parchment, borderRadius: radius }}>{p.note}</p>}
                 {p.link && <Link to={p.link.to} style={{ color: copper, textDecoration: "none", fontWeight: 600, fontSize: 14 }}>{p.link.text}</Link>}
+                {p.title === "VA Loans" && <div className="mt-3"><Link to="/houston-va-loan" style={{ color: copper, textDecoration: "none", fontWeight: 600, fontSize: 14 }}>Read the full Houston VA Loan Guide →</Link></div>}
               </div>
             ))}
           </div>
