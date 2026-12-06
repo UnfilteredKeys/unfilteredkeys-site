@@ -8,6 +8,17 @@ import { activeQuestions, emptyAnswers, occupancyWarning, plannerResults, planne
 const inputClass = "mt-2 min-h-12 w-full rounded-md border border-input bg-background px-4 py-3 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const fieldNames = ["firstName", "email", "phone", "country", "ownership", "loan", "plan", "timing", "income", "bot-field"];
 
+const landingOptions = [
+  ["Keep it and rent it out", "What lenders and the IRS look for when your home becomes a rental"],
+  ["Sell before you go", "Timing the sale around your move date"],
+  ["Refinance before you leave", "Why it's easier while your U.S. income is still documented"],
+];
+const landingSteps = [
+  ["1. Answer 5 questions", "About your home, your move date, and your plans."],
+  ["2. See your options", "A plain-English summary of what fits."],
+  ["3. Talk it through", "Book a free call if you want a second set of eyes."],
+];
+
 export default function MovingAbroadPlanner() {
   const [answers, setAnswers] = useState<PlannerAnswers>(emptyAnswers);
   const [step, setStep] = useState(-1);
@@ -70,6 +81,42 @@ export default function MovingAbroadPlanner() {
         {fieldNames.map((name) => <input key={name} name={name} tabIndex={-1} />)}
       </form>
 
+      {step === -1 ? (
+        <>
+          <section className="map-hero">
+            <div className="map-hero-grid mx-auto max-w-[1120px] px-6">
+              <div>
+                <p className="map-eyebrow">Moving abroad planner</p>
+                <h1 ref={headingRef} tabIndex={-1} className="mb-6 text-3xl font-semibold leading-tight outline-none md:text-5xl">Moving Out of the U.S.? Let's Figure Out Your Home Plan.</h1>
+                <p className="mb-8 max-w-[560px] text-lg leading-relaxed">5 quick questions. No credit check, no commitment. You'll see which options fit your situation before you talk to anyone.</p>
+                <button type="button" className="map-start" onClick={() => { setStep(0); focusHeading(); }}>Start the planner →</button>
+                <div className="mt-5"><Link to="/moving-abroad-texas-home" className="map-guide-link">Read the full guide →</Link></div>
+              </div>
+              <div className="map-card">
+                <h2 className="mb-6 text-2xl font-semibold leading-tight">What you'll walk away with</h2>
+                <ol className="space-y-5">
+                  {landingOptions.map(([title, text], i) => (
+                    <li key={title} className="flex gap-4">
+                      <span className="map-num" aria-hidden="true">{i + 1}</span>
+                      <div><p className="font-semibold">{title}</p><p className="text-sm leading-relaxed map-muted">{text}</p></div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </section>
+          <section className="map-steps">
+            <div className="mx-auto max-w-[1120px] px-6">
+              <div className="grid gap-8 md:grid-cols-3">
+                {landingSteps.map(([title, text]) => (
+                  <div key={title}><h2 className="mb-2 text-xl font-semibold">{title}</h2><p className="leading-relaxed">{text}</p></div>
+                ))}
+              </div>
+              <p className="mt-12 text-center text-sm map-muted">Shalanda Smith, NMLS #554554 · Secure Choice Lending, NMLS #1689518 · Serving Texas homeowners</p>
+            </div>
+          </section>
+        </>
+      ) : (
       <section className="mx-auto min-h-[65vh] max-w-[1120px] px-6 py-10 md:py-16">
         <div className={`mx-auto ${resultsVisible ? "max-w-[880px]" : "max-w-[700px]"}`}>
           {step >= 0 && (
@@ -86,13 +133,7 @@ export default function MovingAbroadPlanner() {
             </div>
           )}
 
-          {step === -1 ? (
-            <>
-              <h1 ref={headingRef} tabIndex={-1} className="mb-6 text-3xl font-semibold leading-tight outline-none md:text-4xl">Moving Out of the U.S.? Let's Figure Out Your Home Plan.</h1>
-              <p className="mb-8 text-lg leading-relaxed">5 quick questions. No credit check, no commitment.</p>
-              <Button size="lg" className="min-h-12 w-full text-base font-semibold sm:w-auto" onClick={() => { setStep(0); focusHeading(); }}>Start<ArrowRight aria-hidden="true" /></Button>
-            </>
-          ) : question ? (
+          {question ? (
             <>
               <h1 ref={headingRef} tabIndex={-1} className="mb-8 text-3xl font-semibold leading-tight outline-none md:text-4xl">{question.question}</h1>
               <div className="flex flex-col gap-3">
@@ -153,6 +194,7 @@ export default function MovingAbroadPlanner() {
           </div>
         </div>
       </section>
+      )}
     </div>
   );
 }

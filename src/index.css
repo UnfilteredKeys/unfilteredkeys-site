@@ -258,3 +258,21 @@
 
 .va-faq-item > summary::-webkit-details-marker { display: none; }
 .va-faq-item > summary:focus-visible { outline: 2px solid #b5621e; outline-offset: 2px; }
+
+/* Moving abroad planner landing */
+.moving-abroad { --map-navy: 217 41% 18%; --map-ivory: 40 47% 93%; --map-copper: 30 46% 45%; }
+.map-hero { background: hsl(var(--map-navy)); color: hsl(var(--map-ivory)); padding: 56px 0; }
+.map-hero h1 { color: hsl(var(--map-ivory)); }
+.map-hero-grid { display: grid; gap: 40px; align-items: center; }
+.map-eyebrow { color: hsl(var(--map-copper)); font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 16px; }
+.map-start { background: hsl(var(--map-copper)); color: hsl(0 0% 100%); min-height: 52px; padding: 14px 28px; border-radius: 6px; font-weight: 600; font-size: 16px; transition: filter .15s; }
+.map-start:hover { filter: brightness(.9); }
+.map-start:focus-visible, .map-guide-link:focus-visible { outline: 2px solid hsl(var(--map-ivory)); outline-offset: 3px; }
+.map-guide-link { color: hsl(var(--map-ivory)); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.map-card { background: hsl(0 0% 100%); color: hsl(var(--map-navy)); border-radius: 14px; padding: 32px; box-shadow: 0 20px 40px -16px hsl(0 0% 0% / .35); }
+.map-card h2 { color: hsl(var(--map-navy)); }
+.map-num { flex-shrink: 0; width: 32px; height: 32px; border-radius: 999px; background: hsl(var(--map-copper)); color: hsl(0 0% 100%); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.map-muted { opacity: .78; }
+.map-steps { background: hsl(var(--map-ivory)); color: hsl(var(--map-navy)); padding: 64px 0; }
+.map-steps h2 { color: hsl(var(--map-navy)); }
+@media (min-width: 768px) { .map-hero { padding: 80px 0; } .map-hero-grid { grid-template-columns: 1.15fr 1fr; gap: 56px; } }
