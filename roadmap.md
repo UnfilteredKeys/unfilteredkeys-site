@@ -34,3 +34,10 @@
 - [x] Delete the three legacy files only if route/import checks confirm they are unused.
 - [x] Verify affected pages, metadata, FAQs, tables, and links without publishing.
 - [x] Deliver the page | before | after report in `.lovable/reviews/approved-compliance-rewrites-applied.md`.
+
+# 2027 FHFA loan-limit update
+- [x] Inventory every county, conforming, and VA loan-limit reference, including metadata and calculator defaults.
+- [x] Replace all figures and year labels with the approved 2027 wording and $855,400 default.
+- [x] Apply the approved full-entitlement explanation wherever VA limits are explained.
+- [x] Verify calculations, metadata, FAQs, desktop/mobile rendering, and legacy redirects without publishing.
+- [x] Deliver the page | before | after report in `.lovable/reviews/2027-fhfa-loan-limit-update.md`.

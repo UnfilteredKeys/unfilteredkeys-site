@@ -28,14 +28,14 @@ const apply    = "https://scl.my1003app.com/554554/register";
 const stats = [
   { v: "~$330K",    l: "Metro Median Home Price · 2026" },
   { v: "4th",       l: "Largest US City" },
-  { v: "$832,750",  l: "Harris County VA Loan Limit" },
+  { v: "$855,400 (2027 limit)",  l: "Harris County VA Loan Limit" },
   { v: "No Zoning", l: "Most Development-Flexible Major City in US" },
 ];
 
 const marketStats = [
   { label: "Metro Median Price",   value: "~$330K",   note: "HAR MLS · 2026 · most affordable major TX metro", valueColor: white },
   { label: "Avg Days on Market",   value: "~64 days", note: "Balanced market · buyer leverage exists",           valueColor: white },
-  { label: "VA Loan Limit",        value: "$832,750", note: "County VA loan limit. Eligible borrowers with full entitlement may not need a down payment below this amount.",              valueColor: copper },
+  { label: "VA Loan Limit",        value: "$855,400 (2027 limit)", note: "With full entitlement, VA doesn't cap how much you can borrow. Lenders still set their own limits. If part of your entitlement is tied up in another VA loan, the county limit is used to work out whether a down payment may be needed.",              valueColor: copper },
 ];
 
 const neighborhoods = [
@@ -51,10 +51,10 @@ const neighborhoods = [
 
 const programs = [
   { title: "Physician Loans", badgeColor: copper, items: ["No down payment required up to $1.5M","No PMI regardless of down payment amount","Student loan debt excluded or IBR payment used for DTI","Available to MDs, DOs, DMDs, DVMs — and in some programs NPs and PAs"], note: "The Texas Medical Center is the largest medical complex in the world — 60+ institutions, 60,000+ employees, 10 million patient visits annually. It drives the single largest physician relocation market in Texas. 1-day-out-of-residency programs available. We know the TMC buyer profile.", link: { to: "/physician-loan-texas", text: "Physician Loan Details →" } },
-  { title: "VA Loans", badgeColor: navy, items: ["Down payment may not be required (eligible borrowers)","No PMI — ever","Harris County VA loan limit $832,750 — covers most Houston neighborhoods below The Woodlands luxury tier","Full-entitlement buyers have no VA-imposed limit above $832,750"], note: "Houston has a significant veteran and military retiree population. Ellington Field Joint Reserve Base is southeast of downtown. Texas Veterans Land Board (VLB) programs are also available as a complement to federal VA benefits.", link: { to: "/va-loan-texas", text: "VA Loan Details →" } },
+  { title: "VA Loans", badgeColor: navy, items: ["Down payment may not be required (eligible borrowers)","No PMI — ever","$855,400: the 2027 conforming loan limit for a one-unit home in most Texas counties (effective January 1, 2027)","With full entitlement, VA doesn't cap how much you can borrow. Lenders still set their own limits. If part of your entitlement is tied up in another VA loan, the county limit is used to work out whether a down payment may be needed."], note: "Houston has a significant veteran and military retiree population. Ellington Field Joint Reserve Base is southeast of downtown. Texas Veterans Land Board (VLB) programs are also available as a complement to federal VA benefits.", link: { to: "/va-loan-texas", text: "VA Loan Details →" } },
   { title: "Conventional", badgeColor: "#185FA5", items: ["3% to 20% down payment","PMI removable at 20% equity","620 minimum credit score, best pricing at 740+","HomeReady and Home Possible: 3% down at or below 80% AMI"], note: "Houston's price diversity makes conventional loans the right fit across a wide range of buyers — from first-time buyers in Pearland and Cypress to move-up buyers in Sugar Land and Katy.", link: { to: "/conventional-loan-texas", text: "Conventional Loan Details →" } },
   { title: "FHA + Down Payment Assistance", badgeColor: "#2a7a7a", items: ["3.5% down with 580+ credit score","TDHCA My First Texas Home (620 min) and TSAHC Homes for Texas Heroes (620 min — nurses, teachers, first responders)","SETH 5 Star (640 min) and SETH GoldStar (620 min) — both available in Harris and Fort Bend counties","Chenoa Fund (600 min) for buyers with thinner credit profiles"], note: "Houston's suburban price points in Pearland, Cypress, and parts of Katy are well within FHA limits and DPA coverage. Nurses and allied health professionals at TMC qualify for TSAHC Homes for Texas Heroes.", link: { to: "/down-payment-assistance-texas", text: "All DPA Programs →" } },
-  { title: "Jumbo & Non-QM", badgeColor: "#534AB7", items: ["Loan amounts above $832,750 conventional limit","Bank statement programs for self-employed buyers","DSCR investor loans based on rental income, not personal income","Asset depletion programs for retirees and high-net-worth buyers"], note: "The Woodlands, River Oaks, and Memorial luxury segments often require jumbo financing. Energy sector buyers with variable income frequently benefit from non-QM bank statement programs.", link: null as null | { to: string; text: string } },
+  { title: "Jumbo & Non-QM", badgeColor: "#534AB7", items: ["$855,400: the 2027 conforming loan limit for a one-unit home in most Texas counties (effective January 1, 2027); jumbo financing may apply above it","Bank statement programs for self-employed buyers","DSCR investor loans based on rental income, not personal income","Asset depletion programs for retirees and high-net-worth buyers"], note: "The Woodlands, River Oaks, and Memorial luxury segments often require jumbo financing. Energy sector buyers with variable income frequently benefit from non-QM bank statement programs.", link: null as null | { to: string; text: string } },
 ];
 
 const floodItems = [

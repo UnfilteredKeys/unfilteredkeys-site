@@ -14,7 +14,7 @@ const specializations = [
   { label: "Physician & Professional Loans", detail: "Student debt flexibility, contract income, no PMI up to $2M." },
   { label: "Construction & Renovation", detail: "One-time close, VA renovation, FHA 203(k) — build or improve." },
   { label: "DSCR & Investor Loans", detail: "Rental income qualifies the property — no personal income needed." },
-  { label: "Jumbo Loans", detail: "Financing above conforming limits for high-value purchases." },
+  { label: "Jumbo Loans", detail: "Financing above $855,400 (2027 limit) for high-value purchases." },
 ];
 
 export function AboutSpecializations() {

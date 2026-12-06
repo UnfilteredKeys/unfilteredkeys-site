@@ -54,7 +54,7 @@ const texasItems = [
 
 /* ── LOAN PROGRAMS ─────────────────────────────────────────────────────────── */
 const loanPrograms = [
-  { badge: "VA Loan", color: copper, body: "Start here if you're eligible. A down payment may not be required for eligible borrowers, and there's no monthly mortgage insurance. Bell County limit $832,750 — well above any Killeen price point. COE: we pull it during your application. PCS timeline accommodated. Every file is built to hit hard PCS report dates.", link: { text: "VA Loans in Texas →", to: "/va-loan-texas" } },
+  { badge: "VA Loan", color: copper, body: "Start here if you're eligible. A down payment may not be required for eligible borrowers, and there's no monthly mortgage insurance. $855,400: the 2027 conforming loan limit for a one-unit home in most Texas counties (effective January 1, 2027). With full entitlement, VA doesn't cap how much you can borrow. Lenders still set their own limits. If part of your entitlement is tied up in another VA loan, the county limit is used to work out whether a down payment may be needed. COE: we pull it during your application. PCS timeline accommodated. Every file is built to hit hard PCS report dates.", link: { text: "VA Loans in Texas →", to: "/va-loan-texas" } },
   { badge: "FHA", color: "#3B6D11", body: "3.5% down with 580+ credit. FHA requires a down payment, and Texas down payment assistance may help cover it. Texas DPA programs like TDHCA My First Texas Home (620 minimum) can layer on top with a silent second lien covering down payment and closing costs.", link: null },
   { badge: "Conventional", color: "#185FA5", body: "Strong credit, 10–20% down? Conventional avoids FHA mortgage insurance and makes strong financial sense at Killeen price points for buyers with reserves who don't qualify for VA.", link: null },
 ];
@@ -248,7 +248,7 @@ const KilleenVaLoan = () => {
             {[
               { label: "Median home price", value: "~$228K", note: "Bell County · 2026", valueColor: white },
               { label: "Avg days on market", value: "75 days", note: "Sellers are flexible", valueColor: white },
-              { label: "VA loan limit", value: "$832,750", note: "Bell County · well above median", valueColor: copper },
+              { label: "VA loan limit", value: "$855,400 (2027 limit)", note: "With full entitlement, VA doesn't cap how much you can borrow. Lenders still set their own limits. If part of your entitlement is tied up in another VA loan, the county limit is used to work out whether a down payment may be needed.", valueColor: copper },
             ].map(s => (
               <div key={s.label} style={{ backgroundColor: "rgba(255,255,255,0.08)", borderRadius: radius, padding: 24, textAlign: "center" }}>
                 <p style={{ fontSize: 12, color: "rgba(240,237,230,0.5)", fontFamily: "'Fira Mono', monospace", letterSpacing: "0.04em", marginBottom: 8, textTransform: "uppercase" }}>{s.label}</p>

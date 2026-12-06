@@ -39,7 +39,7 @@ const who = [
 ];
 const benefits = [
   "No monthly mortgage insurance. Most loans with a small down payment charge it. VA doesn't.",
-  "No VA loan limit if you have full entitlement. Entitlement is the VA's backing on your loan. If you've never used it, or you've paid off and sold your last VA home, you likely have it in full.",
+  "$855,400: the 2027 conforming loan limit for a one-unit home in most Texas counties (effective January 1, 2027). With full entitlement, VA doesn't cap how much you can borrow. Lenders still set their own limits. If part of your entitlement is tied up in another VA loan, the county limit is used to work out whether a down payment may be needed.",
   "The VA funding fee is a one-time fee that can be rolled into the loan. Veterans receiving VA disability compensation are generally exempt.",
   "Sellers can contribute toward your costs, which can make a big difference in how much cash you need at closing."
 ];

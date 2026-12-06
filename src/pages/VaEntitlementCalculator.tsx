@@ -24,11 +24,11 @@ const FAQS = [
   },
   {
     q: "Why does this calculator use the Texas county loan limit?",
-    a: "When entitlement is already charged, the remaining guaranty calculation uses 25% of the applicable county limit minus the entitlement charged. All Texas counties use the 2026 one-unit baseline limit of $832,750.",
+    a: "$855,400: the 2027 conforming loan limit for a one-unit home in most Texas counties (effective January 1, 2027). When entitlement is already charged, the remaining guaranty calculation uses 25% of the applicable county limit minus the entitlement charged.",
   },
   {
     q: "Does the county limit cap a VA loan when I have full entitlement?",
-    a: "No. VA does not impose a county loan limit when full entitlement is available. The lender still determines the supported loan amount from income, credit, residual income, appraisal, occupancy, and other requirements.",
+    a: "With full entitlement, VA doesn't cap how much you can borrow. Lenders still set their own limits. If part of your entitlement is tied up in another VA loan, the county limit is used to work out whether a down payment may be needed.",
   },
   {
     q: "How can VA entitlement be restored?",
@@ -57,7 +57,7 @@ export default function VaEntitlementCalculatorPage() {
       <SEO
         faqs={FAQS}
         title="VA Entitlement Calculator Texas | Keys by Shalanda"
-        description="Estimate remaining VA entitlement and whether an entitlement-based down payment may be required using the 2026 Texas county loan limit and your COE."
+        description="Estimate remaining VA entitlement and whether an entitlement-based down payment may be required using $855,400: the 2027 conforming loan limit for a one-unit home in most Texas counties (effective January 1, 2027), and your COE."
         canonical="/calculators/va-entitlement"
       />
 

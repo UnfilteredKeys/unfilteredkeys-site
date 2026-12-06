@@ -153,7 +153,7 @@ const ElPasoVALoan = () => {
             {[
               { stat: "~$250K", note: "median home price — 43% below the national average" },
               { stat: "$27.9B", note: "Fort Bliss annual economic impact — second-largest Army installation in the US" },
-              { stat: "$806,500", note: "VA loan limit El Paso County 2026 — well above every price point in the market" },
+              { stat: "$855,400 (2027 limit)", note: "With full entitlement, VA doesn't cap how much you can borrow. Lenders still set their own limits. If part of your entitlement is tied up in another VA loan, the county limit is used to work out whether a down payment may be needed." },
             ].map(s => (
               <div key={s.note} style={{ backgroundColor: "rgba(255,255,255,0.08)", borderRadius: radius, padding: 24, textAlign: "center" }}>
                 <p style={{ fontSize: 28, fontWeight: 700, fontFamily: "'Lora', serif", color: copper, marginBottom: 10 }}>{s.stat}</p>

@@ -35,7 +35,7 @@ const stats = [
 const marketStats = [
   { label: "Temple Median Price",   value: "~$274K",   note: "Bell County · 2026",            valueColor: white },
   { label: "Avg Days on Market",    value: "61 days",  note: "Buyer-favored market",           valueColor: white },
-  { label: "VA Loan Limit",         value: "$832,750", note: "Bell County · well above median", valueColor: copper },
+  { label: "VA Loan Limit",         value: "$855,400 (2027 limit)", note: "With full entitlement, VA doesn't cap how much you can borrow. Lenders still set their own limits. If part of your entitlement is tied up in another VA loan, the county limit is used to work out whether a down payment may be needed.", valueColor: copper },
 ];
 
 const neighborhoods = [
@@ -96,7 +96,7 @@ const programs = [
     items: [
       "Down payment may not be required (eligible borrowers)",
       "No PMI — ever",
-      "Bell County VA loan limit $832,750 — well above any Temple price point",
+      "$855,400: the 2027 conforming loan limit for a one-unit home in most Texas counties (effective January 1, 2027)",
       "Fort Hood is 30 minutes west — Temple serves a significant veteran and active-duty population",
     ],
     note: null,
@@ -186,7 +186,7 @@ const faqs = [
   },
   {
     q: "How does Fort Hood affect the Temple market?",
-    a: "Fort Hood is 30 minutes west on US-190 — close enough that many active-duty families choose Temple or Belton for Belton ISD schools and a slightly more suburban feel than Killeen. The military population supports consistent resale demand at the entry and mid-price points and keeps the VA loan ecosystem active in the corridor. Bell County's VA loan limit of $832,750 covers every Temple and Belton price point.",
+    a: "Fort Hood is 30 minutes west on US-190 — close enough that many active-duty families choose Temple or Belton for Belton ISD schools and a slightly more suburban feel than Killeen. The military population supports consistent resale demand at the entry and mid-price points and keeps the VA loan ecosystem active in the corridor. $855,400: the 2027 conforming loan limit for a one-unit home in most Texas counties (effective January 1, 2027). With full entitlement, VA doesn't cap how much you can borrow. Lenders still set their own limits. If part of your entitlement is tied up in another VA loan, the county limit is used to work out whether a down payment may be needed.",
   },
   {
     q: "Should I buy in Temple or Belton?",
@@ -280,7 +280,7 @@ const TempleTexasMortgage = () => {
           <div className="ttx-2col" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 20, marginTop: 24 }}>
             {[
               { icon: copper, label: "BSW Medical Center — 125+ years", body: "640 beds, 42 residency and fellowship programs, Baylor College of Medicine affiliation, No. 5 nationally among major teaching hospitals (Fortune/Merative 2022). The only Level I trauma center between Dallas and Austin. McLane Children's is the only pediatric hospital in Central Texas in the same span." },
-              { icon: navy, label: "Fort Hood corridor — 30 min west", body: "Fort Hood is 30 minutes on US-190. Temple and Belton serve a significant population of active-duty families and veterans who want Belton ISD schools and a slightly more suburban character than Killeen. Bell County VA loan limit $832,750 covers every Temple and Belton price point." },
+              { icon: navy, label: "Fort Hood corridor — 30 min west", body: "Fort Hood is 30 minutes on US-190. Temple and Belton serve a significant population of active-duty families and veterans who want Belton ISD schools and a slightly more suburban character than Killeen. $855,400: the 2027 conforming loan limit for a one-unit home in most Texas counties (effective January 1, 2027). With full entitlement, VA doesn't cap how much you can borrow. Lenders still set their own limits. If part of your entitlement is tied up in another VA loan, the county limit is used to work out whether a down payment may be needed." },
               { icon: "#3B6D11", label: "Lakes & outdoors", body: "Belton Lake and Stillhouse Hollow Reservoir are 10 to 20 minutes east of Temple. Fishing, boating, camping, kayaking. Miller Springs Nature Center. Mother Neff State Park along the Leon River. The outdoor access is a significant quality-of-life differentiator for BSW families choosing Temple over a larger metro." },
               { icon: "#534AB7", label: "Railroad heritage & downtown", body: "The Temple Railroad & Heritage Museum occupies the historic Santa Fe Depot at 315 West Avenue B. The Czech Heritage Museum documents the immigrant communities that built Bell County. The Yard Food Truck Plaza anchors a revitalized downtown block. The Amtrak Texas Eagle still stops here." },
             ].map((c) => (
@@ -329,7 +329,7 @@ const TempleTexasMortgage = () => {
             </div>
             <div style={{ background: "rgba(255,255,255,0.05)", padding: 24, borderRadius: radius, border: `1px solid rgba(255,255,255,0.1)` }}>
               <h3 style={{ fontFamily: "'Lora', serif", fontSize: 18, fontWeight: 700, color: copper, marginBottom: 14 }}>Buyer advantages right now</h3>
-              {["61 days average on market — time to inspect and negotiate", "Correctly priced homes still sell near full ask", "BSW hiring cycle drives consistent demand spring through fall", "DPA programs fully funded in Bell County", "VA loan: down payment may not be required, no PMI, $832,750 limit"].map((b, i) => (
+              {["61 days average on market — time to inspect and negotiate", "Correctly priced homes still sell near full ask", "BSW hiring cycle drives consistent demand spring through fall", "DPA programs fully funded in Bell County", "VA loan: down payment may not be required, no PMI, $855,400 (2027 limit)"].map((b, i) => (
                 <div key={i} style={{ display: "flex", gap: 8, padding: "8px 0", fontSize: 14, color: "rgba(250,248,244,0.85)", lineHeight: 1.6 }}>
                   <span style={{ color: copper }}>›</span>
                   <span>{b}</span>

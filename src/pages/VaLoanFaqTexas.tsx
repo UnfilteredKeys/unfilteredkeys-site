@@ -64,8 +64,8 @@ const categories: Category[] = [
         a: "Yes — and it can be grossed up by 25% because it's non-taxable. That gross-up often makes the difference between qualifying or not, especially for E-5 through E-7 buyers near Fort Hood. We use your LES to document it.",
       },
       {
-        q: "What are the VA loan limits in Texas for 2025?",
-        a: "If you have full entitlement, there is no VA loan limit — you can borrow what your income supports. If you have reduced entitlement (because of a prior VA loan still open), the standard 2025 conforming limit is $806,500 in most Texas counties, which affects whether a down payment may be required on a second-tier loan.",
+        q: "What are the VA loan limits in Texas for 2027?",
+        a: "$855,400: the 2027 conforming loan limit for a one-unit home in most Texas counties (effective January 1, 2027). With full entitlement, VA doesn't cap how much you can borrow. Lenders still set their own limits. If part of your entitlement is tied up in another VA loan, the county limit is used to work out whether a down payment may be needed.",
       },
       {
         q: "Can the seller pay my closing costs?",

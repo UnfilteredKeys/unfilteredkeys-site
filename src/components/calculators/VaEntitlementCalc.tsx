@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 
-const TEXAS_2026_LIMIT = 832750;
-const TEXAS_2026_MAX_GUARANTY = TEXAS_2026_LIMIT * 0.25;
+const TEXAS_2027_LIMIT = 855400;
+const TEXAS_2027_MAX_GUARANTY = TEXAS_2027_LIMIT * 0.25;
 
 const navy = "#1a3a5c";
 const copper = "#b5621e";
@@ -100,7 +100,7 @@ export default function VaEntitlementCalc() {
         charged: 0,
         down,
         baseLoan,
-        remaining: TEXAS_2026_MAX_GUARANTY,
+        remaining: TEXAS_2027_MAX_GUARANTY,
         zeroDownCapacity: null as number | null,
         minimumDown: 0,
         additionalDown: 0,
@@ -109,7 +109,7 @@ export default function VaEntitlementCalc() {
       };
     }
 
-    const remaining = Math.max(TEXAS_2026_MAX_GUARANTY - charged, 0);
+    const remaining = Math.max(TEXAS_2027_MAX_GUARANTY - charged, 0);
     const zeroDownCapacity = remaining * 4;
     const minimumDown = Math.max(price * 0.25 - remaining, 0);
     const additionalDown = Math.max(minimumDown - down, 0);
@@ -140,7 +140,7 @@ export default function VaEntitlementCalc() {
     values.result === "full"
       ? {
           title: "Full entitlement shown",
-          body: "No entitlement-based down payment is indicated. VA does not impose a county loan limit when full entitlement is available, but lender approval, appraisal, income, credit, occupancy, and residual-income requirements still apply.",
+          body: "No entitlement-based down payment is indicated. With full entitlement, VA doesn't cap how much you can borrow. Lenders still set their own limits. If part of your entitlement is tied up in another VA loan, the county limit is used to work out whether a down payment may be needed.",
           color: green,
           bg: "#edf7f1",
         }
@@ -294,12 +294,12 @@ export default function VaEntitlementCalc() {
             />
           </div>
           <div>
-            <label style={labelStyle}>2026 Texas county loan limit</label>
+            <label style={labelStyle}>2027 Texas county loan limit</label>
             <div style={{ ...inputStyle, backgroundColor: "#eef3f7", fontWeight: 700 }}>
-              {fmt(TEXAS_2026_LIMIT)}
+              {fmt(TEXAS_2027_LIMIT)}
             </div>
             <div style={{ color: muted, fontSize: 11, lineHeight: 1.45, marginTop: 5 }}>
-              Fixed for this Texas-only calculator. It is used for partial entitlement, not as a loan cap for a veteran with full entitlement.
+              With full entitlement, VA doesn't cap how much you can borrow. Lenders still set their own limits. If part of your entitlement is tied up in another VA loan, the county limit is used to work out whether a down payment may be needed.
             </div>
           </div>
         </div>

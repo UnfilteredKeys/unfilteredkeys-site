@@ -59,8 +59,8 @@ export default function PcsToPortfolio() {
   ];
 
   const entitlementItems = [
-    { badge: "Full entitlement", body: "Never used VA, or fully restored it. No loan limit. No down payment required. Most powerful version of the benefit." },
-    { badge: "Bonus entitlement", body: "VA guarantees 25% of the conforming loan limit ($806,500 in 2026 = $201,625 guarantee). This is what makes large VA loans possible for eligible borrowers without a down payment." },
+    { badge: "Full entitlement", body: "$855,400: the 2027 conforming loan limit for a one-unit home in most Texas counties (effective January 1, 2027). With full entitlement, VA doesn't cap how much you can borrow. Lenders still set their own limits. If part of your entitlement is tied up in another VA loan, the county limit is used to work out whether a down payment may be needed." },
+    { badge: "Bonus entitlement", body: "$855,400: the 2027 conforming loan limit for a one-unit home in most Texas counties (effective January 1, 2027). With full entitlement, VA doesn't cap how much you can borrow. Lenders still set their own limits. If part of your entitlement is tied up in another VA loan, the county limit is used to work out whether a down payment may be needed." },
     { badge: "Remaining entitlement", body: "Active VA loan on property one. Entitlement is partially used — but what remains may still be enough for eligible borrowers to buy at the next station without a down payment." },
     { badge: "Restoration", body: "Sell and pay off → full restoration. Veteran-to-veteran assumption → entitlement released immediately. One-time restoration available even if property is kept as rental." },
   ];

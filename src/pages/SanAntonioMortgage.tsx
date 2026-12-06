@@ -39,14 +39,14 @@ const apply    = "https://scl.my1003app.com/554554/register";
 const stats = [
   { v: "~$300K",         l: "Median Home Price · 2026" },
   { v: "80,000+",        l: "Active Duty Personnel at JBSA" },
-  { v: "$832,750",       l: "Bexar County VA Loan Limit" },
+  { v: "$855,400 (2027 limit)",       l: "Bexar County VA Loan Limit" },
   { v: "300 Years",      l: "Of Continuous History" },
 ];
 
 const marketStats = [
   { label: "Median Home Price",  value: "~$300K",   note: "Most affordable major TX metro · 2026", valueColor: white },
   { label: "Avg Days on Market", value: "~95 days", note: "Buyers have real leverage",             valueColor: white },
-  { label: "VA Loan Limit",      value: "$832,750", note: "County VA loan limit. Eligible borrowers with full entitlement may not need a down payment below this amount.",   valueColor: copper },
+  { label: "VA Loan Limit",      value: "$855,400 (2027 limit)", note: "With full entitlement, VA doesn't cap how much you can borrow. Lenders still set their own limits. If part of your entitlement is tied up in another VA loan, the county limit is used to work out whether a down payment may be needed.",   valueColor: copper },
 ];
 
 const installations = [
@@ -96,7 +96,7 @@ const programs = [
     items: [
       "Down payment may not be required for eligible borrowers with full entitlement",
       "No PMI — ever, regardless of down payment or equity",
-      "Bexar County VA loan limit $832,750 with full entitlement — covers most San Antonio price points",
+      "$855,400: the 2027 conforming loan limit for a one-unit home in most Texas counties (effective January 1, 2027). With full entitlement, VA doesn't cap how much you can borrow. Lenders still set their own limits. If part of your entitlement is tied up in another VA loan, the county limit is used to work out whether a down payment may be needed.",
       "Buyers with 100% VA disability rating pay zero funding fee — saving $4,000 to $6,000+ at closing",
     ],
     note: "JBSA is the single largest driver of VA loan activity in Central Texas. We have closed VA purchases across every JBSA corridor and know how to position VA offers to compete with conventional buyers in this market.",

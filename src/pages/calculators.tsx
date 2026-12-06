@@ -701,7 +701,7 @@ function TempBuydownCalc() {
 
 function VAEntitlementCalc() {
   const [entitlementCharged, setEntitlementCharged] = useState("55000");
-  const [countyLimit, setCountyLimit] = useState("832750");
+  const [countyLimit, setCountyLimit] = useState("855400");
   const [purchasePrice, setPurchasePrice] = useState("400000");
   const [disabled, setDisabled] = useState(false);
 
@@ -760,9 +760,9 @@ function VAEntitlementCalc() {
             <div style={helper}>This is the entitlement amount the VA charged when your current loan was originated. It appears on your Certificate of Eligibility and does not change as you pay down your loan. If you don't have your COE handy, we can pull it for you — call us at 254-935-9331.</div>
           </div>
           <div>
-            <label style={S.label}>County loan limit (2026)</label>
+            <label style={S.label}>County loan limit (2027)</label>
             <input style={S.input} type="number" value={countyLimit} onChange={e => setCountyLimit(e.target.value)} min="0" step="1000" />
-            <div style={helper}>All Texas counties use the standard 2026 limit of $832,750 — including Bell, Travis, Bexar, Harris, and Dallas counties. If you are purchasing outside of Texas, county limits vary and this number may need to change. Give us a call at 254-935-9331 and we'll confirm the correct limit for your county before you run the numbers.</div>
+            <div style={helper}>$855,400: the 2027 conforming loan limit for a one-unit home in most Texas counties (effective January 1, 2027). If you are purchasing outside of Texas, county limits vary and this number may need to change. Give us a call at 254-935-9331 and we'll confirm the correct limit for your county before you run the numbers.</div>
           </div>
           <div>
             <label style={S.label}>Purchase price of new home</label>

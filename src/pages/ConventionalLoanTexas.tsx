@@ -240,7 +240,7 @@ const ConventionalLoanTexasPage = () => (
               Buyers may use conventional financing for move-up homes, eligible second homes, and investment properties. Each has different down-payment, reserve, income, occupancy, and pricing requirements.
             </p>
             <p>
-              If the loan amount exceeds the current county conforming limit, a jumbo or portfolio option may be more appropriate. We verify the current limit and guidelines instead of relying on last year’s chart.
+              $855,400: the 2027 conforming loan limit for a one-unit home in most Texas counties (effective January 1, 2027). If the loan amount exceeds the applicable limit, a jumbo or portfolio option may be more appropriate. We verify the current limit and guidelines instead of relying on last year’s chart.
             </p>
           </div>
           <div className="conv-links">
