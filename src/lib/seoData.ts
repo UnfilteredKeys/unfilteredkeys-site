@@ -173,12 +173,6 @@ export const seoMeta = {
     canonical: "/thank-you",
     noindex: true,
   },
-  partnersJoin: {
-    title: "Become a Partner | Co-Branded Buyer Page | Keys by Shalanda",
-    description: "Real estate agents: get your own co-branded home buying page with Keys by Shalanda. VA loan expertise, 21-day average close, branded with your name and brokerage.",
-    canonical: "/partners/join",
-    noindex: true,
-  },
   notFound: {
     title: "Page Not Found | Keys by Shalanda",
     description: "The page you are looking for does not exist. Head back to Keys by Shalanda to find what you need.",
