@@ -151,7 +151,7 @@ const FirstTimeBuyersPage = () => (
           <div className="ftb-option-grid">
             <article className="ftb-option">
               <h3>Low-down-payment financing</h3>
-              <p>Some buyers may qualify with a modest down payment, and eligible veterans or rural buyers may have zero-down options. Qualification and costs vary by program.</p>
+              <p>Some buyers may qualify with a modest down payment, and eligible veterans or rural buyers may be able to buy without a down payment. Qualification and costs vary by program.</p>
             </article>
             <article className="ftb-option">
               <h3>Down payment assistance</h3>

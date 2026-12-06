@@ -44,15 +44,15 @@ const secondaryBtnDark: React.CSSProperties = {
 const cards = [
   { label: "Student Loans", body: "Most physician loan programs exclude student loan debt from DTI entirely or use your IBR payment — not the standard 1% of balance calculation. On a $300K student loan balance, that difference alone can move you from denied to approved." },
   { label: "Start Date Flexibility", body: "Attending physicians can close up to 90 days before their start date with an executed offer letter. You don't need a single paycheck to qualify." },
-  { label: "No PMI", body: "Zero — even at 0% down. On a $700K Austin home, conventional PMI would run $300–$500/month. That's $3,600–$6,000/year eliminated." },
-  { label: "Down Payment Options", body: "0% down up to $1M, 5% down up to $1.5M, 10% down up to $2M — depending on the lender and your profile. We shop 50+ lenders to match your exact file." },
+  { label: "No PMI", body: "None, even with a low or no down payment. Avoiding PMI can noticeably lower your monthly cost compared with a conventional loan with a small down payment." },
+  { label: "Down Payment Options", body: "Low or no down payment options, with limits that depend on the loan amount, the lender and your profile. We shop 50+ lenders to match your exact file." },
   { label: "Who Qualifies", body: "MD, DO, DDS, DMD, DVM, PharmD — and in many programs: residents, fellows, NPs, PAs, and CRNAs. Eligible designations vary by lender; ask us to match your credentials." },
 ];
 
 const stats = [
   { stat: "$550K–$750K", note: "Austin median home prices in physician-appropriate neighborhoods" },
   { stat: "0% State Income Tax", note: "increases your Texas take-home vs. CA or NY" },
-  { stat: "$400–$600/mo", note: "saved by eliminating PMI on a $700K home at 0% down" },
+  { stat: "PMI savings", note: "Avoiding PMI can noticeably lower your monthly cost compared with a conventional loan with a small down payment." },
 ];
 
 const scenarios = [
@@ -125,7 +125,7 @@ export default function PhysicianLoanAustinTx() {
               ))}
             </div>
             <p style={{ fontSize: "1.05rem", lineHeight: 1.75, maxWidth: 880, margin: "0 auto" }}>
-              Physician-appropriate Austin neighborhoods include South Lamar, Tarrytown, Rollingwood, West Lake Hills, Circle C, and Mueller. At these price points, the no-PMI benefit alone saves $400–$600/month compared to a conventional loan at 5% down.
+              Physician-appropriate Austin neighborhoods include South Lamar, Tarrytown, Rollingwood, West Lake Hills, Circle C, and Mueller. Avoiding PMI can noticeably lower your monthly cost compared with a conventional loan with a small down payment.
             </p>
           </div>
         </section>
@@ -160,7 +160,7 @@ export default function PhysicianLoanAustinTx() {
                 Dell Medical School · UT Dell Seton
               </div>
               <p style={{ color: NAVY, fontSize: "1rem", lineHeight: 1.7 }}>
-                Residents and fellows at Dell Med are buying in Mueller, East Austin, and Hyde Park — $500K–$700K range. Most qualify with a signed residency contract, student debt excluded from DTI, and 0% down up to $1M. Physician loans in Austin at this stage don't require a single paycheck.
+                Residents and fellows at Dell Med are buying in Mueller, East Austin, and Hyde Park — $500K–$700K range. Most qualify with a signed residency contract, student debt excluded from DTI, and low or no down payment options. Physician loans in Austin at this stage don't require a single paycheck.
               </p>
             </div>
 
@@ -169,7 +169,7 @@ export default function PhysicianLoanAustinTx() {
                 St. David's HealthCare · Ascension Seton
               </div>
               <p style={{ color: NAVY, fontSize: "1rem", lineHeight: 1.7 }}>
-                Attending physicians joining St. David's or Seton networks are shopping Tarrytown, Rollingwood, West Lake Hills, and Circle C — $700K–$1.1M. At these price points, PMI elimination is worth $400–$600/month. A physician mortgage in Austin at $900K closes with 0–5% down and no PMI.
+                Attending physicians joining St. David's or Seton networks are shopping Tarrytown, Rollingwood, West Lake Hills, and Circle C — $700K–$1.1M. Avoiding PMI can noticeably lower your monthly cost compared with a conventional loan with a small down payment. A physician mortgage in Austin at $900K closes with 0–5% down and no PMI.
               </p>
             </div>
 

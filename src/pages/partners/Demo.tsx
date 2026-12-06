@@ -222,7 +222,7 @@ export default function PartnerDemo() {
             {[
               {
                 l: "No Down Payment",
-                b: "VA-eligible buyers purchase with 0% down — no PMI ever. We verify entitlement on the first call.",
+                b: "Eligible VA buyers may be able to purchase without a down payment and without monthly PMI. We verify entitlement on the first call.",
               },
               {
                 l: "Student Debt Handled",
@@ -327,7 +327,7 @@ export default function PartnerDemo() {
                 },
                 {
                   t: "1-0 Temporary Buydown",
-                  b: "Rate reduced by 1% in year one. Lender paid.",
+                  b: "Temporary buydown that lowers the rate in the early years. Lender paid.",
                 },
                 {
                   t: "Appraisal Reimbursement",

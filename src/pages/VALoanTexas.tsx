@@ -368,7 +368,7 @@ export default function VALoanTexas() {
             <p className="va-kicker">Texas VA loan guidance</p>
             <h1>Your VA benefit deserves a real strategy.</h1>
             <p className="va-lead">
-              Zero down is only the headline. The right plan accounts for entitlement, Texas property taxes, seller concessions, and the payment you actually want to live with.
+              Eligible borrowers may be able to buy without a down payment. The right plan accounts for entitlement, Texas property taxes, seller concessions, and the payment you actually want to live with.
             </p>
             <div className="va-actions">
               <a className="va-primary" href={CALENDLY} target="_blank" rel="noopener noreferrer">

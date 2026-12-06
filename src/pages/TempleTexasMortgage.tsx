@@ -94,7 +94,7 @@ const programs = [
     title: "VA Loans",
     badgeColor: navy,
     items: [
-      "Zero down payment for eligible veterans, active duty, and surviving spouses",
+      "Down payment may not be required (eligible borrowers)",
       "No PMI — ever",
       "Bell County VA loan limit $832,750 — well above any Temple price point",
       "Fort Hood is 30 minutes west — Temple serves a significant veteran and active-duty population",
@@ -130,7 +130,7 @@ const programs = [
     title: "USDA Rural Development",
     badgeColor: "#3B6D11",
     items: [
-      "Zero down payment for eligible properties",
+      "Some addresses qualify for USDA financing, which may not require a down payment.",
       "No monthly mortgage insurance premium",
       "Income limits apply by household size",
       "Some addresses in Troy, Nolanville, and rural Bell County qualify",
@@ -143,7 +143,7 @@ const programs = [
 const texasItems = [
   {
     badge: "Property taxes in Bell County",
-    body: "Bell County effective property tax rates run approximately 1.85% to 2.10% of assessed value. On a $274,000 Temple home that adds roughly $423 to $480 per month to your payment. We always quote your full PITI — never just principal and interest. Belton ISD addresses sometimes carry a slightly different rate than Temple ISD — always verify the specific taxing entities at your address.",
+    body: "Bell County effective property tax rates run approximately 1.85% to 2.10% of assessed value. Property taxes here run about 1.85% to 2.10% of the home's value each year, so build them into your monthly budget. We always quote your full PITI — never just principal and interest. Belton ISD addresses sometimes carry a slightly different rate than Temple ISD — always verify the specific taxing entities at your address.",
   },
   {
     badge: "Homestead exemption",
@@ -170,7 +170,7 @@ const texasItems = [
 const faqs = [
   {
     q: "What makes Temple the right market for BSW physicians and residents?",
-    a: "Proximity and price. BSW Temple is on 31st Street — most physicians can be at work in under 10 minutes from central Temple or Belton neighborhoods. The median home price of $274,000 in Temple and $320,000 in Belton means physician loan buyers can often get into a home with zero down payment and no PMI at a payment that's competitive with renting. For a physician relocating from a coastal market or coming out of residency, the combination of no-down financing and Bell County's price point is genuinely accessible.",
+    a: "Proximity and price. BSW Temple is on 31st Street — most physicians can be at work in under 10 minutes from central Temple or Belton neighborhoods. The median home price of $274,000 in Temple and $320,000 in Belton means eligible physician loan buyers may be able to buy without a down payment and without PMI at a payment that's competitive with renting. For a physician relocating from a coastal market or coming out of residency, the combination of no-down financing and Bell County's price point is genuinely accessible.",
   },
   {
     q: "Can a medical resident use a physician loan in Temple?",
@@ -198,7 +198,7 @@ const faqs = [
   },
   {
     q: "Do USDA loans work in Bell County?",
-    a: "Some addresses in Troy north of Temple and in rural Bell County edges qualify for USDA zero-down financing. Temple proper, Belton, and Harker Heights do not qualify — they exceed USDA population thresholds. We check USDA eligibility at the address level for every buyer at no cost.",
+    a: "Some addresses in Troy north of Temple and in rural Bell County edges qualify for USDA financing, which may not require a down payment. Temple proper, Belton, and Harker Heights do not qualify — they exceed USDA population thresholds. We check USDA eligibility at the address level for every buyer at no cost.",
   },
 ];
 
@@ -329,7 +329,7 @@ const TempleTexasMortgage = () => {
             </div>
             <div style={{ background: "rgba(255,255,255,0.05)", padding: 24, borderRadius: radius, border: `1px solid rgba(255,255,255,0.1)` }}>
               <h3 style={{ fontFamily: "'Lora', serif", fontSize: 18, fontWeight: 700, color: copper, marginBottom: 14 }}>Buyer advantages right now</h3>
-              {["61 days average on market — time to inspect and negotiate", "Correctly priced homes still sell near full ask", "BSW hiring cycle drives consistent demand spring through fall", "DPA programs fully funded in Bell County", "VA loan: zero down, no PMI, $832,750 limit"].map((b, i) => (
+              {["61 days average on market — time to inspect and negotiate", "Correctly priced homes still sell near full ask", "BSW hiring cycle drives consistent demand spring through fall", "DPA programs fully funded in Bell County", "VA loan: down payment may not be required, no PMI, $832,750 limit"].map((b, i) => (
                 <div key={i} style={{ display: "flex", gap: 8, padding: "8px 0", fontSize: 14, color: "rgba(250,248,244,0.85)", lineHeight: 1.6 }}>
                   <span style={{ color: copper }}>›</span>
                   <span>{b}</span>
@@ -397,7 +397,7 @@ const TempleTexasMortgage = () => {
             <div style={tag()}>Run Your Numbers</div>
             <h2 style={h2Style(textOnPale)}>What Does a Temple or Belton Mortgage Actually Cost?</h2>
             <p style={{ color: textOnPale, lineHeight: 1.7, marginBottom: 24, fontSize: 15 }}>
-              The Texas Payment Calculator models your full PITI at any Bell County price point — including Bell County property taxes and homeowners insurance. The VA Loan Calculator shows your zero-down payment with the VA funding fee built in. If you're at Fort Hood, the BAH & Buying Power calculator shows you how your pay grade maps to Temple and Belton price points. No email required.
+              The Texas Payment Calculator models your full PITI at any Bell County price point — including Bell County property taxes and homeowners insurance. The VA Loan Calculator estimates your monthly payment with the funding fee built in. If you're at Fort Hood, the BAH & Buying Power calculator shows you how your pay grade maps to Temple and Belton price points. No email required.
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <Link to="/calculators" className="ttx-btn" style={{ background: copper, color: white, padding: "12px 22px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 14 }}>Texas Payment Calculator →</Link>

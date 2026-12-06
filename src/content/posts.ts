@@ -260,7 +260,7 @@ export const posts: Post[] = [
       h2("What Makes an Underwriter Say Yes"),
       p("**You've got breathing room every month.** VA cares about something called residual income, which is the money left over after your house payment, your bills and normal living costs. It's VA's way of asking, *Can this family actually live?* Not just pay the mortgage, but buy groceries and fix the car. If your debts run high compared to your income (over 41%), VA wants to see that breathing room at least 20% above their minimum. When it's there, it carries a lot of weight."),
       p("**Your last 12 months are clean.** I'm going to be real with you: the underwriter cares way more about this past year than about whatever happened back then. If you've paid your rent, your car and your cards on time lately, that tells them who you are *now*."),
-      p("**Your new payment isn't a big jump.** If you're paying $1,800 in rent and your new house payment is close to that, you've basically been proving you can do this for months already. That matters."),
+      p("**Your new payment isn't a big jump.** If your new house payment is close to what you pay in rent now, you've basically been proving you can do this for months already. That matters."),
       p("**You've been steady at work.** Around two years in the same line of work. And yes, your military time counts."),
       p("**You've got a little cushion.** VA doesn't require savings. But a few months of money in the bank tells the underwriter that one surprise bill won't knock you down."),
       p("**Your income goes further than it looks.** VA disability pay and housing allowance aren't taxed, so every one of those dollars stretches. Underwriters know that."),

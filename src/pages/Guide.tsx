@@ -625,7 +625,7 @@ const GuideePage = () => {
               <div className="g-chapter">
                 <div className="g-chapter-num">04</div>
                 <h3>Down Payment &amp; Cash to Close</h3>
-                <p>Separate the down payment from closing costs, prepaid expenses, and reserves. Zero-down financing does not always mean zero cash needed.</p>
+                <p>Separate the down payment from closing costs, prepaid expenses, and reserves. Even when a down payment is not required, you may still need cash to close.</p>
               </div>
               <div className="g-chapter">
                 <div className="g-chapter-num">05</div>

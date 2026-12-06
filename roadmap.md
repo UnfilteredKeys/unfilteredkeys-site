@@ -30,4 +30,7 @@
 - [x] Audit all non-calculator marketing copy and metadata for the listed trigger terms without changing them.
 - [x] Report every match and wait for approval before any site-wide edits.
 - [x] Verify the two approved page edits without publishing.
-- [ ] Rewrite the 132 audited entries; waiting for Shalanda's approval.
+- [x] Apply Shalanda's approved Regulation Z rewrites, preserving all explicitly excluded figures and calculator behavior.
+- [x] Delete the three legacy files only if route/import checks confirm they are unused.
+- [x] Verify affected pages, metadata, FAQs, tables, and links without publishing.
+- [x] Deliver the page | before | after report in `.lovable/reviews/approved-compliance-rewrites-applied.md`.

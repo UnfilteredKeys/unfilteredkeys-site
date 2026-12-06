@@ -59,7 +59,7 @@ export const seoMeta = {
   },
   elPasoVaLoan: {
     title: "VA Loan El Paso TX | Fort Bliss | Keys by Shalanda",
-    description: "El Paso TX VA loan guide for Fort Bliss buyers — BAH by pay grade, El Paso County property taxes, neighborhoods. 0% down, no PMI.",
+    description: "El Paso TX VA loan guide for Fort Bliss buyers — BAH by pay grade, El Paso County property taxes, neighborhoods. No monthly PMI, and a down payment may not be required for eligible borrowers.",
     canonical: "/el-paso-va-loan",
   },
   physicianLoanHoustonTx: {
@@ -94,7 +94,7 @@ export const seoMeta = {
   },
   pcsToPortfolio: {
     title: "PCS to Portfolio | Build Wealth With VA Loans | Keys by Shalanda",
-    description: "Turn every PCS into a real estate asset. Military wealth-building strategy using VA loans — zero down, multiple properties, one duty station at a time.",
+    description: "Turn every PCS into a real estate asset. Military wealth-building strategy using VA loans — using your entitlement across multiple properties, one duty station at a time.",
     canonical: "/pcs-to-portfolio",
   },
   calculators: {
@@ -181,7 +181,7 @@ export const seoMeta = {
   },
   partnerDemo: {
     title: "Fort Hood Home Buying Team | Realtor + Mortgage Broker | Keys by Shalanda",
-    description: "Co-brand Fort Hood home buying team. VA loan specialist + local realtor working your file from offer to keys. 0% down, no PMI, 21-day average close.",
+    description: "Co-brand Fort Hood home buying team. VA loan specialist + local realtor working your file from offer to keys. No monthly PMI, and a down payment may not be required for eligible borrowers.",
     canonical: "/partners/demo",
     noindex: true,
   },

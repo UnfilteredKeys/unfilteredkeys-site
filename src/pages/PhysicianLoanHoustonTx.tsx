@@ -38,8 +38,8 @@ const secondaryBtn: React.CSSProperties = {
 const cards = [
   { label: "Student Loans", body: "Most physician loan programs exclude student loan debt from DTI entirely or use your IBR payment — not the 1% of balance standard. On a $300K+ student loan balance, that difference alone moves many TMC physicians from denied to approved." },
   { label: "Start Date Flexibility", body: "Attending physicians can close up to 90 days before their start date with an executed offer letter. No paycheck required to qualify." },
-  { label: "No PMI", body: "Zero — even at 0% down. On a $650K Houston home, conventional PMI runs $300–$500/month. Physician loans eliminate that cost entirely." },
-  { label: "Down Payment Options", body: "0% down up to $1M, 5% down up to $1.5M, 10% down up to $2M — depending on lender and your profile. We shop 50+ lenders to find the best fit." },
+  { label: "No PMI", body: "None, even with a low or no down payment. Avoiding PMI can noticeably lower your monthly cost compared with a conventional loan with a small down payment." },
+  { label: "Down Payment Options", body: "Low or no down payment options, with limits that depend on the loan amount, the lender and your profile. We shop 50+ lenders to find the best fit." },
   { label: "Flood Zone Awareness", body: "Many TMC-adjacent Houston neighborhoods require flood insurance that adds $150–$400/month to your payment. We build flood zone status into your budget from the first call — not as a surprise at closing." },
 ];
 
@@ -154,7 +154,7 @@ export default function PhysicianLoanHoustonTx() {
                 MD Anderson Cancer Center · Houston Methodist
               </div>
               <p style={{ color: NAVY, fontSize: "1rem", lineHeight: 1.7 }}>
-                Fellowship-trained oncologists, surgeons, and specialists finishing at MD Anderson or Houston Methodist are some of the highest-earning physicians in Texas — and some of the most loan-ready. Physician mortgage loans in Houston at this stage use your executed offer letter to qualify, exclude student debt from DTI, and close with 0% down up to $1M. West University, Bellaire, and Tanglewood are within range.
+                Fellowship-trained oncologists, surgeons, and specialists finishing at MD Anderson or Houston Methodist are some of the highest-earning physicians in Texas — and some of the most loan-ready. Physician mortgage loans in Houston at this stage use your executed offer letter to qualify, exclude student debt from DTI, and offer low or no down payment options. West University, Bellaire, and Tanglewood are within range.
               </p>
             </div>
 

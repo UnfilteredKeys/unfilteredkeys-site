@@ -60,16 +60,16 @@ export default function PcsToPortfolio() {
 
   const entitlementItems = [
     { badge: "Full entitlement", body: "Never used VA, or fully restored it. No loan limit. No down payment required. Most powerful version of the benefit." },
-    { badge: "Bonus entitlement", body: "VA guarantees 25% of the conforming loan limit ($806,500 in 2026 = $201,625 guarantee). This is what makes large VA loans with zero down possible." },
-    { badge: "Remaining entitlement", body: "Active VA loan on property one. Entitlement is partially used — but what remains may still be enough for a second zero-down purchase at the next station." },
+    { badge: "Bonus entitlement", body: "VA guarantees 25% of the conforming loan limit ($806,500 in 2026 = $201,625 guarantee). This is what makes large VA loans possible for eligible borrowers without a down payment." },
+    { badge: "Remaining entitlement", body: "Active VA loan on property one. Entitlement is partially used — but what remains may still be enough for eligible borrowers to buy at the next station without a down payment." },
     { badge: "Restoration", body: "Sell and pay off → full restoration. Veteran-to-veteran assumption → entitlement released immediately. One-time restoration available even if property is kept as rental." },
   ];
 
   const timeline = [
-    { yr: "Yrs 1–3", title: "First duty station — Property #1", body: "VA loan, zero down. Occupy as primary. Build equity. Receive PCS orders. Convert to rental. Rental income offsets or covers the mortgage.", pills: ["Properties: 1", "Down payment: $0", "Rental income: Active"] },
-    { yr: "Yrs 4–6", title: "Second duty station — Property #2", body: "Calculate remaining entitlement. Veteran-to-veteran assumption at station one restores entitlement if needed. Second VA purchase — often zero down again.", pills: ["Properties: 2", "Down payment: $0", "Cash flow: 2 streams"] },
+    { yr: "Yrs 1–3", title: "First duty station — Property #1", body: "VA loan; eligible borrowers may be able to buy without a down payment. Occupy as primary. Build equity. Receive PCS orders. Convert to rental. Rental income offsets or covers the mortgage.", pills: ["Properties: 1", "Down payment: may not be required with available entitlement", "Rental income: Active"] },
+    { yr: "Yrs 4–6", title: "Second duty station — Property #2", body: "Calculate remaining entitlement. Veteran-to-veteran assumption at station one restores entitlement if needed. Second VA purchase — eligible borrowers may be able to buy without a down payment again.", pills: ["Properties: 2", "Down payment: may not be required with available entitlement", "Cash flow: 2 streams"] },
     { yr: "Yrs 7–10", title: "Third duty station — Property #3", body: "Two rentals generating income. Third VA purchase. Portfolio compounding — equity, cash flow, and depreciation tax benefits all growing.", pills: ["Properties: 3", "Total down paid: $0", "Tax benefits: Significant"] },
-    { yr: "Retirement", title: "End of service — Portfolio in place", body: "3–5 properties purchased with zero down across multiple duty stations. Monthly rental income. Equity. A financial foundation built on a benefit already earned through service.", pills: ["Properties: 3–5", "Equity: Substantial", "Monthly income: Active"] },
+    { yr: "Retirement", title: "End of service — Portfolio in place", body: "Eligible borrowers may be able to buy 3–5 properties without a down payment across multiple duty stations. Monthly rental income. Equity. A financial foundation built on a benefit already earned through service.", pills: ["Properties: 3–5", "Equity: Substantial", "Monthly income: Active"] },
   ];
 
   const readinessQs = [
@@ -129,7 +129,7 @@ const toolCards: { title: string; desc: string }[] = [];
             </div>
           </div>
           <div style={{ borderLeft: `3px solid ${navy}`, backgroundColor: "rgba(26,58,92,0.05)", borderRadius: `0 ${radius} ${radius} 0`, padding: "20px 24px" }}>
-            <p style={{ fontSize: 15, color: textSecondary, lineHeight: 1.65, margin: 0 }}>The VA loan changes the math on risk. You bought with zero down. Your exposure is fundamentally different from a civilian buyer who put 20% down and is now underwater.</p>
+            <p style={{ fontSize: 15, color: textSecondary, lineHeight: 1.65, margin: 0 }}>The VA loan changes the math on risk. Eligible borrowers may be able to buy without a down payment. Your exposure is fundamentally different from a civilian buyer who put 20% down and is now underwater.</p>
           </div>
         </div>
       </section>
@@ -144,7 +144,7 @@ const toolCards: { title: string; desc: string }[] = [];
             {[
               { step: "01", title: "Purchase & occupy", body: "You certify intent to occupy as primary residence. You move in. VA occupancy requirement fully satisfied from day one." },
               { step: "02", title: "Orders arrive", body: "PCS orders serve as documented proof of involuntary departure. You are not violating loan terms. Convert to rental." },
-              { step: "03", title: "Use VA again", body: "Calculate remaining entitlement. In many cases you can purchase again at the next duty station — zero down, active VA loan still on property one." },
+              { step: "03", title: "Use VA again", body: "Calculate remaining entitlement. In many cases eligible borrowers can purchase again at the next duty station without a down payment, with an active VA loan still on property one." },
             ].map((s, i) => (
               <div key={s.step} style={{ backgroundColor: white, padding: 28, borderTop: `3px solid ${copper}`, borderRight: i < 2 ? `1px solid ${border}` : "none" }}>
                 <span style={{ fontSize: 12, fontFamily: "'Fira Mono', monospace", color: copper, fontWeight: 600, marginBottom: 8, display: "block" }}>Step {s.step}</span>

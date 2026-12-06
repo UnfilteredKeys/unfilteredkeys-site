@@ -25,11 +25,11 @@ const apply = "https://scl.my1003app.com/554554/register";
 
 /* ── BAH DATA ──────────────────────────────────────────────────────────────── */
 const bahRows = [
-  { grade: "E-5", bah: "$1,629", piti: "~$1,950", diff: "−$321 gap", neg: true },
-  { grade: "E-6", bah: "$1,809", piti: "~$1,950", diff: "−$141 gap", neg: true },
-  { grade: "E-7", bah: "$2,100", piti: "~$1,950", diff: "+$150 covered", neg: false },
-  { grade: "O-3", bah: "$2,250", piti: "~$1,950", diff: "+$300 covered", neg: false },
-  { grade: "O-4", bah: "$2,550", piti: "~$1,950", diff: "+$600 covered", neg: false },
+  { grade: "E-5", bah: "$1,629" },
+  { grade: "E-6", bah: "$1,809" },
+  { grade: "E-7", bah: "$2,100" },
+  { grade: "O-3", bah: "$2,250" },
+  { grade: "O-4", bah: "$2,550" },
 ];
 
 /* ── NEIGHBORHOODS ─────────────────────────────────────────────────────────── */
@@ -38,12 +38,12 @@ const neighborhoods = [
   { name: "East El Paso / Horizon City", price: "$180K–$240K", color: "#185FA5", tag: "Affordable · Newer builds", desc: "30–50 minutes to Cassidy Gate. More affordable, newer construction, larger lots. Horizon City is one of the fastest-growing suburbs in the El Paso metro. Best for families prioritizing space and newer builds over commute time." },
   { name: "West El Paso / Upper Valley", price: "$280K–$400K", color: "#534AB7", tag: "Established · Top schools", desc: "Established neighborhoods, top-rated schools, scenic Franklin Mountains views. Coronado, Kern Place, Montecillo. Best for O-4 and above or veterans separating and settling long-term." },
   { name: "Socorro / Lower Valley", price: "$160K–$210K", color: "#3B6D11", tag: "Most affordable", desc: "Most affordable in the metro. 20–30 minutes to base. Strong veteran community, family-oriented neighborhoods. Best for buyers prioritizing maximum affordability and equity building on a tight BAH." },
-  { name: "Sunland Park / Anthony NM", price: "$200K–$260K", color: "#C97A2E", tag: "Cross-border · Lower taxes", desc: "15–25 minutes to main gate. New Mexico property taxes run ~0.85% vs El Paso County's 2.45% — on a $250K home that's $177/month in savings. Trade-off: New Mexico has state income tax. We run the cross-border comparison for every buyer seriously considering both sides." },
+  { name: "Sunland Park / Anthony NM", price: "$200K–$260K", color: "#C97A2E", tag: "Cross-border · Lower taxes", desc: "15–25 minutes to main gate. New Mexico property taxes run about 0.85% of the home's value each year, compared with about 2.45% in El Paso County, so build the difference into your monthly budget. Trade-off: New Mexico has state income tax. We run the cross-border comparison for every buyer seriously considering both sides." },
 ];
 
 /* ── TEXAS-SPECIFIC ────────────────────────────────────────────────────────── */
 const texasItems = [
-  { badge: "Property taxes", body: "El Paso County runs 2.45% of assessed value annually — higher than most Texas military markets. On a $250K home that's roughly $510/month in escrow. Always factor full PITI before you set your price range — never just principal and interest." },
+  { badge: "Property taxes", body: "El Paso County runs 2.45% of assessed value annually — higher than most Texas military markets. Property taxes here run about 2.45% of the home's value each year, so build them into your monthly budget. Always factor full PITI before you set your price range — never just principal and interest." },
   { badge: "VA disability exemption", body: "100% service-connected disability = full property tax exemption on your Texas primary residence. On a $250K El Paso home that eliminates $5,000–$6,500 annually. File Form 50-135 with El Paso Central Appraisal District after closing using your VA award letter." },
   { badge: "Homestead exemption", body: "Texas reduces your taxable home value by $100,000. File Form 50-114 with El Paso Central Appraisal District in the year you close. Not automatic." },
   { badge: "No state income tax", body: "Texas military pay, BAH, and all other income are not taxed at the state level. Cross-border buyers purchasing in New Mexico do not get this benefit — factor it into the cross-border comparison." },
@@ -117,8 +117,7 @@ const ElPasoVALoan = () => {
                 <tr style={{ backgroundColor: navy }}>
                   <th style={{ color: white, fontWeight: 600 }}>Pay Grade</th>
                   <th style={{ color: white, fontWeight: 600 }}>BAH w/ Dependents</th>
-                  <th style={{ color: white, fontWeight: 600 }}>Est. PITI ($250K VA)</th>
-                  <th style={{ color: white, fontWeight: 600 }}>Monthly Position</th>
+
                 </tr>
               </thead>
               <tbody>
@@ -126,14 +125,16 @@ const ElPasoVALoan = () => {
                   <tr key={r.grade} style={{ backgroundColor: i % 2 === 0 ? "#f8f7f4" : white }}>
                     <td style={{ fontWeight: 600, color: textPrimary }}>{r.grade}</td>
                     <td style={{ color: textSecondary }}>{r.bah}</td>
-                    <td style={{ color: textSecondary }}>{r.piti}</td>
-                    <td style={{ color: r.neg ? "#c53030" : "#2f855a", fontWeight: 600 }}>{r.diff}</td>
+
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 13, color: textSecondary, fontStyle: "italic", marginBottom: 28 }}>PITI estimate based on 2026 rates, El Paso County property tax 2.45%, standard homeowners insurance. We run your exact numbers free — before you shop a single home.</p>
+          <p style={{ fontSize: 15, color: textSecondary, lineHeight: 1.65, marginBottom: 28 }}>
+            See how your BAH compares to an estimated payment in the{" "}
+            <Link to="/calculators/bah-housing-budget" style={{ color: copper, fontWeight: 600 }}>BAH &amp; Buying Power Calculator</Link>.
+          </p>
 
           <div style={{ borderLeft: `4px solid ${navy}`, backgroundColor: "#eef4fa", borderRadius: radius, padding: "20px 24px" }}>
             <p style={{ fontSize: 15, color: textPrimary, lineHeight: 1.65, margin: 0 }}>

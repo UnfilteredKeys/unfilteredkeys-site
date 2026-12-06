@@ -46,7 +46,7 @@ const stats = [
 const marketStats = [
   { label: "Median Home Price",  value: "~$300K",   note: "Most affordable major TX metro · 2026", valueColor: white },
   { label: "Avg Days on Market", value: "~95 days", note: "Buyers have real leverage",             valueColor: white },
-  { label: "VA Loan Limit",      value: "$832,750", note: "Zero down below this — no cap above",   valueColor: copper },
+  { label: "VA Loan Limit",      value: "$832,750", note: "County VA loan limit. Eligible borrowers with full entitlement may not need a down payment below this amount.",   valueColor: copper },
 ];
 
 const installations = [
@@ -94,7 +94,7 @@ const programs = [
     title: "VA Loans",
     badgeColor: copper,
     items: [
-      "Zero down payment — no exceptions, no minimums",
+      "Down payment may not be required for eligible borrowers with full entitlement",
       "No PMI — ever, regardless of down payment or equity",
       "Bexar County VA loan limit $832,750 with full entitlement — covers most San Antonio price points",
       "Buyers with 100% VA disability rating pay zero funding fee — saving $4,000 to $6,000+ at closing",
@@ -142,9 +142,9 @@ const programs = [
 
 const texasItems = [
   { badge: "VA disability property tax exemption", body: "Texas provides a complete property tax exemption for veterans with a 100% service-connected disability rating on their primary residence. On a $300,000 San Antonio home at Bexar County's effective rate of approximately 2.1%, this saves roughly $6,300 per year. File with Bexar County Appraisal District after closing with your VA award letter. Partial exemptions apply at lower disability ratings." },
-  { badge: "Bexar County property tax rates", body: "Bexar County effective property tax rates run approximately 2.0% to 2.4% depending on your specific address and the taxing entities at that location. On a $300,000 home this is $500 to $600 per month in property taxes alone — a number many buyers underestimate when budgeting from the monthly mortgage payment. We always quote full PITI." },
+  { badge: "Bexar County property tax rates", body: "Bexar County effective property tax rates run approximately 2.0% to 2.4% depending on your specific address and the taxing entities at that location. Property taxes here run about 2.0% to 2.4% of the home's value each year, so build them into your monthly budget. We always quote full PITI." },
   { badge: "Homestead exemption", body: "Texas reduces your taxable home value by $100,000 for your primary residence. File with Bexar County Appraisal District in the year you close — it does not apply automatically. On a $300,000 home this saves approximately $2,000 to $2,400 per year depending on your effective tax rate." },
-  { badge: "BAH and your purchase price", body: "All four JBSA installations share Military Housing Area code TX285. Your BAH rate is identical regardless of which installation is on your orders. 2026 rates decreased approximately 2.9% from 2025 — new arrivals receive 2026 rates; if you were already receiving 2025 rates, DoD rate protection typically preserves your higher rate. An E-6 with dependents at $2,094/month can comfortably support a VA loan in the $260,000 to $310,000 range at current rates." },
+  { badge: "BAH and your purchase price", body: "All four JBSA installations share Military Housing Area code TX285. Your BAH rate is identical regardless of which installation is on your orders. 2026 rates decreased approximately 2.9% from 2025 — new arrivals receive 2026 rates; if you were already receiving 2025 rates, DoD rate protection typically preserves your higher rate. An E-6 with dependents receives $2,094/month in BAH. Run your numbers in the BAH calculator to see the price range it may support." },
   { badge: "PCS timing strategy", body: "Peak PCS season at JBSA runs May through August — approximately 4,500 shipments annually. If your orders are in hand before April, you have real leverage: sellers know you're serious and on a timeline, and inventory is at its highest before summer competition heats up. Contact us the day your orders drop." },
   { badge: "Option period", body: "Texas contracts include a 5 to 10 day option period during which you can exit for any reason and keep your earnest money. Use it for inspection — always. VA appraisals include a Minimum Property Requirements review, but MPR is not a home inspection. Get a separate third-party inspection regardless." },
   { badge: "Community property", body: "Texas is a community property state. If you are married your spouse may need to sign certain loan documents even if they are not on the loan. Standard procedure in Texas — not a red flag, just plan for it at closing." },
@@ -153,12 +153,12 @@ const texasItems = [
 const faqs = [
   { q: "Why is San Antonio called Military City USA?", a: "Joint Base San Antonio is one of the largest military installations in the Department of Defense — three primary locations (Lackland, Fort Sam Houston, and Randolph) plus eight other operating locations and 266 mission partners. More than 80,000 active duty personnel and their families are stationed here at any given time, plus a massive veteran and retired military population that chose to stay after separation. San Antonio has had continuous military presence since Spanish colonial times." },
   { q: "How does BAH work at JBSA — do all three installations get the same rate?", a: "Yes. All four JBSA installations — Lackland, Fort Sam Houston, Randolph, and Camp Bullis — share Military Housing Area code TX285. Your BAH rate is determined by your pay grade and dependency status, not by which installation is on your orders. 2026 rates decreased approximately 2.9% from 2025. Always verify your exact rate at travel.dod.mil." },
-  { q: "Can I actually buy a home with my BAH in San Antonio?", a: "Yes — and San Antonio is one of the best BAH-to-purchasing-power markets in the country. An E-6 with dependents at $2,094/month BAH can comfortably qualify for a VA loan in the $260,000 to $310,000 range at current rates with zero down payment. That puts you into Schertz, Cibolo, Universal City, and the northwest corridors near Lackland. On BAH alone." },
+  { q: "Can I actually buy a home with my BAH in San Antonio?", a: "Yes — and San Antonio is one of the best BAH-to-purchasing-power markets in the country. An E-6 with dependents receives $2,094/month in BAH. Run your numbers in the BAH calculator to see the price range it may support. That puts you into Schertz, Cibolo, Universal City, and the northwest corridors near Lackland. On BAH alone." },
   { q: "Is San Antonio affordable compared to other major Texas cities?", a: "It's the most affordable major metro in Texas. Median home price around $300,000 in 2026 — compared to roughly $390,000 in Round Rock, $405,000 in Georgetown, and $575,000 in Austin proper. The market has held up better than Austin during the post-2022 correction because it's anchored by military, healthcare, and government employment rather than speculative tech growth." },
   { q: "Which neighborhoods are best for each JBSA installation?", a: "Lackland families tend to land in Alamo Ranch, Helotes, and the 151/1604 southwest corridor. Fort Sam families favor Schertz, Live Oak, Converse, and Stone Oak. Randolph families concentrate in Universal City (shortest commute), Schertz (best schools and resale), and Cibolo (newer construction). All three installations are Bexar County or adjacent." },
   { q: "How does the VA loan work for buyers with a disability rating?", a: "A VA disability rating affects your purchase in two ways. First, a 10% or higher rating exempts you from the VA funding fee — typically 1.25% to 3.3% of the loan amount. On a $300,000 purchase that's $3,750 to $9,900 in savings at closing. Second, a 100% service-connected disability rating in Texas qualifies you for a complete property tax exemption — approximately $6,300/year savings. Both benefits stack." },
   
-  { q: "Should I buy or rent while stationed at JBSA?", a: "If you're at JBSA for three or more years and your BAH supports a payment, buying beats renting — especially with VA financing at zero down and no PMI. You build equity, you can rent the home when you PCS, and San Antonio's military population means there's always a qualified renter market. The calculation changes at short tours — 18 months or less, renting usually makes more sense unless you're planning to hold as a rental." },
+  { q: "Should I buy or rent while stationed at JBSA?", a: "If you're at JBSA for three or more years and your BAH supports a payment, buying beats renting — especially for eligible borrowers who may be able to buy with VA financing without a down payment and without PMI. You build equity, you can rent the home when you PCS, and San Antonio's military population means there's always a qualified renter market. The calculation changes at short tours — 18 months or less, renting usually makes more sense unless you're planning to hold as a rental." },
 ];
 
 /* ── COMPONENT ───────────────────────────────────────────────────────────── */
@@ -392,7 +392,7 @@ const SanAntonioMortgage = () => {
             <div style={tag(copper)}>Run Your Numbers</div>
             <h2 style={h2Style(ivory)}>See Your Real Payment — PITI, Not Just Principal & Interest</h2>
             <p style={{ ...subStyle("rgba(250,248,244,0.85)") }}>
-              Use the BAH & Buying Power calculator to see how far your specific pay grade and dependency status goes in San Antonio. The VA Loan Calculator models your zero-down monthly payment with the funding fee built in. The Texas Payment Calculator adds Bexar County property taxes and homeowners insurance for a real PITI number.
+              Use the BAH & Buying Power calculator to see how far your specific pay grade and dependency status goes in San Antonio. The VA Loan Calculator estimates your monthly payment with the funding fee built in. The Texas Payment Calculator adds Bexar County property taxes and homeowners insurance for a real PITI number.
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <Link to="/calculators" className="sa-btn" style={{ background: copper, color: white, padding: "12px 22px", borderRadius: radius, textDecoration: "none", fontWeight: 600, fontSize: 14 }}>BAH & Buying Power →</Link>

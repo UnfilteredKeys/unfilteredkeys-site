@@ -57,7 +57,7 @@ export default function VaEntitlementCalculatorPage() {
       <SEO
         faqs={FAQS}
         title="VA Entitlement Calculator Texas | Keys by Shalanda"
-        description="Estimate remaining VA entitlement, zero-down capacity, and an entitlement-based down payment using the 2026 Texas county loan limit and your COE."
+        description="Estimate remaining VA entitlement and whether an entitlement-based down payment may be required using the 2026 Texas county loan limit and your COE."
         canonical="/calculators/va-entitlement"
       />
 
@@ -71,7 +71,7 @@ export default function VaEntitlementCalculatorPage() {
             VA Entitlement Calculator for Texas Homebuyers
           </h1>
           <p style={{ fontSize: 17, color: "rgba(255,255,255,0.78)", lineHeight: 1.65, maxWidth: 760, margin: 0 }}>
-            Use the entitlement figures from your Certificate of Eligibility to estimate remaining guaranty, zero-down capacity, and whether an entitlement-based down payment may be required for another Texas home.
+            Use the entitlement figures from your Certificate of Eligibility to estimate remaining guaranty and whether an entitlement-based down payment may be required for another Texas home.
           </p>
         </div>
       </section>

@@ -28,7 +28,7 @@ const apply = "https://scl.my1003app.com/554554/register";
 const neighborhoods = [
   { name: "Killeen", price: "$215K–$240K", color: copper, tag: "Main gate access", desc: "Largest city in the corridor. Closest to Fort Hood’s main gates. Killeen ISD. Most affordable and most convenient for daily on-post access." },
   { name: "Harker Heights", price: "$280K–$320K", color: "#534AB7", tag: "Suburban feel", desc: "Five miles west of Killeen. Still Bell County, still Killeen ISD. Newer construction, quieter neighborhoods — without paying Austin prices." },
-  { name: "Copperas Cove", price: "$210K–$245K", color: "#185FA5", tag: "Most affordable · West gate", desc: "Most affordable in the corridor. Closest to west gate. Copperas Cove ISD. Some addresses qualify for USDA 0% down financing." },
+  { name: "Copperas Cove", price: "$210K–$245K", color: "#185FA5", tag: "Most affordable · West gate", desc: "Most affordable in the corridor. Closest to west gate. Copperas Cove ISD. Some addresses qualify for USDA financing, which may not require a down payment." },
   { name: "Nolanville", price: "$220K–$260K", color: "#534AB7", tag: "Quiet · Killeen ISD", desc: "Small town between Killeen and Belton. Residential, quiet, Bell County. Solid middle ground between Killeen's affordability and Harker Heights' suburban feel." },
   { name: "Belton", price: "$270K–$310K", color: "#3B6D11", tag: "Top-rated schools · Belton ISD", desc: "20 miles south on I-35. Belton ISD is consistently one of the strongest districts in Central Texas. For buyers who prioritize schools and don't mind the drive, Belton punches above its price point." },
 ];
@@ -45,7 +45,7 @@ const practicalCards = [
 
 /* ── TEXAS-SPECIFIC ────────────────────────────────────────────────────────── */
 const texasItems = [
-  { badge: "Property taxes", body: "Bell County runs 1.85%–2.20% of assessed value annually. On a $225K home that's roughly $348–$413/month in escrow. We always quote your full PITI — never just principal and interest." },
+  { badge: "Property taxes", body: "Bell County runs 1.85%–2.20% of assessed value annually. Property taxes here run about 1.85% to 2.20% of the home's value each year, so build them into your monthly budget. We always quote your full PITI — never just principal and interest." },
   { badge: "VA disability exemption", body: "100% service-connected disability = full property tax exemption on your Texas primary residence. Partial ratings receive a scaled reduction. File with Bell County Appraisal District after closing using your VA award letter. Thousands saved annually — file it." },
   { badge: "Homestead exemption", body: "Texas reduces your taxable home value by $100,000. File in the year you close. Doesn't happen automatically." },
   { badge: "Option period", body: "Texas contracts give you 5–10 days to back out for any reason and keep your earnest money. Use it for inspection. Don't waive it to look competitive — especially on new construction." },
@@ -55,7 +55,7 @@ const texasItems = [
 /* ── LOAN PROGRAMS ─────────────────────────────────────────────────────────── */
 const loanPrograms = [
   { badge: "VA Loan", color: copper, body: "Start here if you're eligible. A down payment may not be required for eligible borrowers, and there's no monthly mortgage insurance. Bell County limit $832,750 — well above any Killeen price point. COE: we pull it during your application. PCS timeline accommodated. Every file is built to hit hard PCS report dates.", link: { text: "VA Loans in Texas →", to: "/va-loan-texas" } },
-  { badge: "FHA", color: "#3B6D11", body: "3.5% down with 580+ credit. On a $225,000 purchase that's $7,875 down. Texas DPA programs like TDHCA My First Texas Home (620 minimum) can layer on top with a silent second lien covering down payment and closing costs.", link: null },
+  { badge: "FHA", color: "#3B6D11", body: "3.5% down with 580+ credit. FHA requires a down payment, and Texas down payment assistance may help cover it. Texas DPA programs like TDHCA My First Texas Home (620 minimum) can layer on top with a silent second lien covering down payment and closing costs.", link: null },
   { badge: "Conventional", color: "#185FA5", body: "Strong credit, 10–20% down? Conventional avoids FHA mortgage insurance and makes strong financial sense at Killeen price points for buyers with reserves who don't qualify for VA.", link: null },
 ];
 
@@ -123,7 +123,7 @@ const KilleenVaLoan = () => {
 
           <div style={{ borderLeft: `4px solid ${navy}`, backgroundColor: "#eef4fa", borderRadius: radius, padding: "20px 24px" }}>
             <p style={{ fontSize: 15, color: textPrimary, lineHeight: 1.65, margin: 0 }}>
-              Renting a 3BR near Fort Hood runs $1,400–$1,800/month. At $225K with a VA loan your PITI is roughly the same — except one builds equity and one doesn't. E-5 with a small gap is still building wealth. E-6 and up? BAH covers the full payment.
+              Renting a 3BR near Fort Hood runs $1,400–$1,800/month. If your payment lands close to what you pay in rent, buying lets you build equity instead. E-5 with a small gap is still building wealth. E-6 and up? BAH covers the full payment.
             </p>
           </div>
         </div>
@@ -481,7 +481,7 @@ const KILLEEN_FAQS = [
               { q: "Can a surviving spouse use the VA loan benefit near Fort Hood?", a: "Yes — an unmarried surviving spouse of a veteran who died in service or from a service-connected disability is eligible for the VA home loan benefit. The surviving spouse must obtain a COE through the VA. Eligibility is not affected by remarriage in most circumstances. Contact us and we will walk through your specific situation." },
               { q: "I have a 100% disability rating — what does that mean for my taxes in Texas?", a: "A 100% service-connected disability rating qualifies you for a full property tax exemption on your Texas primary residence. This eliminates your entire property tax liability — which typically runs $3,900 to $4,900 per year on a median Killeen home. File with Bell County Appraisal District after closing using your VA award letter. The exemption does not apply automatically — you must file." },
               { q: "Does USDA financing work near Fort Hood?", a: "Some addresses in Copperas Cove and rural areas west of the corridor qualify for USDA Rural Development financing, which may not require a down payment and has no monthly mortgage insurance. The trade-off is that the property must be in an eligible rural area as defined by USDA, income limits apply, and the home must be a primary residence. We check USDA eligibility for every buyer in the corridor at no cost." },
-              { q: "Can I use down payment assistance with a VA loan?", a: "VA loans already require zero down payment, so standard DPA programs are rarely needed. However, some DPA programs can be used to cover VA closing costs in certain circumstances. If you are not VA eligible, FHA plus DPA is a strong alternative — with programs like TDHCA My First Texas Home available statewide with a 620 minimum credit score." },
+              { q: "Can I use down payment assistance with a VA loan?", a: "VA loans may not require a down payment for eligible borrowers, so standard DPA programs are often not needed. However, some DPA programs can be used to cover VA closing costs in certain circumstances. If you are not VA eligible, FHA plus DPA is a strong alternative — with programs like TDHCA My First Texas Home available statewide with a 620 minimum credit score." },
               { q: "What happens if I get PCS orders before I finish building?", a: "If you are under contract on a new construction home and receive orders before closing, there are several options. VA allows you to close on the home and immediately convert it to a rental property. Loan assumption is available on VA loans, meaning a future buyer can take over your loan at your original rate. Or in some cases, the builder contract can be transferred or exited depending on the contract terms. Tell us your situation and we will model all three scenarios." },
             ];
 

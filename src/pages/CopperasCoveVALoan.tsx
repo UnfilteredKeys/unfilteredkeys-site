@@ -25,17 +25,17 @@ const apply = "https://scl.my1003app.com/554554/register";
 
 /* ── BAH DATA ──────────────────────────────────────────────────────────────── */
 const bahRows = [
-  { grade: "E-5", bah: "$1,695", piti: "~$1,800", diff: "−$105 gap", neg: true },
-  { grade: "E-6", bah: "$2,070", piti: "~$1,800", diff: "+$270 covered", neg: false },
-  { grade: "E-7", bah: "$2,214", piti: "~$1,800", diff: "+$414 covered", neg: false },
-  { grade: "O-3", bah: "$2,481", piti: "~$1,800", diff: "+$681 covered", neg: false },
-  { grade: "O-4", bah: "$2,724", piti: "~$1,800", diff: "+$924 covered", neg: false },
+  { grade: "E-5", bah: "$1,695" },
+  { grade: "E-6", bah: "$2,070" },
+  { grade: "E-7", bah: "$2,214" },
+  { grade: "O-3", bah: "$2,481" },
+  { grade: "O-4", bah: "$2,724" },
 ];
 
 /* ── NEIGHBORHOODS ─────────────────────────────────────────────────────────── */
 const neighborhoods = [
   { name: "Copperas Cove", price: "$210K–$245K", color: copper, tag: "West gate access", desc: "Most residents are Fort Hood families or veterans. Copperas Cove ISD. Closest city to the west gate — minimal commute, maximum affordability." },
-  { name: "Kempner", price: "$195K–$235K", color: "#185FA5", tag: "USDA-eligible · Rural", desc: "Lampasas County. Some addresses qualify for USDA 0% down financing. Quieter, larger lots, longer drive to post but significant savings on purchase price." },
+  { name: "Kempner", price: "$195K–$235K", color: "#185FA5", tag: "USDA-eligible · Rural", desc: "Lampasas County. Some addresses qualify for USDA financing, which may not require a down payment. Quieter, larger lots, longer drive to post but significant savings on purchase price." },
   { name: "Lampasas", price: "$210K–$250K", color: "#534AB7", tag: "Small town · Strong schools", desc: "20 miles west on US-190. Small town with strong school district. Popular with veterans who want distance from the base community and a slower pace." },
   { name: "Gatesville", price: "$185K–$225K", color: "#3B6D11", tag: "Most affordable · Coryell County", desc: "Most affordable in Coryell County. 25 miles west of Copperas Cove. Rural setting. For buyers who prioritize land and space over commute time." },
 ];
@@ -46,7 +46,7 @@ const customBuilders = ["Barnes Homebuilders", "John D. Bowen Construction", "Du
 
 /* ── TEXAS-SPECIFIC ────────────────────────────────────────────────────────── */
 const texasItems = [
-  { badge: "Property taxes", body: "Coryell County runs 1.60%–1.95% of assessed value annually — lower than Bell County. On a $220K home that's roughly $293–$357/month in escrow. We always quote your full PITI — never just principal and interest." },
+  { badge: "Property taxes", body: "Coryell County runs 1.60%–1.95% of assessed value annually — lower than Bell County. Property taxes here run about 1.60% to 1.95% of the home's value each year, so build them into your monthly budget. We always quote your full PITI — never just principal and interest." },
   { badge: "USDA overlap", body: "Several Copperas Cove and Kempner zip codes qualify for USDA Rural Development financing. VA-eligible buyers rarely need it, but family members or non-veteran co-borrowers may benefit." },
   { badge: "VA disability exemption", body: "100% service-connected disability = full property tax exemption on your Texas primary residence. File with Coryell County Appraisal District after closing using your VA award letter." },
   { badge: "Homestead exemption", body: "Texas reduces your taxable home value by $100,000. File in the year you close. Doesn't happen automatically." },
@@ -92,7 +92,7 @@ const CopperasCoveVALoan = () => {
             <em style={{ color: copper, fontStyle: "italic" }}>The Copperas Cove, TX VA Loan Guide</em>
           </h1>
           <p style={{ fontSize: 17, color: "rgba(240,237,230,0.7)", lineHeight: 1.65, maxWidth: 620, marginBottom: 32 }}>
-            Copperas Cove sits at Fort Hood's west gate — the most affordable city in the corridor and one of the few Texas markets where VA buyers can compete with zero down and still come in under $250K.
+            Copperas Cove sits at Fort Hood's west gate — the most affordable city in the corridor and one of the few Texas markets where eligible VA buyers may be able to buy without a down payment and still come in under $250K.
           </p>
           <div className="kvl-hero-btns" style={{ display: "flex", gap: 12, marginBottom: 40, flexWrap: "wrap" }}>
             <a href={apply} target="_blank" rel="noopener noreferrer" className="kvl-hero-btn" style={{ backgroundColor: copper, color: white, fontWeight: 600, fontSize: 15, padding: "14px 32px", borderRadius: radius, textDecoration: "none", textAlign: "center" }}>Apply Now</a>
@@ -120,8 +120,7 @@ const CopperasCoveVALoan = () => {
                 <tr style={{ backgroundColor: navy }}>
                   <th style={{ color: white, fontWeight: 600 }}>Pay Grade</th>
                   <th style={{ color: white, fontWeight: 600 }}>BAH w/ Dependents</th>
-                  <th style={{ color: white, fontWeight: 600 }}>Est. PITI ($220K VA)</th>
-                  <th style={{ color: white, fontWeight: 600 }}>Monthly Position</th>
+
                 </tr>
               </thead>
               <tbody>
@@ -129,18 +128,20 @@ const CopperasCoveVALoan = () => {
                   <tr key={r.grade} style={{ backgroundColor: i % 2 === 0 ? "#f8f7f4" : white }}>
                     <td style={{ fontWeight: 600, color: textPrimary }}>{r.grade}</td>
                     <td style={{ color: textSecondary }}>{r.bah}</td>
-                    <td style={{ color: textSecondary }}>{r.piti}</td>
-                    <td style={{ color: r.neg ? "#c53030" : "#2f855a", fontWeight: 600 }}>{r.diff}</td>
+
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 13, color: textSecondary, fontStyle: "italic", marginBottom: 28 }}>PITI estimate based on 2026 rates, Coryell County property tax ~1.80%, standard homeowners insurance. We run your exact numbers free — before you shop a single home.</p>
+          <p style={{ fontSize: 15, color: textSecondary, lineHeight: 1.65, marginBottom: 28 }}>
+            See how your BAH compares to an estimated payment in the{" "}
+            <Link to="/calculators/bah-housing-budget" style={{ color: copper, fontWeight: 600 }}>BAH &amp; Buying Power Calculator</Link>.
+          </p>
 
           <div style={{ borderLeft: `4px solid ${navy}`, backgroundColor: "#eef4fa", borderRadius: radius, padding: "20px 24px" }}>
             <p style={{ fontSize: 15, color: textPrimary, lineHeight: 1.65, margin: 0 }}>
-              Renting a 3BR in Copperas Cove runs $1,300–$1,600/month. At $220K with a VA loan your PITI is roughly the same — except one builds equity. E-5 with a small gap is still building wealth. E-6 and above? BAH covers the full payment with room to spare.
+              Renting a 3BR in Copperas Cove runs $1,300–$1,600/month. If your payment lands close to what you pay in rent, buying lets you build equity instead. E-5 with a small gap is still building wealth. E-6 and above? BAH covers the full payment with room to spare.
             </p>
           </div>
         </div>

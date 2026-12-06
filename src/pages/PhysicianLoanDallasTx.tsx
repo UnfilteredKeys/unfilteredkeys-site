@@ -38,8 +38,8 @@ const secondaryBtn: React.CSSProperties = {
 const cards = [
   { label: "Student Loans", body: "Most physician loan programs exclude student loan debt from DTI entirely or use your IBR payment — not the 1% of balance standard. UT Southwestern residents carrying $300K+ in loans see the biggest benefit here." },
   { label: "Start Date Flexibility", body: "Attending physicians can close up to 90 days before their start date with an executed offer letter. No paycheck required to qualify." },
-  { label: "No PMI", body: "Zero — even at 0% down. On a $750K Dallas home, conventional PMI runs $350–$550/month. Physician loans eliminate that cost entirely." },
-  { label: "Down Payment Options", body: "0% down up to $1M, 5% down up to $1.5M, 10% down up to $2M — depending on lender and your file. We shop 50+ lenders to find the best structure." },
+  { label: "No PMI", body: "None, even with a low or no down payment. Avoiding PMI can noticeably lower your monthly cost compared with a conventional loan with a small down payment." },
+  { label: "Down Payment Options", body: "Low or no down payment options, with limits that depend on the loan amount, the lender and your profile. We shop 50+ lenders to find the best structure." },
   { label: "Residents and Fellows", body: "UT Southwestern residents and fellows are among the most underserved physician loan borrowers in Texas — high future earning potential, high current debt. We specialize in structuring these files correctly." },
 ];
 
@@ -119,7 +119,7 @@ export default function PhysicianLoanDallasTx() {
               ))}
             </div>
             <p style={{ fontSize: "1.05rem", lineHeight: 1.75, maxWidth: 880, margin: "0 auto" }}>
-              Physician-appropriate Dallas neighborhoods include Preston Hollow, University Park, Highland Park, Lakewood, Uptown, Frisco, and Southlake. At these price points, eliminating PMI saves $350–$550/month compared to conventional financing at 5% down.
+              Physician-appropriate Dallas neighborhoods include Preston Hollow, University Park, Highland Park, Lakewood, Uptown, Frisco, and Southlake. Avoiding PMI can noticeably lower your monthly cost compared with a conventional loan with a small down payment.
             </p>
           </div>
         </section>
@@ -154,7 +154,7 @@ export default function PhysicianLoanDallasTx() {
                 UT Southwestern Medical Center
               </div>
               <p style={{ color: NAVY, fontSize: "1rem", lineHeight: 1.7 }}>
-                UT Southwestern trains more residents and fellows than almost any system in Texas. If you're buying during or right after residency at UTSW, you qualify with your signed contract — no W-2 required. Physician loans for Dallas buyers at this stage allow 0% down up to $1M with student debt excluded from DTI. Preston Hollow, Lakewood, and Uptown are all within reach.
+                UT Southwestern trains more residents and fellows than almost any system in Texas. If you're buying during or right after residency at UTSW, you qualify with your signed contract — no W-2 required. Physician loans for Dallas buyers at this stage offer low or no down payment options with student debt excluded from DTI. Preston Hollow, Lakewood, and Uptown are all within reach.
               </p>
             </div>
 

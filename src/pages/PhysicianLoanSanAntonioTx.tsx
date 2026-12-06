@@ -38,8 +38,8 @@ const secondaryBtn: React.CSSProperties = {
 const cards = [
   { label: "Student Loans", body: "Most physician loan programs exclude student loan debt from DTI entirely or use your IBR payment — not the 1% of balance standard. On a $300K balance, that difference can move you from denied to approved." },
   { label: "Start Date Flexibility", body: "Attending physicians can close up to 90 days before their start date with an executed offer letter. You don't need a single paycheck to qualify." },
-  { label: "No PMI", body: "Zero — even at 0% down. On a $550K San Antonio home, conventional PMI would run $250–$450/month. That's eliminated entirely on a physician loan." },
-  { label: "Down Payment Options", body: "0% down up to $1M, 5% down up to $1.5M, 10% down up to $2M — depending on lender and your profile. We shop 50+ lenders to match your exact file." },
+  { label: "No PMI", body: "None, even with a low or no down payment. Avoiding PMI can noticeably lower your monthly cost compared with a conventional loan with a small down payment." },
+  { label: "Down Payment Options", body: "Low or no down payment options, with limits that depend on the loan amount, the lender and your profile. We shop 50+ lenders to match your exact file." },
   { label: "Military Medical Dual Benefit", body: "BAMC and Wilford Hall physicians often qualify for both VA loan and physician loan programs. We run both scenarios side by side so you choose the better structure for your file." },
 ];
 
@@ -119,7 +119,7 @@ export default function PhysicianLoanSanAntonioTx() {
               ))}
             </div>
             <p style={{ fontSize: "1.05rem", lineHeight: 1.75, maxWidth: 880, margin: "0 auto" }}>
-              Physician-appropriate San Antonio neighborhoods include Alamo Heights, Terrell Hills, Shavano Park, Stone Oak, The Dominion, and Boerne. At these price points, eliminating PMI saves $250–$450/month compared to conventional financing at 5% down.
+              Physician-appropriate San Antonio neighborhoods include Alamo Heights, Terrell Hills, Shavano Park, Stone Oak, The Dominion, and Boerne. Avoiding PMI can noticeably lower your monthly cost compared with a conventional loan with a small down payment.
             </p>
           </div>
         </section>
@@ -163,7 +163,7 @@ export default function PhysicianLoanSanAntonioTx() {
                 UT Health San Antonio · University Health
               </div>
               <p style={{ color: NAVY, fontSize: "1rem", lineHeight: 1.7 }}>
-                Residents and fellows training at UT Health San Antonio are buying in Alamo Heights, Terrell Hills, and Stone Oak — $450K–$650K range. Physician loans at this stage qualify on your signed residency or attending contract, student debt excluded from DTI, 0% down up to $1M. No paycheck required.
+                Residents and fellows training at UT Health San Antonio are buying in Alamo Heights, Terrell Hills, and Stone Oak — $450K–$650K range. Physician loans at this stage qualify on your signed residency or attending contract, student debt excluded from DTI, and low or no down payment options. No paycheck required.
               </p>
             </div>
 

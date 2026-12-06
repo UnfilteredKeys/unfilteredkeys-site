@@ -65,7 +65,7 @@ const categories: Category[] = [
       },
       {
         q: "What are the VA loan limits in Texas for 2025?",
-        a: "If you have full entitlement, there is no VA loan limit — you can borrow what your income supports. If you have reduced entitlement (because of a prior VA loan still open), the standard 2025 conforming limit is $806,500 in most Texas counties, which caps the zero-down portion of a second-tier loan.",
+        a: "If you have full entitlement, there is no VA loan limit — you can borrow what your income supports. If you have reduced entitlement (because of a prior VA loan still open), the standard 2025 conforming limit is $806,500 in most Texas counties, which affects whether a down payment may be required on a second-tier loan.",
       },
       {
         q: "Can the seller pay my closing costs?",
@@ -86,7 +86,7 @@ const categories: Category[] = [
       },
       {
         q: "Can I buy a multi-family property with a VA loan?",
-        a: "Yes — up to 4 units, as long as you live in one of them as your primary residence. This is one of the strongest wealth-building plays in the VA toolkit: zero down on a fourplex, rent the other three units, and let tenants pay the mortgage.",
+        a: "Yes — up to 4 units, as long as you live in one of them as your primary residence. This is one of the strongest wealth-building plays in the VA toolkit: eligible borrowers may be able to buy a fourplex without a down payment, rent the other three units, and let tenants pay the mortgage.",
       },
       {
         q: "What happens to my VA loan if I PCS?",
