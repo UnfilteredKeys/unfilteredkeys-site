@@ -130,7 +130,7 @@ const programs = [
     title: "Physician Loans",
     badgeColor: copper,
     items: [
-      "No down payment required up to $1.5M",
+      "Low or no down payment options, depending on the loan amount, the lender and your profile",
       "No PMI regardless of down payment amount",
       "Student loan debt excluded or IBR payment used for DTI",
       "Available to MDs, DOs, DMDs, DVMs and in some programs NPs and PAs",

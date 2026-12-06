@@ -82,7 +82,7 @@ export default function PhysicianLoanHoustonTx() {
           <div style={{ maxWidth: 880, margin: "0 auto" }}>
             <h2 style={{ ...headingFont, fontSize: "2rem", marginBottom: 24, color: NAVY }}>Why Physician Loans Exist</h2>
             <p style={{ fontSize: "1.05rem", lineHeight: 1.75 }}>
-              Conventional loan underwriting was designed for W-2 employees with 5+ years of work history and minimal debt. That profile fits almost no physician at the point of buying their first home. You finished residency with $200K–$400K in student loans, you started an attending position recently, and you have limited savings — not the 20% down a conventional loan wants to see. Physician loans underwrite differently — future income accepted via offer letter, student loans excluded or IBR payment used, and no PMI even at 0–5% down.
+              Conventional loan underwriting was designed for W-2 employees with 5+ years of work history and minimal debt. That profile fits almost no physician at the point of buying their first home. You finished residency with $200K–$400K in student loans, you started an attending position recently, and you have limited savings — not the 20% down a conventional loan wants to see. Physician loans underwrite differently — future income accepted via offer letter, student loans excluded or IBR payment used, and no PMI, with low or no down payment options, depending on the loan amount, the lender and your profile.
             </p>
           </div>
         </section>

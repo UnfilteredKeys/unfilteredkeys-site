@@ -88,7 +88,7 @@ export default function PhysicianLoanAustinTx() {
           <div style={{ maxWidth: 880, margin: "0 auto" }}>
             <h2 style={{ ...headingFont, fontSize: "2rem", marginBottom: 24, color: NAVY }}>Why Physician Loans Exist</h2>
             <p style={{ fontSize: "1.05rem", lineHeight: 1.75 }}>
-              Conventional loan underwriting was designed for W-2 employees with 5+ years of work history and minimal debt. That profile fits almost no physician at the point of buying their first home. You finished residency with $200K–$400K in student loans, you started an attending position 3 months ago, and you have $40K saved — not the 20% down a conventional loan wants to see. Physician loans are portfolio products designed by lenders who understand your income trajectory. They underwrite differently — future income accepted via offer letter, student loans excluded or IBR payment used, and no PMI even at 0–5% down.
+              Conventional loan underwriting was designed for W-2 employees with 5+ years of work history and minimal debt. That profile fits almost no physician at the point of buying their first home. You finished residency with $200K–$400K in student loans, you started an attending position 3 months ago, and you have $40K saved — not the 20% down a conventional loan wants to see. Physician loans are portfolio products designed by lenders who understand your income trajectory. They underwrite differently — future income accepted via offer letter, student loans excluded or IBR payment used, and no PMI, with low or no down payment options, depending on the loan amount, the lender and your profile.
             </p>
           </div>
         </section>
@@ -169,7 +169,7 @@ export default function PhysicianLoanAustinTx() {
                 St. David's HealthCare · Ascension Seton
               </div>
               <p style={{ color: NAVY, fontSize: "1rem", lineHeight: 1.7 }}>
-                Attending physicians joining St. David's or Seton networks are shopping Tarrytown, Rollingwood, West Lake Hills, and Circle C — $700K–$1.1M. Avoiding PMI can noticeably lower your monthly cost compared with a conventional loan with a small down payment. A physician mortgage in Austin at $900K closes with 0–5% down and no PMI.
+                Attending physicians joining St. David's or Seton networks are shopping Tarrytown, Rollingwood, West Lake Hills, and Circle C — $700K–$1.1M. Avoiding PMI can noticeably lower your monthly cost compared with a conventional loan with a small down payment. A physician mortgage in Austin at $900K may close with a low or no down payment and no PMI, depending on the lender and your profile.
               </p>
             </div>
 

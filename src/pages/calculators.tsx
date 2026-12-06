@@ -798,8 +798,8 @@ function VAEntitlementCalc() {
         )}
         {!exhausted && !overLimit && (
           <div style={copperCallout}>
-            <strong style={{ color: copper, display: "block", marginBottom: "6px" }}>Zero down available</strong>
-            You can purchase this home using your remaining VA entitlement with no down payment required.
+            <strong style={{ color: copper, display: "block", marginBottom: "6px" }}>A down payment may not be required</strong>
+            You can purchase this home using your remaining VA entitlement; a down payment may not be required for eligible borrowers.
           </div>
         )}
         {overLimit && (
@@ -1216,7 +1216,7 @@ export function BAHCalc() {
     <div style={S.card}>
       <div style={S.cardHeader}>
         <h2 style={S.cardTitle}>BAH & Buying Power Calculator</h2>
-        <p style={S.cardSub}>2026 verified rates · Fort Hood, Fort Bliss, Fort Sam Houston · VA loan 0% down</p>
+        <p style={S.cardSub}>2026 verified rates · Fort Hood, Fort Bliss, Fort Sam Houston · VA loan: a down payment may not be required for eligible borrowers</p>
       </div>
       <div style={S.cardBody}>
         <div style={S.grid2}>
@@ -1330,7 +1330,7 @@ export function BAHCalc() {
         <div style={{ backgroundColor: navy, borderRadius: "8px", padding: "18px 20px", marginBottom: "20px" }}>
           <div style={{ fontSize: "13px", color: "rgba(255,255,255,0.6)", marginBottom: "6px" }}>The VA loan advantage for PCS buyers</div>
           <div style={{ fontSize: "14px", color: white, lineHeight: 1.7 }}>
-            BAH is tax-free, which means most VA lenders can "gross it up" — treating it as if it were a higher pre-tax amount for qualification purposes. Combined with 0% down and no PMI, your BAH often goes further toward a mortgage payment than toward rent.
+            BAH is tax-free, which means most VA lenders can "gross it up" — treating it as if it were a higher pre-tax amount for qualification purposes. Combined with no PMI, and a down payment that may not be required for eligible borrowers, your BAH often goes further toward a mortgage payment than toward rent.
           </div>
         </div>
 

@@ -211,7 +211,7 @@ export default function PartnerDemo() {
       <section style={{ background: WHITE, padding: "80px 24px" }}>
         <div style={{ maxWidth: 1000, margin: "0 auto" }}>
           <div style={eyebrow}>How We Work</div>
-          <h2 style={h2}>No down payment. No PMI. No guessing.</h2>
+          <h2 style={h2}>A down payment may not be required for eligible borrowers. No PMI. No guessing.</h2>
           <div
             style={{
               display: "grid",
@@ -221,7 +221,7 @@ export default function PartnerDemo() {
           >
             {[
               {
-                l: "No Down Payment",
+                l: "Down Payment May Not Be Required",
                 b: "Eligible VA buyers may be able to purchase without a down payment and without monthly PMI. We verify entitlement on the first call.",
               },
               {
