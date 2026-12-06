@@ -1,25 +1,39 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import NewsletterSignup from "./NewsletterSignup";
 
-const scriptSelector = 'script[data-uid="91991fcbe6"]';
-
 describe("NewsletterSignup", () => {
-  it("loads one Kit form script inside its container and removes it on unmount", () => {
-    const { container, unmount } = render(<NewsletterSignup />);
-    const formContainer = container.querySelector(".newsletter-signup__form");
-    const script = formContainer?.querySelector(scriptSelector);
+  it("posts the email directly to Kit in the hidden frame without a script embed", () => {
+    const { container } = render(<NewsletterSignup />);
+    const form = screen.getByRole("form");
+    const email = screen.getByRole("textbox", { name: "Email address" });
+    const iframe = screen.getByTitle("Newsletter signup");
 
-    expect(formContainer?.querySelectorAll(scriptSelector)).toHaveLength(1);
-    expect(script).toHaveProperty("async", true);
-    expect(script).toHaveAttribute(
-      "src",
-      "https://mortgages-by-shalanda.kit.com/91991fcbe6/index.js",
+    expect(form).toHaveAttribute("action", "https://app.kit.com/forms/7605449/subscriptions");
+    expect(form).toHaveAttribute("method", "post");
+    expect(form).toHaveAttribute("target", "kit-submit-frame");
+    expect(email).toHaveAttribute("type", "email");
+    expect(email).toHaveAttribute("name", "email_address");
+    expect(email).toBeRequired();
+    expect(email).toHaveAttribute("placeholder", "Your email address");
+    expect(iframe).toHaveAttribute("name", "kit-submit-frame");
+    expect(iframe).toHaveStyle({ display: "none" });
+    expect(container.querySelector("script")).not.toBeInTheDocument();
+  });
+
+  it("disables duplicate submissions and replaces the form after the Kit frame loads", () => {
+    render(<NewsletterSignup />);
+    const button = screen.getByRole("button", { name: "Send me the deep cut" });
+
+    fireEvent.submit(screen.getByRole("form"));
+    expect(button).toBeDisabled();
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+
+    fireEvent.load(screen.getByTitle("Newsletter signup"));
+    expect(screen.queryByRole("form")).not.toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "You're in. Check your inbox to confirm your subscription.",
     );
-
-    unmount();
-
-    expect(document.querySelector(scriptSelector)).not.toBeInTheDocument();
   });
 
   it("uses the post-specific heading and subtext for the post variant", () => {

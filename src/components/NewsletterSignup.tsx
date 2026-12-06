@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from "react";
+import { useId, useState, type FormEvent } from "react";
 
 type NewsletterSignupProps = {
   variant?: "default" | "post";
@@ -18,30 +18,61 @@ const copy = {
 };
 
 export default function NewsletterSignup({ variant = "default" }: NewsletterSignupProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
   const headingId = useId();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
   const { heading, subtext } = copy[variant];
 
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
+  const handleSubmit = (_event: FormEvent<HTMLFormElement>) => {
+    setIsSubmitting(true);
+  };
 
-    const script = document.createElement("script");
-    script.async = true;
-    script.dataset.uid = "91991fcbe6";
-    script.src = "https://mortgages-by-shalanda.kit.com/91991fcbe6/index.js";
-    container.appendChild(script);
-
-    return () => {
-      script.remove();
-    };
-  }, []);
+  const handleIframeLoad = () => {
+    if (!isSubmitting) return;
+    setIsSubmitting(false);
+    setIsSubmitted(true);
+  };
 
   return (
     <section className="newsletter-signup" aria-labelledby={headingId}>
       <h2 id={headingId}>{heading}</h2>
       <p>{subtext}</p>
-      <div className="newsletter-signup__form" ref={containerRef} />
+
+      {isSubmitted ? (
+        <p className="newsletter-signup__success" role="status">
+          You're in. Check your inbox to confirm your subscription.
+        </p>
+      ) : (
+        <form
+          className="newsletter-signup__form"
+          action="https://app.kit.com/forms/7605449/subscriptions"
+          method="post"
+          target="kit-submit-frame"
+          aria-label="Newsletter signup"
+          onSubmit={handleSubmit}
+        >
+          <input
+            type="email"
+            name="email_address"
+            required
+            placeholder="Your email address"
+            aria-label="Email address"
+          />
+          <button type="submit" disabled={isSubmitting}>
+            Send me the deep cut
+          </button>
+        </form>
+      )}
+
+      <p className="newsletter-signup__consent">
+        By subscribing you agree to receive emails from Keys by Shalanda. Unsubscribe anytime.
+      </p>
+      <iframe
+        name="kit-submit-frame"
+        title="Newsletter signup"
+        style={{ display: "none" }}
+        onLoad={handleIframeLoad}
+      />
     </section>
   );
 }
