@@ -111,16 +111,17 @@ const categories: Category[] = [
 
 function FAQItem({ qa }: { qa: QA }) {
   const [open, setOpen] = useState(false);
+  // Native <details> keeps every answer in the prerendered HTML; collapsed answers are hidden by the browser.
   return (
-    <div style={{ borderBottom: `1px solid ${border}` }}>
-      <button
-        onClick={() => setOpen((o) => !o)}
+    <details
+      className="va-faq-item"
+      onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}
+      style={{ borderBottom: `1px solid ${border}` }}
+    >
+      <summary
         style={{
-          width: "100%",
-          textAlign: "left",
+          listStyle: "none",
           padding: "20px 0",
-          background: "transparent",
-          border: "none",
           cursor: "pointer",
           fontFamily: "'Outfit', sans-serif",
           fontSize: 17,
@@ -133,27 +134,23 @@ function FAQItem({ qa }: { qa: QA }) {
         }}
       >
         <span>{qa.q}</span>
-        <span style={{ color: copper, fontSize: 22, lineHeight: 1, flexShrink: 0 }}>
+        <span aria-hidden="true" style={{ color: copper, fontSize: 22, lineHeight: 1, flexShrink: 0 }}>
           {open ? "−" : "+"}
         </span>
-      </button>
-      {/* Always in the HTML so search engines can read every answer; hidden until opened. */}
-      {(
-        <div
-          hidden={!open}
-          style={{
-            padding: "0 0 20px",
-            fontSize: 16,
-            lineHeight: 1.7,
-            color: textSecondary,
-            fontFamily: "'Outfit', sans-serif",
-            maxWidth: 760,
-          }}
-        >
-          {qa.a}
-        </div>
-      )}
-    </div>
+      </summary>
+      <div
+        style={{
+          padding: "0 0 20px",
+          fontSize: 16,
+          lineHeight: 1.7,
+          color: textSecondary,
+          fontFamily: "'Outfit', sans-serif",
+          maxWidth: 760,
+        }}
+      >
+        {qa.a}
+      </div>
+    </details>
   );
 }
 

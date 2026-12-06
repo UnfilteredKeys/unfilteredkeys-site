@@ -106,10 +106,10 @@ const programs = [
     title: "Conventional",
     badgeColor: "#185FA5",
     items: [
-      "3% to 20% down payment",
+      "Low down payment options for qualified buyers",
       "PMI removable at 20% equity — no lifetime premium like FHA",
       "620 minimum credit score, best pricing at 740+",
-      "HomeReady and Home Possible: 3% down at or below 80% AMI",
+      "HomeReady and Home Possible: Low down payment options for buyers who meet income limits",
     ],
     note: "Strong fit for move-up buyers, dual-income BSW households, and buyers with equity from a prior home. Temple's median price makes conventional financing very accessible.",
     link: { to: "/conventional-loan-texas", text: "Conventional Loan Details →" },
@@ -118,7 +118,7 @@ const programs = [
     title: "FHA + Down Payment Assistance",
     badgeColor: "#2a7a7a",
     items: [
-      "3.5% down with 580+ credit score",
+      "Low down payment option with flexible credit guidelines",
       "TDHCA My First Texas Home (620 min) and TSAHC Homes for Texas Heroes (620 min — nurses, teachers, first responders)",
       "SETH 5 Star (640 min) and SETH GoldStar (620 min) — both available in Bell County",
       "Chenoa Fund (600 min) for buyers with thinner credit profiles",

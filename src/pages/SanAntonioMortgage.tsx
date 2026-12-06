@@ -106,10 +106,10 @@ const programs = [
     title: "Conventional",
     badgeColor: navy,
     items: [
-      "3% to 20% down payment",
+      "Low down payment options for qualified buyers",
       "PMI removable at 20% equity — no lifetime premium like FHA",
       "620 minimum credit score, best pricing at 740+",
-      "HomeReady and Home Possible: 3% down at or below 80% AMI",
+      "HomeReady and Home Possible: Low down payment options for buyers who meet income limits",
     ],
     note: "Strong fit for veterans who have used their VA entitlement on a prior home, civilian DoD employees, and buyers purchasing investment properties or second homes near JBSA.",
     link: { to: "/conventional-loan-texas", text: "Conventional Loan Details →" },
@@ -118,7 +118,7 @@ const programs = [
     title: "FHA + Down Payment Assistance",
     badgeColor: "#2a7a7a",
     items: [
-      "3.5% down with 580+ credit score",
+      "Low down payment option with flexible credit guidelines",
       "TDHCA My First Texas Home (620 min) and TSAHC Homes for Texas Heroes (620 min — first responders, teachers, nurses)",
       "SETH 5 Star (640 min) and SETH GoldStar (620 min) — both available in Bexar County",
       "Chenoa Fund (600 min) for buyers with thinner credit profiles",

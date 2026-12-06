@@ -55,8 +55,8 @@ const texasItems = [
 /* ── LOAN PROGRAMS ─────────────────────────────────────────────────────────── */
 const loanPrograms = [
   { badge: "VA Loan", color: copper, body: "Start here if you're eligible. A down payment may not be required for eligible borrowers, and there's no monthly mortgage insurance. $855,400: the 2027 conforming loan limit for a one-unit home in most Texas counties (effective January 1, 2027). With full entitlement, VA doesn't cap how much you can borrow. Lenders still set their own limits. If part of your entitlement is tied up in another VA loan, the county limit is used to work out whether a down payment may be needed. COE: we pull it during your application. PCS timeline accommodated. Every file is built to hit hard PCS report dates.", link: { text: "VA Loans in Texas →", to: "/va-loan-texas" } },
-  { badge: "FHA", color: "#3B6D11", body: "3.5% down with 580+ credit. FHA requires a down payment, and Texas down payment assistance may help cover it. Texas DPA programs like TDHCA My First Texas Home (620 minimum) can layer on top with a silent second lien covering down payment and closing costs.", link: null },
-  { badge: "Conventional", color: "#185FA5", body: "Strong credit, 10–20% down? Conventional avoids FHA mortgage insurance and makes strong financial sense at Killeen price points for buyers with reserves who don't qualify for VA.", link: null },
+  { badge: "FHA", color: "#3B6D11", body: "Low down payment option with flexible credit guidelines. FHA requires a down payment, and Texas down payment assistance may help cover it. Texas DPA programs like TDHCA My First Texas Home (620 minimum) can layer on top with a silent second lien covering down payment and closing costs.", link: null },
+  { badge: "Conventional", color: "#185FA5", body: "Strong credit? Low down payment options for qualified buyers. Conventional avoids FHA mortgage insurance and makes strong financial sense at Killeen price points for buyers with reserves who don't qualify for VA.", link: null },
 ];
 
 /* ── COMPONENT ─────────────────────────────────────────────────────────────── */
