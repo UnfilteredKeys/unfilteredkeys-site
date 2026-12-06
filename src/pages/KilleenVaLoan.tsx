@@ -24,15 +24,6 @@ const subStyle = (c = textSecondary) => ({ fontSize: 16, color: c, lineHeight: 1
 const calendly = "https://calendly.com/shalanda-securechoicelending/30min";
 const apply = "https://scl.my1003app.com/554554/register";
 
-/* ── BAH DATA ──────────────────────────────────────────────────────────────── */
-const bahRows = [
-  { grade: "E-5", bah: "$1,695", piti: "~$1,843", diff: "−$148 gap", neg: true },
-  { grade: "E-6", bah: "$2,070", piti: "~$1,843", diff: "+$227 covered", neg: false },
-  { grade: "E-7", bah: "$2,214", piti: "~$1,843", diff: "+$371 covered", neg: false },
-  { grade: "O-3", bah: "$2,481", piti: "~$1,843", diff: "+$638 covered", neg: false },
-  { grade: "O-4", bah: "$2,724", piti: "~$1,843", diff: "+$881 covered", neg: false },
-];
-
 /* ── NEIGHBORHOODS ─────────────────────────────────────────────────────────── */
 const neighborhoods = [
   { name: "Killeen", price: "$215K–$240K", color: copper, tag: "Main gate access", desc: "Largest city in the corridor. Closest to Fort Hood’s main gates. Killeen ISD. Most affordable and most convenient for daily on-post access." },
@@ -63,7 +54,7 @@ const texasItems = [
 
 /* ── LOAN PROGRAMS ─────────────────────────────────────────────────────────── */
 const loanPrograms = [
-  { badge: "VA Loan", color: copper, body: "Start here if you're eligible. Zero down. No PMI ever. Bell County limit $832,750 — well above any Killeen price point. COE: we pull it during your application. PCS timeline accommodated. Every file is built to hit hard PCS report dates.", link: { text: "VA Loans in Texas →", to: "/va-loan-texas" } },
+  { badge: "VA Loan", color: copper, body: "Start here if you're eligible. A down payment may not be required for eligible borrowers, and there's no monthly mortgage insurance. Bell County limit $832,750 — well above any Killeen price point. COE: we pull it during your application. PCS timeline accommodated. Every file is built to hit hard PCS report dates.", link: { text: "VA Loans in Texas →", to: "/va-loan-texas" } },
   { badge: "FHA", color: "#3B6D11", body: "3.5% down with 580+ credit. On a $225,000 purchase that's $7,875 down. Texas DPA programs like TDHCA My First Texas Home (620 minimum) can layer on top with a silent second lien covering down payment and closing costs.", link: null },
   { badge: "Conventional", color: "#185FA5", body: "Strong credit, 10–20% down? Conventional avoids FHA mortgage insurance and makes strong financial sense at Killeen price points for buyers with reserves who don't qualify for VA.", link: null },
 ];
@@ -125,29 +116,10 @@ const KilleenVaLoan = () => {
           <h2 style={h2Style()}>Should you buy near Fort Hood? Here's the math.</h2>
           <p style={subStyle()}>Most service members arriving at Fort Hood ask the same question. Here's the honest answer — by pay grade.</p>
 
-          <div style={{ overflowX: "auto", marginBottom: 24 }}>
-            <table className="kvl-table" style={{ width: "100%", borderCollapse: "collapse", borderRadius: radius, overflow: "hidden" }}>
-              <thead>
-                <tr style={{ backgroundColor: navy }}>
-                  <th style={{ color: white, fontWeight: 600 }}>Pay Grade</th>
-                  <th style={{ color: white, fontWeight: 600 }}>BAH w/ Dependents</th>
-                  <th style={{ color: white, fontWeight: 600 }}>Est. PITI ($225K VA)</th>
-                  <th style={{ color: white, fontWeight: 600 }}>Monthly Position</th>
-                </tr>
-              </thead>
-              <tbody>
-                {bahRows.map((r, i) => (
-                  <tr key={r.grade} style={{ backgroundColor: i % 2 === 0 ? "#f8f7f4" : white }}>
-                    <td style={{ fontWeight: 600, color: textPrimary }}>{r.grade}</td>
-                    <td style={{ color: textSecondary }}>{r.bah}</td>
-                    <td style={{ color: textSecondary }}>{r.piti}</td>
-                    <td style={{ color: r.neg ? "#c53030" : "#2f855a", fontWeight: 600 }}>{r.diff}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p style={{ fontSize: 13, color: textSecondary, fontStyle: "italic", marginBottom: 28 }}>PITI estimate based on 2026 rates, Bell County property tax 1.95%, standard homeowners insurance. We run your exact numbers free — before you shop a single home.</p>
+          <p style={{ fontSize: 15, color: textSecondary, lineHeight: 1.65, marginBottom: 28 }}>
+            Want to see what your payment could look like? Run your numbers in the{" "}
+            <Link to="/calculators?tab=bah-buying-power" style={{ color: copper, fontWeight: 600 }}>BAH &amp; Buying Power Calculator</Link>, then book a call and I'll walk you through a full estimate.
+          </p>
 
           <div style={{ borderLeft: `4px solid ${navy}`, backgroundColor: "#eef4fa", borderRadius: radius, padding: "20px 24px" }}>
             <p style={{ fontSize: 15, color: textPrimary, lineHeight: 1.65, margin: 0 }}>
@@ -508,7 +480,7 @@ const KILLEEN_FAQS = [
               { q: "What credit score do I need for a VA loan?", a: "The VA itself has no minimum credit score requirement — individual lenders set overlays. Most require 580 to 620 minimum. We have lenders who work with scores down to 550 with strong compensating factors such as residual income and stable employment history. Manual underwriting is available for files that do not fit automated approval." },
               { q: "Can a surviving spouse use the VA loan benefit near Fort Hood?", a: "Yes — an unmarried surviving spouse of a veteran who died in service or from a service-connected disability is eligible for the VA home loan benefit. The surviving spouse must obtain a COE through the VA. Eligibility is not affected by remarriage in most circumstances. Contact us and we will walk through your specific situation." },
               { q: "I have a 100% disability rating — what does that mean for my taxes in Texas?", a: "A 100% service-connected disability rating qualifies you for a full property tax exemption on your Texas primary residence. This eliminates your entire property tax liability — which typically runs $3,900 to $4,900 per year on a median Killeen home. File with Bell County Appraisal District after closing using your VA award letter. The exemption does not apply automatically — you must file." },
-              { q: "Does USDA financing work near Fort Hood?", a: "Some addresses in Copperas Cove and rural areas west of the corridor qualify for USDA Rural Development financing, which requires zero down payment and no monthly mortgage insurance. The trade-off is that the property must be in an eligible rural area as defined by USDA, income limits apply, and the home must be a primary residence. We check USDA eligibility for every buyer in the corridor at no cost." },
+              { q: "Does USDA financing work near Fort Hood?", a: "Some addresses in Copperas Cove and rural areas west of the corridor qualify for USDA Rural Development financing, which may not require a down payment and has no monthly mortgage insurance. The trade-off is that the property must be in an eligible rural area as defined by USDA, income limits apply, and the home must be a primary residence. We check USDA eligibility for every buyer in the corridor at no cost." },
               { q: "Can I use down payment assistance with a VA loan?", a: "VA loans already require zero down payment, so standard DPA programs are rarely needed. However, some DPA programs can be used to cover VA closing costs in certain circumstances. If you are not VA eligible, FHA plus DPA is a strong alternative — with programs like TDHCA My First Texas Home available statewide with a 620 minimum credit score." },
               { q: "What happens if I get PCS orders before I finish building?", a: "If you are under contract on a new construction home and receive orders before closing, there are several options. VA allows you to close on the home and immediately convert it to a rental property. Loan assumption is available on VA loans, meaning a future buyer can take over your loan at your original rate. Or in some cases, the builder contract can be transferred or exited depending on the contract terms. Tell us your situation and we will model all three scenarios." },
             ];

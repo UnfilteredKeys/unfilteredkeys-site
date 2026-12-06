@@ -8,8 +8,8 @@ const APPLY = "https://scl.my1003app.com/554554/register";
 
 const benefits = [
   {
-    title: "No down payment",
-    body: "Eligible borrowers with full entitlement can purchase with zero down. Your approval is based on what fits your finances, not an arbitrary county cap.",
+    title: "Down payment may not be required",
+    body: "Eligible borrowers with full entitlement may be able to buy without a down payment. Your approval is based on what fits your finances, not an arbitrary county cap.",
   },
   {
     title: "No monthly mortgage insurance",
@@ -385,7 +385,7 @@ export default function VALoanTexas() {
             <dl>
               <div>
                 <dt>Down payment</dt>
-                <dd>As low as 0%</dd>
+                <dd>May not be required</dd>
               </div>
               <div>
                 <dt>Monthly mortgage insurance</dt>

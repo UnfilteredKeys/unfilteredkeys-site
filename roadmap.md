@@ -24,3 +24,10 @@
 - [x] Place it on the homepage, blog index, every blog post, and the three requested VA pages.
 - [x] Replace the blocked Kit embed with a native direct-post form, confirmation state, and responsive fields.
 - [x] Test form behavior and verify the existing placements on desktop and mobile without publishing.
+
+# Regulation Z compliance copy update
+- [x] Apply only the specified edits to /va-loan-texas and /killeen-va-loan.
+- [x] Audit all non-calculator marketing copy and metadata for the listed trigger terms without changing them.
+- [x] Report every match and wait for approval before any site-wide edits.
+- [x] Verify the two approved page edits without publishing.
+- [ ] Rewrite the 132 audited entries; waiting for Shalanda's approval.

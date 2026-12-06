@@ -43,7 +43,7 @@ export const seoMeta = {
     canonical: "/va-loan-faq-texas",
   },
   vaLoanTexas: {
-    title: "VA Loans in Texas | 0% Down, No PMI | Keys by Shalanda",
+    title: "VA Loans in Texas | Use Your Full VA Benefit | Keys by Shalanda",
     description: "Texas VA loan guidance for eligible service members and veterans. Understand entitlement, funding fees, property requirements, cash to close, and long-term strategy.",
     canonical: "/va-loan-texas",
   },
