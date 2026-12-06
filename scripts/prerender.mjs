@@ -58,6 +58,10 @@ fs.writeFileSync(
   build(nf.head.replace(/<meta[^>]*robots[^>]*>/, "") + '\n    <meta name="robots" content="noindex" />', nf.html)
 );
 
+// Sitemap is generated from the same route list so new pages and posts are included automatically.
+const { buildSitemap } = await import(pathToFileURL(path.join(root, "scripts/sitemap.mjs")).href);
+fs.writeFileSync(path.join(dist, "sitemap.xml"), buildSitemap(root).xml);
+
 console.log(`Prerendered ${routes.length} pages + 404.html`);
 if (problems.length) {
   console.warn("Prerender warnings:\n  " + problems.join("\n  "));

@@ -5,7 +5,7 @@ const BASE_URL = "https://shalandasmith.com";
 const siteSchema = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", "@id": `${BASE_URL}/#website`, name: "Keys by Shalanda", url: BASE_URL },
+    // Person (#shalanda) and WebSite (#website) live in index.html's static JSON-LD.
     {
       "@type": "FinancialService",
       "@id": `${BASE_URL}/#business`,
@@ -19,17 +19,6 @@ const siteSchema = {
       areaServed: ["Texas", "Killeen", "Fort Hood", "Copperas Cove", "Temple", "San Antonio", "Austin", "Round Rock", "Georgetown", "Houston", "Dallas", "El Paso"].map((name) => ({ "@type": "Place", name })),
       employee: { "@id": `${BASE_URL}/#shalanda` },
       parentOrganization: { "@id": `${BASE_URL}/#securechoice` },
-    },
-    {
-      "@type": "Person",
-      "@id": `${BASE_URL}/#shalanda`,
-      name: "Shalanda Smith",
-      jobTitle: "Senior Loan Originator",
-      url: `${BASE_URL}/about`,
-      email: "shalanda@securechoicelending.com",
-      image: `${BASE_URL}/headshot.jpg`,
-      identifier: { "@type": "PropertyValue", propertyID: "NMLS", value: "554554" },
-      worksFor: { "@id": `${BASE_URL}/#securechoice` },
     },
     {
       "@type": "Organization",
