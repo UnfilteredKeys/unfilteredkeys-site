@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
+import NewsletterSignup from "@/components/NewsletterSignup";
 import { seoMeta } from "@/lib/seoData";
 
 const CALENDLY = "https://calendly.com/shalanda-securechoicelending/30min";
@@ -476,6 +477,8 @@ export default function VALoanTexas() {
           </div>
         </div>
       </section>
+
+      <NewsletterSignup />
 
       <section className="va-cta">
         <div className="va-wrap">

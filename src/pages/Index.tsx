@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import SEO from "@/components/SEO";
+import NewsletterSignup from "@/components/NewsletterSignup";
 import { seoMeta } from "@/lib/seoData";
 
 const strategyCall =
@@ -586,6 +587,8 @@ export default function Index() {
             </div>
           </div>
         </section>
+
+        <NewsletterSignup />
 
         <section className="wm-final" aria-labelledby="wm-final-heading">
           <div className="wm-container">

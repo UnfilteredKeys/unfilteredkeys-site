@@ -165,3 +165,47 @@
   .hva-heading { font-size: 30px; }
   .hva-actions { flex-direction: row; flex-wrap: wrap; }
 }
+
+/* Reusable Kit newsletter signup: scoped editorial palette and typography. */
+.newsletter-signup {
+  --newsletter-background: #f5f0e6;
+  --newsletter-foreground: #1b2a41;
+  --newsletter-accent: #a9713d;
+  --newsletter-border: #1b2a41;
+  box-sizing: border-box;
+  width: min(640px, calc(100% - 48px));
+  margin: 56px auto;
+  padding: clamp(28px, 5vw, 44px);
+  border: 1px solid color-mix(in srgb, var(--newsletter-border) 12%, transparent);
+  border-radius: 16px;
+  background: var(--newsletter-background);
+  color: var(--newsletter-foreground);
+  font-family: "Outfit", system-ui, sans-serif;
+  text-align: left;
+}
+.newsletter-signup h2 {
+  margin: 0;
+  color: var(--newsletter-foreground);
+  font-family: "Lora", Georgia, serif;
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.newsletter-signup > p {
+  margin: 16px 0 0;
+  color: var(--newsletter-foreground);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.newsletter-signup__form { margin-top: 24px; }
+.newsletter-signup .formkit-form,
+.newsletter-signup .formkit-fields { width: 100%; }
+.newsletter-signup .formkit-input { color: var(--newsletter-foreground); }
+.newsletter-signup .formkit-submit {
+  border-color: var(--newsletter-accent) !important;
+  background: var(--newsletter-accent) !important;
+}
+@media (max-width: 520px) {
+  .newsletter-signup { width: min(640px, calc(100% - 32px)); margin: 40px auto; }
+}

@@ -18,3 +18,9 @@
 - [x] Add exact military allotment post, FAQs, metadata, and reciprocal Read next links.
 - [x] Add sitemap URL and confirm automatic prerender inclusion.
 - [x] Verify newest-first listing, links, and desktop/mobile rendering without publishing.
+
+# Kit newsletter signup
+- [x] Add the reusable Kit form component with scoped styling and script cleanup.
+- [x] Place it on the homepage, blog index, every blog post, and the three requested VA pages.
+- [x] Test script behavior and verify all placements on desktop and mobile without publishing.
+- [ ] Verify Kit's live form rendering and submission when its Cloudflare cross-origin block is not affecting the environment.

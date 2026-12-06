@@ -1,5 +1,6 @@
 import { useState } from "react";
 import SEO from "@/components/SEO";
+import NewsletterSignup from "@/components/NewsletterSignup";
 import { seoMeta } from "@/lib/seoData";
 
 const navy = "#1a3a5c";
@@ -235,6 +236,8 @@ export default function VaLoanFaqTexas() {
           </div>
         </section>
       ))}
+
+      <NewsletterSignup />
 
       {/* COPPER CTA */}
       <section style={{ background: copper, color: white, padding: "72px 0" }}>

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
+import NewsletterSignup from "@/components/NewsletterSignup";
 import { seoMeta } from "@/lib/seoData";
 
 /* ── TOKENS ────────────────────────────────────────────────────────────────── */
@@ -463,6 +464,8 @@ const KilleenVaLoan = () => {
           </div>
         </div>
       </section>
+
+      <NewsletterSignup />
 
       {/* ── 9. CLOSING CTA ──────────────────────────────────────────────────── */}
       <section style={{ backgroundColor: navy, ...sectionPad }}>
