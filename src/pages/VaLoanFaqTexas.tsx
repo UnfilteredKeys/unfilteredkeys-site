@@ -23,7 +23,7 @@ const h2Style: React.CSSProperties = {
   marginBottom: 24,
 };
 
-type QA = { q: string; a: string };
+type QA = { q: string; a: string; link?: { text: string; href: string } };
 type Category = { title: string; items: QA[] };
 
 const categories: Category[] = [
@@ -57,7 +57,8 @@ const categories: Category[] = [
     items: [
       {
         q: "What is the VA funding fee and how much is it?",
-        a: "The funding fee is a one-time charge that helps fund the VA loan program. For first-time use with no down payment, it's 2.15% of the loan amount. Subsequent use is 3.30%. Putting 5% down drops it to 1.50%, and 10% or more drops it to 1.25%. Veterans with a service-connected disability rating of 10% or higher have the funding fee waived entirely.",
+        a: "The funding fee is a one-time charge that helps fund the VA loan program. For first-time use with no down payment, it's 2.15% of the loan amount. Subsequent use is 3.30%. Putting money down lowers the funding fee. See VA's current funding fee table at va.gov. Veterans with a service-connected disability rating of 10% or higher have the funding fee waived entirely.",
+        link: { text: "VA's current funding fee table", href: "https://www.va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs/" },
       },
       {
         q: "Does BAH count as income for a VA loan?",
@@ -148,7 +149,17 @@ function FAQItem({ qa }: { qa: QA }) {
           maxWidth: 760,
         }}
       >
-        {qa.a}
+        {qa.link && qa.a.includes(qa.link.text) ? (
+          <>
+            {qa.a.split(qa.link.text)[0]}
+            <a href={qa.link.href} target="_blank" rel="noopener noreferrer" style={{ color: copper, textDecoration: "underline" }}>
+              {qa.link.text}
+            </a>
+            {qa.a.split(qa.link.text).slice(1).join(qa.link.text)}
+          </>
+        ) : (
+          qa.a
+        )}
       </div>
     </details>
   );
