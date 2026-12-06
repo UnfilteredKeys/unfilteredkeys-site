@@ -31,11 +31,10 @@ const ConstructionRenovationTexasPage = lazy(() => import("@/pages/ConstructionR
 const PcsToPortfolioPage = lazy(() => import("@/pages/PcsToPortfolio"));
 const KilleenVaLoanPage = lazy(() => import("@/pages/KilleenVaLoan"));
 const HoustonVaLoanPage = lazy(() => import("@/pages/HoustonVaLoan"));
+const AgentsPage = lazy(() => import("@/pages/Agents"));
 const CopperasCoveVALoanPage = lazy(() => import("@/pages/CopperasCoveVALoan"));
 const ElPasoVALoanPage = lazy(() => import("@/pages/ElPasoVALoan"));
-const PartnerDemoPage = lazy(() => import("@/pages/partners/Demo"));
 const PartnerJoinPage = lazy(() => import("@/pages/partners/Join"));
-const PartnerJulieJamesPage = lazy(() => import("@/pages/partners/JulieJames"));
 const PartnerMakitaWingardPage = lazy(() => import("@/pages/partners/MakitaWingard"));
 const FirstTimeBuyersPage = lazy(() => import("@/pages/FirstTimeBuyers"));
 const InvestorsPage = lazy(() => import("@/pages/Investors"));
@@ -112,11 +111,10 @@ export const AppRoutes = () => (
             <Route path="/pcs-to-portfolio" element={<PcsToPortfolioPage />} />
             <Route path="/killeen-va-loan" element={<KilleenVaLoanPage />} />
             <Route path="/houston-va-loan" element={<HoustonVaLoanPage />} />
+            <Route path="/agents" element={<AgentsPage />} />
               <Route path="/copperas-cove-va-loan" element={<CopperasCoveVALoanPage />} />
               <Route path="/el-paso-va-loan" element={<ElPasoVALoanPage />} />
-              <Route path="/partners/demo" element={<PartnerDemoPage />} />
             <Route path="/partners/join" element={<PartnerJoinPage />} />
-            <Route path="/partners/julie-james" element={<PartnerJulieJamesPage />} />
             <Route path="/partners/makita-wingard" element={<PartnerMakitaWingardPage />} />
             <Route path="/first-time-buyers" element={<FirstTimeBuyersPage />} />
             <Route path="/investors" element={<InvestorsPage />} />

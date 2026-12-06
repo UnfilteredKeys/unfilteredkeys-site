@@ -44,6 +44,7 @@ const NAV: NavItem[] = [
       { to: "/about", label: "About Shalanda" },
     ],
   },
+  { label: "For Agents", to: "/agents" },
 ];
 
 const NAVY = "#1a3a5c";

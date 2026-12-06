@@ -6,6 +6,7 @@ const footerLinks = [
   { label: "Free Guide", to: "/guide" },
   { label: "Calculators", to: "/calculators" },
   { label: "Blog", to: "/blog" },
+  { label: "For Agents", to: "/agents" },
   { label: "Military Wealth Strategy", to: "/pcs-to-portfolio" },
   { label: "VA Loans in Killeen & Fort Hood", to: "/killeen-va-loan" },
 ];

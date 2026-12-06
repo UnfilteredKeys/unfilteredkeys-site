@@ -107,6 +107,12 @@ to = "/calculators/bah-housing-budget"
 status = 301
 force = true
 
+# Retired partner pages. Not forced, so partner pages that still exist keep working.
+[[redirects]]
+from = "/partners/*"
+to = "/agents"
+status = 301
+
 # Old calculator tab URLs go straight to the dedicated pages
 [[redirects]]
 from = "/calculators"
