@@ -34,6 +34,19 @@ export default function Accessibility() {
       </section>
       <section className="hva-section">
         <div className="hva-container">
+          <h2 className="hva-heading">Third-party tools</h2>
+          <div className="hva-copy">
+            <p>
+              Some features on this site are provided by outside companies, including the online loan application
+              (hosted by Secure Choice Lending's application portal) and appointment scheduling (Calendly). We don't
+              control how accessible those tools are. If you have trouble using either one, call or email me and I'll
+              help you apply or book a time by phone.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section className="hva-section">
+        <div className="hva-container">
           <h2 className="hva-heading">Need help?</h2>
           <div className="hva-copy">
             <p>
@@ -42,6 +55,11 @@ export default function Accessibility() {
               or <a className="hva-contact" href="tel:+12549359331">254-935-9331</a> and we will help and work to fix it.
             </p>
           </div>
+        </div>
+      </section>
+      <section className="hva-section" style={{ paddingTop: 0 }}>
+        <div className="hva-container">
+          <p style={{ fontSize: 13, color: "hsl(var(--muted-foreground))" }}>Last reviewed: December 2026.</p>
         </div>
       </section>
     </div>
