@@ -101,7 +101,7 @@ export default function BahHousingBudgetCalc() {
   };
 
   return (
-    <div style={{ backgroundColor: white, borderRadius: 12, boxShadow: "0 10px 32px rgba(26,58,92,0.09)", overflow: "hidden" }}>
+    <div className="calc-a11y" style={{ backgroundColor: white, borderRadius: 12, boxShadow: "0 10px 32px rgba(26,58,92,0.09)", overflow: "hidden" }}>
       <div style={{ backgroundColor: navy, padding: "25px 28px" }}>
         <h2 style={{ fontFamily: "'Lora', serif", fontSize: 25, color: white, margin: "0 0 8px" }}>Texas Military Housing Budget Calculator</h2>
         <p style={{ color: "rgba(255,255,255,0.72)", fontSize: 14, lineHeight: 1.6, margin: 0 }}>
@@ -152,7 +152,7 @@ export default function BahHousingBudgetCalc() {
           {numberInput("monthly-maintenance", "Optional maintenance allowance ($)", monthlyMaintenance, setMonthlyMaintenance)}
         </div>
 
-        <div style={{ marginTop: 32, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12 }}>
+        <div aria-live="polite" style={{ marginTop: 32, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12 }}>
           {[
             ["Principal & interest", results.pi],
             ["Property taxes", results.taxes],

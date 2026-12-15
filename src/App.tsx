@@ -32,6 +32,7 @@ const PcsToPortfolioPage = lazy(() => import("@/pages/PcsToPortfolio"));
 const KilleenVaLoanPage = lazy(() => import("@/pages/KilleenVaLoan"));
 const HoustonVaLoanPage = lazy(() => import("@/pages/HoustonVaLoan"));
 const AgentsPage = lazy(() => import("@/pages/Agents"));
+const AccessibilityPage = lazy(() => import("@/pages/Accessibility"));
 const CopperasCoveVALoanPage = lazy(() => import("@/pages/CopperasCoveVALoan"));
 const ElPasoVALoanPage = lazy(() => import("@/pages/ElPasoVALoan"));
 const FirstTimeBuyersPage = lazy(() => import("@/pages/FirstTimeBuyers"));
@@ -110,6 +111,7 @@ export const AppRoutes = () => (
             <Route path="/killeen-va-loan" element={<KilleenVaLoanPage />} />
             <Route path="/houston-va-loan" element={<HoustonVaLoanPage />} />
             <Route path="/agents" element={<AgentsPage />} />
+            <Route path="/accessibility" element={<AccessibilityPage />} />
               <Route path="/copperas-cove-va-loan" element={<CopperasCoveVALoanPage />} />
               <Route path="/el-paso-va-loan" element={<ElPasoVALoanPage />} />
             <Route path="/first-time-buyers" element={<FirstTimeBuyersPage />} />

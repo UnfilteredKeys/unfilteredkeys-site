@@ -1,13 +1,14 @@
-import { useMemo, useState, type CSSProperties } from "react";
+import { useId, useMemo, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 
 const navy = "#1a3a5c";
 const hero = "#1a2535";
 const copper = "#b5621e";
+const copperOnNavy = "#e1a06d";
 const ivory = "#faf8f4";
 const white = "#ffffff";
-const muted = "rgba(26,58,92,0.6)";
+const muted = "#3d4f63";
 const green = "#2d6b4f";
 
 const money = (value: number, decimals = 0) =>
@@ -79,10 +80,11 @@ function Input({
   step?: string;
   help?: string;
 }) {
+  const id = useId();
   return (
     <div>
-      <label style={label}>{title}</label>
-      <input style={field} type="number" min="0" step={step} value={value} onChange={(event) => onChange(event.target.value)} />
+      <label htmlFor={id} style={label}>{title}</label>
+      <input id={id} style={field} type="number" min="0" step={step} value={value} onChange={(event) => onChange(event.target.value)} />
       {help && <div style={{ color: muted, fontSize: 11, lineHeight: 1.45, marginTop: 5 }}>{help}</div>}
     </div>
   );
@@ -197,7 +199,7 @@ function FhaVsConventionalCalculator() {
   };
 
   return (
-    <div style={{ background: white, borderRadius: 14, boxShadow: "0 3px 24px rgba(26,58,92,0.09)", overflow: "hidden" }}>
+    <div className="calc-a11y" style={{ background: white, borderRadius: 14, boxShadow: "0 3px 24px rgba(26,58,92,0.09)", overflow: "hidden" }}>
       <div style={{ background: navy, padding: "26px 30px" }}>
         <h2 style={{ margin: 0, color: white, fontFamily: "'Lora', serif", fontSize: 23 }}>FHA vs. Conventional Comparison</h2>
         <p style={{ margin: "6px 0 0", color: "rgba(255,255,255,0.68)", fontSize: 14 }}>Compare two actual loan quotes without manufacturing a winner.</p>
@@ -211,8 +213,8 @@ function FhaVsConventionalCalculator() {
         <h3 style={{ fontFamily: "'Lora', serif", color: navy, fontSize: 17, borderBottom: "2px solid " + copper, paddingBottom: 8 }}>01 · Property and timeline</h3>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 18, marginBottom: 30 }}>
           <Input title="Home price" value={price} onChange={setPrice} step="5000" />
-          <div><label style={label}>Loan term</label><select style={field} value={term} onChange={(event) => setTerm(event.target.value)}><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></div>
-          <div><label style={label}>Comparison period</label><select style={field} value={yearsCompared} onChange={(event) => setYearsCompared(event.target.value)}><option value="1">1 year</option><option value="3">3 years</option><option value="5">5 years</option><option value="7">7 years</option><option value="10">10 years</option><option value="15">15 years</option></select></div>
+          <div><label htmlFor="fhaconv-loan-term" style={label}>Loan term</label><select id="fhaconv-loan-term" style={field} value={term} onChange={(event) => setTerm(event.target.value)}><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></div>
+          <div><label htmlFor="fhaconv-comparison-period" style={label}>Comparison period</label><select id="fhaconv-comparison-period" style={field} value={yearsCompared} onChange={(event) => setYearsCompared(event.target.value)}><option value="1">1 year</option><option value="3">3 years</option><option value="5">5 years</option><option value="7">7 years</option><option value="10">10 years</option><option value="15">15 years</option></select></div>
           <Input title="Combined property tax rate (%)" value={taxRate} onChange={setTaxRate} step="0.01" help="Use the property's full combined rate, including any MUD." />
           <Input title="Annual homeowners insurance" value={insurance} onChange={setInsurance} step="100" />
           <Input title="Annual flood insurance" value={flood} onChange={setFlood} step="100" help="Optional. Enter 0 if not applicable." />
@@ -226,8 +228,8 @@ function FhaVsConventionalCalculator() {
               <Input title="FHA down payment (%)" value={fhaDown} onChange={setFhaDown} step="0.5" />
               <Input title="FHA interest rate (%)" value={fhaRate} onChange={setFhaRate} />
               <Input title="Annual FHA MIP rate (%)" value={fhaMipRate} onChange={setFhaMipRate} step="0.05" help="Default is 0.55%. Use the rate shown on the actual quote." />
-              <label style={{ display: "flex", gap: 10, alignItems: "center", color: navy, fontSize: 14, fontWeight: 600, cursor: "pointer" }}>
-                <input type="checkbox" checked={financeUfmip} onChange={(event) => setFinanceUfmip(event.target.checked)} />
+              <label htmlFor="fhaconv-finance-ufmip" style={{ display: "flex", gap: 10, alignItems: "center", color: navy, fontSize: 14, fontWeight: 600, cursor: "pointer" }}>
+                <input id="fhaconv-finance-ufmip" type="checkbox" checked={financeUfmip} onChange={(event) => setFinanceUfmip(event.target.checked)} />
                 Finance the 1.75% upfront MIP
               </label>
             </div>
@@ -243,7 +245,7 @@ function FhaVsConventionalCalculator() {
           </section>
         </div>
 
-        <div style={{ overflowX: "auto", marginBottom: 24 }}>
+        <div aria-live="polite" style={{ overflowX: "auto", marginBottom: 24 }}>
           <div style={{ minWidth: 560 }}>
             <div style={{ display: "grid", gridTemplateColumns: "minmax(135px, 1.3fr) 1fr 1fr", gap: 10, padding: "12px 0", borderBottom: "2px solid " + navy }}>
               <div />
@@ -265,7 +267,7 @@ function FhaVsConventionalCalculator() {
         </div>
 
         <div style={{ padding: 20, borderRadius: 10, background: navy, color: white, marginBottom: 18 }}>
-          <div style={{ color: copper, fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 8 }}>How to read the comparison</div>
+          <div style={{ color: copperOnNavy, fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 8 }}>How to read the comparison</div>
           <p style={{ margin: 0, color: "rgba(255,255,255,0.8)", fontSize: 13, lineHeight: 1.65 }}>
             Financing cost includes estimated interest, mortgage insurance, and FHA's upfront MIP. It does not count down payment as a cost because down payment becomes equity. It also does not include lender fees, points, credits, closing costs, appreciation, taxes, or the opportunity cost of cash.
           </p>
@@ -300,7 +302,7 @@ export default function FhaVsConventionalCalculatorPage() {
       />
       <section style={{ background: hero, padding: "72px 0 56px" }}>
         <div style={{ maxWidth: 1120, margin: "0 auto", padding: "0 24px" }}>
-          <div style={{ display: "inline-flex", border: "1px solid " + copper, borderRadius: 999, padding: "6px 16px", color: copper, fontSize: 12, fontFamily: "'Fira Mono', monospace", marginBottom: 28 }}>Texas Homebuyer Tool</div>
+          <div style={{ display: "inline-flex", border: "1px solid " + copper, borderRadius: 999, padding: "6px 16px", color: copperOnNavy, fontSize: 12, fontFamily: "'Fira Mono', monospace", marginBottom: 28 }}>Texas Homebuyer Tool</div>
           <h1 style={{ margin: "0 0 18px", maxWidth: 800, color: white, fontFamily: "'Lora', serif", fontSize: 42, lineHeight: 1.15 }}>Compare the complete FHA and conventional loan.</h1>
           <p style={{ margin: 0, maxWidth: 780, color: "rgba(255,255,255,0.78)", fontSize: 17, lineHeight: 1.65 }}>Two loan options can trade places depending on the rate, down payment, mortgage insurance, cash available, and how long you expect to keep the financing.</p>
         </div>

@@ -5,8 +5,9 @@ const TEXAS_2027_MAX_GUARANTY = TEXAS_2027_LIMIT * 0.25;
 
 const navy = "#1a3a5c";
 const copper = "#b5621e";
+const copperOnNavy = "#e1a06d";
 const white = "#ffffff";
-const muted = "rgba(26,58,92,0.62)";
+const muted = "#3d4f63";
 const green = "#2d6f4e";
 
 const fmt = (value: number) =>
@@ -73,7 +74,7 @@ function Result({
           fontFamily: "'Lora', serif",
           fontSize: 23,
           fontWeight: 700,
-          color: highlight ? copper : navy,
+          color: highlight ? copperOnNavy : navy,
         }}
       >
         {value}
@@ -167,6 +168,7 @@ export default function VaEntitlementCalc() {
 
   return (
     <div
+      className="calc-a11y"
       style={{
         backgroundColor: white,
         borderRadius: 12,
@@ -206,8 +208,8 @@ export default function VaEntitlementCalc() {
           Use the entitlement status and total entitlement charged shown on the current Certificate of Eligibility. If more than one prior VA loan appears, enter the total entitlement charged.
         </div>
 
-        <div style={{ marginBottom: 24 }}>
-          <label style={labelStyle}>Entitlement status on your COE</label>
+        <fieldset style={{ border: 0, padding: 0, margin: "0 0 24px", minWidth: 0 }}>
+          <legend style={{ ...labelStyle, padding: 0 }}>Entitlement status on your COE</legend>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 10 }}>
             <button
               type="button"
@@ -242,7 +244,7 @@ export default function VaEntitlementCalc() {
               Entitlement already charged
             </button>
           </div>
-        </div>
+        </fieldset>
 
         <div
           style={{
@@ -294,8 +296,8 @@ export default function VaEntitlementCalc() {
             />
           </div>
           <div>
-            <label style={labelStyle}>2027 Texas county loan limit</label>
-            <div style={{ ...inputStyle, backgroundColor: "#eef3f7", fontWeight: 700 }}>
+            <div id="entitlement-county-limit-label" style={labelStyle}>2027 Texas county loan limit</div>
+            <div role="group" aria-labelledby="entitlement-county-limit-label" style={{ ...inputStyle, backgroundColor: "#eef3f7", fontWeight: 700 }}>
               {fmt(TEXAS_2027_LIMIT)}
             </div>
             <div style={{ color: muted, fontSize: 11, lineHeight: 1.45, marginTop: 5 }}>
@@ -306,6 +308,7 @@ export default function VaEntitlementCalc() {
 
         <hr style={{ border: 0, borderTop: "1px solid rgba(26,58,92,0.11)", margin: "28px 0" }} />
 
+        <div aria-live="polite">
         <div
           style={{
             display: "grid",
@@ -341,6 +344,7 @@ export default function VaEntitlementCalc() {
         >
           <strong style={{ display: "block", color: callout.color, marginBottom: 5 }}>{callout.title}</strong>
           {callout.body}
+        </div>
         </div>
 
         <div

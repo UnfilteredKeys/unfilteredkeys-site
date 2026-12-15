@@ -2,8 +2,9 @@ import { useState } from "react";
 
 const navy = "#1a3a5c";
 const copper = "#b5621e";
+const copperOnNavy = "#e1a06d";
 const white = "#ffffff";
-const muted = "rgba(26,58,92,0.62)";
+const muted = "#3d4f63";
 
 const styles = {
   card: { backgroundColor: white, borderRadius: 12, boxShadow: "0 2px 16px rgba(26,58,92,0.08)", overflow: "hidden" } as React.CSSProperties,
@@ -60,7 +61,7 @@ export default function VaFundingFeeCalc() {
       : "Fee applies";
 
   return (
-    <div style={styles.card}>
+    <div className="calc-a11y" style={styles.card}>
       <div style={styles.header}>
         <h2 style={styles.title}>VA Funding Fee Calculator</h2>
         <p style={styles.sub}>Estimate the one-time VA fee for a purchase, IRRRL, or refinance from a non-VA loan into VA.</p>
@@ -72,8 +73,8 @@ export default function VaFundingFeeCalc() {
 
         <div style={styles.grid}>
           <div>
-            <label style={styles.label}>Transaction</label>
-            <select style={styles.input} value={transaction} onChange={e => setTransaction(e.target.value as Transaction)}>
+            <label htmlFor="vaff-transaction" style={styles.label}>Transaction</label>
+            <select id="vaff-transaction" style={styles.input} value={transaction} onChange={e => setTransaction(e.target.value as Transaction)}>
               <option value="purchase">Purchase a home</option>
               <option value="irrrl">Refinance an existing VA loan with an IRRRL</option>
               <option value="nonVaRefi">Refinance a non-VA loan into a VA loan</option>
@@ -83,26 +84,26 @@ export default function VaFundingFeeCalc() {
           {transaction === "purchase" ? (
             <>
               <div>
-                <label style={styles.label}>Purchase Price</label>
-                <input style={styles.input} type="number" min="0" step="1000" value={purchasePrice} onChange={e => setPurchasePrice(e.target.value)} />
+                <label htmlFor="vaff-purchase-price" style={styles.label}>Purchase Price</label>
+                <input id="vaff-purchase-price" style={styles.input} type="number" min="0" step="1000" value={purchasePrice} onChange={e => setPurchasePrice(e.target.value)} />
               </div>
               <div>
-                <label style={styles.label}>Down Payment ($)</label>
-                <input style={styles.input} type="number" min="0" step="1000" value={downPayment} onChange={e => setDownPayment(e.target.value)} />
+                <label htmlFor="vaff-down-payment" style={styles.label}>Down Payment ($)</label>
+                <input id="vaff-down-payment" style={styles.input} type="number" min="0" step="1000" value={downPayment} onChange={e => setDownPayment(e.target.value)} />
                 <div style={{ fontSize: 11, color: muted, marginTop: 5 }}>{downPct.toFixed(2)}% of purchase price</div>
               </div>
             </>
           ) : (
             <div>
-              <label style={styles.label}>{transaction === "irrrl" ? "New Base Loan Before Funding Fee" : "New VA Base Loan Before Funding Fee"}</label>
-              <input style={styles.input} type="number" min="0" step="1000" value={baseRefiLoan} onChange={e => setBaseRefiLoan(e.target.value)} />
+              <label htmlFor="vaff-base-refi-loan" style={styles.label}>{transaction === "irrrl" ? "New Base Loan Before Funding Fee" : "New VA Base Loan Before Funding Fee"}</label>
+              <input id="vaff-base-refi-loan" style={styles.input} type="number" min="0" step="1000" value={baseRefiLoan} onChange={e => setBaseRefiLoan(e.target.value)} />
             </div>
           )}
 
           {transaction !== "irrrl" && (
             <div>
-              <label style={styles.label}>VA Loan Use</label>
-              <select style={styles.input} value={useType} onChange={e => setUseType(e.target.value as UseType)}>
+              <label htmlFor="vaff-va-loan-use" style={styles.label}>VA Loan Use</label>
+              <select id="vaff-va-loan-use" style={styles.input} value={useType} onChange={e => setUseType(e.target.value as UseType)}>
                 <option value="first">First use</option>
                 <option value="subsequent">Subsequent use</option>
               </select>
@@ -110,8 +111,8 @@ export default function VaFundingFeeCalc() {
           )}
 
           <div>
-            <label style={styles.label}>Funding-Fee Status</label>
-            <select style={styles.input} value={exemption} onChange={e => setExemption(e.target.value as Exemption)}>
+            <label htmlFor="vaff-funding-fee-status" style={styles.label}>Funding-Fee Status</label>
+            <select id="vaff-funding-fee-status" style={styles.input} value={exemption} onChange={e => setExemption(e.target.value as Exemption)}>
               <option value="notExempt">Not exempt</option>
               <option value="exempt">Exempt</option>
               <option value="unsure">Unsure</option>
@@ -119,8 +120,8 @@ export default function VaFundingFeeCalc() {
           </div>
 
           <div>
-            <label style={styles.label}>How Will the Fee Be Handled?</label>
-            <select style={styles.input} value={feeTreatment} onChange={e => setFeeTreatment(e.target.value as FeeTreatment)}>
+            <label htmlFor="vaff-how-will-the-fee-be-handled" style={styles.label}>How Will the Fee Be Handled?</label>
+            <select id="vaff-how-will-the-fee-be-handled" style={styles.input} value={feeTreatment} onChange={e => setFeeTreatment(e.target.value as FeeTreatment)}>
               <option value="finance">Finance it into the loan</option>
               <option value="closing">Pay it at closing</option>
               <option value="other">Paid by another permitted party</option>
@@ -136,11 +137,11 @@ export default function VaFundingFeeCalc() {
 
         <hr style={{ border: 0, borderTop: "1px solid rgba(26,58,92,0.12)", margin: "28px 0" }} />
 
-        <div style={{ ...styles.grid, marginBottom: 20 }}>
+        <div aria-live="polite" style={{ ...styles.grid, marginBottom: 20 }}>
           <div style={styles.result}><div style={styles.label}>Base Loan Amount</div><strong style={{ color: navy, fontSize: 21 }}>{currency(baseLoan)}</strong></div>
           <div style={styles.result}><div style={styles.label}>Funding Fee Rate</div><strong style={{ color: navy, fontSize: 21 }}>{exemption === "exempt" ? "Exempt" : `${feeRate.toFixed(2)}%`}</strong></div>
           <div style={styles.result}><div style={styles.label}>Funding Fee</div><strong style={{ color: navy, fontSize: 21 }}>{currency(fee)}</strong></div>
-          <div style={{ ...styles.result, backgroundColor: navy }}><div style={{ ...styles.label, color: "rgba(255,255,255,0.62)" }}>Total Financed Loan</div><strong style={{ color: copper, fontSize: 21 }}>{currency(totalFinanced)}</strong></div>
+          <div style={{ ...styles.result, backgroundColor: navy }}><div style={{ ...styles.label, color: "rgba(255,255,255,0.62)" }}>Total Financed Loan</div><strong style={{ color: copperOnNavy, fontSize: 21 }}>{currency(totalFinanced)}</strong></div>
         </div>
 
         <div style={{ fontSize: 14, lineHeight: 1.7, color: navy, backgroundColor: "#f8fafc", padding: "16px 18px", borderRadius: 8 }}>

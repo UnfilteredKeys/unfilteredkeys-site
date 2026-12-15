@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId } from "react";
 
 const NAVY = "#1a3a5c";
 const COPPER = "#b5621e";
@@ -37,9 +37,10 @@ function NumberInput({
   min?: number;
   hint?: string;
 }) {
+  const id = useId();
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-      <label style={{ fontSize: 13, color: "#5a6a7a", fontFamily: "inherit" }}>
+      <label htmlFor={id} style={{ fontSize: 13, color: "#5a6a7a", fontFamily: "inherit" }}>
         {label}
       </label>
       <div style={{ position: "relative", display: "flex", alignItems: "center" }}>
@@ -57,6 +58,7 @@ function NumberInput({
           </span>
         )}
         <input
+          id={id}
           type="number"
           value={value}
           min={min}
@@ -72,7 +74,6 @@ function NumberInput({
             background: "#fff",
             color: "#1c2630",
             fontFamily: "inherit",
-            outline: "none",
           }}
           onFocus={(e) => (e.target.style.borderColor = NAVY)}
           onBlur={(e) => (e.target.style.borderColor = "#dce3ea")}
@@ -196,6 +197,7 @@ export default function RentalROICalculator() {
 
   return (
     <section
+      className="calc-a11y"
       style={{
         background: "#fff",
         border: "1px solid #dce3ea",
@@ -265,7 +267,7 @@ export default function RentalROICalculator() {
       </div>
 
       {/* Metric cards — today */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 10, marginBottom: "1.5rem" }}>
+      <div aria-live="polite" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 10, marginBottom: "1.5rem" }}>
         <MetricCard label="Monthly cash flow" value={fmt(res.monthlyCF) + "/mo"} color={cfPositive ? "#1a7a3a" : "#c0392b"} />
         <MetricCard label="Break-even rent" value={fmt(res.breakEven) + "/mo"} color={NAVY} />
         <MetricCard label="Current equity" value={fmt(res.equity)} color={NAVY} />
@@ -304,6 +306,7 @@ export default function RentalROICalculator() {
 
       {/* Retirement summary — navy band */}
       <div
+        aria-live="polite"
         style={{
           background: NAVY,
           borderRadius: 12,

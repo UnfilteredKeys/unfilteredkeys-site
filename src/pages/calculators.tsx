@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useId } from "react";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
 import SEO from "@/components/SEO";
 import { seoMeta } from "@/lib/seoData";
@@ -66,9 +66,10 @@ function pct(n: number): string {
 
 const navy = "#1a3a5c";
 const copper = "#b5621e";
+const copperOnNavy = "#e1a06d";
 const bg = "#f7f5f2";
 const white = "#ffffff";
-const muted = "rgba(26,58,92,0.55)";
+const muted = "#3d4f63";
 const green = "#2d7a2d";
 const greenBg = "#e8f2e8";
 const red = "#8b1a1a";
@@ -79,7 +80,7 @@ const yellowBg = "#f5f0e0";
 const S = {
   page: { backgroundColor: bg, minHeight: "100vh", fontFamily: "'Outfit', sans-serif", color: navy } as React.CSSProperties,
   hero: { backgroundColor: navy, padding: "64px 24px 48px", textAlign: "center" as const },
-  eyebrow: { fontSize: "11px", letterSpacing: "0.18em", textTransform: "uppercase" as const, color: copper, marginBottom: "16px", fontWeight: 500 },
+  eyebrow: { fontSize: "11px", letterSpacing: "0.18em", textTransform: "uppercase" as const, color: copperOnNavy, marginBottom: "16px", fontWeight: 500 },
   heroH1: { fontFamily: "'Lora', serif", fontSize: "clamp(26px, 4vw, 42px)", fontWeight: 700, color: white, lineHeight: 1.15, marginBottom: "16px" },
   heroSub: { fontSize: "16px", color: "rgba(255,255,255,0.7)", maxWidth: "560px", margin: "0 auto 32px", lineHeight: 1.6 },
   tabBar: { display: "flex", justifyContent: "center", gap: "8px", flexWrap: "wrap" as const },
@@ -99,16 +100,16 @@ const S = {
   cardBody: { padding: "32px" },
   grid2: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "20px", marginBottom: "24px" } as React.CSSProperties,
   label: { display: "block", fontSize: "12px", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase" as const, color: muted, marginBottom: "6px" },
-  input: { width: "100%", padding: "10px 14px", border: "1.5px solid rgba(26,58,92,0.18)", borderRadius: "6px", fontSize: "15px", fontFamily: "'Outfit', sans-serif", color: navy, backgroundColor: "#fafafa", boxSizing: "border-box" as const, outline: "none" },
+  input: { width: "100%", padding: "10px 14px", border: "1.5px solid rgba(26,58,92,0.18)", borderRadius: "6px", fontSize: "15px", fontFamily: "'Outfit', sans-serif", color: navy, backgroundColor: "#fafafa", boxSizing: "border-box" as const },
   select: { width: "100%", padding: "10px 14px", border: "1.5px solid rgba(26,58,92,0.18)", borderRadius: "6px", fontSize: "15px", fontFamily: "'Outfit', sans-serif", color: navy, backgroundColor: "#fafafa", boxSizing: "border-box" as const },
   divider: { border: "none", borderTop: "1px solid rgba(26,58,92,0.1)", margin: "28px 0" },
   resultsGrid: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "16px", marginBottom: "20px" } as React.CSSProperties,
   resultBox: (highlight?: boolean): React.CSSProperties => ({ backgroundColor: highlight ? navy : "#f0f4f8", borderRadius: "8px", padding: "16px 20px", textAlign: "center" as const }),
   resultLabel: (highlight?: boolean): React.CSSProperties => ({ fontSize: "11px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" as const, color: highlight ? "rgba(255,255,255,0.6)" : muted, marginBottom: "6px" }),
-  resultValue: (highlight?: boolean): React.CSSProperties => ({ fontFamily: "'Lora', serif", fontSize: "22px", fontWeight: 700, color: highlight ? copper : navy }),
+  resultValue: (highlight?: boolean): React.CSSProperties => ({ fontFamily: "'Lora', serif", fontSize: "22px", fontWeight: 700, color: highlight ? copperOnNavy : navy }),
   disclaimer: { fontSize: "11px", color: muted, lineHeight: 1.6, marginTop: "20px", padding: "16px", backgroundColor: "#f0f4f8", borderRadius: "6px", borderLeft: `3px solid ${copper}` },
   cta: { display: "inline-block", marginTop: "20px", backgroundColor: copper, color: white, padding: "14px 28px", borderRadius: "6px", fontWeight: 700, fontSize: "14px", textDecoration: "none", letterSpacing: "0.02em" },
-  toggle: (active: boolean): React.CSSProperties => ({ display: "inline-flex", alignItems: "center", gap: "10px", cursor: "pointer", fontSize: "14px", color: navy, fontWeight: active ? 600 : 400, userSelect: "none" as const }),
+  toggle: (active: boolean): React.CSSProperties => ({ background: "none", border: 0, padding: 0, fontFamily: "inherit", textAlign: "left" as const, display: "inline-flex", alignItems: "center", gap: "10px", cursor: "pointer", fontSize: "14px", color: navy, fontWeight: active ? 600 : 400, userSelect: "none" as const }),
   toggleBox: (active: boolean): React.CSSProperties => ({ width: "40px", height: "22px", borderRadius: "11px", backgroundColor: active ? copper : "rgba(26,58,92,0.2)", position: "relative" as const, transition: "background-color 0.2s", flexShrink: 0 }),
   toggleKnob: (active: boolean): React.CSSProperties => ({ position: "absolute" as const, top: "3px", left: active ? "21px" : "3px", width: "16px", height: "16px", borderRadius: "50%", backgroundColor: white, transition: "left 0.2s", boxShadow: "0 1px 4px rgba(0,0,0,0.2)" }),
   compareCol: { flex: 1, backgroundColor: "#f0f4f8", borderRadius: "10px", padding: "20px" } as React.CSSProperties,
@@ -117,10 +118,10 @@ const S = {
 
 function Toggle({ active, onToggle, label }: { active: boolean; onToggle: () => void; label: string }) {
   return (
-    <div style={S.toggle(active)} onClick={onToggle}>
-      <div style={S.toggleBox(active)}><div style={S.toggleKnob(active)} /></div>
+    <button type="button" role="switch" aria-checked={active} style={S.toggle(active)} onClick={onToggle}>
+      <span aria-hidden="true" style={{ ...S.toggleBox(active), display: "inline-block" }}><span style={{ ...S.toggleKnob(active), display: "block" }} /></span>
       {label}
-    </div>
+    </button>
   );
 }
 
@@ -241,7 +242,7 @@ export function TexasPaymentCalc() {
   };
 
   return (
-    <div style={S.card}>
+    <div className="calc-a11y" style={S.card}>
       <div style={S.cardHeader}>
         <h2 style={S.cardTitle}>Texas Payment Calculator</h2>
         <p style={S.cardSub}>Estimate the complete monthly housing expense for a specific Texas property</p>
@@ -251,10 +252,10 @@ export function TexasPaymentCalc() {
           Use the property’s full combined tax rate and actual insurance quotes when available. County averages can miss city, school district, MUD, and other local taxes.
         </div>
         <div style={S.grid2}>
-          <div><label style={S.label}>Home Price</label><input style={S.input} type="number" value={price} onChange={e => setPrice(e.target.value)} min="50000" step="5000" /></div>
+          <div><label htmlFor="txpay-home-price" style={S.label}>Home Price</label><input id="txpay-home-price" style={S.input} type="number" value={price} onChange={e => setPrice(e.target.value)} min="50000" step="5000" /></div>
           <div>
-            <label style={S.label}>Loan Type</label>
-            <select style={S.select} value={loanType} onChange={e => handleLoanType(e.target.value)}>
+            <label htmlFor="txpay-loan-type" style={S.label}>Loan Type</label>
+            <select id="txpay-loan-type" style={S.select} value={loanType} onChange={e => handleLoanType(e.target.value)}>
               <option value="conventional">Conventional</option>
               <option value="fha">FHA</option>
               <option value="va">VA</option>
@@ -262,37 +263,37 @@ export function TexasPaymentCalc() {
             </select>
           </div>
           <div>
-            <label style={S.label}>Down Payment</label>
+            <label htmlFor="txpay-down-payment" style={S.label}>Down Payment</label>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 92px", gap: "8px" }}>
-              <input style={S.input} type="number" value={downPayment} onChange={e => setDownPayment(e.target.value)} min="0" max={downMode === "percent" ? "100" : undefined} step={downMode === "percent" ? "0.5" : "1000"} />
-              <select style={S.select} value={downMode} onChange={e => setDownMode(e.target.value as "percent" | "dollars")}>
+              <input id="txpay-down-payment" style={S.input} type="number" value={downPayment} onChange={e => setDownPayment(e.target.value)} min="0" max={downMode === "percent" ? "100" : undefined} step={downMode === "percent" ? "0.5" : "1000"} />
+              <select aria-label="Down payment unit" style={S.select} value={downMode} onChange={e => setDownMode(e.target.value as "percent" | "dollars")}>
                 <option value="percent">Percent</option>
                 <option value="dollars">Dollars</option>
               </select>
             </div>
           </div>
-          <div><label style={S.label}>Interest Rate (%)</label><input style={S.input} type="number" value={rate} onChange={e => setRate(e.target.value)} min="1" max="15" step="0.05" /></div>
-          <div><label style={S.label}>Loan Term</label><select style={S.select} value={term} onChange={e => setTerm(e.target.value)}><option value="30">30-Year Fixed</option><option value="15">15-Year Fixed</option><option value="20">20-Year Fixed</option></select></div>
+          <div><label htmlFor="txpay-interest-rate" style={S.label}>Interest Rate (%)</label><input id="txpay-interest-rate" style={S.input} type="number" value={rate} onChange={e => setRate(e.target.value)} min="1" max="15" step="0.05" /></div>
+          <div><label htmlFor="txpay-loan-term" style={S.label}>Loan Term</label><select id="txpay-loan-term" style={S.select} value={term} onChange={e => setTerm(e.target.value)}><option value="30">30-Year Fixed</option><option value="15">15-Year Fixed</option><option value="20">20-Year Fixed</option></select></div>
           <div>
-            <label style={S.label}>Combined Property Tax Rate (%)</label>
-            <input style={S.input} type="number" value={taxRate} onChange={e => setTaxRate(e.target.value)} min="0" max="10" step="0.01" />
+            <label htmlFor="txpay-combined-property-tax-rate" style={S.label}>Combined Property Tax Rate (%)</label>
+            <input id="txpay-combined-property-tax-rate" style={S.input} type="number" value={taxRate} onChange={e => setTaxRate(e.target.value)} min="0" max="10" step="0.01" />
             <div style={{ fontSize: "11px", color: muted, marginTop: "4px", lineHeight: 1.4 }}>Include every taxing jurisdiction for the property, including any MUD.</div>
           </div>
-          <div><label style={S.label}>Annual Homeowners Insurance ($)</label><input style={S.input} type="number" value={insurance} onChange={e => setInsurance(e.target.value)} min="0" step="100" /></div>
-          <div><label style={S.label}>Annual Flood Insurance ($, Optional)</label><input style={S.input} type="number" value={floodInsurance} onChange={e => setFloodInsurance(e.target.value)} min="0" step="100" /></div>
-          <div><label style={S.label}>Monthly HOA Dues ($, Optional)</label><input style={S.input} type="number" value={hoa} onChange={e => setHoa(e.target.value)} min="0" step="25" /></div>
+          <div><label htmlFor="txpay-annual-homeowners-insurance" style={S.label}>Annual Homeowners Insurance ($)</label><input id="txpay-annual-homeowners-insurance" style={S.input} type="number" value={insurance} onChange={e => setInsurance(e.target.value)} min="0" step="100" /></div>
+          <div><label htmlFor="txpay-annual-flood-insurance-optional" style={S.label}>Annual Flood Insurance ($, Optional)</label><input id="txpay-annual-flood-insurance-optional" style={S.input} type="number" value={floodInsurance} onChange={e => setFloodInsurance(e.target.value)} min="0" step="100" /></div>
+          <div><label htmlFor="txpay-monthly-hoa-dues-optional" style={S.label}>Monthly HOA Dues ($, Optional)</label><input id="txpay-monthly-hoa-dues-optional" style={S.input} type="number" value={hoa} onChange={e => setHoa(e.target.value)} min="0" step="25" /></div>
           {loanType === "conventional" && (
             <div>
-              <label style={S.label}>Monthly PMI Quote ($)</label>
-              <input style={S.input} type="number" value={monthlyPmi} onChange={e => setMonthlyPmi(e.target.value)} min="0" step="10" />
+              <label htmlFor="txpay-monthly-pmi-quote" style={S.label}>Monthly PMI Quote ($)</label>
+              <input id="txpay-monthly-pmi-quote" style={S.input} type="number" value={monthlyPmi} onChange={e => setMonthlyPmi(e.target.value)} min="0" step="10" />
               <div style={{ fontSize: "11px", color: muted, marginTop: "4px", lineHeight: 1.4 }}>Enter 0 if PMI does not apply. Actual PMI requires a quote.</div>
             </div>
           )}
           {loanType === "va" && (
             <>
               <div>
-                <label style={S.label}>VA Use</label>
-                <select style={S.select} value={vaUseType} onChange={e => setVaUseType(e.target.value)}>
+                <label htmlFor="txpay-va-use" style={S.label}>VA Use</label>
+                <select id="txpay-va-use" style={S.select} value={vaUseType} onChange={e => setVaUseType(e.target.value)}>
                   <option value="first">First use</option>
                   <option value="subsequent">Subsequent use</option>
                 </select>
@@ -320,7 +321,7 @@ export function TexasPaymentCalc() {
 
         <hr style={S.divider} />
         <h3 style={{ fontFamily: "'Lora', serif", fontSize: "18px", color: navy, margin: "0 0 16px" }}>Estimated monthly housing expense</h3>
-        <div style={S.resultsGrid}>
+        <div aria-live="polite" style={S.resultsGrid}>
           <ResultBox label="Principal & Interest" value={fmtDec(pi)} />
           <ResultBox label="Property Taxes" value={fmtDec(monthlyTax)} />
           <ResultBox label="Homeowners Insurance" value={fmtDec(monthlyIns)} />
@@ -370,19 +371,19 @@ export function VALoanCalc() {
   const vaSavings5yr = vaSavingsPerMonth * 60;
 
   return (
-    <div style={S.card}>
+    <div className="calc-a11y" style={S.card}>
       <div style={S.cardHeader}><h2 style={S.cardTitle}>VA Loan Calculator</h2><p style={S.cardSub}>Includes funding fee, no PMI — and side-by-side vs. conventional</p></div>
       <div style={S.cardBody}>
         <div style={S.grid2}>
-          <div><label style={S.label}>Home Price</label><input style={S.input} type="number" value={price} onChange={e => setPrice(e.target.value)} min="50000" step="5000" /></div>
-          <div><label style={S.label}>Down Payment (%)</label><input style={S.input} type="number" value={downPct} onChange={e => setDownPct(e.target.value)} min="0" max="100" step="0.5" /></div>
-          <div><label style={S.label}>VA Interest Rate (%)</label><input style={S.input} type="number" value={rate} onChange={e => setRate(e.target.value)} min="1" max="15" step="0.05" /></div>
-          <div><label style={S.label}>Loan Term</label><select style={S.select} value={term} onChange={e => setTerm(e.target.value)}><option value="30">30-Year Fixed</option><option value="15">15-Year Fixed</option></select></div>
-          <div><label style={S.label}>VA Loan Use</label><select style={S.select} value={useType} onChange={e => setUseType(e.target.value)}><option value="first">First Use</option><option value="subsequent">Subsequent Use</option></select></div>
+          <div><label htmlFor="valoan-home-price" style={S.label}>Home Price</label><input id="valoan-home-price" style={S.input} type="number" value={price} onChange={e => setPrice(e.target.value)} min="50000" step="5000" /></div>
+          <div><label htmlFor="valoan-down-payment" style={S.label}>Down Payment (%)</label><input id="valoan-down-payment" style={S.input} type="number" value={downPct} onChange={e => setDownPct(e.target.value)} min="0" max="100" step="0.5" /></div>
+          <div><label htmlFor="valoan-va-interest-rate" style={S.label}>VA Interest Rate (%)</label><input id="valoan-va-interest-rate" style={S.input} type="number" value={rate} onChange={e => setRate(e.target.value)} min="1" max="15" step="0.05" /></div>
+          <div><label htmlFor="valoan-loan-term" style={S.label}>Loan Term</label><select id="valoan-loan-term" style={S.select} value={term} onChange={e => setTerm(e.target.value)}><option value="30">30-Year Fixed</option><option value="15">15-Year Fixed</option></select></div>
+          <div><label htmlFor="valoan-va-loan-use" style={S.label}>VA Loan Use</label><select id="valoan-va-loan-use" style={S.select} value={useType} onChange={e => setUseType(e.target.value)}><option value="first">First Use</option><option value="subsequent">Subsequent Use</option></select></div>
           <div style={{ display: "flex", alignItems: "flex-end", paddingBottom: "2px" }}><Toggle active={disabled} onToggle={() => setDisabled(!disabled)} label={disabled ? "VA Disability — Fee Waived ✓" : "VA Disability? (waives fee)"} /></div>
         </div>
         <hr style={S.divider} />
-        <div style={S.resultsGrid}>
+        <div aria-live="polite" style={S.resultsGrid}>
           <ResultBox label="Base Loan Amount" value={fmt(baseLoan)} />
           <ResultBox label={disabled ? "Funding Fee (Waived)" : `Funding Fee (${ffPct}%)`} value={disabled ? "$0" : fmt(fundingFee)} />
           <ResultBox label="Financed Loan Total" value={fmt(totalLoan)} />
@@ -392,7 +393,7 @@ export function VALoanCalc() {
         <div style={{ fontFamily: "'Lora', serif", fontSize: "16px", fontWeight: 700, color: navy, marginBottom: "16px" }}>VA vs. Conventional — Side by Side</div>
         <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" as const }}>
           <div style={S.compareColHighlight}>
-            <div style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase" as const, color: copper, fontWeight: 700, marginBottom: "12px" }}>VA Loan ★</div>
+            <div style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase" as const, color: copperOnNavy, fontWeight: 700, marginBottom: "12px" }}>VA Loan ★</div>
             {[["Down Payment", fmt(downAmt)], ["Monthly PMI", "$0 — Ever"], ["Monthly P&I", fmtDec(vaPI)]].map(([l, v]) => (<div key={l} style={{ marginBottom: "12px" }}><div style={{ color: "rgba(255,255,255,0.65)", fontSize: "13px", marginBottom: "2px" }}>{l}</div><div style={{ color: l === "Monthly P&I" ? copper : white, fontFamily: l === "Monthly P&I" ? "'Lora', serif" : "inherit", fontWeight: 700, fontSize: l === "Monthly P&I" ? "22px" : "16px" }}>{v}</div></div>))}
           </div>
           <div style={S.compareCol}>
@@ -403,7 +404,7 @@ export function VALoanCalc() {
           </div>
         </div>
         {vaSavingsPerMonth > 0 && <div style={{ marginTop: "16px", padding: "14px 20px", backgroundColor: greenBg, borderRadius: "8px", borderLeft: `3px solid ${green}` }}><span style={{ fontWeight: 700, color: green }}>VA saves you {fmtDec(vaSavingsPerMonth)}/month</span><span style={{ color: green, fontSize: "14px" }}> — that's {fmt(vaSavings5yr)} over 5 years.</span></div>}
-        <div style={{ marginBottom: "8px" }}><label style={{ ...S.label, marginTop: "20px" }}>Conventional Rate for Comparison (%)</label><input style={{ ...S.input, maxWidth: "160px" }} type="number" value={convRate} onChange={e => setConvRate(e.target.value)} min="1" max="15" step="0.05" /></div>
+        <div style={{ marginBottom: "8px" }}><label htmlFor="valoan-conventional-rate-for-comparison" style={{ ...S.label, marginTop: "20px" }}>Conventional Rate for Comparison (%)</label><input id="valoan-conventional-rate-for-comparison" style={{ ...S.input, maxWidth: "160px" }} type="number" value={convRate} onChange={e => setConvRate(e.target.value)} min="1" max="15" step="0.05" /></div>
         <div style={S.disclaimer}>VA loan estimates include the VA funding fee financed into the loan. Funding fee percentages per VA guidelines as of 2024. A service-connected disability rating may waive the funding fee — verify with your lender. Shalanda Smith · NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · NMLS #1689518</div>
         <a href="https://calendly.com/shalanda-securechoicelending/30min" target="_blank" rel="noopener noreferrer" style={S.cta}>Check Your VA Eligibility →</a>
       </div>
@@ -464,7 +465,7 @@ export function VAFundingFeeCalc() {
   };
 
   return (
-    <div style={S.card}>
+    <div className="calc-a11y" style={S.card}>
       <div style={S.cardHeader}>
         <h2 style={S.cardTitle}>VA Funding Fee Calculator</h2>
         <p style={S.cardSub}>2024–2025 VA funding fee table — purchase, IRRRL, and cash-out refinance</p>
@@ -472,12 +473,12 @@ export function VAFundingFeeCalc() {
       <div style={S.cardBody}>
         <div style={S.grid2}>
           <div>
-            <label style={S.label}>Loan Amount</label>
-            <input style={S.input} type="number" value={loanAmount} onChange={e => setLoanAmount(e.target.value)} min="10000" step="1000" />
+            <label htmlFor="vaff-hub-loan-amount" style={S.label}>Loan Amount</label>
+            <input id="vaff-hub-loan-amount" style={S.input} type="number" value={loanAmount} onChange={e => setLoanAmount(e.target.value)} min="10000" step="1000" />
           </div>
           <div>
-            <label style={S.label}>Loan Type</label>
-            <select style={S.select} value={loanType} onChange={e => setLoanType(e.target.value as "purchase" | "irrrl" | "cashout")}>
+            <label htmlFor="vaff-hub-loan-type" style={S.label}>Loan Type</label>
+            <select id="vaff-hub-loan-type" style={S.select} value={loanType} onChange={e => setLoanType(e.target.value as "purchase" | "irrrl" | "cashout")}>
               <option value="purchase">Purchase</option>
               <option value="irrrl">IRRRL / Streamline Refinance</option>
               <option value="cashout">Cash-Out Refinance</option>
@@ -485,30 +486,30 @@ export function VAFundingFeeCalc() {
           </div>
           {loanType === "purchase" && (
             <div>
-              <label style={S.label}>Down Payment</label>
-              <select style={S.select} value={downBracket} onChange={e => setDownBracket(e.target.value as "0" | "5" | "10")}>
+              <label htmlFor="vaff-hub-down-payment" style={S.label}>Down Payment</label>
+              <select id="vaff-hub-down-payment" style={S.select} value={downBracket} onChange={e => setDownBracket(e.target.value as "0" | "5" | "10")}>
                 <option value="0">0%</option>
                 <option value="5">5–9.99%</option>
                 <option value="10">10%+</option>
               </select>
             </div>
           )}
-          <div>
-            <label style={S.label}>VA Loan Use</label>
+          <fieldset style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
+            <legend style={{ ...S.label, padding: 0 }}>VA Loan Use</legend>
             <div style={{ display: "flex", flexWrap: "wrap" as const, gap: "8px", paddingTop: "6px" }}>
-              <label style={radio}>
-                <input type="radio" name="vaff-use" checked={useType === "first"} onChange={() => setUseType("first")} />
+              <label htmlFor="vaff-hub-use-first" style={radio}>
+                <input id="vaff-hub-use-first" type="radio" name="vaff-use" checked={useType === "first"} onChange={() => setUseType("first")} />
                 First-time use
               </label>
-              <label style={radio}>
-                <input type="radio" name="vaff-use" checked={useType === "subsequent"} onChange={() => setUseType("subsequent")} />
+              <label htmlFor="vaff-hub-use-subsequent" style={radio}>
+                <input id="vaff-hub-use-subsequent" type="radio" name="vaff-use" checked={useType === "subsequent"} onChange={() => setUseType("subsequent")} />
                 Subsequent use
               </label>
             </div>
-          </div>
+          </fieldset>
           <div style={{ gridColumn: "1 / -1" }}>
-            <label style={{ ...radio, fontWeight: 600 }}>
-              <input type="checkbox" checked={exempt} onChange={e => setExempt(e.target.checked)} />
+            <label htmlFor="vaff-hub-exempt" style={{ ...radio, fontWeight: 600 }}>
+              <input id="vaff-hub-exempt" type="checkbox" checked={exempt} onChange={e => setExempt(e.target.checked)} />
               Disability exemption (10%+ service-connected rating)
             </label>
           </div>
@@ -522,7 +523,7 @@ export function VAFundingFeeCalc() {
         )}
 
         <hr style={S.divider} />
-        <div style={S.resultsGrid}>
+        <div aria-live="polite" style={S.resultsGrid}>
           <ResultBox label="Funding Fee Rate" value={exempt ? "Exempt" : pct(ffPct)} />
           <ResultBox label="Funding Fee Amount" value={fmt(fundingFee)} />
           <ResultBox label="Total Loan w/ Fee" value={fmt(totalLoan)} highlight />
@@ -598,7 +599,7 @@ function TempBuydownCalc() {
   });
 
   return (
-    <div style={S.card}>
+    <div className="calc-a11y" style={S.card}>
       <div style={S.cardHeader}>
         <h2 style={S.cardTitle}>Temporary Buydown Calculator</h2>
         <p style={S.cardSub}>Visualize 1-0, 2-1, and 3-2-1 buydowns — and what they cost</p>
@@ -606,45 +607,45 @@ function TempBuydownCalc() {
       <div style={S.cardBody}>
         <div style={S.grid2}>
           <div>
-            <label style={S.label}>Loan Amount</label>
-            <input style={S.input} type="number" value={loanAmount} onChange={e => setLoanAmount(e.target.value)} min="10000" step="1000" />
+            <label htmlFor="buydown-hub-loan-amount" style={S.label}>Loan Amount</label>
+            <input id="buydown-hub-loan-amount" style={S.input} type="number" value={loanAmount} onChange={e => setLoanAmount(e.target.value)} min="10000" step="1000" />
           </div>
           <div>
-            <label style={S.label}>Note Rate (%) — Permanent</label>
-            <input style={S.input} type="number" value={noteRate} onChange={e => setNoteRate(e.target.value)} min="1" max="15" step="0.05" />
+            <label htmlFor="buydown-hub-note-rate-permanent" style={S.label}>Note Rate (%) — Permanent</label>
+            <input id="buydown-hub-note-rate-permanent" style={S.input} type="number" value={noteRate} onChange={e => setNoteRate(e.target.value)} min="1" max="15" step="0.05" />
           </div>
           <div>
-            <label style={S.label}>Loan Term</label>
-            <select style={S.select} value={term} onChange={e => setTerm(e.target.value)}>
+            <label htmlFor="buydown-hub-loan-term" style={S.label}>Loan Term</label>
+            <select id="buydown-hub-loan-term" style={S.select} value={term} onChange={e => setTerm(e.target.value)}>
               <option value="30">30-Year Fixed</option>
               <option value="15">15-Year Fixed</option>
             </select>
           </div>
           <div>
-            <label style={S.label}>Buydown Cost Paid By</label>
-            <select style={S.select} value={paidBy} onChange={e => setPaidBy(e.target.value)}>
+            <label htmlFor="buydown-hub-buydown-cost-paid-by" style={S.label}>Buydown Cost Paid By</label>
+            <select id="buydown-hub-buydown-cost-paid-by" style={S.select} value={paidBy} onChange={e => setPaidBy(e.target.value)}>
               <option value="builder">Builder Concession</option>
               <option value="seller">Seller Concession</option>
               <option value="lender">Lender Credit</option>
             </select>
           </div>
-          <div style={{ gridColumn: "1 / -1" }}>
-            <label style={S.label}>Buydown Type</label>
+          <fieldset style={{ border: 0, padding: 0, margin: 0, minWidth: 0, gridColumn: "1 / -1" }}>
+            <legend style={{ ...S.label, padding: 0 }}>Buydown Type</legend>
             <div style={{ display: "flex", flexWrap: "wrap" as const, gap: "8px", paddingTop: "6px" }}>
-              <label style={radio}>
-                <input type="radio" name="bdtype" checked={bdType === "1-0"} onChange={() => setBdType("1-0")} />
+              <label htmlFor="buydown-hub-type-1-0" style={radio}>
+                <input id="buydown-hub-type-1-0" type="radio" name="bdtype" checked={bdType === "1-0"} onChange={() => setBdType("1-0")} />
                 1-0 Buydown
               </label>
-              <label style={radio}>
-                <input type="radio" name="bdtype" checked={bdType === "2-1"} onChange={() => setBdType("2-1")} />
+              <label htmlFor="buydown-hub-type-2-1" style={radio}>
+                <input id="buydown-hub-type-2-1" type="radio" name="bdtype" checked={bdType === "2-1"} onChange={() => setBdType("2-1")} />
                 2-1 Buydown
               </label>
-              <label style={radio}>
-                <input type="radio" name="bdtype" checked={bdType === "3-2-1"} onChange={() => setBdType("3-2-1")} />
+              <label htmlFor="buydown-hub-type-3-2-1" style={radio}>
+                <input id="buydown-hub-type-3-2-1" type="radio" name="bdtype" checked={bdType === "3-2-1"} onChange={() => setBdType("3-2-1")} />
                 3-2-1 Buydown
               </label>
             </div>
-          </div>
+          </fieldset>
         </div>
 
         <hr style={S.divider} />
@@ -670,7 +671,7 @@ function TempBuydownCalc() {
           </table>
         </div>
 
-        <div style={{ ...S.resultsGrid, marginTop: "24px" }}>
+        <div aria-live="polite" style={{ ...S.resultsGrid, marginTop: "24px" }}>
           <div style={S.resultBox(false)}>
             <div style={S.resultLabel(false)}>Estimated Buydown Cost</div>
             <div style={S.resultValue(false)}>{fmt(totalCost)}</div>
@@ -743,7 +744,7 @@ function VAEntitlementCalc() {
   };
 
   return (
-    <div style={S.card}>
+    <div className="calc-a11y" style={S.card}>
       <div style={S.cardHeader}>
         <h2 style={S.cardTitle}>VA Entitlement Calculator</h2>
         <p style={S.cardSub}>How much VA entitlement do you have left for a second home?</p>
@@ -755,22 +756,22 @@ function VAEntitlementCalc() {
 
         <div style={S.grid2}>
           <div>
-            <label style={S.label}>Entitlement charged on current VA loan (from your COE)</label>
-            <input style={S.input} type="number" value={entitlementCharged} onChange={e => setEntitlementCharged(e.target.value)} min="0" step="1000" />
+            <label htmlFor="vaent-hub-entitlement-charged-on-current-va-loan-from-your-coe" style={S.label}>Entitlement charged on current VA loan (from your COE)</label>
+            <input id="vaent-hub-entitlement-charged-on-current-va-loan-from-your-coe" style={S.input} type="number" value={entitlementCharged} onChange={e => setEntitlementCharged(e.target.value)} min="0" step="1000" />
             <div style={helper}>This is the entitlement amount the VA charged when your current loan was originated. It appears on your Certificate of Eligibility and does not change as you pay down your loan. If you don't have your COE handy, we can pull it for you — call us at 254-935-9331.</div>
           </div>
           <div>
-            <label style={S.label}>County loan limit (2027)</label>
-            <input style={S.input} type="number" value={countyLimit} onChange={e => setCountyLimit(e.target.value)} min="0" step="1000" />
+            <label htmlFor="vaent-hub-county-loan-limit-2027" style={S.label}>County loan limit (2027)</label>
+            <input id="vaent-hub-county-loan-limit-2027" style={S.input} type="number" value={countyLimit} onChange={e => setCountyLimit(e.target.value)} min="0" step="1000" />
             <div style={helper}>$855,400: the 2027 conforming loan limit for a one-unit home in most Texas counties (effective January 1, 2027). If you are purchasing outside of Texas, county limits vary and this number may need to change. Give us a call at 254-935-9331 and we'll confirm the correct limit for your county before you run the numbers.</div>
           </div>
           <div>
-            <label style={S.label}>Purchase price of new home</label>
-            <input style={S.input} type="number" value={purchasePrice} onChange={e => setPurchasePrice(e.target.value)} min="0" step="1000" />
+            <label htmlFor="vaent-hub-purchase-price-of-new-home" style={S.label}>Purchase price of new home</label>
+            <input id="vaent-hub-purchase-price-of-new-home" style={S.input} type="number" value={purchasePrice} onChange={e => setPurchasePrice(e.target.value)} min="0" step="1000" />
           </div>
           <div style={{ gridColumn: "1 / -1" }}>
-            <label style={{ display: "inline-flex", alignItems: "center", gap: "8px", cursor: "pointer", fontSize: "14px", color: navy, fontWeight: 600 }}>
-              <input type="checkbox" checked={disabled} onChange={e => setDisabled(e.target.checked)} />
+            <label htmlFor="vaent-hub-disabled" style={{ display: "inline-flex", alignItems: "center", gap: "8px", cursor: "pointer", fontSize: "14px", color: navy, fontWeight: 600 }}>
+              <input id="vaent-hub-disabled" type="checkbox" checked={disabled} onChange={e => setDisabled(e.target.checked)} />
               I have a service-connected disability rating of 10% or higher
             </label>
             {disabled && (
@@ -783,7 +784,7 @@ function VAEntitlementCalc() {
 
         <hr style={S.divider} />
 
-        <div style={S.resultsGrid}>
+        <div aria-live="polite" style={S.resultsGrid}>
           <ResultBox label="Entitlement Charged" value={fmt(entitlementUsed)} />
           <ResultBox label="Remaining Entitlement" value={fmt(Math.max(0, remainingEntitlement))} />
           <ResultBox label="Max Purchase with No Down Payment" value={fmt(maxPurchaseNoDown)} highlight />
@@ -867,16 +868,16 @@ function FHAvsConvCalc() {
   });
 
   return (
-    <div style={S.card}>
+    <div className="calc-a11y" style={S.card}>
       <div style={S.cardHeader}><h2 style={S.cardTitle}>FHA vs. Conventional Comparison</h2><p style={S.cardSub}>See the real 5-year cost difference — including MIP permanence vs. PMI removability</p></div>
       <div style={S.cardBody}>
         <div style={S.grid2}>
-          <div><label style={S.label}>Home Price</label><input style={S.input} type="number" value={price} onChange={e => setPrice(e.target.value)} min="50000" step="5000" /></div>
-          <div><label style={S.label}>Down Payment (%)</label><input style={S.input} type="number" value={downPct} onChange={e => setDownPct(e.target.value)} min="3" max="25" step="0.5" /></div>
-          <div><label style={S.label}>FHA Rate (%)</label><input style={S.input} type="number" value={fhaRate} onChange={e => setFhaRate(e.target.value)} min="1" max="15" step="0.05" /></div>
-          <div><label style={S.label}>Conventional Rate (%)</label><input style={S.input} type="number" value={convRate} onChange={e => setConvRate(e.target.value)} min="1" max="15" step="0.05" /></div>
-          <div><label style={S.label}>Credit Score (for PMI)</label><select style={S.select} value={creditScore} onChange={e => setCreditScore(e.target.value)}><option value="760">760+</option><option value="740">740–759</option><option value="720">720–739</option><option value="700">700–719</option><option value="680">680–699</option><option value="660">Below 680</option></select></div>
-          <div><label style={S.label}>Loan Term</label><select style={S.select} value={term} onChange={e => setTerm(e.target.value)}><option value="30">30-Year Fixed</option><option value="15">15-Year Fixed</option></select></div>
+          <div><label htmlFor="fhaconv-hub-home-price" style={S.label}>Home Price</label><input id="fhaconv-hub-home-price" style={S.input} type="number" value={price} onChange={e => setPrice(e.target.value)} min="50000" step="5000" /></div>
+          <div><label htmlFor="fhaconv-hub-down-payment" style={S.label}>Down Payment (%)</label><input id="fhaconv-hub-down-payment" style={S.input} type="number" value={downPct} onChange={e => setDownPct(e.target.value)} min="3" max="25" step="0.5" /></div>
+          <div><label htmlFor="fhaconv-hub-fha-rate" style={S.label}>FHA Rate (%)</label><input id="fhaconv-hub-fha-rate" style={S.input} type="number" value={fhaRate} onChange={e => setFhaRate(e.target.value)} min="1" max="15" step="0.05" /></div>
+          <div><label htmlFor="fhaconv-hub-conventional-rate" style={S.label}>Conventional Rate (%)</label><input id="fhaconv-hub-conventional-rate" style={S.input} type="number" value={convRate} onChange={e => setConvRate(e.target.value)} min="1" max="15" step="0.05" /></div>
+          <div><label htmlFor="fhaconv-hub-credit-score-for-pmi" style={S.label}>Credit Score (for PMI)</label><select id="fhaconv-hub-credit-score-for-pmi" style={S.select} value={creditScore} onChange={e => setCreditScore(e.target.value)}><option value="760">760+</option><option value="740">740–759</option><option value="720">720–739</option><option value="700">700–719</option><option value="680">680–699</option><option value="660">Below 680</option></select></div>
+          <div><label htmlFor="fhaconv-hub-loan-term" style={S.label}>Loan Term</label><select id="fhaconv-hub-loan-term" style={S.select} value={term} onChange={e => setTerm(e.target.value)}><option value="30">30-Year Fixed</option><option value="15">15-Year Fixed</option></select></div>
         </div>
         <hr style={S.divider} />
         <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" as const, marginBottom: "24px" }}>
@@ -974,7 +975,7 @@ function BudgetCalc() {
   };
 
   return (
-    <div style={S.card}>
+    <div className="calc-a11y" style={S.card}>
       <div style={S.cardHeader}>
         <h2 style={S.cardTitle}>Budget & Affordability Calculator</h2>
         <p style={S.cardSub}>DTI-based — shows what you can afford without overextending</p>
@@ -985,8 +986,8 @@ function BudgetCalc() {
             01 — Your Income
           </div>
           <div style={{ maxWidth: "320px" }}>
-            <label style={S.label}>Gross Monthly Income (before taxes)</label>
-            <input style={S.input} type="number" value={grossMonthly} onChange={e => setGrossMonthly(e.target.value)} min="1000" step="100" />
+            <label htmlFor="budget-hub-gross-monthly-income-before-taxes" style={S.label}>Gross Monthly Income (before taxes)</label>
+            <input id="budget-hub-gross-monthly-income-before-taxes" style={S.input} type="number" value={grossMonthly} onChange={e => setGrossMonthly(e.target.value)} min="1000" step="100" />
             <div style={{ fontSize: "12px", color: muted, marginTop: "6px" }}>Annual: {fmt((parseFloat(grossMonthly) || 0) * 12)}</div>
           </div>
         </div>
@@ -998,9 +999,9 @@ function BudgetCalc() {
           <div style={{ fontSize: "13px", color: muted, marginBottom: "14px" }}>Include minimum payments only — car, student loans, credit cards, personal loans. Do not include rent or utilities.</div>
           {debts.map(row => (
             <div key={row.id} style={{ display: "flex", gap: "12px", marginBottom: "10px", alignItems: "center" }}>
-              <input style={{ ...S.input, flex: 2 }} type="text" placeholder="Debt type (e.g. Car Payment)" value={row.label} onChange={e => updateDebt(row.id, "label", e.target.value)} />
-              <input style={{ ...S.input, flex: 1, maxWidth: "140px" }} type="number" placeholder="$/mo" value={row.amount} onChange={e => updateDebt(row.id, "amount", e.target.value)} min="0" />
-              <button onClick={() => removeDebt(row.id)} style={{ background: "none", border: "none", color: muted, cursor: "pointer", fontSize: "18px", lineHeight: 1, padding: "0 4px" }} title="Remove">×</button>
+              <input style={{ ...S.input, flex: 2 }} type="text" aria-label="Debt type" placeholder="Debt type (e.g. Car Payment)" value={row.label} onChange={e => updateDebt(row.id, "label", e.target.value)} />
+              <input style={{ ...S.input, flex: 1, maxWidth: "140px" }} type="number" aria-label="Monthly payment" placeholder="$/mo" value={row.amount} onChange={e => updateDebt(row.id, "amount", e.target.value)} min="0" />
+              <button type="button" onClick={() => removeDebt(row.id)} style={{ background: "none", border: "none", color: muted, cursor: "pointer", fontSize: "18px", lineHeight: 1, padding: "0 4px" }} title="Remove" aria-label="Remove debt">×</button>
             </div>
           ))}
           <button onClick={addDebt} style={{ marginTop: "4px", background: "none", border: `1px dashed rgba(26,58,92,0.3)`, borderRadius: "6px", padding: "8px 16px", color: navy, fontSize: "13px", cursor: "pointer", width: "100%" }}>
@@ -1021,12 +1022,12 @@ function BudgetCalc() {
             03 — Loan Assumptions
           </div>
           <div style={S.grid2}>
-            <div><label style={S.label}>Interest Rate (%)</label><input style={S.input} type="number" value={rate} onChange={e => setRate(e.target.value)} min="1" max="15" step="0.05" /></div>
-            <div><label style={S.label}>Loan Term</label><select style={S.select} value={term} onChange={e => setTerm(e.target.value)}><option value="30">30-Year Fixed</option><option value="15">15-Year Fixed</option></select></div>
-            <div><label style={S.label}>Down Payment (%)</label><input style={S.input} type="number" value={downPct} onChange={e => setDownPct(e.target.value)} min="0" max="30" step="0.5" /></div>
-            <div><label style={S.label}>Loan Type</label><select style={S.select} value={loanType} onChange={e => setLoanType(e.target.value)}><option value="conventional">Conventional</option><option value="fha">FHA</option><option value="va">VA (0% down)</option><option value="usda">USDA (0% down)</option></select></div>
-            <div><label style={S.label}>Texas County</label><select style={S.select} value={countyIdx} onChange={e => setCountyIdx(parseInt(e.target.value))}>{TX_COUNTIES.map((c, i) => (<option key={i} value={i}>{c.label}</option>))}</select></div>
-            <div><label style={S.label}>Annual Insurance ($)</label><input style={S.input} type="number" value={insurance} onChange={e => setInsurance(e.target.value)} min="500" step="100" /></div>
+            <div><label htmlFor="budget-hub-interest-rate" style={S.label}>Interest Rate (%)</label><input id="budget-hub-interest-rate" style={S.input} type="number" value={rate} onChange={e => setRate(e.target.value)} min="1" max="15" step="0.05" /></div>
+            <div><label htmlFor="budget-hub-loan-term" style={S.label}>Loan Term</label><select id="budget-hub-loan-term" style={S.select} value={term} onChange={e => setTerm(e.target.value)}><option value="30">30-Year Fixed</option><option value="15">15-Year Fixed</option></select></div>
+            <div><label htmlFor="budget-hub-down-payment" style={S.label}>Down Payment (%)</label><input id="budget-hub-down-payment" style={S.input} type="number" value={downPct} onChange={e => setDownPct(e.target.value)} min="0" max="30" step="0.5" /></div>
+            <div><label htmlFor="budget-hub-loan-type" style={S.label}>Loan Type</label><select id="budget-hub-loan-type" style={S.select} value={loanType} onChange={e => setLoanType(e.target.value)}><option value="conventional">Conventional</option><option value="fha">FHA</option><option value="va">VA (0% down)</option><option value="usda">USDA (0% down)</option></select></div>
+            <div><label htmlFor="budget-hub-texas-county" style={S.label}>Texas County</label><select id="budget-hub-texas-county" style={S.select} value={countyIdx} onChange={e => setCountyIdx(parseInt(e.target.value))}>{TX_COUNTIES.map((c, i) => (<option key={i} value={i}>{c.label}</option>))}</select></div>
+            <div><label htmlFor="budget-hub-annual-insurance" style={S.label}>Annual Insurance ($)</label><input id="budget-hub-annual-insurance" style={S.input} type="number" value={insurance} onChange={e => setInsurance(e.target.value)} min="500" step="100" /></div>
           </div>
         </div>
 
@@ -1104,7 +1105,7 @@ function BudgetCalc() {
               </div>
               <div style={{ marginTop: "24px", textAlign: "center" as const, padding: "24px", backgroundColor: navy, borderRadius: "10px" }}>
                 <div style={{ fontFamily: "'Lora', serif", fontSize: "18px", color: white, marginBottom: "8px" }}>
-                  Numbers make sense? <em style={{ color: copper }}>Let's make them real.</em>
+                  Numbers make sense? <em style={{ color: copperOnNavy }}>Let's make them real.</em>
                 </div>
                 <div style={{ fontSize: "13px", color: "rgba(255,255,255,0.65)", marginBottom: "20px" }}>
                   A 30-minute strategy call turns this estimate into an actual pre-approval — with your real credit file, income structure, and the right loan product for your situation.
@@ -1213,7 +1214,7 @@ export function BAHCalc() {
   const rentSurplus = bah - medianRent;
 
   return (
-    <div style={S.card}>
+    <div className="calc-a11y" style={S.card}>
       <div style={S.cardHeader}>
         <h2 style={S.cardTitle}>BAH & Buying Power Calculator</h2>
         <p style={S.cardSub}>2026 verified rates · Fort Hood, Fort Bliss, Fort Sam Houston · VA loan: a down payment may not be required for eligible borrowers</p>
@@ -1221,31 +1222,31 @@ export function BAHCalc() {
       <div style={S.cardBody}>
         <div style={S.grid2}>
           <div>
-            <label style={S.label}>Installation</label>
-            <select style={S.select} value={installation} onChange={e => setInstallation(e.target.value)}>
+            <label htmlFor="bah-hub-installation" style={S.label}>Installation</label>
+            <select id="bah-hub-installation" style={S.select} value={installation} onChange={e => setInstallation(e.target.value)}>
               {BAH_INSTALLATIONS.map(i => <option key={i} value={i}>{i}</option>)}
             </select>
           </div>
           <div>
-            <label style={S.label}>Pay Grade / Rank</label>
-            <select style={S.select} value={rank} onChange={e => setRank(e.target.value)}>
+            <label htmlFor="bah-hub-pay-grade-rank" style={S.label}>Pay Grade / Rank</label>
+            <select id="bah-hub-pay-grade-rank" style={S.select} value={rank} onChange={e => setRank(e.target.value)}>
               {BAH_RANKS.map(r => <option key={r} value={r}>{r}</option>)}
             </select>
           </div>
           <div>
-            <label style={S.label}>Dependency Status</label>
-            <select style={S.select} value={hasDeps ? "yes" : "no"} onChange={e => setHasDeps(e.target.value === "yes")}>
+            <label htmlFor="bah-hub-dependency-status" style={S.label}>Dependency Status</label>
+            <select id="bah-hub-dependency-status" style={S.select} value={hasDeps ? "yes" : "no"} onChange={e => setHasDeps(e.target.value === "yes")}>
               <option value="yes">With Dependents</option>
               <option value="no">Without Dependents</option>
             </select>
           </div>
           <div>
-            <label style={S.label}>VA Loan Rate (%)</label>
-            <input style={S.input} type="number" value={rate} onChange={e => setRate(e.target.value)} min="1" max="15" step="0.05" />
+            <label htmlFor="bah-hub-va-loan-rate" style={S.label}>VA Loan Rate (%)</label>
+            <input id="bah-hub-va-loan-rate" style={S.input} type="number" value={rate} onChange={e => setRate(e.target.value)} min="1" max="15" step="0.05" />
           </div>
           <div>
-            <label style={S.label}>Annual Insurance ($)</label>
-            <input style={S.input} type="number" value={insurance} onChange={e => setInsurance(e.target.value)} min="500" step="100" />
+            <label htmlFor="bah-hub-annual-insurance" style={S.label}>Annual Insurance ($)</label>
+            <input id="bah-hub-annual-insurance" style={S.input} type="number" value={insurance} onChange={e => setInsurance(e.target.value)} min="500" step="100" />
           </div>
           <div style={{ display: "flex", flexDirection: "column" as const, justifyContent: "flex-end" }}>
             <div style={{ fontSize: "13px", color: muted, lineHeight: 1.6 }}>
@@ -1273,7 +1274,7 @@ export function BAHCalc() {
         </div>
 
         {/* Buying power breakdown */}
-        <div style={S.resultsGrid}>
+        <div aria-live="polite" style={S.resultsGrid}>
           <ResultBox label="Est. Home Price (VA 0% Down)" value={fmt(maxPrice)} />
           <ResultBox label="Monthly P&I" value={fmtDec(pi)} />
           <ResultBox label="Property Tax / Mo" value={fmtDec(monthlyTax)} />
@@ -1306,7 +1307,7 @@ export function BAHCalc() {
         <div style={{ fontFamily: "'Lora', serif", fontSize: "16px", fontWeight: 700, color: navy, marginBottom: "16px" }}>Buy vs. Rent With Your BAH</div>
         <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" as const, marginBottom: "24px" }}>
           <div style={S.compareColHighlight}>
-            <div style={{ fontSize: "11px", textTransform: "uppercase" as const, letterSpacing: "0.1em", color: copper, fontWeight: 700, marginBottom: "12px" }}>Buy with VA Loan ★</div>
+            <div style={{ fontSize: "11px", textTransform: "uppercase" as const, letterSpacing: "0.1em", color: copperOnNavy, fontWeight: 700, marginBottom: "12px" }}>Buy with VA Loan ★</div>
             {[["Monthly Payment", fmtDec(totalPayment)], ["Down Payment", "$0"], ["Monthly PMI", "$0 — Ever"], ["Building Equity", "From day one"], ["BAH Covers It", surplus >= 0 ? "✓ Yes" : "Partially"]].map(([l, v]) => (
               <div key={l} style={{ marginBottom: "10px" }}>
                 <div style={{ color: "rgba(255,255,255,0.5)", fontSize: "12px" }}>{l}</div>
@@ -1395,15 +1396,17 @@ function makeUnits(type: string, defaultRent = 1200): PropUnit[] {
 function PortfolioSlider({
   label, value, onChange, min, max, step, suffix,
 }: { label: string; value: number; onChange: (v: number) => void; min: number; max: number; step: number; suffix?: string }) {
+  const id = useId();
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "6px" }}>
-        <label style={{ ...S.label, marginBottom: 0 }}>{label}</label>
+        <label htmlFor={id} style={{ ...S.label, marginBottom: 0 }}>{label}</label>
         <span style={{ fontFamily: "'Lora', serif", fontSize: "16px", fontWeight: 700, color: navy }}>
           {value}{suffix || ""}
         </span>
       </div>
       <input
+        id={id}
         type="range"
         min={min}
         max={max}
@@ -1576,7 +1579,7 @@ function PortfolioBuilderCalc() {
 
   // ─ Render ─
   return (
-    <div style={S.card}>
+    <div className="calc-a11y" style={S.card}>
       <div style={S.cardHeader}>
         <h2 style={S.cardTitle}>Rental Portfolio Retirement Calculator</h2>
         <p style={S.cardSub}>Enter what you own today, add target properties, and see your full retirement equity and cash flow picture. Pre-tax projections only.</p>
@@ -1625,38 +1628,38 @@ function PortfolioBuilderCalc() {
                   </div>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "12px", marginBottom: "12px" }}>
                     <div>
-                      <label style={S.label}>Property Type</label>
-                      <select style={S.select} value={p.type} onChange={(e) => changeExType(p.id, e.target.value)}>
+                      <label htmlFor={`pf-ex-${p.id}-property-type`} style={S.label}>Property Type</label>
+                      <select id={`pf-ex-${p.id}-property-type`} style={S.select} value={p.type} onChange={(e) => changeExType(p.id, e.target.value)}>
                         {Object.keys(UNITS_MAP).map(t => <option key={t} value={t}>{TYPE_LBL[t]}</option>)}
                       </select>
                     </div>
                     <div>
-                      <label style={S.label}>Original Purchase Price</label>
-                      <input style={S.input} type="number" value={p.purchasePrice} onChange={(e) => updateEx(p.id, { purchasePrice: parseFloat(e.target.value) || 0 })} step="5000" />
+                      <label htmlFor={`pf-ex-${p.id}-original-purchase-price`} style={S.label}>Original Purchase Price</label>
+                      <input id={`pf-ex-${p.id}-original-purchase-price`} style={S.input} type="number" value={p.purchasePrice} onChange={(e) => updateEx(p.id, { purchasePrice: parseFloat(e.target.value) || 0 })} step="5000" />
                     </div>
                     <div>
-                      <label style={S.label}>Original Loan Rate (%)</label>
-                      <input style={S.input} type="number" value={p.origRate} onChange={(e) => updateEx(p.id, { origRate: parseFloat(e.target.value) || 0 })} step="0.05" />
+                      <label htmlFor={`pf-ex-${p.id}-original-loan-rate`} style={S.label}>Original Loan Rate (%)</label>
+                      <input id={`pf-ex-${p.id}-original-loan-rate`} style={S.input} type="number" value={p.origRate} onChange={(e) => updateEx(p.id, { origRate: parseFloat(e.target.value) || 0 })} step="0.05" />
                     </div>
                   </div>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "12px" }}>
                     <div>
-                      <label style={S.label}>Loan Term</label>
-                      <select style={S.select} value={p.termYears} onChange={(e) => updateEx(p.id, { termYears: parseInt(e.target.value) })}>
+                      <label htmlFor={`pf-ex-${p.id}-loan-term`} style={S.label}>Loan Term</label>
+                      <select id={`pf-ex-${p.id}-loan-term`} style={S.select} value={p.termYears} onChange={(e) => updateEx(p.id, { termYears: parseInt(e.target.value) })}>
                         <option value={30}>30 yr</option><option value={20}>20 yr</option><option value={15}>15 yr</option>
                       </select>
                     </div>
                     <div>
-                      <label style={S.label}>Years Owned</label>
-                      <input style={S.input} type="number" value={p.yearsOwned} onChange={(e) => updateEx(p.id, { yearsOwned: parseInt(e.target.value) || 0 })} min="0" max="40" step="1" />
+                      <label htmlFor={`pf-ex-${p.id}-years-owned`} style={S.label}>Years Owned</label>
+                      <input id={`pf-ex-${p.id}-years-owned`} style={S.input} type="number" value={p.yearsOwned} onChange={(e) => updateEx(p.id, { yearsOwned: parseInt(e.target.value) || 0 })} min="0" max="40" step="1" />
                     </div>
                     <div>
-                      <label style={S.label}>Current Value</label>
-                      <input style={S.input} type="number" value={p.currentValue} onChange={(e) => updateEx(p.id, { currentValue: parseFloat(e.target.value) || 0 })} step="5000" />
+                      <label htmlFor={`pf-ex-${p.id}-current-value`} style={S.label}>Current Value</label>
+                      <input id={`pf-ex-${p.id}-current-value`} style={S.input} type="number" value={p.currentValue} onChange={(e) => updateEx(p.id, { currentValue: parseFloat(e.target.value) || 0 })} step="5000" />
                     </div>
                     <div>
-                      <label style={S.label}>Current Loan Balance</label>
-                      <input style={S.input} type="number" value={p.currentBalance} onChange={(e) => updateEx(p.id, { currentBalance: parseFloat(e.target.value) || 0 })} step="1000" />
+                      <label htmlFor={`pf-ex-${p.id}-current-loan-balance`} style={S.label}>Current Loan Balance</label>
+                      <input id={`pf-ex-${p.id}-current-loan-balance`} style={S.input} type="number" value={p.currentBalance} onChange={(e) => updateEx(p.id, { currentBalance: parseFloat(e.target.value) || 0 })} step="1000" />
                     </div>
                   </div>
 
@@ -1665,7 +1668,7 @@ function PortfolioBuilderCalc() {
                   {p.units.map((u, i) => (
                     <div key={i} style={{ display: "grid", gridTemplateColumns: p.units.length > 1 ? "80px 1fr auto" : "80px 1fr", gap: "10px", alignItems: "center", marginBottom: "8px" }}>
                       <div style={{ fontSize: "13px", color: navy, fontWeight: 600 }}>{u.label}</div>
-                      <input style={{ ...S.input, opacity: u.oo ? 0.5 : 1 }} type="number" disabled={u.oo} value={u.oo ? 0 : u.rent} onChange={(e) => updateExUnit(p.id, i, { rent: parseFloat(e.target.value) || 0 })} step="50" />
+                      <input aria-label={`${u.label} monthly rent`} style={{ ...S.input, opacity: u.oo ? 0.5 : 1 }} type="number" disabled={u.oo} value={u.oo ? 0 : u.rent} onChange={(e) => updateExUnit(p.id, i, { rent: parseFloat(e.target.value) || 0 })} step="50" />
                       {p.units.length > 1 && (
                         <button
                           onClick={() => updateExUnit(p.id, i, { oo: !u.oo, rent: !u.oo ? 0 : u.rent || 1200 })}
@@ -1685,7 +1688,7 @@ function PortfolioBuilderCalc() {
             {/* Today snapshot */}
             <div style={{ marginTop: "20px", marginBottom: "16px" }}>
               <div style={{ fontFamily: "'Lora', serif", fontSize: "16px", color: navy, fontWeight: 700, marginBottom: "10px" }}>Your equity position today</div>
-              <div style={S.resultsGrid}>
+              <div aria-live="polite" style={S.resultsGrid}>
                 <ResultBox label="Portfolio Value Today" value={fmt(todayValue)} />
                 <ResultBox label="Current Loan Balances" value={fmt(todayDebt)} />
                 <ResultBox label="Current Equity" value={fmt(todayEquity)} highlight />
@@ -1715,33 +1718,33 @@ function PortfolioBuilderCalc() {
                   </div>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "12px", marginBottom: "12px" }}>
                     <div>
-                      <label style={S.label}>Property Type</label>
-                      <select style={S.select} value={p.type} onChange={(e) => changeTgType(p.id, e.target.value)}>
+                      <label htmlFor={`pf-tg-${p.id}-property-type`} style={S.label}>Property Type</label>
+                      <select id={`pf-tg-${p.id}-property-type`} style={S.select} value={p.type} onChange={(e) => changeTgType(p.id, e.target.value)}>
                         {Object.keys(UNITS_MAP).map(t => <option key={t} value={t}>{TYPE_LBL[t]}</option>)}
                       </select>
                     </div>
                     <div>
-                      <label style={S.label}>Purchase Price</label>
-                      <input style={S.input} type="number" value={p.value} onChange={(e) => updateTg(p.id, { value: parseFloat(e.target.value) || 0 })} min="50000" max="2000000" step="5000" />
+                      <label htmlFor={`pf-tg-${p.id}-purchase-price`} style={S.label}>Purchase Price</label>
+                      <input id={`pf-tg-${p.id}-purchase-price`} style={S.input} type="number" value={p.value} onChange={(e) => updateTg(p.id, { value: parseFloat(e.target.value) || 0 })} min="50000" max="2000000" step="5000" />
                     </div>
                     <div>
-                      <label style={S.label}>Down Payment (%)</label>
-                      <input style={S.input} type="number" value={p.down} onChange={(e) => updateTg(p.id, { down: parseFloat(e.target.value) || 0 })} min="5" max="30" step="1" />
+                      <label htmlFor={`pf-tg-${p.id}-down-payment`} style={S.label}>Down Payment (%)</label>
+                      <input id={`pf-tg-${p.id}-down-payment`} style={S.input} type="number" value={p.down} onChange={(e) => updateTg(p.id, { down: parseFloat(e.target.value) || 0 })} min="5" max="30" step="1" />
                     </div>
                   </div>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "12px" }}>
                     <div>
-                      <label style={S.label}>Expected Rate (%)</label>
-                      <input style={S.input} type="number" value={p.rate} onChange={(e) => updateTg(p.id, { rate: parseFloat(e.target.value) || 0 })} step="0.05" />
+                      <label htmlFor={`pf-tg-${p.id}-expected-rate`} style={S.label}>Expected Rate (%)</label>
+                      <input id={`pf-tg-${p.id}-expected-rate`} style={S.input} type="number" value={p.rate} onChange={(e) => updateTg(p.id, { rate: parseFloat(e.target.value) || 0 })} step="0.05" />
                     </div>
                     <div>
-                      <label style={S.label}>Loan Term</label>
-                      <select style={S.select} value={p.termYears} onChange={(e) => updateTg(p.id, { termYears: parseInt(e.target.value) })}>
+                      <label htmlFor={`pf-tg-${p.id}-loan-term`} style={S.label}>Loan Term</label>
+                      <select id={`pf-tg-${p.id}-loan-term`} style={S.select} value={p.termYears} onChange={(e) => updateTg(p.id, { termYears: parseInt(e.target.value) })}>
                         <option value={30}>30 yr</option><option value={20}>20 yr</option><option value={15}>15 yr</option>
                       </select>
                     </div>
                     <div>
-                      <label style={S.label}>Units</label>
+                      <div style={S.label}>Units</div>
                       <div style={{ ...S.input, display: "flex", alignItems: "center", backgroundColor: white, color: navy, fontWeight: 600 }}>{units}</div>
                     </div>
                   </div>
@@ -1751,7 +1754,7 @@ function PortfolioBuilderCalc() {
                   {p.units.map((u, i) => (
                     <div key={i} style={{ display: "grid", gridTemplateColumns: p.units.length > 1 ? "80px 1fr auto" : "80px 1fr", gap: "10px", alignItems: "center", marginBottom: "8px" }}>
                       <div style={{ fontSize: "13px", color: navy, fontWeight: 600 }}>{u.label}</div>
-                      <input style={{ ...S.input, opacity: u.oo ? 0.5 : 1 }} type="number" disabled={u.oo} value={u.oo ? 0 : u.rent} onChange={(e) => updateTgUnit(p.id, i, { rent: parseFloat(e.target.value) || 0 })} step="50" />
+                      <input aria-label={`${u.label} monthly rent`} style={{ ...S.input, opacity: u.oo ? 0.5 : 1 }} type="number" disabled={u.oo} value={u.oo ? 0 : u.rent} onChange={(e) => updateTgUnit(p.id, i, { rent: parseFloat(e.target.value) || 0 })} step="50" />
                       {p.units.length > 1 && (
                         <button
                           onClick={() => updateTgUnit(p.id, i, { oo: !u.oo, rent: !u.oo ? 0 : u.rent || 1200 })}
@@ -1785,8 +1788,8 @@ function PortfolioBuilderCalc() {
 
         {/* 3. Retirement Income Goal */}
         <div style={{ backgroundColor: "#f0f4f8", borderRadius: "8px", padding: "20px", marginBottom: "24px" }}>
-          <label style={{ ...S.label, marginBottom: "8px" }}>What monthly cash flow do you want at retirement?</label>
-          <input
+          <label htmlFor="pf-what-monthly-cash-flow-do-you-want-at-retirement" style={{ ...S.label, marginBottom: "8px" }}>What monthly cash flow do you want at retirement?</label>
+          <input id="pf-what-monthly-cash-flow-do-you-want-at-retirement"
             type="number"
             value={goalCash}
             onChange={(e) => setGoalCash(parseFloat(e.target.value) || 0)}
@@ -1965,10 +1968,10 @@ export default function Calculators() {
   return (
     <>
       <SEO {...seoMeta.calculators} />
-    <div style={S.page}>
-      <div style={S.hero}>
+    <div className="calc-a11y" style={S.page}>
+      <div className="calc-a11y-dark" style={S.hero}>
         <p style={S.eyebrow}>Mortgage Calculators · Texas · Keys by Shalanda</p>
-        <h1 style={S.heroH1}>Real numbers. <em style={{ color: copper }}>Not estimates built for someone else's state.</em></h1>
+        <h1 style={S.heroH1}>Real numbers. <em style={{ color: copperOnNavy }}>Not estimates built for someone else's state.</em></h1>
         <p style={S.heroSub}>These calculators include Texas property taxes, VA funding fees, MIP permanence, and DTI — everything generic calculators leave out.</p>
         <div style={S.tabBar}>
           <Link

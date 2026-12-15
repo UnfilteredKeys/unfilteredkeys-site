@@ -42,7 +42,7 @@ const styles = `
   }
   .wm-kicker {
     margin: 0 0 18px;
-    color: var(--copper);
+    color: #9f5118;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.18em;
@@ -201,7 +201,7 @@ const styles = `
   }
   .wm-path:last-child { border-right: 0; }
   .wm-path-number {
-    color: var(--copper);
+    color: #9f5118;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.16em;
@@ -381,7 +381,7 @@ export default function Index() {
       <SEO {...seoMeta.home} />
       <style dangerouslySetInnerHTML={{ __html: styles }} />
 
-      <main>
+      <div>
         <section className="wm-hero" aria-labelledby="wm-hero-heading">
           <div className="wm-container wm-hero-grid">
             <div>
@@ -623,7 +623,7 @@ export default function Index() {
             </p>
           </div>
         </section>
-      </main>
+      </div>
     </>
   );
 }

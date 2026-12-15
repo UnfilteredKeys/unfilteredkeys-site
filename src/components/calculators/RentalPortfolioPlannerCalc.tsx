@@ -134,7 +134,7 @@ export default function RentalPortfolioPlannerCalc() {
   };
 
   return (
-    <div style={{ backgroundColor: white, borderRadius: 10, boxShadow: "0 8px 28px rgba(26,58,92,.09)", overflow: "hidden" }}>
+    <div className="calc-a11y" style={{ backgroundColor: white, borderRadius: 10, boxShadow: "0 8px 28px rgba(26,58,92,.09)", overflow: "hidden" }}>
       <div style={{ padding: "28px 30px", backgroundColor: navy, color: white }}>
         <h2 style={{ fontFamily: "'Lora', serif", fontSize: 25, margin: "0 0 8px" }}>Rental Portfolio Planner</h2>
         <p style={{ margin: 0, color: "rgba(255,255,255,.75)", lineHeight: 1.55 }}>Model purchase timing, operating costs, debt service, equity, and estimated pre-tax cash flow.</p>
@@ -159,8 +159,8 @@ export default function RentalPortfolioPlannerCalc() {
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(145px,1fr))", gap: 12 }}>
                 <div>
-                  <label style={{ display: "block", fontSize: 12, fontWeight: 700, color: navy, marginBottom: 5 }}>Property status</label>
-                  <select value={p.status} onChange={(e) => update(p.id, { status: e.target.value as Property["status"] })} style={inputStyle}>
+                  <label htmlFor={`rpp-${p.id}-status`} style={{ display: "block", fontSize: 12, fontWeight: 700, color: navy, marginBottom: 5 }}>Property status</label>
+                  <select id={`rpp-${p.id}-status`} value={p.status} onChange={(e) => update(p.id, { status: e.target.value as Property["status"] })} style={inputStyle}>
                     <option value="existing">Owned now</option>
                     <option value="future">Future purchase</option>
                   </select>
@@ -197,7 +197,7 @@ export default function RentalPortfolioPlannerCalc() {
         {properties.length < 10 && <button type="button" onClick={addProperty} style={{ border: `1.5px dashed ${copper}`, color: copper, background: "transparent", borderRadius: 6, padding: "11px 18px", fontWeight: 700, cursor: "pointer" }}>+ Add Property</button>}
 
         <div style={{ margin: "34px 0 14px", fontFamily: "'Lora', serif", color: navy, fontWeight: 700, fontSize: 20 }}>Projected at Age {retirementAge}</div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 12, marginBottom: 18 }}>
+        <div aria-live="polite" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 12, marginBottom: 18 }}>
           <div style={{ padding: 18, borderRadius: 8, background: "#f5efe5" }}><div style={{ fontSize: 11, color: muted, textTransform: "uppercase" }}>Estimated pre-tax cash flow</div><div style={{ fontFamily: "'Lora',serif", color: totalFutureCash >= 0 ? green : red, fontSize: 25, fontWeight: 700 }}>{fmt(totalFutureCash)}/mo</div></div>
           <div style={{ padding: 18, borderRadius: 8, background: "#f5efe5" }}><div style={{ fontSize: 11, color: muted, textTransform: "uppercase" }}>Goal progress</div><div style={{ fontFamily: "'Lora',serif", color: navy, fontSize: 25, fontWeight: 700 }}>{goal > 0 ? Math.round(totalFutureCash / goal * 100) : 0}%</div></div>
           <div style={{ padding: 18, borderRadius: 8, background: "#f5efe5" }}><div style={{ fontSize: 11, color: muted, textTransform: "uppercase" }}>Future down payments</div><div style={{ fontFamily: "'Lora',serif", color: navy, fontSize: 25, fontWeight: 700 }}>{fmt(totalAcquisitionCash)}</div><div style={{ fontSize: 11, color: muted }}>Excludes closing costs and reserves</div></div>

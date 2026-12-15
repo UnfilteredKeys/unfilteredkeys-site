@@ -1,13 +1,14 @@
-import { useMemo, useState, type CSSProperties } from "react";
+import { useId, useMemo, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 
 const navy = "#1a3a5c";
 const hero = "#1a2535";
 const copper = "#b5621e";
+const copperOnNavy = "#e1a06d";
 const ivory = "#faf8f4";
 const white = "#ffffff";
-const muted = "rgba(26,58,92,0.62)";
+const muted = "#3d4f63";
 const green = "#2d6b4f";
 
 const money = (value: number, decimals = 0) =>
@@ -37,9 +38,10 @@ const label: CSSProperties = {
 function Input({ title, value, onChange, step = "0.05", help }: {
   title: string; value: string; onChange: (value: string) => void; step?: string; help?: string;
 }) {
+  const id = useId();
   return <div>
-    <label style={label}>{title}</label>
-    <input style={field} type="number" min="0" step={step} value={value} onChange={(e) => onChange(e.target.value)} />
+    <label htmlFor={id} style={label}>{title}</label>
+    <input id={id} style={field} type="number" min="0" step={step} value={value} onChange={(e) => onChange(e.target.value)} />
     {help && <div style={{ color: muted, fontSize: 11, lineHeight: 1.45, marginTop: 5 }}>{help}</div>}
   </div>;
 }
@@ -115,7 +117,7 @@ function TemporaryBuydownComparison() {
       <h2 style={{ margin: 0, color: white, fontFamily: "'Lora', serif", fontSize: 23 }}>Seller Credit Comparison</h2>
       <p style={{ margin: "6px 0 0", color: "rgba(255,255,255,0.68)", fontSize: 14 }}>Test three uses of the same available credit.</p>
     </div>
-    <div style={{ padding: 30 }}>
+    <div className="calc-a11y" style={{ padding: 30 }}>
       <div style={{ padding: "16px 18px", marginBottom: 28, borderLeft: "4px solid " + copper, borderRadius: 8, background: "#f7efe7", color: navy, fontSize: 14, lineHeight: 1.65 }}>
         Use actual lender quotes for the permanent rate and its cost. A temporary buydown changes the payment schedule, not the note rate. Taxes, insurance, HOA dues, and mortgage insurance do not decrease.
       </div>
@@ -123,23 +125,23 @@ function TemporaryBuydownComparison() {
       <h3 style={{ fontFamily: "'Lora', serif", color: navy, fontSize: 17, borderBottom: "2px solid " + copper, paddingBottom: 8 }}>01 · Shared scenario</h3>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 18, marginBottom: 30 }}>
         <Input title="Loan amount" value={loan} onChange={setLoan} step="5000" />
-        <div><label style={label}>Loan term</label><select style={field} value={term} onChange={(e) => setTerm(e.target.value)}><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></div>
+        <div><label htmlFor="buydown-loan-term" style={label}>Loan term</label><select id="buydown-loan-term" style={field} value={term} onChange={(e) => setTerm(e.target.value)}><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></div>
         <Input title="Full note rate (%)" value={noteRate} onChange={setNoteRate} />
         <Input title="Available seller or builder credit" value={credit} onChange={setCredit} step="500" />
         <Input title="Other monthly housing costs" value={otherHousing} onChange={setOtherHousing} step="25" help="Taxes, homeowners and flood insurance, HOA, and mortgage insurance." />
-        <div><label style={label}>Comparison period</label><select style={field} value={years} onChange={(e) => setYears(e.target.value)}><option value="1">1 year</option><option value="3">3 years</option><option value="5">5 years</option><option value="7">7 years</option><option value="10">10 years</option></select></div>
+        <div><label htmlFor="buydown-comparison-period" style={label}>Comparison period</label><select id="buydown-comparison-period" style={field} value={years} onChange={(e) => setYears(e.target.value)}><option value="1">1 year</option><option value="3">3 years</option><option value="5">5 years</option><option value="7">7 years</option><option value="10">10 years</option></select></div>
       </div>
 
-      <div style={{ padding: 18, borderRadius: 10, background: navy, color: white, marginBottom: 26 }}>
-        <div style={{ color: copper, fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase" }}>Full payment used for planning</div>
+      <div aria-live="polite" style={{ padding: 18, borderRadius: 10, background: navy, color: white, marginBottom: 26 }}>
+        <div style={{ color: copperOnNavy, fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase" }}>Full payment used for planning</div>
         <div style={{ fontFamily: "'Lora', serif", fontSize: 28, fontWeight: 800, marginTop: 5 }}>{money(values.fullHousing, 2)} / month</div>
         <div style={{ color: "rgba(255,255,255,0.68)", fontSize: 12, marginTop: 5 }}>{money(values.fullPI, 2)} principal and interest plus {money(values.sharedHousing, 2)} other housing costs.</div>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(265px, 1fr))", gap: 18 }}>
+      <div aria-live="polite" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(265px, 1fr))", gap: 18 }}>
         <section style={{ padding: 20, borderRadius: 10, background: "#f7efe7", borderTop: "4px solid " + copper }}>
           <h3 style={{ margin: "0 0 16px", color: navy, fontFamily: "'Lora', serif", fontSize: 18 }}>Temporary buydown</h3>
-          <div style={{ marginBottom: 14 }}><label style={label}>Structure</label><select style={field} value={structure} onChange={(e) => setStructure(e.target.value as keyof typeof structures)}><option value="1-0">1-0 buydown</option><option value="2-1">2-1 buydown</option><option value="3-2-1">3-2-1 buydown</option></select></div>
+          <div style={{ marginBottom: 14 }}><label htmlFor="buydown-structure" style={label}>Structure</label><select id="buydown-structure" style={field} value={structure} onChange={(e) => setStructure(e.target.value as keyof typeof structures)}><option value="1-0">1-0 buydown</option><option value="2-1">2-1 buydown</option><option value="3-2-1">3-2-1 buydown</option></select></div>
           {values.steps.map((step) => <Metric key={step.year} title={"Year " + step.year + " payment at " + step.rate.toFixed(2) + "%"} value={money(step.housing, 2)} />)}
           <Metric title="Permanent payment after buydown" value={money(values.fullHousing, 2)} strong />
           <Metric title="Subsidy required" value={money(values.tempSubsidy)} />
@@ -172,7 +174,7 @@ function TemporaryBuydownComparison() {
       </div>
 
       <div style={{ marginTop: 24, padding: 20, borderRadius: 10, background: navy, color: white }}>
-        <div style={{ color: copper, fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 8 }}>How to read this comparison</div>
+        <div style={{ color: copperOnNavy, fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 8 }}>How to read this comparison</div>
         <p style={{ margin: 0, color: "rgba(255,255,255,0.8)", fontSize: 13, lineHeight: 1.65 }}>
           Temporary relief may help early cash flow. A permanent reduction may benefit a borrower who keeps the loan long enough. A closing-cost credit may preserve the most cash at closing. The best use depends on the actual quotes, eligible costs, expected time in the loan, and program limits.
         </p>
@@ -190,7 +192,7 @@ export default function TemporaryBuydownCalculatorPage() {
     <SEO title="Temporary Buydown vs. Permanent Rate Calculator | Texas | Keys by Shalanda" description="Compare a temporary buydown, permanent rate reduction, and closing-cost credit using the same available seller or builder credit." canonical="/calculators/temporary-buydown" />
     <section style={{ background: hero, padding: "72px 0 56px" }}>
       <div style={{ maxWidth: 1120, margin: "0 auto", padding: "0 24px" }}>
-        <div style={{ display: "inline-flex", border: "1px solid " + copper, borderRadius: 999, padding: "6px 16px", color: copper, fontSize: 12, fontFamily: "'Fira Mono', monospace", marginBottom: 28 }}>Texas Homebuyer Tool</div>
+        <div style={{ display: "inline-flex", border: "1px solid " + copper, borderRadius: 999, padding: "6px 16px", color: copperOnNavy, fontSize: 12, fontFamily: "'Fira Mono', monospace", marginBottom: 28 }}>Texas Homebuyer Tool</div>
         <h1 style={{ margin: "0 0 18px", maxWidth: 850, color: white, fontFamily: "'Lora', serif", fontSize: 42, lineHeight: 1.15 }}>Compare the real value of a seller or builder credit.</h1>
         <p style={{ margin: 0, maxWidth: 800, color: "rgba(255,255,255,0.78)", fontSize: 17, lineHeight: 1.65 }}>Put the same available credit toward a temporary buydown, a quoted permanent rate reduction, or eligible closing costs and see what each choice actually changes.</p>
       </div>

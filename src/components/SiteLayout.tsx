@@ -6,9 +6,10 @@ import SiteSchema from "./SiteSchema";
 
 const SiteLayout = () => (
   <div className="min-h-screen bg-background">
+    <a href="#main-content" className="skip-link">Skip to main content</a>
     <SiteSchema />
     <SiteNav />
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <Outlet />
     </main>
     <SiteFooter />

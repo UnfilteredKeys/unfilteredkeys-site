@@ -101,7 +101,6 @@ const inputStyle: React.CSSProperties = {
   fontSize: 14,
   color: "#1a3a5c",
   background: "#fff",
-  outline: "none",
 };
 
 const labelStyle: React.CSSProperties = {
@@ -160,6 +159,7 @@ export default function VaAppraisalChecklist() {
     isEmail(agentEmail);
 
   const canPrint = formValid && checkedCount > 0;
+  const disabledReason = !formValid ? "Fill in all four report detail fields" : checkedCount === 0 ? "Check at least one item" : "";
 
   const handlePrint = () => {
     if (!canPrint) return;
@@ -201,7 +201,7 @@ export default function VaAppraisalChecklist() {
           </h1>
           <p
             style={{
-              color: COPPER,
+              color: "#e1a06d",
               fontSize: "clamp(1.1rem, 2vw, 1.35rem)",
               fontWeight: 600,
               marginTop: 18,
@@ -236,7 +236,7 @@ export default function VaAppraisalChecklist() {
       </section>
 
       {/* Checklist */}
-      <section className="no-print" style={{ background: IVORY, padding: "64px 24px", fontFamily: body }}>
+      <section className="no-print calc-a11y" style={{ background: IVORY, padding: "64px 24px", fontFamily: body }}>
         <div style={{ maxWidth: 880, margin: "0 auto" }}>
           {/* Report Details Card */}
           <div
@@ -259,20 +259,20 @@ export default function VaAppraisalChecklist() {
               }}
             >
               <div>
-                <label style={labelStyle}>Buyer Name</label>
-                <input type="text" value={buyerName} onChange={(e) => setBuyerName(e.target.value)} style={inputStyle} placeholder="Your full name" />
+                <label htmlFor="checklist-buyer-name" style={labelStyle}>Buyer Name</label>
+                <input id="checklist-buyer-name" type="text" value={buyerName} onChange={(e) => setBuyerName(e.target.value)} style={inputStyle} placeholder="Your full name" />
               </div>
               <div>
-                <label style={labelStyle}>Buyer Email</label>
-                <input type="email" value={buyerEmail} onChange={(e) => setBuyerEmail(e.target.value)} style={inputStyle} placeholder="your@email.com" />
+                <label htmlFor="checklist-buyer-email" style={labelStyle}>Buyer Email</label>
+                <input id="checklist-buyer-email" type="email" value={buyerEmail} onChange={(e) => setBuyerEmail(e.target.value)} style={inputStyle} placeholder="your@email.com" />
               </div>
               <div>
-                <label style={labelStyle}>Agent Name</label>
-                <input type="text" value={agentName} onChange={(e) => setAgentName(e.target.value)} style={inputStyle} placeholder="Agent's full name" />
+                <label htmlFor="checklist-agent-name" style={labelStyle}>Agent Name</label>
+                <input id="checklist-agent-name" type="text" value={agentName} onChange={(e) => setAgentName(e.target.value)} style={inputStyle} placeholder="Agent's full name" />
               </div>
               <div>
-                <label style={labelStyle}>Agent Email</label>
-                <input type="email" value={agentEmail} onChange={(e) => setAgentEmail(e.target.value)} style={inputStyle} placeholder="agent@email.com" />
+                <label htmlFor="checklist-agent-email" style={labelStyle}>Agent Email</label>
+                <input id="checklist-agent-email" type="email" value={agentEmail} onChange={(e) => setAgentEmail(e.target.value)} style={inputStyle} placeholder="agent@email.com" />
               </div>
             </div>
           </div>
@@ -296,7 +296,15 @@ export default function VaAppraisalChecklist() {
                 {checkedCount} / {TOTAL} reviewed ({pct}%)
               </span>
             </div>
-            <div style={{ height: 10, background: "#e5e7eb", borderRadius: 999, overflow: "hidden" }}>
+            <div
+              role="progressbar"
+              aria-label="Checklist progress"
+              aria-valuenow={checkedCount}
+              aria-valuemin={0}
+              aria-valuemax={TOTAL}
+              aria-valuetext={`${checkedCount} of ${TOTAL} items reviewed (${pct}%)`}
+              style={{ height: 10, background: "#e5e7eb", borderRadius: 999, overflow: "hidden" }}
+            >
               <div
                 style={{
                   width: `${pct}%`,
@@ -380,6 +388,7 @@ export default function VaAppraisalChecklist() {
                     {items.map((it) => (
                       <label
                         key={it.id}
+                        htmlFor={`checklist-item-${it.id}`}
                         style={{
                           display: "flex",
                           gap: 12,
@@ -390,6 +399,7 @@ export default function VaAppraisalChecklist() {
                         }}
                       >
                         <input
+                          id={`checklist-item-${it.id}`}
                           type="checkbox"
                           checked={!!checked[it.id]}
                           onChange={() => toggle(it.id)}
@@ -433,11 +443,12 @@ export default function VaAppraisalChecklist() {
             );
           })}
 
-          <div style={{ marginTop: 32, display: "flex", justifyContent: "center" }}>
+          <div style={{ marginTop: 32, display: "flex", flexDirection: "column", alignItems: "center" }}>
             <button
+              type="button"
               onClick={handlePrint}
               disabled={!canPrint}
-              title={!formValid ? "Fill in all four report detail fields" : checkedCount === 0 ? "Check at least one item" : ""}
+              aria-describedby={disabledReason ? "checklist-pdf-reason" : undefined}
               style={{
                 background: canPrint ? COPPER : GRAY,
                 color: WHITE,
@@ -459,6 +470,11 @@ export default function VaAppraisalChecklist() {
               <Printer size={18} />
               Save Report as PDF
             </button>
+            {disabledReason && (
+              <p id="checklist-pdf-reason" style={{ margin: "10px 0 0", color: "#3d4f63", fontFamily: body, fontSize: 14, textAlign: "center" }}>
+                {disabledReason}
+              </p>
+            )}
           </div>
         </div>
       </section>

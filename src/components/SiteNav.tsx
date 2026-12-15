@@ -188,8 +188,11 @@ const SiteNav = () => {
             color: NAVY, fontFamily: "'Outfit', sans-serif", fontSize: "14px",
             fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap",
           }}>254-935-9331</a>
-          <a href="https://calendly.com/shalanda-securechoicelending/30min" target="_blank" rel="noopener noreferrer" style={{
-            background: COPPER, color: "#fff",
+          <a href="https://calendly.com/shalanda-securechoicelending/30min" target="_blank" rel="noopener noreferrer"
+            onMouseEnter={(e) => { e.currentTarget.style.background = "#8a4614"; }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = "#9f5118"; }}
+            style={{
+            background: "#9f5118", color: "#fff",
             fontFamily: "'Outfit', sans-serif", fontSize: "13.5px", fontWeight: 600,
             padding: "10px 20px", borderRadius: "6px",
             textDecoration: "none", whiteSpace: "nowrap",

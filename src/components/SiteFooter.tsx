@@ -94,6 +94,9 @@ const SiteFooter = () => (
               <a className="text-[#e1a06d] underline underline-offset-2 hover:text-white" href="https://www.nmlsconsumeraccess.org" target="_blank" rel="noopener noreferrer">
                 NMLS Consumer Access
               </a>
+              <Link className="text-[#e1a06d] underline underline-offset-2 hover:text-white" to="/accessibility">
+                Accessibility
+              </Link>
             </p>
           </div>
 

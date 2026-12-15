@@ -170,7 +170,7 @@
 .newsletter-signup {
   --newsletter-background: #f5f0e6;
   --newsletter-foreground: #1b2a41;
-  --newsletter-accent: #a9713d;
+  --newsletter-accent: #9f5118;
   --newsletter-border: #1b2a41;
   box-sizing: border-box;
   width: min(640px, calc(100% - 48px));
@@ -228,7 +228,7 @@
   white-space: nowrap;
   cursor: pointer;
 }
-.newsletter-signup__form button:hover { background: #8f5c30; }
+.newsletter-signup__form button:hover { background: #8a4614; }
 .newsletter-signup__form button:disabled { opacity: 0.65; cursor: wait; }
 .newsletter-signup__form input:focus-visible,
 .newsletter-signup__form button:focus-visible {
@@ -276,3 +276,35 @@
 .map-steps { background: hsl(var(--map-ivory)); color: hsl(var(--map-navy)); padding: 64px 0; }
 .map-steps h2 { color: hsl(var(--map-navy)); }
 @media (min-width: 768px) { .map-hero { padding: 80px 0; } .map-hero-grid { grid-template-columns: 1.15fr 1fr; gap: 56px; } }
+
+/* Accessibility: skip link, visually hidden until focused. */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10000;
+  padding: 12px 18px;
+  border-radius: 6px;
+  background: #1a3a5c;
+  color: #ffffff;
+  font: 600 15px "Outfit", system-ui, sans-serif;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+#main-content:focus { outline: none; }
+
+/* Accessibility: visible keyboard focus inside the inline-styled calculators and checklist. */
+.calc-a11y :is(input, select, textarea, button, a):focus-visible {
+  outline: 2px solid #1a3a5c;
+  outline-offset: 2px;
+}
+.calc-a11y-dark :is(button, a):focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}

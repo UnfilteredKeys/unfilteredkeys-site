@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 
@@ -7,9 +7,10 @@ type Expense = { id: number; label: string; amount: string };
 const navy = "#1a3a5c";
 const hero = "#1a2535";
 const copper = "#b5621e";
+const copperOnNavy = "#e1a06d";
 const ivory = "#faf8f4";
 const white = "#ffffff";
-const muted = "rgba(26,58,92,0.58)";
+const muted = "#3d4f63";
 const green = "#2d6b4f";
 
 const money = (value: number) =>
@@ -55,10 +56,11 @@ function NumberField({
   onChange: (value: string) => void;
   help?: string;
 }) {
+  const id = useId();
   return (
     <div>
-      <label style={label}>{title}</label>
-      <input
+      <label htmlFor={id} style={label}>{title}</label>
+      <input id={id}
         style={field}
         type="number"
         min="0"
@@ -116,7 +118,7 @@ function BudgetPlanningCalculator() {
         </p>
       </div>
 
-      <div style={{ padding: 30 }}>
+      <div className="calc-a11y" style={{ padding: 30 }}>
         <div style={{ padding: "16px 18px", marginBottom: 28, borderLeft: "4px solid " + copper, borderRadius: 8, background: "#f7efe7", color: navy, fontSize: 14, lineHeight: 1.65 }}>
           This planner does not calculate mortgage approval. It compares your real monthly budget with a DTI benchmark you choose. Credit, assets, loan type, property costs, and underwriting findings still matter.
         </div>
@@ -133,8 +135,8 @@ function BudgetPlanningCalculator() {
         </p>
         {debts.map((item) => (
           <div key={item.id} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 140px 34px", gap: 10, marginBottom: 10, alignItems: "center" }}>
-            <input style={field} value={item.label} placeholder="Debt type" onChange={(event) => updateDebt(item.id, "label", event.target.value)} />
-            <input style={field} type="number" min="0" value={item.amount} placeholder="Monthly" onChange={(event) => updateDebt(item.id, "amount", event.target.value)} />
+            <input style={field} aria-label="Debt type" value={item.label} placeholder="Debt type" onChange={(event) => updateDebt(item.id, "label", event.target.value)} />
+            <input style={field} type="number" min="0" aria-label="Monthly payment" value={item.amount} placeholder="Monthly" onChange={(event) => updateDebt(item.id, "amount", event.target.value)} />
             <button type="button" aria-label="Remove debt" onClick={() => setDebts((current) => current.filter((row) => row.id !== item.id))} style={{ border: 0, background: "transparent", color: muted, fontSize: 22, cursor: "pointer" }}>×</button>
           </div>
         ))}
@@ -146,8 +148,8 @@ function BudgetPlanningCalculator() {
           <NumberField title="Monthly savings goal" value={monthlySavings} onChange={setMonthlySavings} help="Emergency fund, retirement, travel, maintenance reserves, or other priorities." />
           <NumberField title="Personal monthly cushion" value={personalCushion} onChange={setPersonalCushion} help="Money you do not want committed before the month begins." />
           <div>
-            <label style={label}>DTI planning benchmark</label>
-            <select style={field} value={targetDti} onChange={(event) => setTargetDti(event.target.value)}>
+            <label htmlFor="budget-dti-benchmark" style={label}>DTI planning benchmark</label>
+            <select id="budget-dti-benchmark" style={field} value={targetDti} onChange={(event) => setTargetDti(event.target.value)}>
               <option value="30">30% · Conservative reference</option>
               <option value="36">36% · Moderate reference</option>
               <option value="40">40% · Higher reference</option>
@@ -157,6 +159,7 @@ function BudgetPlanningCalculator() {
           </div>
         </div>
 
+        <div aria-live="polite">
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 14, marginBottom: 18 }}>
           <div style={{ padding: 20, borderRadius: 10, background: "#edf4ef", borderLeft: "4px solid " + green }}>
             <div style={{ color: green, fontSize: 11, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase" }}>Lifestyle budget allows</div>
@@ -169,7 +172,7 @@ function BudgetPlanningCalculator() {
         </div>
 
         <div style={{ padding: 24, borderRadius: 11, background: navy, color: white, marginBottom: 18 }}>
-          <div style={{ color: copper, fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" }}>Planning housing-payment target</div>
+          <div style={{ color: copperOnNavy, fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" }}>Planning housing-payment target</div>
           <div style={{ margin: "8px 0", fontFamily: "'Lora', serif", fontSize: 34, fontWeight: 700 }}>{money(values.planningPayment)}/month</div>
           <p style={{ margin: 0, color: "rgba(255,255,255,0.72)", fontSize: 13, lineHeight: 1.6 }}>
             This uses the lower of your lifestyle budget and DTI reference. It should include principal, interest, property taxes, homeowners insurance, flood insurance, HOA dues, and mortgage insurance when applicable.
@@ -200,6 +203,8 @@ function BudgetPlanningCalculator() {
           </div>
         )}
 
+        </div>
+
         <div style={{ marginTop: 22, padding: 16, borderRadius: 8, background: "#f0f4f8", borderLeft: "3px solid " + copper, color: muted, fontSize: 11, lineHeight: 1.65 }}>
           Educational planning estimate only. This tool does not determine pre-qualification, pre-approval, loan eligibility, or a maximum purchase price. Income treatment and debt calculations vary by loan program and borrower circumstances. Shalanda Smith · NMLS #554554 · Secure Choice Lending · NMLS #1689518.
         </div>
@@ -218,7 +223,7 @@ export default function HomebuyingBudgetCalculatorPage() {
       />
       <section style={{ background: hero, padding: "72px 0 56px" }}>
         <div style={{ maxWidth: 1120, margin: "0 auto", padding: "0 24px" }}>
-          <div style={{ display: "inline-flex", border: "1px solid " + copper, borderRadius: 999, padding: "6px 16px", color: copper, fontSize: 12, fontFamily: "'Fira Mono', monospace", marginBottom: 28 }}>Texas Homebuyer Tool</div>
+          <div style={{ display: "inline-flex", border: "1px solid " + copper, borderRadius: 999, padding: "6px 16px", color: copperOnNavy, fontSize: 12, fontFamily: "'Fira Mono', monospace", marginBottom: 28 }}>Texas Homebuyer Tool</div>
           <h1 style={{ margin: "0 0 18px", maxWidth: 780, color: white, fontFamily: "'Lora', serif", fontSize: 42, lineHeight: 1.15 }}>Plan the payment before you shop for the house.</h1>
           <p style={{ margin: 0, maxWidth: 760, color: "rgba(255,255,255,0.78)", fontSize: 17, lineHeight: 1.65 }}>A lender may calculate what fits the guidelines. This planner helps you decide what fits your actual life.</p>
         </div>
