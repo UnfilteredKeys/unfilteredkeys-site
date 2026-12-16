@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
 const NAVY = "#1a3a5c";
 const COPPER = "#b5621e";
@@ -8,7 +9,7 @@ const PARCHMENT = "#f5efe2";
 const INK = "#1c2630";
 const MUTED = "#536170";
 
-const CALL_URL = "https://calendly.com/shalanda-securechoicelending/30min";
+const CALL_URL = BOOKING_LINKS.homebuyer;
 
 const foundations = [
   {

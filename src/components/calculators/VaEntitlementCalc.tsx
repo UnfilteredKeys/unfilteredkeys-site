@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
 const TEXAS_2027_LIMIT = 855400;
 const TEXAS_2027_MAX_GUARANTY = TEXAS_2027_LIMIT * 0.25;
@@ -378,7 +379,7 @@ export default function VaEntitlementCalc() {
         </div>
 
         <a
-          href="https://calendly.com/shalanda-securechoicelending/30min"
+          href={BOOKING_LINKS.preapproval}
           target="_blank"
           rel="noopener noreferrer"
           style={{

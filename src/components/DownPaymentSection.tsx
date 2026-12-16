@@ -1,4 +1,5 @@
 import React from "react";
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
 export default function DownPaymentSection() {
   return (
@@ -104,7 +105,7 @@ export default function DownPaymentSection() {
             }}
           >
             <a
-              href="https://calendly.com/shalanda-securechoicelending/30min"
+              href={BOOKING_LINKS.homebuyer}
               target="_blank"
               rel="noopener noreferrer"
               style={{

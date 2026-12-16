@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 import { seoMeta } from "@/lib/seoData";
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
 /* ── SEO ─────────────────────────────────────────────────────────────────── */
 
@@ -32,7 +33,7 @@ const h2Style = (c: string = textPrimary) => ({
 const subStyle = (c: string = textSecondary) => ({
   fontSize: 16, color: c, lineHeight: 1.7, maxWidth: 760, marginBottom: 32,
 });
-const calendly = "https://calendly.com/shalanda-securechoicelending/30min";
+const bookingUrl = BOOKING_LINKS.homebuyer;
 const apply    = "https://scl.my1003app.com/554554/register";
 
 /* ── DATA ────────────────────────────────────────────────────────────────── */
@@ -138,7 +139,7 @@ const GeorgetownMortgage = () => {
           </p>
           <div className="gtx-hero-btns" style={{ display: "flex", gap: 14, flexWrap: "wrap", marginBottom: 28 }}>
             <a className="gtx-btn" href={apply} target="_blank" rel="noopener noreferrer" style={btnPrimary}>Apply Now</a>
-            <a className="gtx-btn" href={calendly} target="_blank" rel="noopener noreferrer" style={btnGhost}>Book a Free Call</a>
+            <a className="gtx-btn" href={bookingUrl} target="_blank" rel="noopener noreferrer" style={btnGhost}>Book a Free Call</a>
           </div>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             {heroChips.map((t) => (
@@ -348,7 +349,7 @@ const GeorgetownMortgage = () => {
           </p>
           <div className="gtx-hero-btns" style={{ display: "flex", gap: 14, flexWrap: "wrap", justifyContent: "center", marginBottom: 16 }}>
             <a className="gtx-btn" href={apply} target="_blank" rel="noopener noreferrer" style={btnPrimary}>Apply Now</a>
-            <a className="gtx-btn" href={calendly} target="_blank" rel="noopener noreferrer" style={btnGhost}>Book a Free Call</a>
+            <a className="gtx-btn" href={bookingUrl} target="_blank" rel="noopener noreferrer" style={btnGhost}>Book a Free Call</a>
           </div>
           <p style={{ fontSize: 14, opacity: 0.85 }}>Or call/text: 254-935-9331</p>
         </div>
@@ -365,7 +366,7 @@ const GeorgetownMortgage = () => {
             <Link to="/down-payment-assistance-texas" style={{ color: copper, textDecoration: "none" }}>Down Payment Assistance</Link>
             <Link to="/physician-loan-texas" style={{ color: copper, textDecoration: "none" }}>Physician Loans</Link>
             <Link to="/conventional-loan-texas" style={{ color: copper, textDecoration: "none" }}>Conventional Loans</Link>
-            <a href={calendly} target="_blank" rel="noopener noreferrer" style={{ color: copper, textDecoration: "none" }}>Book a Free Call</a>
+            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ color: copper, textDecoration: "none" }}>Book a Free Call</a>
             <a href={apply} target="_blank" rel="noopener noreferrer" style={{ color: copper, textDecoration: "none" }}>Apply Now</a>
           </div>
         </div>

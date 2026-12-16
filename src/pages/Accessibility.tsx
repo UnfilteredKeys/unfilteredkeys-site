@@ -38,7 +38,7 @@ export default function Accessibility() {
           <div className="hva-copy">
             <p>
               Some features on this site are provided by outside companies, including the online loan application
-              (hosted by Secure Choice Lending's application portal) and appointment scheduling (Calendly). We don't
+              (hosted by Secure Choice Lending's application portal) and appointment scheduling (Secure Choice Lending's booking pages). We don't
               control how accessible those tools are. If you have trouble using either one, call or email me and I'll
               help you apply or book a time by phone.
             </p>

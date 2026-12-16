@@ -4,6 +4,7 @@ import SEO from "@/components/SEO";
 import { seoMeta } from "@/lib/seoData";
 import awardCredentialSlide from "@/assets/award-credential-slide.jpg";
 import awardStagePhoto from "@/assets/award-stage-photo.jpg";
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
 const AboutPage = () => {
   useEffect(() => {
@@ -510,7 +511,7 @@ return (
           <div className="ab-cta-inner">
             <h2>Ready to work with someone<em>who actually has options?</em></h2>
             <p>Thirty minutes. We look at your file, your goals, and what programs are actually available — and you leave with a clear picture of your path forward.</p>
-            <a href="https://calendly.com/shalanda-securechoicelending/30min" className="ab-btn" target="_blank" rel="noopener noreferrer">Book a Free Call →</a>
+            <a href={BOOKING_LINKS.discovery} className="ab-btn" target="_blank" rel="noopener noreferrer">Book a Free Call →</a>
           </div>
         </section>
 

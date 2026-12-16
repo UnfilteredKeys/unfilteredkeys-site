@@ -5,8 +5,9 @@ import NewsletterSignup from "@/components/NewsletterSignup";
 import PostRichText from "@/components/PostRichText";
 import NotFound from "@/pages/NotFound";
 import { formatPostDate, getPost } from "@/content/posts";
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
-const CALENDLY = "https://calendly.com/shalanda-securechoicelending/30min";
+const BOOKING_URL = BOOKING_LINKS.discovery;
 const APPLY = "https://scl.my1003app.com/554554/register";
 const BASE = "https://shalandasmith.com";
 
@@ -87,7 +88,7 @@ export default function BlogPost() {
           <h2 className="font-['Lora',serif] text-2xl font-bold">Let's Look at Your File Together</h2>
           <p className="mt-3 leading-relaxed text-[#faf8f4]/85">Whether you've been told no or you just want a straight answer, I'm here.</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center justify-center rounded-md bg-[#b5621e] px-6 font-semibold text-white hover:bg-[#9c5318]">Book a Free Call</a>
+            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center justify-center rounded-md bg-[#b5621e] px-6 font-semibold text-white hover:bg-[#9c5318]">Book a Free Call</a>
             <a href={APPLY} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center justify-center rounded-md border border-[#faf8f4]/70 px-6 font-semibold text-[#faf8f4] hover:bg-[#faf8f4]/10">Apply Now</a>
           </div>
         </aside>

@@ -2,9 +2,10 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 import { seoMeta } from "@/lib/seoData";
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
 const APPLY_URL = "https://scl.my1003app.com/554554/register";
-const CALL_URL = "https://calendly.com/shalanda-securechoicelending/30min";
+const CALL_URL = BOOKING_LINKS.discovery;
 
 const options = [
   {

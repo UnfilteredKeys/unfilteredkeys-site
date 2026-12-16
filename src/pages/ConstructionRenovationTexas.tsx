@@ -1,5 +1,6 @@
 import SEO from "@/components/SEO";
 import { seoMeta } from "@/lib/seoData";
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
 const navy = "#1a3a5c";
 const copper = "#b5621e";
@@ -47,7 +48,7 @@ const card: React.CSSProperties = {
   borderTop: `2px solid ${copper}`,
 };
 
-const strategyUrl = "https://calendly.com/shalanda-securechoicelending/30min";
+const strategyUrl = BOOKING_LINKS.homebuyer;
 
 export default function ConstructionRenovationTexas() {
   const projectPaths = [

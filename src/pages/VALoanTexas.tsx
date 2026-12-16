@@ -2,8 +2,9 @@ import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import { seoMeta } from "@/lib/seoData";
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
-const CALENDLY = "https://calendly.com/shalanda-securechoicelending/30min";
+const BOOKING_URL = BOOKING_LINKS.homebuyer;
 const APPLY = "https://scl.my1003app.com/554554/register";
 
 const benefits = [
@@ -371,7 +372,7 @@ export default function VALoanTexas() {
               Eligible borrowers may be able to buy without a down payment. The right plan accounts for entitlement, Texas property taxes, seller concessions, and the payment you actually want to live with.
             </p>
             <div className="va-actions">
-              <a className="va-primary" href={CALENDLY} target="_blank" rel="noopener noreferrer">
+              <a className="va-primary" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
                 Book a Free Call
               </a>
               <Link className="va-text-link" to="/va-loan-faq-texas">
@@ -486,7 +487,7 @@ export default function VALoanTexas() {
           <p>
             Start with a conversation about your goals, timing, entitlement, and comfortable monthly payment.
           </p>
-          <a className="va-primary" href={CALENDLY} target="_blank" rel="noopener noreferrer">
+          <a className="va-primary" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
             Book a Free Call
           </a>
           <p style={{ marginTop: 18, marginBottom: 0, fontSize: 13 }}>

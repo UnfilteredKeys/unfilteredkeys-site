@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 import { seoMeta } from "@/lib/seoData";
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
-const CALL_URL = "https://calendly.com/shalanda-securechoicelending/30min";
+const CALL_URL = BOOKING_LINKS.homebuyer;
 const APPLY_URL = "https://scl.my1003app.com/554554/register";
 
 const advantages = [
