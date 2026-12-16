@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import KeyIcon from "./KeyIcon";
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
 type NavChild = { to: string; label: string };
 type NavItem = { label: string; to?: string; children?: NavChild[] };
@@ -188,7 +189,7 @@ const SiteNav = () => {
             color: NAVY, fontFamily: "'Outfit', sans-serif", fontSize: "14px",
             fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap",
           }}>254-935-9331</a>
-          <a href="https://calendly.com/shalanda-securechoicelending/30min" target="_blank" rel="noopener noreferrer"
+          <a href={BOOKING_LINKS.discovery} target="_blank" rel="noopener noreferrer"
             onMouseEnter={(e) => { e.currentTarget.style.background = "#8a4614"; }}
             onMouseLeave={(e) => { e.currentTarget.style.background = "#9f5118"; }}
             style={{

@@ -12,6 +12,7 @@ import {
   Legend,
   CartesianGrid,
 } from "recharts";
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
 // ── TEXAS COUNTIES ────────────────────────────────────────────────────────────
 
 const TX_COUNTIES = [
@@ -406,7 +407,7 @@ export function VALoanCalc() {
         {vaSavingsPerMonth > 0 && <div style={{ marginTop: "16px", padding: "14px 20px", backgroundColor: greenBg, borderRadius: "8px", borderLeft: `3px solid ${green}` }}><span style={{ fontWeight: 700, color: green }}>VA saves you {fmtDec(vaSavingsPerMonth)}/month</span><span style={{ color: green, fontSize: "14px" }}> — that's {fmt(vaSavings5yr)} over 5 years.</span></div>}
         <div style={{ marginBottom: "8px" }}><label htmlFor="valoan-conventional-rate-for-comparison" style={{ ...S.label, marginTop: "20px" }}>Conventional Rate for Comparison (%)</label><input id="valoan-conventional-rate-for-comparison" style={{ ...S.input, maxWidth: "160px" }} type="number" value={convRate} onChange={e => setConvRate(e.target.value)} min="1" max="15" step="0.05" /></div>
         <div style={S.disclaimer}>VA loan estimates include the VA funding fee financed into the loan. Funding fee percentages per VA guidelines as of 2024. A service-connected disability rating may waive the funding fee — verify with your lender. Shalanda Smith · NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · NMLS #1689518</div>
-        <a href="https://calendly.com/shalanda-securechoicelending/30min" target="_blank" rel="noopener noreferrer" style={S.cta}>Check Your VA Eligibility →</a>
+        <a href={BOOKING_LINKS.preapproval} target="_blank" rel="noopener noreferrer" style={S.cta}>Check Your VA Eligibility →</a>
       </div>
     </div>
   );
@@ -532,7 +533,7 @@ export function VAFundingFeeCalc() {
         <div style={S.disclaimer}>
           Veterans with a service-connected disability rating of 10% or higher are exempt from the VA funding fee. Surviving spouses receiving DIC and Purple Heart recipients on active duty may also qualify for an exemption. Funding fee rates reflect the current 2024–2025 VA fee schedule. Shalanda Smith · NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · NMLS #1689518
         </div>
-        <a href="https://calendly.com/shalanda-securechoicelending/30min" target="_blank" rel="noopener noreferrer" style={S.cta}>Talk Through Your VA Strategy →</a>
+        <a href={BOOKING_LINKS.preapproval} target="_blank" rel="noopener noreferrer" style={S.cta}>Talk Through Your VA Strategy →</a>
       </div>
     </div>
   );
@@ -692,7 +693,7 @@ function TempBuydownCalc() {
         <div style={S.disclaimer}>
           Temporary buydown programs are subject to lender and program guidelines. Not all loan types are eligible. Contact us to confirm availability for your scenario. This is not a commitment to lend. Shalanda Smith · NMLS #554554 · Secure Choice Lending · NMLS #1689518.
         </div>
-        <a href="https://calendly.com/shalanda-securechoicelending/30min" target="_blank" rel="noopener noreferrer" style={S.cta}>See If a Buydown Fits Your Deal →</a>
+        <a href={BOOKING_LINKS.preapproval} target="_blank" rel="noopener noreferrer" style={S.cta}>See If a Buydown Fits Your Deal →</a>
       </div>
     </div>
   );
@@ -822,7 +823,7 @@ function VAEntitlementCalc() {
         <div style={S.disclaimer}>
           This calculator provides estimates only and is not a guarantee of financing. VA entitlement and loan eligibility are determined by the VA and your lender. Shalanda Smith · NMLS #554554 · Secure Choice Lending · NMLS #1689518.
         </div>
-        <a href="https://calendly.com/shalanda-securechoicelending/30min" target="_blank" rel="noopener noreferrer" style={S.cta}>Review Your Entitlement With Us →</a>
+        <a href={BOOKING_LINKS.preapproval} target="_blank" rel="noopener noreferrer" style={S.cta}>Review Your Entitlement With Us →</a>
       </div>
     </div>
   );
@@ -895,7 +896,7 @@ function FHAvsConvCalc() {
           <div style={{ color: white, fontSize: "14px", lineHeight: 1.6 }}>{fhaMIPForLife ? `With less than 10% down, FHA MIP never goes away. That's ${fmtDec(fhaMIP)}/month for the life of the loan. If your credit supports conventional, PMI drops at 80% LTV — making it cheaper long-term in most cases.` : `With 10%+ down, FHA MIP drops off at year 11. Conventional PMI removes at ~80% LTV. The right choice depends on your rate spread and how long you plan to stay.`}</div>
         </div>
         <div style={S.disclaimer}>Results are estimates for educational purposes only. PMI rates vary by lender, credit, and LTV. FHA MIP rates reflect current HUD guidelines. Shalanda Smith · NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · NMLS #1689518</div>
-        <a href="https://calendly.com/shalanda-securechoicelending/30min" target="_blank" rel="noopener noreferrer" style={S.cta}>Run My Actual Scenario →</a>
+        <a href={BOOKING_LINKS.preapproval} target="_blank" rel="noopener noreferrer" style={S.cta}>Run My Actual Scenario →</a>
       </div>
     </div>
   );
@@ -1110,7 +1111,7 @@ function BudgetCalc() {
                 <div style={{ fontSize: "13px", color: "rgba(255,255,255,0.65)", marginBottom: "20px" }}>
                   A 30-minute strategy call turns this estimate into an actual pre-approval — with your real credit file, income structure, and the right loan product for your situation.
                 </div>
-                <a href="https://calendly.com/shalanda-securechoicelending/30min" target="_blank" rel="noopener noreferrer"
+                <a href={BOOKING_LINKS.preapproval} target="_blank" rel="noopener noreferrer"
                   style={{ display: "inline-block", backgroundColor: copper, color: white, padding: "14px 32px", borderRadius: "6px", fontWeight: 700, fontSize: "15px", textDecoration: "none" }}>
                   Book a Free Call →
                 </a>
@@ -1339,7 +1340,7 @@ export function BAHCalc() {
           BAH rates shown are 2026 DoD published rates, effective January 1, 2026. Rates are updated annually — verify current rates at <strong>militarypay.defense.gov</strong>. Home price estimates assume a 30-year VA loan with 0% down, no PMI, and the county property tax rate shown. This calculator is for educational purposes only and does not constitute a loan commitment or rate guarantee.<br /><br />
           Shalanda Smith · NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · NMLS #1689518 · Licensed by the Texas Department of Savings and Mortgage Lending
         </div>
-        <a href="https://calendly.com/shalanda-securechoicelending/30min" target="_blank" rel="noopener noreferrer" style={S.cta}>See My Full VA Buying Power →</a>
+        <a href={BOOKING_LINKS.preapproval} target="_blank" rel="noopener noreferrer" style={S.cta}>See My Full VA Buying Power →</a>
       </div>
     </div>
   );
@@ -1911,7 +1912,7 @@ function PortfolioBuilderCalc() {
         <div style={S.disclaimer}>
           Projections assume constant appreciation and rent growth across all properties — real markets vary. Cash flow shown is gross rent minus principal &amp; interest only; taxes, insurance, vacancy, repairs, and management are excluded. This calculator is for educational purposes only. Shalanda Smith · NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · NMLS #1689518
         </div>
-        <a href="https://calendly.com/shalanda-securechoicelending/30min" target="_blank" rel="noopener noreferrer" style={S.cta}>Map Your Portfolio Strategy →</a>
+        <a href={BOOKING_LINKS.preapproval} target="_blank" rel="noopener noreferrer" style={S.cta}>Map Your Portfolio Strategy →</a>
       </div>
     </div>
   );
@@ -2028,7 +2029,7 @@ export default function Calculators() {
         <div style={{ textAlign: "center" as const, marginTop: "48px" }}>
           <p style={{ fontFamily: "'Lora', serif", fontSize: "20px", color: navy, marginBottom: "8px" }}>Numbers look right? <em>Let's make them official.</em></p>
           <p style={{ color: muted, fontSize: "14px", marginBottom: "20px" }}>A 30-minute strategy call turns estimates into a real pre-approval.</p>
-          <a href="https://calendly.com/shalanda-securechoicelending/30min" target="_blank" rel="noopener noreferrer"
+          <a href={BOOKING_LINKS.preapproval} target="_blank" rel="noopener noreferrer"
             style={{ ...S.cta, fontSize: "16px", padding: "16px 36px" }}>Book a Free Call →</a>
         </div>
       </div>

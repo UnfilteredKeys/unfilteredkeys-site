@@ -1,3 +1,5 @@
+import { BOOKING_HOST_PATH } from "@/lib/bookingLinks";
+
 type AnalyticsParameters = Record<string, string | number | boolean | undefined>;
 
 declare global {
@@ -94,7 +96,10 @@ const trackMeaningfulClicks = () => {
         return;
       }
 
-      if (rawHref.includes("calendly.com")) {
+      if (
+        rawHref.includes(BOOKING_HOST_PATH) ||
+        rawHref.includes("calendly.com")
+      ) {
         trackEvent("generate_lead", {
           lead_type: "strategy_call",
           link_text: label,

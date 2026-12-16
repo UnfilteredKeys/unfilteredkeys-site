@@ -3,6 +3,7 @@ import RentalROICalculator from "@/components/RentalROICalculator";
 import DutyStationMap from "@/components/DutyStationMap";
 import SEO from "@/components/SEO";
 import { seoMeta } from "@/lib/seoData";
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
 /* ── TOKENS ────────────────────────────────────────────────────────────────── */
 const hero = "#1a2535";
@@ -18,7 +19,7 @@ const textOnDark = "#f0ede6";
 const border = "#ddd8cf";
 const radius = "10px";
 
-const CALENDLY = "https://calendly.com/shalanda-securechoicelending/30min";
+const BOOKING_URL = BOOKING_LINKS.discovery;
 const APPLY = "https://scl.my1003app.com/554554/register";
 
 /* ── SHARED STYLES ────────────────────────────────────────────────────────── */
@@ -101,7 +102,7 @@ const toolCards: { title: string; desc: string }[] = [];
             The VA loan benefit is the most powerful wealth-building tool in the military. Most service members use it once. The ones who understand the strategy use it every time they move.
           </p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 48 }}>
-            <a href={CALENDLY} target="_blank" rel="noopener noreferrer" style={btnPrimary}>Build My Strategy</a>
+            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" style={btnPrimary}>Build My Strategy</a>
             <a href={APPLY} target="_blank" rel="noopener noreferrer" style={btnOutline}>Apply Now</a>
           </div>
           <div style={{ borderTop: "1px solid rgba(255,255,255,0.12)", paddingTop: 24, display: "flex", flexWrap: "wrap", gap: 8 }}>
@@ -325,7 +326,7 @@ const toolCards: { title: string; desc: string }[] = [];
             This isn't a standard mortgage conversation. Tell me where you're stationed, how long you plan to serve, and what you're trying to build. We'll map the whole strategy — not just the first loan.
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap", marginBottom: 24 }}>
-            <a href={CALENDLY} target="_blank" rel="noopener noreferrer" style={btnPrimary}>Book a Free Call</a>
+            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" style={btnPrimary}>Book a Free Call</a>
             <a href={APPLY} target="_blank" rel="noopener noreferrer" style={btnOutline}>Apply Now</a>
           </div>
           <p style={{ fontSize: 14, color: "rgba(240,237,230,0.5)", margin: 0 }}>Or call/text: <a href="tel:2549359331" style={{ color: "rgba(240,237,230,0.7)", textDecoration: "underline" }}>254-935-9331</a></p>

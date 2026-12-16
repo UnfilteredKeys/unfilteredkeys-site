@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import SEO from "@/components/SEO";
 import { Home, Zap, Droplet, Wind, ShieldCheck, Sofa, ChevronDown, AlertTriangle, Printer, type LucideIcon } from "lucide-react";
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
 const NAVY = "#1a3a5c";
 const COPPER = "#b5621e";
@@ -10,7 +11,7 @@ const AMBER_BG = "#fef3c7";
 const AMBER_TEXT = "#92400e";
 const heading = "'Lora', serif";
 const body = "'Outfit', sans-serif";
-const calendly = "https://calendly.com/shalanda-securechoicelending/30min";
+const bookingUrl = BOOKING_LINKS.homebuyer;
 
 type Item = { id: string; label: string; flag?: string };
 type Category = { id: string; title: string; Icon: LucideIcon; items: Item[] };
@@ -495,7 +496,7 @@ export default function VaAppraisalChecklist() {
             Questions About What the Appraiser Found?
           </h2>
           <a
-            href={calendly}
+            href={bookingUrl}
             target="_blank"
             rel="noopener noreferrer"
             style={{

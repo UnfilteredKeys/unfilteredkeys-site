@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 import { seoMeta } from "@/lib/seoData";
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
 
 const hero      = "#1a2535";
@@ -22,7 +23,7 @@ const container  = { maxWidth: 1120, margin: "0 auto", padding: "0 24px" } as co
 const tag = (c = copper) => ({ fontSize: 11, letterSpacing: "1.5px", textTransform: "uppercase" as const, color: c, fontFamily: "'Fira Mono', monospace", marginBottom: 12, fontWeight: 600 });
 const h2Style = (c = textPrimary) => ({ fontFamily: "'Lora', serif", fontSize: 32, fontWeight: 700 as const, color: c, lineHeight: 1.25, marginBottom: 14 });
 const subStyle = (c = textSecondary) => ({ fontSize: 16, color: c, lineHeight: 1.7, maxWidth: 760, marginBottom: 32 });
-const calendly = "https://calendly.com/shalanda-securechoicelending/30min";
+const bookingUrl = BOOKING_LINKS.homebuyer;
 const apply    = "https://scl.my1003app.com/554554/register";
 
 const stats = [
@@ -242,7 +243,7 @@ const TempleTexasMortgage = () => {
           </p>
           <div className="ttx-hero-btns" style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 36 }}>
             <a className="ttx-btn" href={apply} target="_blank" rel="noopener noreferrer" style={{ background: copper, color: white, padding: "14px 28px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15 }}>Apply Now</a>
-            <a className="ttx-btn" href={calendly} target="_blank" rel="noopener noreferrer" style={{ background: "transparent", color: ivory, padding: "14px 28px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15, border: `1px solid rgba(250,248,244,0.3)` }}>Book a Free Call</a>
+            <a className="ttx-btn" href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ background: "transparent", color: ivory, padding: "14px 28px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15, border: `1px solid rgba(250,248,244,0.3)` }}>Book a Free Call</a>
           </div>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             {["BSW Physician Loan Specialist", "VA · FHA · Conventional · DPA", "Fort Hood Corridor", "Belton ISD Expertise", "Fast, Predictable Closings", "50+ Lender Network"].map((t) => (
@@ -454,7 +455,7 @@ const TempleTexasMortgage = () => {
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap", marginBottom: 18 }}>
             <a className="ttx-btn" href={apply} target="_blank" rel="noopener noreferrer" style={{ background: copper, color: white, padding: "14px 28px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15 }}>Apply Now</a>
-            <a className="ttx-btn" href={calendly} target="_blank" rel="noopener noreferrer" style={{ background: "transparent", color: ivory, padding: "14px 28px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15, border: `1px solid rgba(250,248,244,0.3)` }}>Book a Free Call</a>
+            <a className="ttx-btn" href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ background: "transparent", color: ivory, padding: "14px 28px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15, border: `1px solid rgba(250,248,244,0.3)` }}>Book a Free Call</a>
           </div>
           <p style={{ fontSize: 13, color: "rgba(250,248,244,0.6)", fontFamily: "'Fira Mono', monospace" }}>
             Or call/text: 254-935-9331
@@ -473,7 +474,7 @@ const TempleTexasMortgage = () => {
             <Link to="/va-loan-texas" style={{ color: copper, textDecoration: "none" }}>VA Loans Texas</Link>
             <Link to="/down-payment-assistance-texas" style={{ color: copper, textDecoration: "none" }}>Down Payment Assistance</Link>
             <Link to="/killeen-va-loan" style={{ color: copper, textDecoration: "none" }}>Fort Hood VA Loans</Link>
-            <a href={calendly} target="_blank" rel="noopener noreferrer" style={{ color: copper, textDecoration: "none" }}>Book a Free Call</a>
+            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ color: copper, textDecoration: "none" }}>Book a Free Call</a>
             <a href={apply} target="_blank" rel="noopener noreferrer" style={{ color: copper, textDecoration: "none" }}>Apply Now</a>
           </div>
         </div>

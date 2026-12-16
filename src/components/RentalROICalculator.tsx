@@ -1,4 +1,5 @@
 import { useState, useEffect, useId } from "react";
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
 const NAVY = "#1a3a5c";
 const COPPER = "#b5621e";
@@ -405,7 +406,7 @@ export default function RentalROICalculator() {
           </span>
         </div>
         <a
-          href="https://calendly.com/shalanda-securechoicelending/30min"
+          href={BOOKING_LINKS.discovery}
           target="_blank"
           rel="noopener noreferrer"
           style={{

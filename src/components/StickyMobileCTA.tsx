@@ -1,4 +1,5 @@
 import { Phone, ClipboardList, Calendar } from "lucide-react";
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
 const STYLE_ID = "sticky-mobile-cta-style";
 const css = `
@@ -56,7 +57,7 @@ const StickyMobileCTA = () => (
         <ClipboardList size={20} color="#b5621e" />
         <span>Apply</span>
       </a>
-      <a href="https://calendly.com/shalanda-securechoicelending/30min" target="_blank" rel="noopener noreferrer" style={btnStyle}>
+      <a href={BOOKING_LINKS.discovery} target="_blank" rel="noopener noreferrer" style={btnStyle}>
         <Calendar size={20} color="#b5621e" />
         <span>Schedule</span>
       </a>

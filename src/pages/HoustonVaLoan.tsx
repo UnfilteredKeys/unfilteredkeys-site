@@ -2,8 +2,9 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
-const calendly = "https://calendly.com/shalanda-securechoicelending/30min";
+const bookingUrl = BOOKING_LINKS.homebuyer;
 const apply = "https://scl.my1003app.com/554554/register";
 const faqs = [
   {
@@ -66,7 +67,7 @@ const disclaimer = "This page is for educational purposes only and does not cons
 
 function Actions({ bookFirst = false }: { bookFirst?: boolean }) {
   const application = <Button asChild size="lg"><a href={apply} target="_blank" rel="noopener noreferrer">Apply Now</a></Button>;
-  const booking = <Button asChild size="lg" variant="outline" className="hva-outline"><a href={calendly} target="_blank" rel="noopener noreferrer">Book a Free Call</a></Button>;
+  const booking = <Button asChild size="lg" variant="outline" className="hva-outline"><a href={bookingUrl} target="_blank" rel="noopener noreferrer">Book a Free Call</a></Button>;
   return <div className="hva-actions">{bookFirst ? <>{booking}{application}</> : <>{application}{booking}</>}</div>;
 }
 
@@ -111,7 +112,7 @@ export default function HoustonVaLoan() {
       <p className="mb-5">VA offers have a reputation they don't deserve. Most VA headaches come from lenders who don't do VA every day. Here's what I do differently:</p>
       <List items={agentPromises} />
       <p className="mt-6">Got a VA buyer? Let's talk before you write the offer.</p>
-      <Button asChild size="lg" className="mt-6 h-auto min-h-[50px] whitespace-normal"><a href={calendly} target="_blank" rel="noopener noreferrer">Book a Free Call</a></Button>
+      <Button asChild size="lg" className="mt-6 h-auto min-h-[50px] whitespace-normal"><a href={bookingUrl} target="_blank" rel="noopener noreferrer">Book a Free Call</a></Button>
     </Section>
     <Section title="What Houston VA Buyers Ask Us Most">
       <div className="flex flex-col gap-3">{faqs.map(faq => <details className="hva-faq" key={faq.q}><summary>{faq.q}</summary><p>{faq.a}</p></details>)}</div>

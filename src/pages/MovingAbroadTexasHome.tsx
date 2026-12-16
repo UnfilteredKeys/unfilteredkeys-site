@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Plus } from "lucide-react";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
 const faqs = [
   {
@@ -134,7 +135,7 @@ export default function MovingAbroadTexasHome() {
           <div className="flex flex-col gap-3 sm:flex-row">
             <PlannerLink />
             <Button asChild variant="outline" size="lg" className="h-auto min-h-12 border-secondary-foreground/50 bg-transparent px-6 py-3 text-base font-semibold text-secondary-foreground hover:bg-secondary-foreground hover:text-secondary">
-              <a href="https://calendly.com/shalanda-securechoicelending/30min" target="_blank" rel="noopener noreferrer">Talk to Shalanda</a>
+              <a href={BOOKING_LINKS.discovery} target="_blank" rel="noopener noreferrer">Talk to Shalanda</a>
             </Button>
           </div>
           <p className="mt-10 max-w-[850px] border-t border-secondary-foreground/20 pt-6 text-xs leading-relaxed">

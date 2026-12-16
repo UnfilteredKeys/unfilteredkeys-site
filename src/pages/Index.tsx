@@ -2,9 +2,10 @@ import { useEffect } from "react";
 import SEO from "@/components/SEO";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import { seoMeta } from "@/lib/seoData";
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
 const strategyCall =
-  "https://calendly.com/shalanda-securechoicelending/30min";
+  BOOKING_LINKS.discovery;
 const application = "https://scl.my1003app.com/554554/register";
 
 const styles = `

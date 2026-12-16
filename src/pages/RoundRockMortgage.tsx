@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 import { seoMeta } from "@/lib/seoData";
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
 /* ── SEO ─────────────────────────────────────────────────────────────────── */
 
@@ -45,7 +46,7 @@ const subStyle = (c = textSecondary) => ({
   maxWidth: 760,
   marginBottom: 32,
 });
-const calendly = "https://calendly.com/shalanda-securechoicelending/30min";
+const bookingUrl = BOOKING_LINKS.homebuyer;
 const apply = "https://scl.my1003app.com/554554/register";
 
 /* ── DATA ────────────────────────────────────────────────────────────────── */
@@ -172,7 +173,7 @@ const RoundRockMortgage = () => {
           </p>
           <div className="rrm-hero-btns" style={{ display: "flex", gap: 14, marginBottom: 32, flexWrap: "wrap" }}>
             <a href={apply} target="_blank" rel="noopener noreferrer" className="rrm-btn" style={ctaPrimary}>Apply Now</a>
-            <a href={calendly} target="_blank" rel="noopener noreferrer" className="rrm-btn" style={ctaSecondary}>Book a Free Call</a>
+            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="rrm-btn" style={ctaSecondary}>Book a Free Call</a>
           </div>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             {heroBadges.map((t) => (
@@ -424,7 +425,7 @@ const RoundRockMortgage = () => {
           </p>
           <div className="rrm-hero-btns" style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap", marginBottom: 16 }}>
             <a href={apply} target="_blank" rel="noopener noreferrer" className="rrm-btn" style={ctaPrimary}>Apply Now</a>
-            <a href={calendly} target="_blank" rel="noopener noreferrer" className="rrm-btn" style={ctaSecondary}>Book a Free Call</a>
+            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="rrm-btn" style={ctaSecondary}>Book a Free Call</a>
           </div>
           <p style={{ fontSize: 13, color: "rgba(250,248,244,0.65)", fontFamily: "'Fira Mono', monospace" }}>Or call/text: 254-935-9331</p>
         </div>
@@ -441,7 +442,7 @@ const RoundRockMortgage = () => {
             <Link to="/down-payment-assistance-texas" style={{ color: copper, textDecoration: "none" }}>Down Payment Assistance</Link>
             <Link to="/construction-renovation-loans-texas" style={{ color: copper, textDecoration: "none" }}>Renovation & Construction</Link>
             <Link to="/physician-loan-texas" style={{ color: copper, textDecoration: "none" }}>Physician Loans</Link>
-            <a href={calendly} target="_blank" rel="noopener noreferrer" style={{ color: copper, textDecoration: "none" }}>Book a Free Call</a>
+            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ color: copper, textDecoration: "none" }}>Book a Free Call</a>
             <a href={apply} target="_blank" rel="noopener noreferrer" style={{ color: copper, textDecoration: "none" }}>Apply Now</a>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
 const footerLinks = [
   { label: "About", to: "/about" },
@@ -50,7 +51,7 @@ const SiteFooter = () => (
               Apply Now
             </a>
             <a
-              href="https://calendly.com/shalanda-securechoicelending/30min"
+              href={BOOKING_LINKS.discovery}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center justify-center rounded-sm border border-[#b5621e] px-6 text-sm font-semibold text-[#9f5118] transition-colors hover:bg-[#f0e2d5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b5621e]"

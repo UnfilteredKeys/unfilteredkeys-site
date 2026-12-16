@@ -2,6 +2,7 @@ import { useState } from "react";
 import SEO from "@/components/SEO";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import { seoMeta } from "@/lib/seoData";
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
 const navy = "#1a3a5c";
 const copper = "#b5621e";
@@ -11,7 +12,7 @@ const textPrimary = "#1c2630";
 const textSecondary = "#4a5568";
 const border = "#ddd8cf";
 
-const CALENDLY = "https://calendly.com/shalanda-securechoicelending/30min";
+const BOOKING_URL = BOOKING_LINKS.homebuyer;
 const APPLY = "https://scl.my1003app.com/554554/register";
 
 const container: React.CSSProperties = { maxWidth: 960, margin: "0 auto", padding: "0 24px" };
@@ -284,7 +285,7 @@ export default function VaLoanFaqTexas() {
             }}
           >
             <a
-              href={CALENDLY}
+              href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
               style={{

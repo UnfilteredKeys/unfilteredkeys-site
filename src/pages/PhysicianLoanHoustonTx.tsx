@@ -1,12 +1,13 @@
 import SEO from "@/components/SEO";
 import { seoMeta } from "@/lib/seoData";
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
 const NAVY = "#1a3a5c";
 const COPPER = "#b5621e";
 const IVORY = "#faf8f4";
 const WHITE = "#ffffff";
 
-const CALENDLY = "https://calendly.com/shalanda-securechoicelending/30min";
+const BOOKING_URL = BOOKING_LINKS.homebuyer;
 const APPLY = "https://scl.my1003app.com/554554/register";
 
 const headingFont = { fontFamily: "'Lora', serif" };
@@ -71,7 +72,7 @@ export default function PhysicianLoanHoustonTx() {
               Built for doctors, residents, and fellows at the Texas Medical Center — the largest medical complex in the world — and across the greater Houston metro.
             </p>
             <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
-              <a href={CALENDLY} target="_blank" rel="noopener noreferrer" style={primaryBtn}>Book a Free Call →</a>
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" style={primaryBtn}>Book a Free Call →</a>
               <a href={APPLY} target="_blank" rel="noopener noreferrer" style={secondaryBtn}>Apply Now</a>
             </div>
           </div>
@@ -195,7 +196,7 @@ export default function PhysicianLoanHoustonTx() {
               We'll cover student loan treatment, down payment options, flood zone awareness, and max purchase price — in one 30-minute call.
             </p>
             <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
-              <a href={CALENDLY} target="_blank" rel="noopener noreferrer" style={{ ...primaryBtn, background: NAVY }}>Book a Free Call →</a>
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" style={{ ...primaryBtn, background: NAVY }}>Book a Free Call →</a>
               <a href={APPLY} target="_blank" rel="noopener noreferrer" style={secondaryBtn}>Apply Now</a>
             </div>
           </div>
