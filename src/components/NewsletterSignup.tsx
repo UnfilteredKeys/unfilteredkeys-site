@@ -2,6 +2,7 @@ import { useId, useState, type FormEvent } from "react";
 
 type NewsletterSignupProps = {
   variant?: "default" | "post";
+  postSlug?: string;
 };
 
 const copy = {
@@ -17,7 +18,7 @@ const copy = {
   },
 };
 
-export default function NewsletterSignup({ variant = "default" }: NewsletterSignupProps) {
+export default function NewsletterSignup({ variant = "default", postSlug }: NewsletterSignupProps) {
   const headingId = useId();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -51,6 +52,9 @@ export default function NewsletterSignup({ variant = "default" }: NewsletterSign
           aria-label="Newsletter signup"
           onSubmit={handleSubmit}
         >
+          {postSlug !== undefined && (
+            <input type="hidden" name="fields[signup_post]" value={postSlug} />
+          )}
           <input
             type="email"
             name="email_address"

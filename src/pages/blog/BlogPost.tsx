@@ -82,7 +82,7 @@ export default function BlogPost() {
           {post.disclaimer && <p className="pt-4 text-sm italic leading-relaxed text-[#1c2630]/70">{post.disclaimer}</p>}
         </div>
 
-        <NewsletterSignup variant="post" />
+        <NewsletterSignup variant="post" postSlug={post.slug} />
 
         <aside className="mt-12 rounded-lg border-t-2 border-[#b5621e] bg-[#1a3a5c] p-7 text-[#faf8f4] md:p-9">
           <h2 className="font-['Lora',serif] text-2xl font-bold">Let's Look at Your File Together</h2>

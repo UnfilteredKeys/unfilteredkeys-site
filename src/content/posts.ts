@@ -1,3 +1,5 @@
+import { BOOKING_LINKS } from "@/lib/bookingLinks";
+
 // Blog posts. Add new posts to the top or bottom; the index sorts newest first.
 // Body blocks support inline **bold**, *italic* and [text](/link) markup.
 export type PostBlock =
@@ -21,7 +23,6 @@ export interface Post {
   readNextSlug?: string;
 }
 
-const CALENDLY = "https://calendly.com/shalanda-securechoicelending/30min";
 const p = (text: string): PostBlock => ({ type: "p", text });
 const h2 = (text: string): PostBlock => ({ type: "h2", text });
 
@@ -70,7 +71,7 @@ export const posts: Post[] = [
       h2("If You're an Agent Reading This"),
       p("Your buyer trusts you to see around corners. Walk them through the tax jump and the exit plan before they fall for the model home. If they'd be happier in an established neighborhood, bring me in early and we'll look at a renovation loan together. You keep the client, and they get a home that fits."),
       h2("Let's Talk It Through"),
-      p(`Weighing new construction against a home you can make your own? [Book a free 30-minute call](${CALENDLY}) and we'll look at both paths with your real numbers.`),
+      p(`Weighing new construction against a home you can make your own? [Book a free 30-minute call](${BOOKING_LINKS.homebuyer}) and we'll look at both paths with your real numbers.`),
     ],
     faqs: [
       { q: "Can I use a VA loan to buy new construction?", a: "Yes. The builder and the home have to meet VA's requirements, so ask about that early." },
@@ -335,7 +336,7 @@ export const posts: Post[] = [
       h2("If You're an Agent Reading This"),
       p("You already know how this goes. Your buyer is perfect for the house, the seller accepts, and then the lender calls: *\u201CWe can't get this one approved.\u201D* Or worse, it drags for three weeks of \u201Cwe need one more thing\u201D before they say it. And you're the one stuck in the middle with a buyer in tears and a seller losing patience."),
       p("Here's what I want you to know: manual VA files don't scare me. They're a big part of what I do. I'll tell you upfront whether a file is strong, fixable, or not ready yet, *before* you write the offer, so you're never blindsided. You'll hear from me directly. You won't be chasing updates."),
-      p(`If you've got a veteran buyer that another lender passed on, or one you're just not sure about, call me. [Let's look at it together](${CALENDLY}).`),
+      p(`If you've got a veteran buyer that another lender passed on, or one you're just not sure about, call me. [Let's look at it together](${BOOKING_LINKS.preapproval}).`),
       h2("If You've Already Been Told No"),
       p("Ask your lender one question: *\u201CDid a person actually review my file, or did it stop at the computer?\u201D*"),
       p("If it stopped at the computer, your answer may not be final. Send me what you have. I'll give you a straight, honest answer. And if it really is \u201Cnot yet,\u201D I'll tell you exactly what to work on so we can get there."),
