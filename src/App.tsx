@@ -53,6 +53,7 @@ const VaEntitlementCalculatorPage = lazy(() => import("@/pages/VaEntitlementCalc
 const BahHousingBudgetCalculatorPage = lazy(() => import("@/pages/BahHousingBudgetCalculator"));
 const RentalPortfolioPlannerPage = lazy(() => import("@/pages/RentalPortfolioPlanner"));
 const MortgageReviewPage = lazy(() => import("@/pages/MortgageReview"));
+const SecondLookPage = lazy(() => import("@/pages/SecondLook"));
 const MovingAbroadTexasHomePage = lazy(() => import("@/pages/MovingAbroadTexasHome"));
 const MovingAbroadPlannerPage = lazy(() => import("@/pages/MovingAbroadPlanner"));
 const BlogIndexPage = lazy(() => import("@/pages/blog/BlogIndex"));
@@ -79,6 +80,7 @@ export const AppRoutes = () => (
             <Route element={<SiteLayout />}>
             <Route path="/" element={<Index />} />
             <Route path="/mortgage-review" element={<MortgageReviewPage />} />
+            <Route path="/second-look" element={<SecondLookPage />} />
             <Route path="/moving-abroad-texas-home" element={<MovingAbroadTexasHomePage />} />
             <Route path="/moving-abroad-planner" element={<MovingAbroadPlannerPage />} />
             <Route path="/thank-you" element={<ThankYou />} />

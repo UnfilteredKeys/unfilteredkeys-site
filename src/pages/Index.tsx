@@ -4,7 +4,7 @@ import NewsletterSignup from "@/components/NewsletterSignup";
 import { seoMeta } from "@/lib/seoData";
 import { BOOKING_LINKS } from "@/lib/bookingLinks";
 import { formatPostDate, sortedPosts } from "@/content/posts";
-import { calculators, credibility, partners, paths, secondLookTopics, shalandaFacts, specialties } from "@/content/home";
+import { advisory, calculators, credibility, partners, paths, shalandaFacts, specialties } from "@/content/home";
 
 const application = "https://scl.my1003app.com/554554/register";
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -94,10 +94,11 @@ export default function Index() {
               <div>
                 <p className="clh-kicker">Specialty Financing</p>
                 <h2 className="clh-h2" id="clh-specialty-heading">
-                  Financing for files that deserve more than a standard script.
+                  Financing that recognizes your unique circumstances.
                 </h2>
                 <p className="clh-lede">
-                  VA loans are where I go deepest. The same care goes into every file that needs a closer look.
+                  Traditional financing isn’t the only path to homeownership. Explore specialized mortgage solutions
+                  designed around your income, profession, military benefits and financial goals.
                 </p>
               </div>
             </div>
@@ -116,37 +117,24 @@ export default function Index() {
           </div>
         </section>
 
-        <section className="clh-section" aria-labelledby="clh-second-look-heading">
-          <div className="clh-wrap clh-split">
-            <div>
-              <p className="clh-kicker">Second-Look Mortgage Review</p>
-              <h2 className="clh-h2" id="clh-second-look-heading">
-                A different perspective can make all the difference.
-              </h2>
-              <p className="clh-lede">
-                Already settled into your home? A second look at the mortgage you have can explain a payment change
-                before it surprises you. The review is free, there is no credit pull, and no refinance is required.
-              </p>
-              <div className="clh-actions">
-                <Link className="clh-btn clh-btn--primary" to="/mortgage-review">
-                  Request a Mortgage Review
-                </Link>
-              </div>
-              <p className="clh-after-actions">
-                <Link className="clh-link" to="/blog/va-loan-denied-manual-underwrite">
-                  Told no by another lender? Read this first →
-                </Link>
-              </p>
+        <section className="clh-section" aria-labelledby="clh-advisory-heading">
+          <div className="clh-wrap">
+            <p className="clh-kicker">Advisory Services</p>
+            <h2 className="clh-h2" id="clh-advisory-heading">
+              Clarity before commitment.
+            </h2>
+            <div className="clh-advisory-grid">
+              {advisory.map((item) => (
+                <article className="clh-advice" key={item.title}>
+                  <span className="clh-cell-label">{item.label}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                  <Link className="clh-btn clh-btn--ghost" to={item.to}>
+                    {item.cta}
+                  </Link>
+                </article>
+              ))}
             </div>
-            <aside className="clh-card" aria-labelledby="clh-second-look-topics">
-              <h3 id="clh-second-look-topics">What we look at together</h3>
-              <ul>
-                {secondLookTopics.map((topic) => (
-                  <li key={topic}>{topic}</li>
-                ))}
-              </ul>
-              <p className="clh-card-note">You don’t need any documents to get started.</p>
-            </aside>
           </div>
         </section>
 
@@ -154,11 +142,12 @@ export default function Index() {
           <div className="clh-wrap">
             <p className="clh-kicker">Strategic Partnerships</p>
             <h2 className="clh-h2" id="clh-partners-heading">
-              Homeownership takes more than one professional.
+              Creating opportunities through better financing partnerships.
             </h2>
             <p className="clh-lede">
-              I work alongside the people who help Texans buy and build, with clear communication and files that are
-              personally reviewed.
+              Successful real estate transactions and sustainable housing opportunities begin with the right
+              relationships. I collaborate with professionals and organizations to explore financing strategies that
+              support their clients, projects and communities.
             </p>
             <div className="clh-partner-grid">
               {partners.map((partner) => (
@@ -170,10 +159,10 @@ export default function Index() {
             </div>
             <div className="clh-actions">
               <Link className="clh-btn clh-btn--light" to="/agents">
-                Partner With Shalanda
+                Explore Partnership Opportunities
               </Link>
               <a className="clh-btn clh-btn--outline-light" href={BOOKING_LINKS.partner} {...external}>
-                Book a Partner Conversation
+                Schedule a Partner Conversation
               </a>
             </div>
           </div>
@@ -185,8 +174,12 @@ export default function Index() {
               <div>
                 <p className="clh-kicker">Mortgage Intelligence Center</p>
                 <h2 className="clh-h2" id="clh-calc-heading">
-                  Run the numbers before you make the call.
+                  Make informed decisions before making big decisions.
                 </h2>
+                <p className="clh-lede">
+                  Explore interactive mortgage calculators, financing comparisons and planning tools designed to help
+                  you understand your options, evaluate different scenarios and move forward with greater confidence.
+                </p>
               </div>
               <Link className="clh-link" to="/calculators">
                 See all calculators →
@@ -224,8 +217,9 @@ export default function Index() {
                 Strategy before sales.
               </h2>
               <p className="clh-lede">
-                I help buyers understand the decision in front of them, not simply reach a closing table. That means
-                honest numbers, plain language, and a loan structured around the life you are actually building.
+                I help individuals, investors and professional partners understand the decision in front of them, not
+                simply reach a closing table. That means honest numbers, plain language, and financing structured
+                around what you are actually building.
               </p>
               <ul className="clh-facts">
                 {shalandaFacts.map((fact) => (
@@ -258,8 +252,12 @@ export default function Index() {
               <div>
                 <p className="clh-kicker">Mortgage Insights</p>
                 <h2 className="clh-h2" id="clh-insights-heading">
-                  Real talk on VA loans and buying a home in Texas.
+                  Perspective that goes beyond the mortgage.
                 </h2>
+                <p className="clh-lede">
+                  Practical guidance, financing strategies and real-world insights for homebuyers, homeowners,
+                  investors and the professionals shaping the future of housing.
+                </p>
               </div>
               <div className="clh-head-links">
                 <Link className="clh-link" to="/blog">
@@ -288,7 +286,7 @@ export default function Index() {
         </section>
 
         <div className="clh-newsletter">
-          <NewsletterSignup />
+          <NewsletterSignup variant="brief" />
         </div>
 
         <section className="clh-section clh-final" aria-labelledby="clh-final-heading">
@@ -298,7 +296,8 @@ export default function Index() {
               Let’s find the right path forward.
             </h2>
             <p className="clh-lede">
-              Begin with a conversation, or apply when you are ready for real numbers.
+              Whether you’re exploring your options, evaluating an opportunity or ready to move forward, it starts
+              with a conversation.
             </p>
             <div className="clh-actions">
               <a className="clh-btn clh-btn--primary" href={BOOKING_LINKS.discovery} {...external}>

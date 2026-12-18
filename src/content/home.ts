@@ -10,27 +10,44 @@ export const credibility = [
 ];
 
 export const paths: HomeLink[] = [
-  { title: "Buy", body: "Understand the payment, the cash to close and the loan structure before you write an offer.", to: "/buy", cta: "Explore buying" },
-  { title: "Refinance", body: "Start with your objective, then see whether the full math works.", to: "/refinance", cta: "Explore refinancing" },
-  { title: "Build", body: "Ground-up construction and renovation financing, planned before you sign a contract.", to: "/construction-renovation-loans-texas", cta: "Explore building" },
-  { title: "Invest", body: "Financing strategies for rental property and for income that does not fit a standard file.", to: "/investors", cta: "Explore investing" },
+  { title: "Buy", body: "Find financing that aligns with your budget, lifestyle and long-term homeownership goals.", to: "/buy", cta: "Explore buying" },
+  { title: "Refinance", body: "Explore whether refinancing or accessing your home equity makes financial sense.", to: "/refinance", cta: "Explore refinancing" },
+  { title: "Build", body: "Plan your construction or renovation financing before breaking ground.", to: "/construction-renovation-loans-texas", cta: "Explore building" },
+  { title: "Invest", body: "Acquire, refinance and grow your real estate investment portfolio with strategic financing.", to: "/investors", cta: "Explore investing" },
 ];
 
+// Only offerings already described on an existing page. Self-employed, investor and
+// asset-based financing all live on /investors until they have pages of their own.
 export const specialties: HomeLink[] = [
   { label: "Service-earned benefit", title: "VA & Military", body: "Guidance built around entitlement, military income, PCS timing and the full value of your benefit.", to: "/va-loan-texas", cta: "Explore VA loans" },
-  { label: "Flexible income paths", title: "Self-Employed", body: "Bank statement and other documentation paths for income that does not fit neatly in a box.", to: "/investors", cta: "Explore self-employed options" },
+  { label: "Flexible income paths", title: "Self-Employed & Business Owners", body: "Bank statement and other documentation paths for income that does not fit neatly in a box.", to: "/investors", cta: "Explore self-employed options" },
   { label: "Build or improve", title: "Construction & Renovation", body: "A renovation loan can combine the purchase and eligible improvements into one financing plan.", to: "/construction-renovation-loans-texas", cta: "Explore construction and renovation" },
-  { label: "Rental property", title: "Investors", body: "DSCR financing looks at the property. Bank statements look at the borrower. Know which one fits.", to: "/investors", cta: "Explore investor financing" },
+  { label: "Rental property", title: "Real Estate Investors", body: "DSCR financing looks at the property. Bank statements look at the borrower. Know which one fits.", to: "/investors", cta: "Explore investor financing" },
   { label: "Professional programs", title: "Physician Loans", body: "Financing that accounts for contracts, student debt and the realities of a medical career.", to: "/physician-loan-texas", cta: "Explore physician loans" },
-  { label: "Already a homeowner", title: "Second Look", body: "A free review of the mortgage you already have, before a payment change surprises you.", to: "/mortgage-review", cta: "Request a second look" },
+  { label: "Asset-rich borrowers", title: "Asset-Based Financing", body: "Eligible liquid assets may be used to document qualifying income when employment income is not the best measure.", to: "/investors", cta: "Explore asset-based options" },
 ];
 
-export const secondLookTopics = ["Property taxes", "An escrow shortage", "Homeowners insurance", "A temporary buydown that is ending"];
+export const advisory: HomeLink[] = [
+  {
+    label: "For existing homeowners",
+    title: "Mortgage Review",
+    body: "An escrow shortage, a payment that changed, a refinance you are weighing, or equity you may want for cash-out, debt or home improvements. We look at the mortgage you have and what each option would mean. Sometimes keeping your existing mortgage is the best answer.",
+    to: "/mortgage-review",
+    cta: "Request a Mortgage Review",
+  },
+  {
+    label: "For prospective borrowers",
+    title: "Second-Look Experience",
+    body: "Comparing financing offered through a builder, a bank or a lender your real estate agent referred? Previously declined somewhere else? A fresh perspective can show you what your options are. A second look is not a guarantee of approval.",
+    to: "/second-look",
+    cta: "Request a Second Look",
+  },
+];
 
 export const partners = [
-  { title: "Real estate professionals", body: "Direct communication, and a straight answer on whether a file is strong, fixable or not ready yet, before you write the offer." },
-  { title: "Builders & developers", body: "A lending partner who explains the financing to your buyers clearly, from contract to closing." },
-  { title: "Housing & community organizations", body: "Let's talk about how clear mortgage guidance can support the households you serve." },
+  { title: "Real Estate Professionals", body: "Strategic financing guidance, proactive communication and client education for the people you represent." },
+  { title: "Builders & Developers", body: "Let’s explore construction, buyer qualification and end-buyer financing opportunities for your projects." },
+  { title: "Housing & Community Organizations", body: "Collaboration on mortgage readiness and sustainable homeownership for the households you serve." },
 ];
 
 export const calculators: HomeLink[] = [
@@ -42,10 +59,11 @@ export const calculators: HomeLink[] = [
   { title: "FHA vs. Conventional", body: "Put both loans side by side using your own numbers.", to: "/calculators/fha-vs-conventional", cta: "Open calculator" },
 ];
 
+// The 2011 Pinnacle Club award stays on /about only.
 export const shalandaFacts = [
+  "20+ years of banking experience",
+  "Former bank branch manager",
   "Senior Loan Originator, NMLS #554554",
   "Secure Choice Lending, NMLS #1689518",
   "Licensed in Texas",
-  "Former bank branch manager",
-  "Pinnacle Club 2011: ranked #2 in total loan production in her region",
 ];

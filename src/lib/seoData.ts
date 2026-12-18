@@ -7,6 +7,11 @@ export const seoMeta = {
     description: "Clear Texas mortgage guidance for VA, FHA, conventional, physician, construction, and investor loans. Compare the structure, cost, and trade-offs before you commit.",
     canonical: "/",
   },
+  secondLook: {
+    title: "Second-Look Mortgage Conversation in Texas | Keys by Shalanda",
+    description: "Comparing builder, bank or referred financing, or declined elsewhere? Talk it through with Texas mortgage broker Shalanda Smith. No guarantee of approval.",
+    canonical: "/second-look",
+  },
   buy: {
     title: "Buy a Home in Texas | Pre-Approval & Purchase Loans | Keys by Shalanda",
     description: "Prepare to buy a home in Texas by comparing payment, cash to close, reserves, and loan structure. Explore VA, FHA, conventional, and specialty financing paths.",

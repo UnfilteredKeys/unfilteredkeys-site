@@ -1,15 +1,21 @@
 import { useId, useState, type FormEvent } from "react";
 
 type NewsletterSignupProps = {
-  variant?: "default" | "post";
+  variant?: "default" | "post" | "brief";
   postSlug?: string;
 };
 
-const copy = {
+const copy: Record<string, { kicker?: string; heading: string; subtext: string }> = {
   default: {
     heading: "Go deeper than the blog.",
     subtext:
       "The blog tells the story. The newsletter breaks down the file: the guideline behind it, what I'd do step by step, and what agents should watch for in the contract. For VA buyers, veterans and the agents who serve them. No spam. Unsubscribe anytime.",
+  },
+  brief: {
+    kicker: "The Mortgage Brief",
+    heading: "Stay informed. Stay prepared.",
+    subtext:
+      "Thoughtful insights on mortgage financing, real estate investment, homeownership and the changing housing landscape.",
   },
   post: {
     heading: "Want the full breakdown of this one?",
@@ -22,7 +28,7 @@ export default function NewsletterSignup({ variant = "default", postSlug }: News
   const headingId = useId();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const { heading, subtext } = copy[variant];
+  const { kicker, heading, subtext } = copy[variant];
 
   const handleSubmit = (_event: FormEvent<HTMLFormElement>) => {
     setIsSubmitting(true);
@@ -35,7 +41,8 @@ export default function NewsletterSignup({ variant = "default", postSlug }: News
   };
 
   return (
-    <section className="newsletter-signup" aria-labelledby={headingId}>
+    <section className={`newsletter-signup${variant === "brief" ? " newsletter-signup--brief" : ""}`} aria-labelledby={headingId}>
+      {kicker && <p className="newsletter-signup__kicker">{kicker}</p>}
       <h2 id={headingId}>{heading}</h2>
       <p>{subtext}</p>
 

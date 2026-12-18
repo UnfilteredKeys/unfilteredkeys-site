@@ -1,5 +1,7 @@
 // Single source for header and footer navigation. Every `to` must be a real
 // route in src/App.tsx; siteLinks.test.ts fails on a dead link.
+import { BOOKING_LINKS } from "./bookingLinks";
+
 export type NavChild = { to: string; label: string };
 export type NavItem = { label: string; to?: string; children?: NavChild[] };
 
@@ -29,10 +31,10 @@ export const SITE_NAV: NavItem[] = [
   {
     label: "Specialty Financing",
     children: [
-      { to: "/investors", label: "Self-Employed Borrowers" },
+      { to: "/investors", label: "Self-Employed and Business Owners" },
       { to: "/construction-renovation-loans-texas", label: "Construction and Renovation" },
       { to: "/physician-loan-texas", label: "Physician Loans" },
-      { to: "/mortgage-review", label: "Second-Look Mortgage Review" },
+      { to: "/investors", label: "Asset-Based Financing" },
     ],
   },
   { label: "For Partners", to: "/agents" },
@@ -40,6 +42,8 @@ export const SITE_NAV: NavItem[] = [
     label: "Resources",
     children: [
       { to: "/calculators", label: "Mortgage Calculators" },
+      { to: "/mortgage-review", label: "Mortgage Review" },
+      { to: "/second-look", label: "Second-Look Experience" },
       { to: "/guide", label: "Consumer Guide" },
       { to: "/playbook", label: "90-Day Playbook" },
       { to: "/blog", label: "Blog" },
@@ -48,15 +52,58 @@ export const SITE_NAV: NavItem[] = [
   { label: "About", to: "/about" },
 ];
 
-export const FOOTER_EXPLORE: NavChild[] = [
-  { label: "About", to: "/about" },
-  { label: "Buy a Home", to: "/buy" },
-  { label: "Free Guide", to: "/guide" },
-  { label: "Calculators", to: "/calculators" },
-  { label: "Blog", to: "/blog" },
-  { label: "For Agents", to: "/agents" },
-  { label: "Military Wealth Strategy", to: "/pcs-to-portfolio" },
-  { label: "VA Loans in Killeen & Fort Hood", to: "/killeen-va-loan" },
+// Footer columns. `to` is an in-site route; `href` is an existing external booking link.
+export type FooterLink = { label: string; to?: string; href?: string };
+export type FooterColumn = { title: string; links: FooterLink[] };
+
+export const FOOTER_COLUMNS: FooterColumn[] = [
+  {
+    title: "Financing Solutions",
+    links: [
+      { label: "Buy a Home", to: "/buy" },
+      { label: "VA & Military", to: "/va-loan-texas" },
+      { label: "Refinance", to: "/refinance" },
+      { label: "Real Estate Investors", to: "/investors" },
+      { label: "Construction & Renovation", to: "/construction-renovation-loans-texas" },
+      { label: "Physician Loans", to: "/physician-loan-texas" },
+    ],
+  },
+  {
+    title: "Advisory Services",
+    links: [
+      { label: "Mortgage Review", to: "/mortgage-review" },
+      { label: "Second-Look Experience", to: "/second-look" },
+      { label: "Free Guide", to: "/guide" },
+      { label: "90-Day Playbook", to: "/playbook" },
+      { label: "Military Wealth Strategy", to: "/pcs-to-portfolio" },
+    ],
+  },
+  {
+    title: "Intelligence Center",
+    links: [
+      { label: "All Calculators", to: "/calculators" },
+      { label: "Texas Mortgage Payment", to: "/calculators/texas-mortgage-payment" },
+      { label: "Homebuying Budget", to: "/calculators/homebuying-budget" },
+      { label: "VA Entitlement", to: "/calculators/va-entitlement" },
+      { label: "Temporary Buydown", to: "/calculators/temporary-buydown" },
+      { label: "FHA vs. Conventional", to: "/calculators/fha-vs-conventional" },
+    ],
+  },
+  {
+    title: "Partnerships",
+    links: [
+      { label: "For Agents", to: "/agents" },
+      { label: "Schedule a Partner Conversation", href: BOOKING_LINKS.partner },
+    ],
+  },
+  {
+    title: "About",
+    links: [
+      { label: "About Shalanda", to: "/about" },
+      { label: "Blog", to: "/blog" },
+      { label: "Accessibility", to: "/accessibility" },
+    ],
+  },
 ];
 
 export const FOOTER_AREAS: NavChild[] = [
@@ -70,4 +117,9 @@ export const FOOTER_AREAS: NavChild[] = [
   { label: "Houston", to: "/houston-tx-mortgage" },
   { label: "Dallas", to: "/dallas-tx-mortgage" },
   { label: "El Paso", to: "/el-paso-va-loan" },
+  { label: "Houston VA Loans", to: "/houston-va-loan" },
+  { label: "Austin Physician Loans", to: "/physician-loan-austin-tx" },
+  { label: "Dallas Physician Loans", to: "/physician-loan-dallas-tx" },
+  { label: "Houston Physician Loans", to: "/physician-loan-houston-tx" },
+  { label: "San Antonio Physician Loans", to: "/physician-loan-san-antonio-tx" },
 ];

@@ -5,7 +5,7 @@ import StickyMobileCTA from "./StickyMobileCTA";
 import SiteSchema from "./SiteSchema";
 
 // Pages opted in to the Phase 2 "Comfortable Luxury" palette (tokens in src/index.css).
-const CL_THEME_PATHS = new Set(["/"]);
+const CL_THEME_PATHS = new Set(["/", "/second-look"]);
 
 const SiteLayout = () => {
   const { pathname } = useLocation();
