@@ -14,6 +14,7 @@ export const SITE_NAV: NavItem[] = [
       { to: "/conventional-loan-texas", label: "Conventional Loans" },
       { to: "/fha-loan-texas", label: "FHA Loans" },
       { to: "/down-payment-assistance-texas", label: "Down Payment Assistance" },
+      { to: "/second-look", label: "Second-Look Experience" },
     ],
   },
   {
@@ -26,7 +27,13 @@ export const SITE_NAV: NavItem[] = [
       { to: "/va-loan-faq-texas", label: "VA Loan FAQ" },
     ],
   },
-  { label: "Refinance", to: "/refinance" },
+  {
+    label: "Refinance",
+    children: [
+      { to: "/refinance", label: "Refinance Overview" },
+      { to: "/mortgage-review", label: "Mortgage Review" },
+    ],
+  },
   { label: "Investors", to: "/investors" },
   {
     label: "Specialty Financing",
@@ -42,8 +49,6 @@ export const SITE_NAV: NavItem[] = [
     label: "Resources",
     children: [
       { to: "/calculators", label: "Mortgage Calculators" },
-      { to: "/mortgage-review", label: "Mortgage Review" },
-      { to: "/second-look", label: "Second-Look Experience" },
       { to: "/guide", label: "Consumer Guide" },
       { to: "/playbook", label: "90-Day Playbook" },
       { to: "/blog", label: "Blog" },

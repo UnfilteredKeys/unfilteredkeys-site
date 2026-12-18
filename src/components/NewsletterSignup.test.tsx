@@ -42,4 +42,13 @@ describe("NewsletterSignup", () => {
     expect(screen.getByRole("heading", { name: "Want the full breakdown of this one?" })).toBeInTheDocument();
     expect(screen.getByText("Subscribers get the deep cut: the guideline, the fix, and what I'd tell your agent.")).toBeInTheDocument();
   });
+
+  it("labels the homepage brief button without changing the other variants", () => {
+    const { unmount } = render(<NewsletterSignup variant="brief" />);
+    expect(screen.getByRole("button", { name: "Subscribe to The Mortgage Brief" })).toBeInTheDocument();
+    unmount();
+
+    render(<NewsletterSignup variant="post" />);
+    expect(screen.getByRole("button", { name: "Send me the deep cut" })).toBeInTheDocument();
+  });
 });

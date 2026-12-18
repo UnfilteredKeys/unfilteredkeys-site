@@ -5,7 +5,7 @@ type NewsletterSignupProps = {
   postSlug?: string;
 };
 
-const copy: Record<string, { kicker?: string; heading: string; subtext: string }> = {
+const copy: Record<string, { kicker?: string; heading: string; subtext: string; button?: string }> = {
   default: {
     heading: "Go deeper than the blog.",
     subtext:
@@ -13,6 +13,7 @@ const copy: Record<string, { kicker?: string; heading: string; subtext: string }
   },
   brief: {
     kicker: "The Mortgage Brief",
+    button: "Subscribe to The Mortgage Brief",
     heading: "Stay informed. Stay prepared.",
     subtext:
       "Thoughtful insights on mortgage financing, real estate investment, homeownership and the changing housing landscape.",
@@ -28,7 +29,7 @@ export default function NewsletterSignup({ variant = "default", postSlug }: News
   const headingId = useId();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const { kicker, heading, subtext } = copy[variant];
+  const { kicker, heading, subtext, button = "Send me the deep cut" } = copy[variant];
 
   const handleSubmit = (_event: FormEvent<HTMLFormElement>) => {
     setIsSubmitting(true);
@@ -70,7 +71,7 @@ export default function NewsletterSignup({ variant = "default", postSlug }: News
             aria-label="Email address"
           />
           <button type="submit" disabled={isSubmitting}>
-            Send me the deep cut
+            {button}
           </button>
         </form>
       )}

@@ -9,7 +9,7 @@ export const seoMeta = {
   },
   secondLook: {
     title: "Second-Look Mortgage Conversation in Texas | Keys by Shalanda",
-    description: "Comparing builder, bank or referred financing, or declined elsewhere? Talk it through with Texas mortgage broker Shalanda Smith. No guarantee of approval.",
+    description: "Compare builder, bank or referred loan offers before you commit: rate, APR, points, credits, closing costs and cash to close. Not a guarantee of approval.",
     canonical: "/second-look",
   },
   buy: {

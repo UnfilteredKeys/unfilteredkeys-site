@@ -66,29 +66,6 @@
   }
 }
 
-/* Mortgage Review page: brand palette (navy / copper / ivory) */
-.mortgage-review {
-  --background: 40 43% 97%;
-  --foreground: 210 50% 23%;
-  --card: 0 0% 100%;
-  --card-foreground: 210 50% 23%;
-  --primary: 26 72% 41%;
-  --primary-foreground: 40 43% 97%;
-  --muted: 36 30% 92%;
-  --muted-foreground: 213 18% 36%;
-  --border: 32 25% 84%;
-  --input: 32 25% 84%;
-  --destructive: 0 70% 42%;
-  font-family: "Outfit", system-ui, sans-serif;
-}
-.mortgage-review h1, .mortgage-review h2, .mortgage-review h3 {
-  font-family: "Lora", Georgia, serif;
-  color: hsl(210 50% 23%);
-}
-.mortgage-review section:first-of-type { background: hsl(210 52% 23%); }
-.mortgage-review section:first-of-type h1 { color: hsl(40 43% 97%); }
-.mortgage-review section:first-of-type p:not(.text-primary) { color: hsl(40 43% 97% / 0.85); }
-
 /* Moving abroad guide: scoped colors from the supplied page brief. */
 .moving-abroad {
   --background: 40 43% 93%;
@@ -552,8 +529,77 @@
 .clh-final .clh-actions { justify-content: center; }
 .clh-final .clh-fineprint { color: var(--cl-taupe-strong); }
 
+/* Advisory pages (Mortgage Review, Second-Look): built on the homepage classes above. */
+.cla-white { background: var(--cl-white); border-top: 1px solid var(--cl-line); border-bottom: 1px solid var(--cl-line); }
+.cla-stone { background: var(--cl-stone); }
+.cla-anchor { scroll-margin-top: 62px; }
+.cla-hero .clh-h1 { font-size: clamp(36px, 4.6vw, 56px); }
+.cla-two { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(36px, 7vw, 96px); align-items: start; }
+.cl-home .cla-group { margin-bottom: 14px; color: var(--cl-cognac-ink); font-family: var(--cl-sans) !important; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+.cla-rows + .cla-group { margin-top: 44px; }
+.cla-rows { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid rgba(41, 43, 39, 0.22); }
+.cla-rows li { padding: 26px 0 28px; border-top: 1px solid rgba(41, 43, 39, 0.22); }
+.cla-rows :is(h3, h4) { font-family: var(--cl-serif); font-size: 22px; font-weight: 600; line-height: 1.25; color: var(--cl-charcoal); }
+.cla-rows p { max-width: 62ch; margin-top: 10px; color: var(--cl-taupe-strong); font-size: 16px; line-height: 1.75; }
+.cla-note { max-width: 62ch; margin-top: 32px; padding: 4px 0 4px 22px; border-left: 2px solid var(--cl-cognac); color: var(--cl-charcoal); font-size: 15px; line-height: 1.75; }
+.cla-links { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 32px; }
+.cla-links .clh-link { padding: 6px 0; }
+.cla-steps { margin: 0; padding: 0; list-style: none; }
+.cla-prepare { margin-top: clamp(56px, 7vw, 88px); padding-top: clamp(40px, 5vw, 56px); border-top: 1px solid var(--cl-line); }
+.cla-h3 { font-size: clamp(26px, 2.8vw, 34px); line-height: 1.2; }
+.cla-checks { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--cl-line); }
+.cla-checks li { position: relative; padding: 16px 0 16px 26px; border-top: 1px solid var(--cl-line); color: var(--cl-charcoal); font-size: 16px; line-height: 1.6; }
+.cla-checks li::before { content: ""; position: absolute; left: 0; top: 27px; width: 12px; height: 1px; background: var(--cl-cognac); }
+.cla-stone :is(.clh-lede, .cla-intro p) { color: var(--cl-taupe-strong); }
+.cla-intro { display: flex; gap: 22px; align-items: flex-start; margin-top: 44px; padding-top: 32px; border-top: 1px solid rgba(41, 43, 39, 0.22); }
+.cla-intro img { flex-shrink: 0; width: 96px; height: 96px; object-fit: cover; object-position: center top; background: var(--cl-white); }
+.cla-intro h3 { font-size: 22px; }
+.cla-intro p { margin-top: 10px; font-size: 15px; line-height: 1.7; }
+.cla-intro strong { color: var(--cl-charcoal); font-weight: 600; }
+
+.cla-form, .cla-sent { padding: clamp(24px, 4vw, 44px); background: var(--cl-white); border: 1px solid var(--cl-line); color: var(--cl-charcoal); }
+.cla-form { display: grid; gap: 24px; }
+.cla-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.cla-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.cla-field label, .cla-form legend { display: block; margin-bottom: 8px; padding: 0; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.cla-optional { color: var(--cl-taupe); font-weight: 400; }
+.cla-field :is(input, select, textarea) { display: block; width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid #837E75; border-radius: 0; background: var(--cl-white); color: var(--cl-charcoal); font: 400 16px/1.5 var(--cl-sans); }
+.cla-field textarea { min-height: 96px; resize: vertical; }
+.cla-field ::placeholder { color: var(--cl-taupe); opacity: 1; }
+.cla-choices { display: grid; gap: 2px; }
+.cla-choices--inline { display: flex; flex-wrap: wrap; gap: 2px 28px; }
+.cla-check { display: flex; align-items: center; gap: 12px; min-height: 42px; font-size: 16px; line-height: 1.45; cursor: pointer; }
+.cla-check input { flex-shrink: 0; width: 20px; height: 20px; margin: 0; accent-color: var(--cl-olive); }
+.cla-check input:disabled { cursor: not-allowed; }
+.cla-consent { align-items: flex-start; min-height: 0; color: var(--cl-taupe-strong); font-size: 13px; line-height: 1.65; }
+.cla-consent strong { color: var(--cl-charcoal); font-weight: 600; }
+.cla-hint { color: var(--cl-taupe-strong); font-size: 13px; line-height: 1.65; }
+.cla-field .cla-hint { margin-top: 8px; }
+.cla-hint a, .cla-legal a { color: var(--cl-cognac-ink); text-decoration: underline; text-underline-offset: 3px; }
+.cla-error { margin-top: 8px; color: #A12A1E; font-size: 14px; line-height: 1.5; }
+.cla-submit { width: 100%; font-family: var(--cl-sans); cursor: pointer; }
+.cla-submit:disabled { opacity: 0.6; cursor: default; }
+.cla-sent h3 { font-size: 26px; line-height: 1.25; }
+.cla-sent p { margin-top: 14px; color: var(--cl-taupe-strong); line-height: 1.75; }
+.cla-sent-again { font-size: 14px; }
+.cla-sent button { padding: 0; border: 0; background: none; font-family: var(--cl-sans); cursor: pointer; }
+
+.cla-faq { border-bottom: 1px solid rgba(41, 43, 39, 0.22); }
+.cla-faq details { border-top: 1px solid rgba(41, 43, 39, 0.22); }
+.cla-faq summary { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 22px 0; color: var(--cl-charcoal); font-family: var(--cl-serif); font-size: 19px; font-weight: 600; line-height: 1.4; list-style: none; cursor: pointer; }
+.cla-faq summary::-webkit-details-marker { display: none; }
+.cla-faq summary::after { content: "+"; flex-shrink: 0; color: var(--cl-cognac-ink); font-family: var(--cl-sans); font-size: 22px; font-weight: 400; line-height: 1; }
+.cla-faq details[open] summary::after { content: "\2013"; }
+.cla-faq p { max-width: 64ch; padding-bottom: 26px; color: var(--cl-taupe-strong); font-size: 16px; line-height: 1.75; }
+.cla-faq p a { color: var(--cl-cognac-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.cla-legal { padding: 44px 0 52px; border-top: 1px solid var(--cl-line); color: var(--cl-taupe-strong); font-size: 13px; line-height: 1.7; }
+.cla-legal p { max-width: 82ch; }
+.cla-legal p + p { margin-top: 10px; }
+.cla-legal strong { color: var(--cl-charcoal); font-weight: 600; }
+
 @media (max-width: 960px) {
-  .clh-hero-grid, .clh-split, .clh-meet-grid { grid-template-columns: 1fr; }
+  .cla-two, .clh-hero-grid, .clh-split, .clh-meet-grid { grid-template-columns: 1fr; }
   .clh-portrait { justify-self: start; width: min(100% - 20px, 340px); }
   .clh-meet-photo { max-width: 340px; }
   .clh-strip ul, .clh-path-grid, .clh-specialty-grid, .clh-calc-grid { grid-template-columns: repeat(2, 1fr); }
@@ -582,6 +628,9 @@
   .clh-cell h3 { margin-top: 22px; }
   .clh-actions { flex-direction: column; }
   .clh-btn { width: 100%; }
+  .cla-form-row { grid-template-columns: 1fr; }
+  .cla-intro { flex-direction: column; }
+  .cla-faq summary { font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cl-home *, .site-nav * { transition: none !important; }

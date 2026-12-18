@@ -24,4 +24,10 @@ describe("site links", () => {
       "Buy a Home", "VA & Military", "Refinance", "Investors", "Specialty Financing", "For Partners", "Resources", "About",
     ]);
   });
+
+  it("lists each advisory page under the audience it serves", () => {
+    const under = (label: string) => (SITE_NAV.find((item) => item.label === label)?.children ?? []).map((c) => c.to);
+    expect(under("Refinance")).toEqual(["/refinance", "/mortgage-review"]);
+    expect(under("Buy a Home")).toContain("/second-look");
+  });
 });
