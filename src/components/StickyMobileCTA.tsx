@@ -9,7 +9,9 @@ const css = `
   .sticky-mobile-cta-spacer { display: block; }
 }
 .sticky-mobile-cta-spacer { display: none; }
-.sticky-mobile-cta a:active { border-bottom: 2px solid #b5621e; }
+.sticky-mobile-cta a:active { border-bottom: 2px solid var(--site-sticky-icon); }
+.sticky-mobile-cta a:focus-visible { outline: 2px solid #ffffff; outline-offset: -3px; }
+.sticky-mobile-cta svg { color: var(--site-sticky-icon); }
 `;
 
 
@@ -43,22 +45,22 @@ const StickyMobileCTA = () => (
         left: 0,
         right: 0,
         height: "56px",
-        background: "#1a3a5c",
-        borderTop: "1px solid rgba(181,98,30,0.3)",
+        background: "var(--site-sticky-surface)",
+        borderTop: "1px solid var(--site-sticky-line)",
         zIndex: 9999,
       }}
       aria-label="Quick contact"
     >
       <a href="tel:+12549359331" style={btnStyle}>
-        <Phone size={20} color="#b5621e" />
+        <Phone size={20} aria-hidden="true" />
         <span>Call</span>
       </a>
       <a href="https://scl.my1003app.com/554554/register" target="_blank" rel="noopener noreferrer" style={btnStyle}>
-        <ClipboardList size={20} color="#b5621e" />
+        <ClipboardList size={20} aria-hidden="true" />
         <span>Apply</span>
       </a>
       <a href={BOOKING_LINKS.discovery} target="_blank" rel="noopener noreferrer" style={btnStyle}>
-        <Calendar size={20} color="#b5621e" />
+        <Calendar size={20} aria-hidden="true" />
         <span>Schedule</span>
       </a>
     </nav>
