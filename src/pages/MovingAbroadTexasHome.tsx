@@ -49,7 +49,7 @@ export default function MovingAbroadTexasHome() {
   return (
     <div className="moving-abroad bg-background text-foreground">
       <SEO
-        title="Moving Out of the U.S.? Your Texas Home Options | Keys by Shalanda"
+        title="Moving Abroad? Your Texas Home Options | Keys by Shalanda"
         description="Leaving the U.S. and own a home in Texas? Keep it, rent it, sell it, or refinance first. Plain-language options from a Texas loan officer who lives abroad."
         canonical="/moving-abroad-texas-home"
         faqs={faqs}

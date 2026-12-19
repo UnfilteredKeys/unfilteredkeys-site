@@ -8,7 +8,7 @@ export default function BlogIndex() {
   return (
     <div className="bg-[#faf8f4] font-['Outfit',sans-serif] text-[#1c2630]">
       <SEO
-        title="Unfiltered Keys | The Keys by Shalanda Blog on VA Loans & Texas Homebuying"
+        title="Unfiltered Keys | VA Loans & Texas Homebuying | Keys by Shalanda"
         description="Unfiltered Keys is Shalanda Smith's blog: real talk on VA loans, manual underwrites, and buying a home in Texas. NMLS #554554."
         canonical="/blog"
       />

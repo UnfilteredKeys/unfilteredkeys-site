@@ -297,7 +297,7 @@ export default function FhaVsConventionalCalculatorPage() {
     <>
       <SEO
         title="FHA vs. Conventional Loan Calculator | Texas | Keys by Shalanda"
-        description="Compare actual FHA and conventional loan quotes using separate rates, down payments, mortgage insurance, monthly housing payments, remaining balances, and financing costs."
+        description="Compare actual FHA and conventional loan quotes: rates, down payments, mortgage insurance, monthly housing payments, remaining balances, and financing costs."
         canonical="/calculators/fha-vs-conventional"
       />
       <section style={{ background: hero, padding: "72px 0 56px" }}>

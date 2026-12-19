@@ -394,7 +394,7 @@ export function VALoanCalc() {
         <div style={{ fontFamily: "'Lora', serif", fontSize: "16px", fontWeight: 700, color: navy, marginBottom: "16px" }}>VA vs. Conventional — Side by Side</div>
         <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" as const }}>
           <div style={S.compareColHighlight}>
-            <div style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase" as const, color: copperOnNavy, fontWeight: 700, marginBottom: "12px" }}>VA Loan ★</div>
+            <div style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase" as const, color: copperOnNavy, fontWeight: 700, marginBottom: "12px" }}>VA Loan</div>
             {[["Down Payment", fmt(downAmt)], ["Monthly PMI", "$0 — Ever"], ["Monthly P&I", fmtDec(vaPI)]].map(([l, v]) => (<div key={l} style={{ marginBottom: "12px" }}><div style={{ color: "rgba(255,255,255,0.65)", fontSize: "13px", marginBottom: "2px" }}>{l}</div><div style={{ color: l === "Monthly P&I" ? copper : white, fontFamily: l === "Monthly P&I" ? "'Lora', serif" : "inherit", fontWeight: 700, fontSize: l === "Monthly P&I" ? "22px" : "16px" }}>{v}</div></div>))}
           </div>
           <div style={S.compareCol}>
@@ -1308,7 +1308,7 @@ export function BAHCalc() {
         <div style={{ fontFamily: "'Lora', serif", fontSize: "16px", fontWeight: 700, color: navy, marginBottom: "16px" }}>Buy vs. Rent With Your BAH</div>
         <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" as const, marginBottom: "24px" }}>
           <div style={S.compareColHighlight}>
-            <div style={{ fontSize: "11px", textTransform: "uppercase" as const, letterSpacing: "0.1em", color: copperOnNavy, fontWeight: 700, marginBottom: "12px" }}>Buy with VA Loan ★</div>
+            <div style={{ fontSize: "11px", textTransform: "uppercase" as const, letterSpacing: "0.1em", color: copperOnNavy, fontWeight: 700, marginBottom: "12px" }}>Buy with VA Loan</div>
             {[["Monthly Payment", fmtDec(totalPayment)], ["Down Payment", "$0"], ["Monthly PMI", "$0 — Ever"], ["Building Equity", "From day one"], ["BAH Covers It", surplus >= 0 ? "✓ Yes" : "Partially"]].map(([l, v]) => (
               <div key={l} style={{ marginBottom: "10px" }}>
                 <div style={{ color: "rgba(255,255,255,0.5)", fontSize: "12px" }}>{l}</div>

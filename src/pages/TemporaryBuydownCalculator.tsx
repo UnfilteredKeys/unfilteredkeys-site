@@ -189,7 +189,7 @@ function TemporaryBuydownComparison() {
 
 export default function TemporaryBuydownCalculatorPage() {
   return <>
-    <SEO title="Temporary Buydown vs. Permanent Rate Calculator | Texas | Keys by Shalanda" description="Compare a temporary buydown, permanent rate reduction, and closing-cost credit using the same available seller or builder credit." canonical="/calculators/temporary-buydown" />
+    <SEO title="Temporary vs. Permanent Buydown Calculator TX | Keys by Shalanda" description="Compare a temporary buydown, permanent rate reduction, and closing-cost credit using the same available seller or builder credit." canonical="/calculators/temporary-buydown" />
     <section style={{ background: hero, padding: "72px 0 56px" }}>
       <div style={{ maxWidth: 1120, margin: "0 auto", padding: "0 24px" }}>
         <div style={{ display: "inline-flex", border: "1px solid " + copper, borderRadius: 999, padding: "6px 16px", color: copperOnNavy, fontSize: 12, fontFamily: "'Fira Mono', monospace", marginBottom: 28 }}>Texas Homebuyer Tool</div>

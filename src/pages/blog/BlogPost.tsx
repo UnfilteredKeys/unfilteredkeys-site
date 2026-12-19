@@ -95,7 +95,7 @@ export default function BlogPost() {
 
         {readNext && (
           <p className="mt-8">
-            <Link to={`/blog/${readNext.slug}`} className="font-semibold text-primary underline underline-offset-4 hover:text-primary/80">Read next: {readNext.title} →</Link>
+            <Link to={`/blog/${readNext.slug}`} className="font-semibold text-[#9f4f14] underline underline-offset-4 hover:text-[#8a4614]">Read next: {readNext.title} →</Link>
           </p>
         )}
 

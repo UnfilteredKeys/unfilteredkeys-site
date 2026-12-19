@@ -81,8 +81,8 @@ function List({ items }: { items: string[] }) {
 
 export default function HoustonVaLoan() {
   return <div className="houston-va">
-    <SEO title="VA Loans Houston TX | Veterans, Guard & Reserve | Keys by Shalanda"
-      description="VA loan guide for Houston veterans, Guard and Reserve members, and the agents who serve them. Flood zones, MUD taxes, new construction, and disability tax exemptions explained in plain English."
+    <SEO title="VA Loans Houston TX | Veterans, Guard, Reserve | Keys by Shalanda"
+      description="VA loan guide for Houston veterans, Guard and Reserve members, and agents. Flood zones, MUD taxes, new construction, and disability tax exemptions in plain English."
       canonical="/houston-va-loan" faqs={faqs} />
     <section className="hva-section hva-hero"><div className="hva-container">
       <h1 className="hva-title">VA Loans in Houston, TX: The Guide for Veterans, Guard &amp; Reserve, and the Agents Who Serve Them</h1>

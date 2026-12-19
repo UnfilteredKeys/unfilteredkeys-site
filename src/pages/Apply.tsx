@@ -19,7 +19,7 @@ const Apply = () => {
   if (submitted) {
     
     return (
-      <>
+      <div className="apply-page">
         <section className="min-h-[80vh] flex items-center py-24 md:py-32 px-6 md:px-12">
           <div className="max-w-3xl mx-auto">
             <p className="font-mono text-xs text-primary tracking-widest uppercase mb-4">Confirmed</p>
@@ -32,12 +32,12 @@ const Apply = () => {
             </p>
           </div>
         </section>
-      </>
+      </div>
     );
   }
 
   return (
-    <>
+    <div className="apply-page">
     <SEO {...seoMeta.apply} />
       <section className="py-24 md:py-32 px-6 md:px-12">
         <div className="max-w-3xl mx-auto">
@@ -119,7 +119,7 @@ const Apply = () => {
           </button>
         </form>
       </section>
-    </>
+    </div>
   );
 };
 

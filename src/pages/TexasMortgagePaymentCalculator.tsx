@@ -15,7 +15,7 @@ export default function TexasMortgagePaymentCalculatorPage() {
     <>
       <SEO
         title="Texas Mortgage Payment Calculator | Keys by Shalanda"
-        description="Estimate a complete Texas monthly housing payment with principal, interest, property taxes, homeowners insurance, flood insurance, HOA dues, and applicable mortgage insurance or agency fees."
+        description="Estimate a full Texas monthly housing payment: principal, interest, property taxes, homeowners and flood insurance, HOA dues, and mortgage insurance or agency fees."
         canonical="/calculators/texas-mortgage-payment"
       />
 

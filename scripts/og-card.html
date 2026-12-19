@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- Source layout for public/og-card.png (1200x630 social link card).
+     Re-export with: python3 scripts/og-card.py -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Outfit:wght@400;500;600&display=block" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; }
+  body {
+    background: #1a3a5c;
+    color: #faf8f4;
+    font-family: "Outfit", sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* hairline frame, well inside every crop */
+  .frame { position: absolute; inset: 28px; border: 1px solid rgba(250, 248, 244, 0.14); }
+  /* everything that must survive a centre-square crop lives in this 600px column */
+  .card { width: 600px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .lockup { display: flex; align-items: center; gap: 26px; }
+  .lockup svg { width: 78px; height: 104px; flex: none; }
+  .wordmark { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.04; }
+  .wordmark .top { font-family: "Lora", serif; font-style: italic; font-weight: 600; font-size: 44px; color: #e8b47d; }
+  .wordmark .name { font-family: "Lora", serif; font-weight: 700; font-size: 82px; letter-spacing: -0.5px; color: #faf8f4; }
+  .powered { margin-top: 28px; font-size: 27px; font-weight: 500; letter-spacing: 0.4px; color: #f0ede6; white-space: nowrap; }
+  .rule { width: 72px; height: 2px; background: #b5621e; margin: 34px 0 30px; }
+  .ids { font-size: 25px; font-weight: 400; line-height: 1.6; color: #faf8f4; white-space: nowrap; }
+  .ids .dot { color: #e8b47d; padding: 0 10px; }
+</style>
+</head>
+<body>
+  <div class="frame"></div>
+  <div class="card">
+    <div class="lockup">
+      <svg viewBox="0 0 72 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="36" cy="28" r="18" stroke="#e8b47d" stroke-width="4" />
+        <circle cx="36" cy="28" r="8" fill="#e8b47d" />
+        <rect x="32" y="46" width="8" height="40" fill="#e8b47d" />
+        <rect x="40" y="62" width="10" height="5" fill="#e8b47d" />
+        <rect x="40" y="74" width="8" height="5" fill="#e8b47d" />
+      </svg>
+      <div class="wordmark"><span class="top">Keys by</span><span class="name">Shalanda</span></div>
+    </div>
+    <p class="powered">Powered by Secure Choice Lending</p>
+    <div class="rule"></div>
+    <p class="ids">Shalanda Smith<span class="dot">•</span>NMLS #554554</p>
+    <p class="ids">Secure Choice Lending<span class="dot">•</span>NMLS #1689518</p>
+  </div>
+</body>
+</html>

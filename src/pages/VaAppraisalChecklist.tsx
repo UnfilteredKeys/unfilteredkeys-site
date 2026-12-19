@@ -178,8 +178,8 @@ export default function VaAppraisalChecklist() {
   return (
     <>
       <SEO
-        title="VA Appraisal Checklist — MPR Guide for Texas Veterans | Keys by Shalanda"
-        description="The complete VA Minimum Property Requirements checklist for Texas. Built for veterans and agents — share it before the inspection to know exactly what the VA appraiser will flag."
+        title="VA Appraisal Checklist — MPR Guide for Texas | Keys by Shalanda"
+        description="The complete VA Minimum Property Requirements checklist for Texas veterans and agents. Share it before the inspection to know what the VA appraiser will flag."
         canonical="/va-appraisal-checklist"
       />
 

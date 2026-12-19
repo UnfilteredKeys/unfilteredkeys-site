@@ -25,7 +25,7 @@ let template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 template = template
   .replace(/\s*<!-- Page-specific title[\s\S]*?-->/, "")
   .replace(/\s*<title>[\s\S]*?<\/title>/, "")
-  .replace(/\s*<meta (name|property)="(description|og:[a-z_]+|twitter:[a-z]+)"[^>]*>/g, "");
+  .replace(/\s*<meta (name|property)="(description|og:[a-z_:]+|twitter:[a-z:]+)"[^>]*>/g, "");
 
 const build = (head, html) =>
   template

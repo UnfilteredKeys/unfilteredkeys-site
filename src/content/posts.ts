@@ -30,7 +30,7 @@ export const posts: Post[] = [
   {
     slug: "va-new-construction-vs-renovation-loan",
     title: "Is New Construction Right for You?",
-    seoTitle: "Is New Construction Right for You? A VA Buyer's Guide in Texas | Keys by Shalanda",
+    seoTitle: "Is New Construction Right for Texas VA Buyers? | Keys by Shalanda",
     metaDescription: "Before you sign at the model home: the tax jump, warranty gaps and exit plan nobody mentions, plus how a renovation loan can make an older home yours.",
     date: "2026-12-15",
     excerpt: "A brand-new home is tempting after PCS orders. Here's what the model home doesn't tell you, and another path worth a look.",
@@ -84,7 +84,7 @@ export const posts: Post[] = [
 {
   slug: "va-loan-military-allotment",
   "title": "The $900 That Cost Me a Loan, and Why I'd Handle It the Same Way Again",
-  "seoTitle": "Military Allotments & VA Loans: The $900 That Cost Me a Loan | Keys by Shalanda",
+  "seoTitle": "Military Allotments & VA Loans: A $900 Lesson | Keys by Shalanda",
   "metaDescription": "A $900 allotment on one service member's LES changed everything in underwriting. What allotments are, why they can count as debt, and what to know before you apply.",
   "date": "2026-12-05",
   "excerpt": "One line on his pay statement. $900 a month. Here's why it mattered, and what every military buyer should know before applying.",
@@ -293,7 +293,7 @@ export const posts: Post[] = [
     slug: "va-loan-denied-manual-underwrite",
     readNextSlug: "va-loan-military-allotment",
     title: "\u201CWe Can't Get You Approved.\u201D Before You Believe That, Read This.",
-    seoTitle: "VA Loan Denied? What a Manual Underwrite Can Do | Keys by Shalanda",
+    seoTitle: "VA Loan Denied? A Manual Underwrite May Help | Keys by Shalanda",
     metaDescription:
       "Told your VA loan can't be approved? Here's what really happened, what makes or breaks a manual underwrite, and why a no from one lender isn't always final.",
     date: "2026-12-05",

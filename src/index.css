@@ -66,6 +66,15 @@
   }
 }
 
+/* Legacy Apply page: copper accent in place of the old template lime (scoped; the page is not routed). */
+.apply-page {
+  --primary: 26 78% 35%;
+  --primary-foreground: 40 43% 97%;
+  --accent: 26 78% 35%;
+  --accent-foreground: 40 43% 97%;
+  --ring: 26 78% 35%;
+}
+
 /* Moving abroad guide: scoped colors from the supplied page brief. */
 .moving-abroad {
   --background: 40 43% 93%;

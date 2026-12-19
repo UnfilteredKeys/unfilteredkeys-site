@@ -57,7 +57,7 @@ export default function VaEntitlementCalculatorPage() {
       <SEO
         faqs={FAQS}
         title="VA Entitlement Calculator Texas | Keys by Shalanda"
-        description="Estimate remaining VA entitlement and whether an entitlement-based down payment may be required using $855,400: the 2027 conforming loan limit for a one-unit home in most Texas counties (effective January 1, 2027), and your COE."
+        description="Estimate remaining VA entitlement and whether a down payment may be required, using your COE and $855,400, the 2027 one-unit conforming limit in most Texas counties."
         canonical="/calculators/va-entitlement"
       />
 

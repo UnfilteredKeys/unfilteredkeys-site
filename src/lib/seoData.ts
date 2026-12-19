@@ -3,7 +3,7 @@
 
 export const seoMeta = {
   home: {
-    title: "Texas Mortgage Broker | VA, FHA & Conventional Loans | Keys by Shalanda",
+    title: "Texas Mortgage Broker | VA, FHA & Conventional | Keys by Shalanda",
     description: "Clear Texas mortgage guidance for VA, FHA, conventional, physician, construction, and investor loans. Compare the structure, cost, and trade-offs before you commit.",
     canonical: "/",
   },
@@ -18,8 +18,8 @@ export const seoMeta = {
     canonical: "/buy",
   },
   refinance: {
-    title: "Refinance Your Texas Home | Lower Rate or Restructure | Keys by Shalanda",
-    description: "Evaluate a Texas mortgage refinance by comparing the measurable benefit, total cost, recovery time, equity, and future plans. Explore rate-and-term, streamline, and cash-out options.",
+    title: "Texas Refinance | Lower Rate or Restructure | Keys by Shalanda",
+    description: "Evaluate a Texas refinance by comparing benefit, total cost, recovery time, equity, and future plans. Explore rate-and-term, streamline, and cash-out options.",
     canonical: "/refinance",
   },
   loanPrograms: {
@@ -53,8 +53,8 @@ export const seoMeta = {
     canonical: "/va-loan-texas",
   },
   killeenVaLoan: {
-    title: "VA Loans Killeen TX | Fort Hood Home Buying Guide | Keys by Shalanda",
-    description: "Buying near Fort Hood? VA loan guide built for Killeen, TX service members. BAH vs. mortgage by pay grade, neighborhood prices, and PCS exit strategy. Book a free call.",
+    title: "VA Loans Killeen TX | Fort Hood Buying Guide | Keys by Shalanda",
+    description: "Buying near Fort Hood? VA loan guide for Killeen, TX service members. BAH vs. mortgage by pay grade, neighborhood prices, and PCS exit strategy. Book a free call.",
     canonical: "/killeen-va-loan",
   },
   copperasCoveVaLoan: {
@@ -64,27 +64,27 @@ export const seoMeta = {
   },
   elPasoVaLoan: {
     title: "VA Loan El Paso TX | Fort Bliss | Keys by Shalanda",
-    description: "El Paso TX VA loan guide for Fort Bliss buyers — BAH by pay grade, El Paso County property taxes, neighborhoods. No monthly PMI, and a down payment may not be required for eligible borrowers.",
+    description: "El Paso VA loan guide for Fort Bliss: BAH by pay grade, property taxes, neighborhoods. No monthly PMI, and a down payment may not be required for eligible borrowers.",
     canonical: "/el-paso-va-loan",
   },
   physicianLoanHoustonTx: {
     title: "Physician Loan Houston TX | No PMI | Keys by Shalanda",
-    description: "Houston physician mortgage guidance for doctors, dentists, residents, and fellows. Compare contract income, student-debt treatment, cash needs, and conventional or VA alternatives.",
+    description: "Houston physician loan guidance for doctors, dentists, residents, and fellows. Compare contract income, student debt, cash needs, and conventional or VA options.",
     canonical: "/physician-loan-houston-tx",
   },
   physicianLoanDallasTx: {
     title: "Physician Loan Dallas TX | No PMI | Keys by Shalanda",
-    description: "Dallas physician mortgage guidance for doctors, dentists, residents, and fellows. Compare contract income, student-debt treatment, cash needs, and conventional or VA alternatives.",
+    description: "Dallas physician loan guidance for doctors, dentists, residents, and fellows. Compare contract income, student debt, cash needs, and conventional or VA options.",
     canonical: "/physician-loan-dallas-tx",
   },
   physicianLoanSanAntonioTx: {
     title: "Physician Loan San Antonio TX | No PMI | Keys by Shalanda",
-    description: "San Antonio physician mortgage guidance for doctors, dentists, residents, and fellows. Compare contract income, student-debt treatment, cash needs, and conventional or VA alternatives.",
+    description: "San Antonio physician loan guidance for doctors, dentists, residents, and fellows. Compare contract income, student debt, cash needs, and conventional or VA options.",
     canonical: "/physician-loan-san-antonio-tx",
   },
   physicianLoanAustinTx: {
     title: "Physician Loan Austin TX | No PMI | Keys by Shalanda",
-    description: "Austin physician mortgage guidance for doctors, dentists, residents, and fellows. Compare contract income, student-debt treatment, cash needs, and conventional or VA alternatives.",
+    description: "Austin physician loan guidance for doctors, dentists, residents, and fellows. Compare contract income, student debt, cash needs, and conventional or VA options.",
     canonical: "/physician-loan-austin-tx",
   },
   physicianLoanTexas: {
@@ -94,27 +94,27 @@ export const seoMeta = {
   },
   constructionRenovation: {
     title: "Texas Construction & Renovation Loans | Keys by Shalanda",
-    description: "Texas construction and renovation financing guidance covering ground-up builds, purchase renovations, one-close and two-close structures, builder approval, draws, reserves, and timing.",
+    description: "Texas construction and renovation loan guidance: ground-up builds, purchase renovations, one-close and two-close structures, builder approval, draws, and reserves.",
     canonical: "/construction-renovation-loans-texas",
   },
   pcsToPortfolio: {
     title: "PCS to Portfolio | Build Wealth With VA Loans | Keys by Shalanda",
-    description: "Turn every PCS into a real estate asset. Military wealth-building strategy using VA loans — using your entitlement across multiple properties, one duty station at a time.",
+    description: "Turn every PCS into a real estate asset. A military wealth-building strategy that uses VA loan entitlement across multiple properties, one duty station at a time.",
     canonical: "/pcs-to-portfolio",
   },
   calculators: {
     title: "Texas Mortgage Calculators | VA Loan, FHA, BAH & Payment Tools",
-    description: "Free Texas mortgage calculators: VA loan payment, FHA vs. conventional, BAH buying power, budget and affordability. Built for Texas property taxes — not generic estimates.",
+    description: "Free Texas mortgage calculators: VA loan payment, FHA vs. conventional, BAH buying power, budget and affordability. Built for Texas property taxes.",
     canonical: "/calculators",
   },
   firstTimeBuyers: {
-    title: "First-Time Home Buyers in Texas | Down Payment Assistance & FHA Loans",
+    title: "First-Time Home Buyers in Texas | FHA & Down Payment Assistance",
     description: "First-time buyer guide for Texas: FHA, conventional, USDA, and TDHCA, TSAHC, SETH down payment assistance programs explained. Apply now with Keys by Shalanda.",
     canonical: "/first-time-buyers",
   },
   investors: {
     title: "Texas Real Estate Investor Loans | DSCR, Bank Statement & Non-QM",
-    description: "DSCR, bank statement, and asset-based loans for Texas real estate investors. Build a rental portfolio without W-2 limitations. Free strategy call with Shalanda Smith.",
+    description: "DSCR, bank statement, and asset-based loans for Texas real estate investors. Build a rental portfolio without W-2 limits. Free strategy call with Shalanda Smith.",
     canonical: "/investors",
   },
   fhaLoanTexas: {
@@ -123,13 +123,13 @@ export const seoMeta = {
     canonical: "/fha-loan-texas",
   },
   conventionalLoanTexas: {
-    title: "Conventional Loans in Texas | Compare Costs and PMI | Keys by Shalanda",
+    title: "Conventional Loans in Texas | Costs and PMI | Keys by Shalanda",
     description: "Compare Texas conventional financing with FHA and VA options based on total cost, PMI, cash to close, property type, credit profile, and long-term flexibility.",
     canonical: "/conventional-loan-texas",
   },
   downPaymentAssistanceTexas: {
     title: "Texas Down Payment Assistance | Costs, Options and Eligibility",
-    description: "Understand how Texas down payment assistance may affect cash to close, repayment terms, interest rate, fees, and long-term flexibility. Program eligibility and availability must be verified.",
+    description: "How Texas down payment assistance may affect cash to close, repayment terms, interest rate, and fees. Program eligibility and availability must be verified.",
     canonical: "/down-payment-assistance-texas",
   },
   roundRockMortgage: {
@@ -139,7 +139,7 @@ export const seoMeta = {
   },
   georgetownMortgage: {
     title: "Mortgage Broker Georgetown TX | Keys by Shalanda",
-    description: "Georgetown TX mortgage broker for Sun City buyers, historic square move-ups, and Williamson County families. VA, FHA, conventional, physician, renovation, and DPA programs.",
+    description: "Georgetown TX mortgage broker for Sun City, historic square, and Williamson County buyers. VA, FHA, conventional, physician, renovation, and DPA programs.",
     canonical: "/georgetown-tx-mortgage",
   },
   sanAntonioMortgage: {
@@ -164,7 +164,7 @@ export const seoMeta = {
   },
   dallasMortgage: {
     title: "Mortgage Broker Dallas TX | DFW | Keys by Shalanda",
-    description: "Dallas TX mortgage broker for DFW first-time buyers, physicians, VA buyers, and move-up families. VA, FHA, conventional, physician, and DPA programs across Dallas County.",
+    description: "Dallas TX mortgage broker for DFW first-time buyers, physicians, VA buyers, and move-up families. VA, FHA, conventional, physician, and DPA options in Dallas County.",
     canonical: "/dallas-tx-mortgage",
   },
   apply: {

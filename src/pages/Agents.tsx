@@ -41,8 +41,8 @@ function ConnectButton({ label }: { label: string }) {
 
 export default function Agents() {
   return <div className="houston-va">
-    <SEO title="For Real Estate Agents | VA Loan Support in Texas | Keys by Shalanda"
-      description="How Shalanda Smith works with Texas real estate agents: LES review before the offer, manual underwrite experience, clear updates, and Secure Choice Connect tools at no cost."
+    <SEO title="Texas Real Estate Agents | VA Loan Support | Keys by Shalanda"
+      description="How Shalanda Smith works with Texas real estate agents: LES review before the offer, manual underwrite experience, clear updates, and Secure Choice Connect tools."
       canonical="/agents" />
     <section className="hva-section hva-hero"><div className="hva-container">
       <h1 className="hva-title">Agents: here's what real lender support looks like.</h1>
