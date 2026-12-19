@@ -275,7 +275,7 @@
 /* Dedicated static Medium face: the shared statement does not depend on Google Fonts or page font tokens. */
 @font-face {
   font-family: "KBS Footer Lora";
-  src: url("/__l5e/assets-v1/8f42ac36-a65d-470b-98aa-c9e7d8d6d4ff/lora-medium-500.woff2") format("woff2");
+  src: url("/fonts/lora-medium-500.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -404,6 +404,8 @@ footer p.site-footer-statement {
 /* Homepage (Comfortable Luxury) */
 .cl-home { background: var(--cl-ivory); color: var(--cl-charcoal); font-family: var(--cl-sans); -webkit-font-smoothing: antialiased; }
 .cl-home h1, .cl-home h2, .cl-home h3 { font-family: var(--cl-serif); font-weight: 600; color: var(--cl-charcoal); }
+/* Sitewide heading weight: every page heading matches the homepage (Lora 600), overriding legacy inline weights. Footer statement (Lora 500) and header are outside <main>. */
+.cl-theme main :is(h1, h2, h3) { font-weight: 600 !important; }
 .cl-home :is(a, button, input):focus-visible { outline: 2px solid var(--cl-olive); outline-offset: 3px; }
 .clh-wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
 .clh-section { padding: clamp(72px, 9vw, 120px) 0; }
