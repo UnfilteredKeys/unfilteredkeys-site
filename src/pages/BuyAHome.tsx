@@ -91,7 +91,7 @@ const BuyAHomePage = () => (
       canonical="/buy"
     />
 
-    <div className="cl-home cla-page cl-navy buy-page">
+    <div className="cl-home cla-page clp-page buy-page">
       <section className="clh-hero" aria-labelledby="buy-heading">
         <div className="clh-wrap clh-hero-grid">
           <div>

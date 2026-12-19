@@ -50,3 +50,7 @@
 # Phase 2 Buy and Refinance redesign
 - [x] Rebuild both pages in the approved look with existing copy, links and call destinations.
 - [x] Verify link parity, phone menu, contrast, scrolling and layout at five widths; run build and tests.
+
+# Buy and Refinance homepage palette
+- [x] Remove navy color overrides while retaining all layout and copy.
+- [x] Verify computed color parity, contrast and overflow at 320, 820 and 1280; run build and tests.

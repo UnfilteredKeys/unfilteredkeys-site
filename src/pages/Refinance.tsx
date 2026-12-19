@@ -85,7 +85,7 @@ const RefinancePage = () => (
   <>
     <SEO {...seoMeta.refinance} />
 
-    <div className="cl-home cla-page cl-navy refi-page">
+    <div className="cl-home cla-page clp-page refi-page">
       <section className="clh-hero" aria-labelledby="refi-heading">
         <div className="clh-wrap clh-hero-grid">
           <div>
