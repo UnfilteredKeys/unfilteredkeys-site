@@ -27,7 +27,7 @@ export default function BlogPost() {
     mainEntityOfPage: url,
     url,
     author: { "@type": "Person", "@id": `${BASE}/#shalanda`, name: "Shalanda Smith", jobTitle: "Senior Loan Originator", url: `${BASE}/about` },
-    publisher: { "@type": "Organization", name: "Keys by Shalanda", url: BASE },
+    publisher: { "@id": `${BASE}/#shalanda` },
   };
 
   return (

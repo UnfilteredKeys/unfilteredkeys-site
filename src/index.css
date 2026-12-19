@@ -369,6 +369,7 @@
 .site-nav__wordmark { display: flex; flex-direction: column; line-height: 1.1; }
 .site-nav__wordmark-top { font-family: "Lora", Georgia, serif; font-style: italic; font-size: 16px; color: var(--site-accent); }
 .site-nav__wordmark-name { font-family: "Lora", Georgia, serif; font-weight: 700; font-size: 18px; color: var(--site-ink); letter-spacing: -0.3px; }
+.site-nav__powered { margin-top: 2px; color: var(--site-ink-muted); font-family: "Outfit", system-ui, sans-serif; font-size: 10px; font-weight: 500; line-height: 1.2; letter-spacing: 0.01em; white-space: nowrap; }
 .site-nav__wordmark-tag { font-family: "Fira Mono", monospace; font-size: 7px; color: var(--site-ink-muted); letter-spacing: 1.35px; text-transform: uppercase; }
 .site-nav__list { display: flex; gap: 2px; align-items: center; list-style: none; margin: 0; padding: 0; }
 .site-nav__item { position: relative; }

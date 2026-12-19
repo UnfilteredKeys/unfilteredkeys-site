@@ -19,11 +19,12 @@ const SiteNav = () => {
   return (
     <nav className="site-nav" aria-label="Main">
       <div className="site-nav__bar">
-        <Link to="/" className="site-nav__logo" aria-label="Keys by Shalanda home">
+        <Link to="/" className="site-nav__logo" aria-label="Keys by Shalanda, powered by Secure Choice Lending — home">
           <KeyIcon size={40} />
           <span className="site-nav__wordmark">
             <span className="site-nav__wordmark-top">Keys by</span>
             <span className="site-nav__wordmark-name">Shalanda</span>
+            <span className="site-nav__powered">Powered by Secure Choice Lending</span>
             <span className="site-nav__wordmark-tag">Structured Mortgage Strategy</span>
           </span>
         </Link>

@@ -29,20 +29,35 @@
           "@id": "https://shalandasmith.com/#shalanda",
           "name": "Shalanda Smith",
           "jobTitle": "Senior Loan Originator",
+          "description": "Texas mortgage broker specializing in VA loans for military families and veterans, plus FHA, conventional, physician, construction, and investor loans.",
           "url": "https://shalandasmith.com/about",
           "image": "https://shalandasmith.com/headshot.jpg",
           "telephone": "+1-254-935-9331",
           "identifier": "NMLS #554554",
-          "areaServed": { "@type": "State", "name": "Texas" },
+          "areaServed": [
+            { "@type": "State", "name": "Texas" },
+            { "@type": "Place", "name": "Killeen" },
+            { "@type": "Place", "name": "Fort Hood" },
+            { "@type": "Place", "name": "Copperas Cove" },
+            { "@type": "Place", "name": "Temple" },
+            { "@type": "Place", "name": "San Antonio" },
+            { "@type": "Place", "name": "Austin" },
+            { "@type": "Place", "name": "Round Rock" },
+            { "@type": "Place", "name": "Georgetown" },
+            { "@type": "Place", "name": "Houston" },
+            { "@type": "Place", "name": "Dallas" },
+            { "@type": "Place", "name": "El Paso" }
+          ],
           "knowsAbout": ["VA loans", "FHA loans", "Conventional loans", "Physician loans", "VA manual underwriting"],
-          "worksFor": { "@type": "Organization", "name": "Secure Choice Lending", "identifier": "NMLS #1689518" }
+          "worksFor": { "@id": "https://shalandasmith.com/#securechoice" }
         },
         {
           "@type": "WebSite",
           "@id": "https://shalandasmith.com/#website",
           "name": "Keys by Shalanda",
           "url": "https://shalandasmith.com/",
-          "publisher": { "@id": "https://shalandasmith.com/#shalanda" }
+          "publisher": { "@id": "https://shalandasmith.com/#shalanda" },
+          "about": { "@id": "https://shalandasmith.com/#shalanda" }
         }
       ]
     }
