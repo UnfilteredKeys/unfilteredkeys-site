@@ -16,19 +16,19 @@ const NotFound = () => {
     <SEO {...seoMeta.notFound} />
     <section
       className="flex min-h-[60vh] items-center justify-center"
-      style={{ background: "#1a3a5c" }}
+      style={{ background: "var(--cl-stone)" }}
     >
       <div className="text-center px-6">
-        <h1 className="text-6xl font-bold mb-4" style={{ color: "#b5621e" }}>
+        <h1 className="text-6xl font-bold mb-4" style={{ color: "var(--cl-cognac-ink)" }}>
           404
         </h1>
-        <p className="text-xl mb-6" style={{ color: "#faf8f4" }}>
+        <p className="text-xl mb-6" style={{ color: "var(--cl-charcoal)" }}>
           This page doesn't exist — but your dream home might.
         </p>
         <Link
           to="/"
           className="inline-block px-6 py-3 rounded font-semibold transition-colors"
-          style={{ background: "#b5621e", color: "#faf8f4" }}
+          style={{ background: "var(--cl-olive)", color: "var(--cl-white)" }}
         >
           Back to Home
         </Link>

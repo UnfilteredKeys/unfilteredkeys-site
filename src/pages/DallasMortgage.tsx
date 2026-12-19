@@ -4,23 +4,23 @@ import { seoMeta } from "@/lib/seoData";
 import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
 
-const hero = "#1a2535";
-const navy = "#1a3a5c";
-const copper = "#b5621e";
-const copperLight = "#fef0e6";
-const ivory = "#faf8f4";
-const parchment = "#fdf9f3";
-const cream = "#f6f1e7";
-const white = "#ffffff";
-const soft = "#f2efe9";
-const textPrimary = "#1c2630";
-const textSecondary = "#4a5568";
-const textOnPale = "#3a2a14";
-const radius = 8;
-const border = "rgba(26,58,92,0.1)";
+const hero = "var(--cl-charcoal)";
+const navy = "var(--cl-charcoal)";
+const copper = "var(--cl-cognac-ink)";
+const copperLight = "var(--cl-charcoal)";
+const ivory = "var(--cl-charcoal)";
+const parchment = "var(--cl-charcoal)";
+const cream = "var(--cl-charcoal)";
+const white = "var(--cl-charcoal)";
+const soft = "var(--cl-charcoal)";
+const textPrimary = "var(--cl-charcoal)";
+const textSecondary = "var(--cl-taupe-strong)";
+const textOnPale = "var(--cl-charcoal)";
+const radius = 0;
+const border = "rgba(41, 43, 39, 0.1)";
 const sectionPad = { padding: "72px 0" } as const;
-const container: React.CSSProperties = { maxWidth: 1120, margin: "0 auto", padding: "0 24px" };
-const tag = (c = copper): React.CSSProperties => ({ fontSize: 11, letterSpacing: "1.5px", textTransform: "uppercase", color: c, fontFamily: "'Fira Mono', monospace", marginBottom: 12, fontWeight: 600 });
+const container: React.CSSProperties = { maxWidth: 1180, margin: "0 auto", padding: "0 24px" };
+const tag = (c = copper): React.CSSProperties => ({ fontSize: 11, letterSpacing: "1.5px", textTransform: "uppercase", color: c, fontFamily: "'Outfit', sans-serif", marginBottom: 12, fontWeight: 600 });
 const h2Style = (c = textPrimary): React.CSSProperties => ({ fontFamily: "'Lora', serif", fontSize: 32, fontWeight: 700, color: c, lineHeight: 1.25, marginBottom: 14 });
 const subStyle = (c = textSecondary): React.CSSProperties => ({ fontSize: 16, color: c, lineHeight: 1.7, maxWidth: 760, marginBottom: 32 });
 const bookingUrl = BOOKING_LINKS.homebuyer;
@@ -47,8 +47,8 @@ const outerCorrecting = ["Plano — down 5–10% from 2025 peak", "Frisco — do
 const cultureCards = [
   { icon: copper, label: "Dallas Arts District", body: "Largest urban arts district in the United States. 68 acres, 19 blocks, 13+ venues. Dallas Museum of Art (free permanent collection), Nasher Sculpture Center, Meyerson Symphony Center, Winspear Opera House. Three Pritzker Prize-winning architects. Klyde Warren Park caps the Woodall Rogers Freeway at the district's southern edge." },
   { icon: navy, label: "Deep Ellum & music heritage", body: "Texas blues and jazz were born here in the 1920s. Blind Lemon Jefferson played these streets. The creative DNA has never left — warehouse lofts, street murals, live music every night, the independent restaurant scene, and the emerging East Dallas neighborhoods adjacent to the district offer craftsman bungalows at below-Lakewood pricing." },
-  { icon: "#534AB7", label: "Silicon Prairie — 23 Fortune 500s", body: "AT&T, Southwest Airlines, Texas Instruments, ExxonMobil, Toyota USA (Plano), JPMorgan Chase (Plano), and 17 more Fortune 500 companies call DFW home. The 4th largest concentration in the United States. UT Southwestern Medical Center, Baylor Scott & White, and Texas Health Resources anchor the healthcare employment base." },
-  { icon: "#3B6D11", label: "Fort Worth — Where the West Begins", body: "The Stockyards National Historic District runs twice-daily cattle drives. The Kimbell Art Museum, Modern Art Museum of Fort Worth, and Amon Carter Museum of American Art form one of the most concentrated museum corridors in the country — all within walking distance in the Cultural District. Genuinely undervalued by buyers who conflate it with Dallas." },
+  { icon: "var(--cl-taupe-strong)", label: "Silicon Prairie — 23 Fortune 500s", body: "AT&T, Southwest Airlines, Texas Instruments, ExxonMobil, Toyota USA (Plano), JPMorgan Chase (Plano), and 17 more Fortune 500 companies call DFW home. The 4th largest concentration in the United States. UT Southwestern Medical Center, Baylor Scott & White, and Texas Health Resources anchor the healthcare employment base." },
+  { icon: "var(--cl-olive-mid)", label: "Fort Worth — Where the West Begins", body: "The Stockyards National Historic District runs twice-daily cattle drives. The Kimbell Art Museum, Modern Art Museum of Fort Worth, and Amon Carter Museum of American Art form one of the most concentrated museum corridors in the country — all within walking distance in the Cultural District. Genuinely undervalued by buyers who conflate it with Dallas." },
 ];
 
 const neighborhoods = [
@@ -66,9 +66,9 @@ const neighborhoods = [
 const programs = [
   { title: "Conventional", badgeColor: navy, items: ["Low down payment options for qualified buyers", "PMI removable at 20% equity", "620 minimum credit score, best pricing at 740+", "HomeReady and Home Possible: Low down payment options for buyers who meet income limits"], note: "DFW's price range spans from Bishop Arts condos at $280K to Frisco estates at $800K+. Conventional is the workhorse program across most of that range — especially for buyers with strong credit and equity from a prior home.", link: { to: "/conventional-loan-texas", text: "Conventional Loan Details →" } },
   { title: "VA Loans", badgeColor: copper, items: ["Down payment may not be required (eligible borrowers)", "No PMI — ever", "$855,400: the 2027 conforming loan limit for a one-unit home in most Texas counties (effective January 1, 2027)", "With full entitlement, VA doesn't cap how much you can borrow. Lenders still set their own limits. If part of your entitlement is tied up in another VA loan, the county limit is used to work out whether a down payment may be needed."], note: "Naval Air Station Fort Worth Joint Reserve Base is in Fort Worth. Dyess AFB is 175 miles west in Abilene. DFW has a significant veteran and military retiree population.", link: { to: "/va-loan-texas", text: "VA Loan Details →" } },
-  { title: "FHA + Down Payment Assistance", badgeColor: "#2a7a7a", items: ["Low down payment option with flexible credit guidelines", "TDHCA My First Texas Home (620 min) and TSAHC Homes for Texas Heroes (620 min — nurses, teachers, first responders)", "SETH 5 Star (640 min) and SETH GoldStar (620 min) — both available in Dallas and Collin counties", "Chenoa Fund (600 min) for thinner credit profiles"], note: "DFW's entry-level markets — parts of Fort Worth, southern Dallas, Garland, Mesquite — are within FHA limits and DPA coverage. Teachers in DISD and FWISD qualify for TSAHC Homes for Texas Heroes.", link: { to: "/down-payment-assistance-texas", text: "All DPA Programs →" } },
+  { title: "FHA + Down Payment Assistance", badgeColor: "var(--cl-olive-mid)", items: ["Low down payment option with flexible credit guidelines", "TDHCA My First Texas Home (620 min) and TSAHC Homes for Texas Heroes (620 min — nurses, teachers, first responders)", "SETH 5 Star (640 min) and SETH GoldStar (620 min) — both available in Dallas and Collin counties", "Chenoa Fund (600 min) for thinner credit profiles"], note: "DFW's entry-level markets — parts of Fort Worth, southern Dallas, Garland, Mesquite — are within FHA limits and DPA coverage. Teachers in DISD and FWISD qualify for TSAHC Homes for Texas Heroes.", link: { to: "/down-payment-assistance-texas", text: "All DPA Programs →" } },
   { title: "Physician Loans", badgeColor: copper, items: ["Low or no down payment options, depending on the loan amount, the lender and your profile", "No PMI regardless of down payment amount", "Student loan debt excluded or IBR payment used for DTI", "Available to MDs, DOs, DMDs, DVMs — and in some programs NPs and PAs"], note: "UT Southwestern Medical Center, Baylor Scott & White Dallas, Texas Health Resources, and Baylor University Medical Center all drive physician relocation into DFW. 1-day-out-of-residency programs available.", link: { to: "/physician-loan-texas", text: "Physician Loan Details →" } },
-  { title: "Jumbo & Non-QM", badgeColor: "#534AB7", items: ["$855,400: the 2027 conforming loan limit for a one-unit home in most Texas counties (effective January 1, 2027); jumbo financing may apply above it", "Bank statement programs for self-employed buyers — finance professionals, entrepreneurs, energy executives", "DSCR investor loans based on rental income, not personal income", "Asset depletion programs for retirees and high-net-worth buyers"], note: "Highland Park, Preston Hollow, Southlake, and Frisco luxury segments routinely require jumbo financing. DFW's concentration of finance and tech executives creates consistent non-QM demand.", link: null as null | { to: string; text: string } },
+  { title: "Jumbo & Non-QM", badgeColor: "var(--cl-taupe-strong)", items: ["$855,400: the 2027 conforming loan limit for a one-unit home in most Texas counties (effective January 1, 2027); jumbo financing may apply above it", "Bank statement programs for self-employed buyers — finance professionals, entrepreneurs, energy executives", "DSCR investor loans based on rental income, not personal income", "Asset depletion programs for retirees and high-net-worth buyers"], note: "Highland Park, Preston Hollow, Southlake, and Frisco luxury segments routinely require jumbo financing. DFW's concentration of finance and tech executives creates consistent non-QM demand.", link: null as null | { to: string; text: string } },
 ];
 
 const texasItems = [
@@ -101,13 +101,13 @@ const DallasMortgage = () => {
         .dal-faq summary {
           cursor: pointer; list-style: none; padding: 18px 0;
           font-family: 'Lora', serif; font-size: 18px; font-weight: 600;
-          color: ${navy}; display: flex; justify-content: space-between;
+          color: var(--cl-charcoal); display: flex; justify-content: space-between;
           align-items: center; gap: 16px;
         }
-        .dal-faq summary::after { content: "+"; color: ${copper}; font-size: 24px; font-weight: 300; }
+        .dal-faq summary::after { content: "+"; color: var(--cl-cognac-ink); font-size: 24px; font-weight: 300; }
         .dal-faq[open] summary::after { content: "−"; }
-        .dal-faq p { padding: 0 0 18px; color: ${textSecondary}; line-height: 1.7; margin: 0; font-size: 15px; }
-        .dal-faq { border-bottom: 1px solid ${border}; }
+        .dal-faq p { padding: 0 0 18px; color: var(--cl-taupe-strong); line-height: 1.7; margin: 0; font-size: 15px; }
+        .dal-faq { border-bottom: 1px solid rgba(41, 43, 39, 0.1); }
         @media (max-width: 900px) {
           .dal-hero h1 { font-size: 30px !important; }
           .dal-hero-btns { flex-direction: column; }
@@ -117,34 +117,34 @@ const DallasMortgage = () => {
       ` }} />
 
       {/* HERO */}
-      <section style={{ background: hero, color: ivory, padding: "96px 0 80px" }} className="dal-hero">
+      <section style={{ background: "var(--cl-ivory)", color: "var(--cl-charcoal)", padding: "96px 0 80px" }} className="dal-hero">
         <div style={container}>
           <div style={tag(copper)}>Dallas–Fort Worth · 4th Largest US Metro · Silicon Prairie · 23 Fortune 500 Companies</div>
-          <h1 style={{ fontFamily: "'Lora', serif", fontSize: 44, fontWeight: 700, lineHeight: 1.15, margin: "0 0 18px", color: ivory }}>
-            Buying a Home in Dallas–Fort Worth. <span style={{ color: copper }}>The Largest Urban Arts District in America. Deep Ellum. The Stockyards. And a Market That Just Got Honest.</span>
+          <h1 style={{ fontFamily: "'Lora', serif", fontSize: 44, fontWeight: 700, lineHeight: 1.15, margin: "0 0 18px", color: "var(--cl-charcoal)" }}>
+            Buying a Home in Dallas–Fort Worth. <span style={{ color: "var(--cl-cognac-ink)" }}>The Largest Urban Arts District in America. Deep Ellum. The Stockyards. And a Market That Just Got Honest.</span>
           </h1>
-          <p style={{ fontSize: 17, lineHeight: 1.7, maxWidth: 820, color: "rgba(250,248,244,0.85)", marginBottom: 28 }}>
+          <p style={{ fontSize: 17, lineHeight: 1.7, maxWidth: 820, color: "var(--cl-taupe-strong)", marginBottom: 28 }}>
             DFW is the fourth-largest metro in America and home to 23 Fortune 500 companies. Dallas has the largest contiguous urban arts district in the country, a music district born in the 1920s, and walkable inner neighborhoods that rival any major city. Fort Worth is genuinely its own thing. The outer suburbs are correcting from 2022 overbuilding. The inner neighborhoods are holding. Your zip code matters more than the headline number right now.
           </p>
           <div className="dal-hero-btns" style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 28 }}>
-            <a className="dal-btn" href={apply} target="_blank" rel="noopener noreferrer" style={{ background: copper, color: white, padding: "14px 26px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15 }}>Apply Now</a>
-            <a className="dal-btn" href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ background: "transparent", color: ivory, padding: "14px 26px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15, border: `1px solid ${ivory}` }}>Book a Free Call</a>
+            <a className="dal-btn" href={apply} target="_blank" rel="noopener noreferrer" style={{ background: "var(--cl-olive)", color: "var(--cl-white)", padding: "14px 26px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15 }}>Apply Now</a>
+            <a className="dal-btn" href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ background: "transparent", color: "var(--cl-olive)", padding: "14px 26px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15, border: `1px solid var(--cl-olive)` }}>Book a Free Call</a>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
             {heroBadges.map((t) => (
-              <span key={t} style={{ fontSize: 12, padding: "6px 12px", borderRadius: 999, background: "rgba(255,255,255,0.06)", color: "rgba(250,248,244,0.85)", border: "1px solid rgba(255,255,255,0.1)" }}>{t}</span>
+              <span key={t} style={{ fontSize: 12, padding: "6px 12px", borderRadius: 999, background: "rgba(255, 255, 255, 0.6)", color: "var(--cl-taupe-strong)", border: "1px solid var(--cl-line)" }}>{t}</span>
             ))}
           </div>
         </div>
       </section>
 
       {/* STATS BAR */}
-      <section style={{ background: copper, padding: "32px 0" }}>
+      <section style={{ background: "var(--cl-white)", borderTop: "1px solid var(--cl-line)", borderBottom: "1px solid var(--cl-line)", padding: "32px 0" }}>
         <div style={container}>
           <div className="dal-3col" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 24 }}>
             {stats.map((s) => (
-              <div key={s.l} style={{ textAlign: "center", color: white }}>
-                <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 32, letterSpacing: "1px" }}>{s.v}</div>
+              <div key={s.l} style={{ textAlign: "center", color: "var(--cl-charcoal)" }}>
+                <div style={{ fontFamily: "'Lora', serif", fontSize: 32, letterSpacing: "1px" }}>{s.v}</div>
                 <div style={{ fontSize: 11, letterSpacing: "1px", textTransform: "uppercase", opacity: 0.9, marginTop: 4 }}>{s.l}</div>
               </div>
             ))}
@@ -153,7 +153,7 @@ const DallasMortgage = () => {
       </section>
 
       {/* DALLAS STORY */}
-      <section style={{ ...sectionPad, background: parchment }}>
+      <section style={{ ...sectionPad, background: "var(--cl-ivory)" }}>
         <div style={container}>
           <div style={tag()}>Two Cities. One Metroplex. Completely Different Identities.</div>
           <h2 style={h2Style()}>Dallas Is the Arts District. Fort Worth Is the Stockyards. Neither Is a Suburb.</h2>
@@ -165,12 +165,12 @@ const DallasMortgage = () => {
           </p>
           <div className="dal-2col" style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 20, marginTop: 24 }}>
             {cultureCards.map((c) => (
-              <div key={c.label} style={{ background: white, border: `1px solid ${border}`, borderRadius: radius, padding: 24 }}>
+              <div key={c.label} style={{ background: "var(--cl-white)", border: `1px solid rgba(41, 43, 39, 0.1)`, borderRadius: radius, padding: 24 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
                   <span style={{ width: 10, height: 10, borderRadius: 999, background: c.icon }} />
-                  <div style={{ fontFamily: "'Lora', serif", fontWeight: 700, fontSize: 18, color: textPrimary }}>{c.label}</div>
+                  <div style={{ fontFamily: "'Lora', serif", fontWeight: 700, fontSize: 18, color: "var(--cl-charcoal)" }}>{c.label}</div>
                 </div>
-                <p style={{ color: textSecondary, lineHeight: 1.7, fontSize: 15, margin: 0 }}>{c.body}</p>
+                <p style={{ color: "var(--cl-taupe-strong)", lineHeight: 1.7, fontSize: 15, margin: 0 }}>{c.body}</p>
               </div>
             ))}
           </div>
@@ -178,42 +178,42 @@ const DallasMortgage = () => {
       </section>
 
       {/* MARKET STATS */}
-      <section style={{ ...sectionPad, background: hero, color: ivory }}>
+      <section style={{ ...sectionPad, background: "var(--cl-ivory)", color: "var(--cl-charcoal)" }}>
         <div style={container}>
           <div style={tag(copper)}>2026 Market Reality</div>
           <h2 style={h2Style(ivory)}>Inner Dallas Is Holding. Outer Suburbs Are Correcting. Know the Difference.</h2>
-          <p style={subStyle("rgba(250,248,244,0.8)")}>DFW overbought and overbuilt during 2020 to 2022. The correction is real but not uniform. Where you buy determines what market you're actually in.</p>
+          <p style={subStyle("var(--cl-taupe-strong)")}>DFW overbought and overbuilt during 2020 to 2022. The correction is real but not uniform. Where you buy determines what market you're actually in.</p>
           <div className="dal-3col" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16, marginBottom: 28 }}>
             {marketStats.map((s) => (
-              <div key={s.label} style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: radius, padding: 22 }}>
+              <div key={s.label} style={{ background: "rgba(255, 255, 255, 0.6)", border: "1px solid var(--cl-line)", borderRadius: radius, padding: 22 }}>
                 <div style={{ fontSize: 11, letterSpacing: "1.5px", textTransform: "uppercase", opacity: 0.7, marginBottom: 10 }}>{s.label}</div>
-                <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 36, color: s.valueColor }}>{s.value}</div>
+                <div style={{ fontFamily: "'Lora', serif", fontSize: 36, color: s.valueColor }}>{s.value}</div>
                 <div style={{ fontSize: 13, opacity: 0.8, marginTop: 8 }}>{s.note}</div>
               </div>
             ))}
           </div>
-          <div style={{ background: "rgba(181,98,30,0.1)", border: `1px solid ${copper}`, borderRadius: radius, padding: 22, marginBottom: 28 }}>
-            <p style={{ margin: 0, color: ivory, lineHeight: 1.7, fontSize: 15 }}>
-              The correction is real — and it's not uniform. <strong style={{ color: copper }}>Plano home values dropped 5% to 10% from peak. Frisco is down 2.4%.</strong> McKinney outer corridors, Prosper, and Celina are all working through oversupply from 2020 to 2022 overbuilding. Inner Dallas neighborhoods with genuine supply constraints — Bishop Arts, Lakewood, the Heights corridor in Oak Cliff — are holding significantly better. A buyer in Lakewood and a buyer in a new Celina subdivision are in fundamentally different markets, even though they're both in DFW.
+          <div style={{ background: "rgba(166, 107, 70, 0.07)", border: `1px solid var(--cl-cognac)`, borderRadius: radius, padding: 22, marginBottom: 28 }}>
+            <p style={{ margin: 0, color: "var(--cl-charcoal)", lineHeight: 1.7, fontSize: 15 }}>
+              The correction is real — and it's not uniform. <strong style={{ color: "var(--cl-cognac-ink)" }}>Plano home values dropped 5% to 10% from peak. Frisco is down 2.4%.</strong> McKinney outer corridors, Prosper, and Celina are all working through oversupply from 2020 to 2022 overbuilding. Inner Dallas neighborhoods with genuine supply constraints — Bishop Arts, Lakewood, the Heights corridor in Oak Cliff — are holding significantly better. A buyer in Lakewood and a buyer in a new Celina subdivision are in fundamentally different markets, even though they're both in DFW.
             </p>
           </div>
           <div className="dal-2col" style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 20 }}>
-            <div style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: radius, padding: 22 }}>
-              <div style={{ fontFamily: "'Lora', serif", fontWeight: 700, color: copper, fontSize: 16, marginBottom: 12 }}>Inner neighborhoods — holding</div>
+            <div style={{ background: "rgba(255, 255, 255, 0.6)", border: "1px solid var(--cl-line)", borderRadius: radius, padding: 22 }}>
+              <div style={{ fontFamily: "'Lora', serif", fontWeight: 700, color: "var(--cl-cognac-ink)", fontSize: 16, marginBottom: 12 }}>Inner neighborhoods — holding</div>
               <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
                 {innerHolding.map((b, i) => (
-                  <li key={i} style={{ color: "rgba(250,248,244,0.85)", lineHeight: 1.7, fontSize: 14, marginBottom: 6, paddingLeft: 16, position: "relative" }}>
-                    <span style={{ position: "absolute", left: 0, color: copper }}>›</span>{b}
+                  <li key={i} style={{ color: "var(--cl-taupe-strong)", lineHeight: 1.7, fontSize: 14, marginBottom: 6, paddingLeft: 16, position: "relative" }}>
+                    <span style={{ position: "absolute", left: 0, color: "var(--cl-cognac-ink)" }}>›</span>{b}
                   </li>
                 ))}
               </ul>
             </div>
-            <div style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: radius, padding: 22 }}>
-              <div style={{ fontFamily: "'Lora', serif", fontWeight: 700, color: copper, fontSize: 16, marginBottom: 12 }}>Outer suburbs — correcting from peak</div>
+            <div style={{ background: "rgba(255, 255, 255, 0.6)", border: "1px solid var(--cl-line)", borderRadius: radius, padding: 22 }}>
+              <div style={{ fontFamily: "'Lora', serif", fontWeight: 700, color: "var(--cl-cognac-ink)", fontSize: 16, marginBottom: 12 }}>Outer suburbs — correcting from peak</div>
               <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
                 {outerCorrecting.map((b, i) => (
-                  <li key={i} style={{ color: "rgba(250,248,244,0.85)", lineHeight: 1.7, fontSize: 14, marginBottom: 6, paddingLeft: 16, position: "relative" }}>
-                    <span style={{ position: "absolute", left: 0, color: copper }}>›</span>{b}
+                  <li key={i} style={{ color: "var(--cl-taupe-strong)", lineHeight: 1.7, fontSize: 14, marginBottom: 6, paddingLeft: 16, position: "relative" }}>
+                    <span style={{ position: "absolute", left: 0, color: "var(--cl-cognac-ink)" }}>›</span>{b}
                   </li>
                 ))}
               </ul>
@@ -223,7 +223,7 @@ const DallasMortgage = () => {
       </section>
 
       {/* NEIGHBORHOODS */}
-      <section style={{ ...sectionPad, background: ivory }}>
+      <section style={{ ...sectionPad, background: "var(--cl-ivory)" }}>
         <div style={container}>
           <div style={tag()}>Know the Area</div>
           <h2 style={h2Style()}>Dallas–Fort Worth Neighborhoods — Inner Loop to Outer Suburbs</h2>
@@ -232,13 +232,13 @@ const DallasMortgage = () => {
           </p>
           <div className="dal-2col" style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 20 }}>
             {neighborhoods.map((n) => (
-              <div key={n.name} style={{ background: white, border: `1px solid ${border}`, borderRadius: radius, padding: 24 }}>
+              <div key={n.name} style={{ background: "var(--cl-white)", border: `1px solid rgba(41, 43, 39, 0.1)`, borderRadius: radius, padding: 24 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 6, gap: 12 }}>
-                  <h3 style={{ fontFamily: "'Lora', serif", fontSize: 20, fontWeight: 700, color: navy, margin: 0 }}>{n.name}</h3>
-                  <span style={{ fontFamily: "'Fira Mono', monospace", fontSize: 12, color: copper }}>{n.price}</span>
+                  <h3 style={{ fontFamily: "'Lora', serif", fontSize: 20, fontWeight: 700, color: "var(--cl-charcoal)", margin: 0 }}>{n.name}</h3>
+                  <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 12, color: "var(--cl-cognac-ink)" }}>{n.price}</span>
                 </div>
-                <div style={{ fontSize: 12, letterSpacing: "1px", textTransform: "uppercase", color: textSecondary, marginBottom: 12 }}>{n.tag}</div>
-                <p style={{ color: textSecondary, lineHeight: 1.7, fontSize: 14, margin: 0 }}>{n.desc}</p>
+                <div style={{ fontSize: 12, letterSpacing: "1px", textTransform: "uppercase", color: "var(--cl-taupe-strong)", marginBottom: 12 }}>{n.tag}</div>
+                <p style={{ color: "var(--cl-taupe-strong)", lineHeight: 1.7, fontSize: 14, margin: 0 }}>{n.desc}</p>
               </div>
             ))}
           </div>
@@ -246,7 +246,7 @@ const DallasMortgage = () => {
       </section>
 
       {/* LOAN PROGRAMS */}
-      <section style={{ ...sectionPad, background: cream }}>
+      <section style={{ ...sectionPad, background: "var(--cl-tint)" }}>
         <div style={container}>
           <div style={tag()}>Find Your Fit</div>
           <h2 style={h2Style(textOnPale)}>Loan Programs for DFW Buyers</h2>
@@ -255,17 +255,17 @@ const DallasMortgage = () => {
           </p>
           <div className="dal-2col" style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 20 }}>
             {programs.map((p) => (
-              <div key={p.title} style={{ background: white, border: `1px solid ${border}`, borderRadius: radius, padding: 24 }}>
-                <div style={{ display: "inline-block", background: p.badgeColor, color: white, padding: "4px 12px", borderRadius: 999, fontSize: 11, letterSpacing: "1px", textTransform: "uppercase", marginBottom: 14, fontWeight: 600 }}>{p.title}</div>
+              <div key={p.title} style={{ background: "var(--cl-white)", border: `1px solid rgba(41, 43, 39, 0.1)`, borderRadius: radius, padding: 24 }}>
+                <div style={{ display: "inline-block", background: p.badgeColor, color: "var(--cl-white)", padding: "4px 12px", borderRadius: 999, fontSize: 11, letterSpacing: "1px", textTransform: "uppercase", marginBottom: 14, fontWeight: 600 }}>{p.title}</div>
                 <ul style={{ listStyle: "none", padding: 0, margin: "0 0 14px" }}>
                   {p.items.map((item, idx) => (
-                    <li key={idx} style={{ color: textPrimary, lineHeight: 1.6, fontSize: 14, marginBottom: 8, paddingLeft: 16, position: "relative" }}>
-                      <span style={{ position: "absolute", left: 0, color: copper }}>›</span>{item}
+                    <li key={idx} style={{ color: "var(--cl-charcoal)", lineHeight: 1.6, fontSize: 14, marginBottom: 8, paddingLeft: 16, position: "relative" }}>
+                      <span style={{ position: "absolute", left: 0, color: "var(--cl-cognac-ink)" }}>›</span>{item}
                     </li>
                   ))}
                 </ul>
-                {p.note && <p style={{ color: textSecondary, fontSize: 13, lineHeight: 1.7, fontStyle: "italic", margin: "0 0 14px", padding: "12px 14px", background: parchment, borderRadius: radius }}>{p.note}</p>}
-                {p.link && <Link to={p.link.to} style={{ color: copper, textDecoration: "none", fontWeight: 600, fontSize: 14 }}>{p.link.text}</Link>}
+                {p.note && <p style={{ color: "var(--cl-taupe-strong)", fontSize: 13, lineHeight: 1.7, fontStyle: "italic", margin: "0 0 14px", padding: "12px 14px", background: "var(--cl-ivory)", borderRadius: radius }}>{p.note}</p>}
+                {p.link && <Link to={p.link.to} style={{ color: "var(--cl-cognac-ink)", textDecoration: "none", fontWeight: 600, fontSize: 14 }}>{p.link.text}</Link>}
               </div>
             ))}
           </div>
@@ -273,33 +273,33 @@ const DallasMortgage = () => {
       </section>
 
       {/* CALCULATOR CALLOUT */}
-      <section style={{ ...sectionPad, background: copperLight }}>
+      <section style={{ ...sectionPad, background: "var(--cl-tint)" }}>
         <div style={container}>
-          <div style={{ background: white, border: `1px solid ${border}`, borderRadius: radius, padding: 36 }}>
+          <div style={{ background: "var(--cl-white)", border: `1px solid rgba(41, 43, 39, 0.1)`, borderRadius: radius, padding: 36 }}>
             <div style={tag()}>Run Your Numbers</div>
             <h2 style={h2Style(textOnPale)}>Model Your Full DFW Payment — PITI, Not Just Principal & Interest</h2>
             <p style={subStyle(textOnPale)}>
               The Texas Payment Calculator models your full PITI at any DFW price point — plug in your specific county tax rate for Dallas, Collin, or Tarrant County. The VA Loan Calculator estimates your monthly payment with the funding fee built in.
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <Link to="/calculators" className="dal-btn" style={{ background: copper, color: white, padding: "12px 22px", borderRadius: radius, textDecoration: "none", fontWeight: 600, fontSize: 14 }}>Texas Payment Calculator →</Link>
-              <Link to="/calculators" className="dal-btn" style={{ background: navy, color: white, padding: "12px 22px", borderRadius: radius, textDecoration: "none", fontWeight: 600, fontSize: 14 }}>VA Loan Calculator →</Link>
+              <Link to="/calculators" className="dal-btn" style={{ background: "var(--cl-olive)", color: "var(--cl-white)", padding: "12px 22px", borderRadius: radius, textDecoration: "none", fontWeight: 600, fontSize: 14 }}>Texas Payment Calculator →</Link>
+              <Link to="/calculators" className="dal-btn" style={{ background: "var(--cl-olive)", color: "var(--cl-white)", padding: "12px 22px", borderRadius: radius, textDecoration: "none", fontWeight: 600, fontSize: 14 }}>VA Loan Calculator →</Link>
             </div>
           </div>
         </div>
       </section>
 
       {/* TEXAS-SPECIFIC */}
-      <section style={{ ...sectionPad, background: soft }}>
+      <section style={{ ...sectionPad, background: "var(--cl-tint)" }}>
         <div style={container}>
           <div style={tag()}>Texas-Specific</div>
           <h2 style={h2Style()}>DFW Details That Affect Your Real Monthly Payment</h2>
           <p style={subStyle()}>Dallas and Collin County have some of the highest property tax rates in Texas. Know the specific effective rate at your address before you model a payment.</p>
           <div className="dal-2col" style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 20 }}>
             {texasItems.map((t, i) => (
-              <div key={i} style={{ background: white, border: `1px solid ${border}`, borderRadius: radius, padding: 22 }}>
-                <div style={{ fontFamily: "'Lora', serif", fontWeight: 700, color: navy, fontSize: 16, marginBottom: 8 }}>{t.badge}</div>
-                <p style={{ color: textSecondary, lineHeight: 1.7, fontSize: 14, margin: 0 }}>{t.body}</p>
+              <div key={i} style={{ background: "var(--cl-white)", border: `1px solid rgba(41, 43, 39, 0.1)`, borderRadius: radius, padding: 22 }}>
+                <div style={{ fontFamily: "'Lora', serif", fontWeight: 700, color: "var(--cl-charcoal)", fontSize: 16, marginBottom: 8 }}>{t.badge}</div>
+                <p style={{ color: "var(--cl-taupe-strong)", lineHeight: 1.7, fontSize: 14, margin: 0 }}>{t.body}</p>
               </div>
             ))}
           </div>
@@ -307,7 +307,7 @@ const DallasMortgage = () => {
       </section>
 
       {/* FAQ */}
-      <section style={{ ...sectionPad, background: ivory }}>
+      <section style={{ ...sectionPad, background: "var(--cl-ivory)" }}>
         <div style={container}>
           <div style={tag()}>Frequently Asked</div>
           <h2 style={h2Style()}>What DFW Buyers Ask Us Most</h2>
@@ -323,35 +323,35 @@ const DallasMortgage = () => {
       </section>
 
       {/* FINAL CTA */}
-      <section style={{ ...sectionPad, background: hero, color: ivory, textAlign: "center" }}>
+      <section style={{ ...sectionPad, background: "var(--cl-ivory)", color: "var(--cl-charcoal)", textAlign: "center" }}>
         <div style={{ ...container, maxWidth: 760 }}>
-          <div style={{ width: 64, height: 64, borderRadius: 999, background: copper, color: white, display: "inline-flex", alignItems: "center", justifyContent: "center", fontFamily: "'Lora', serif", fontWeight: 700, fontSize: 22, marginBottom: 16 }}>SS</div>
+          <div style={{ width: 64, height: 64, borderRadius: 999, background: "var(--cl-olive)", color: "var(--cl-white)", display: "inline-flex", alignItems: "center", justifyContent: "center", fontFamily: "'Lora', serif", fontWeight: 700, fontSize: 22, marginBottom: 16 }}>SS</div>
           <h2 style={{ ...h2Style(ivory), textAlign: "center" }}>Shalanda Smith</h2>
-          <div style={{ fontSize: 13, opacity: 0.75, marginBottom: 18, fontFamily: "'Fira Mono', monospace" }}>NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · Licensed in Texas</div>
-          <p style={{ fontSize: 16, lineHeight: 1.7, color: "rgba(250,248,244,0.85)", marginBottom: 24 }}>
+          <div style={{ fontSize: 13, opacity: 0.75, marginBottom: 18, fontFamily: "'Outfit', sans-serif" }}>NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · Licensed in Texas</div>
+          <p style={{ fontSize: 16, lineHeight: 1.7, color: "var(--cl-taupe-strong)", marginBottom: 24 }}>
             Relocating to DFW for a Fortune 500? Buying in a correcting suburb with a long time horizon? Targeting a Deep Ellum loft or a Lakewood bungalow? Tell me your situation and your target neighborhood. We'll run your real numbers — including the specific county tax rate — before you make an offer.
           </p>
           <div className="dal-hero-btns" style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center", marginBottom: 16 }}>
-            <a className="dal-btn" href={apply} target="_blank" rel="noopener noreferrer" style={{ background: copper, color: white, padding: "14px 26px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15 }}>Apply Now</a>
-            <a className="dal-btn" href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ background: "transparent", color: ivory, padding: "14px 26px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15, border: `1px solid ${ivory}` }}>Book a Free Call</a>
+            <a className="dal-btn" href={apply} target="_blank" rel="noopener noreferrer" style={{ background: "var(--cl-olive)", color: "var(--cl-white)", padding: "14px 26px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15 }}>Apply Now</a>
+            <a className="dal-btn" href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ background: "transparent", color: "var(--cl-olive)", padding: "14px 26px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15, border: `1px solid var(--cl-olive)` }}>Book a Free Call</a>
           </div>
           <div style={{ fontSize: 14, opacity: 0.8 }}>Or call/text: 254-935-9331</div>
         </div>
       </section>
 
       {/* COMPLIANCE */}
-      <section style={{ background: "#0f1722", color: "rgba(250,248,244,0.6)", padding: "32px 0" }}>
+      <section style={{ background: "var(--cl-stone)", color: "var(--cl-taupe-strong)", padding: "32px 0" }}>
         <div style={container}>
           <p style={{ fontSize: 12, lineHeight: 1.7, margin: "0 0 16px" }}>
             Shalanda Smith · NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · NMLS #1689518 · Licensed in Texas · Equal Housing Opportunity · This page is for educational purposes only and does not constitute a loan commitment or rate guarantee. Market data approximate and subject to change. Property tax rates vary by address and taxing entity — verify the specific rate before relying on payment estimates. Down payment assistance program availability and credit score minimums subject to program rules in effect at time of application.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 16, fontSize: 12 }}>
-            <Link to="/va-loan-texas" style={{ color: copper, textDecoration: "none" }}>VA Loans Texas</Link>
-            <Link to="/physician-loan-texas" style={{ color: copper, textDecoration: "none" }}>Physician Loans</Link>
-            <Link to="/down-payment-assistance-texas" style={{ color: copper, textDecoration: "none" }}>Down Payment Assistance</Link>
-            <Link to="/conventional-loan-texas" style={{ color: copper, textDecoration: "none" }}>Conventional Loans</Link>
-            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ color: copper, textDecoration: "none" }}>Book a Free Call</a>
-            <a href={apply} target="_blank" rel="noopener noreferrer" style={{ color: copper, textDecoration: "none" }}>Apply Now</a>
+            <Link to="/va-loan-texas" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>VA Loans Texas</Link>
+            <Link to="/physician-loan-texas" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>Physician Loans</Link>
+            <Link to="/down-payment-assistance-texas" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>Down Payment Assistance</Link>
+            <Link to="/conventional-loan-texas" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>Conventional Loans</Link>
+            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>Book a Free Call</a>
+            <a href={apply} target="_blank" rel="noopener noreferrer" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>Apply Now</a>
           </div>
         </div>
       </section>

@@ -76,16 +76,9 @@ const InvestorsPage = () => {
       <SEO {...seoMeta.investors} />
       <style dangerouslySetInnerHTML={{ __html: `
         .investor-page {
-          --navy: #1a3a5c;
-          --copper: #b5621e;
-          --ivory: #faf8f4;
-          --cream: #f5efe5;
-          --white: #ffffff;
-          --ink: #1c2630;
-          --muted: #526171;
           font-family: 'Outfit', sans-serif;
-          color: var(--ink);
-          background: var(--ivory);
+          color: var(--cl-charcoal);
+          background: var(--cl-ivory);
           line-height: 1.65;
         }
         .investor-page *, .investor-page *::before, .investor-page *::after { box-sizing: border-box; }
@@ -94,12 +87,12 @@ const InvestorsPage = () => {
           line-height: 1.12;
           letter-spacing: -0.025em;
         }
-        .investor-wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
-        .investor-hero { background: var(--cream); padding: 92px 0 88px; }
+        .investor-wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+        .investor-hero { background: var(--cl-tint); padding: 92px 0 88px; }
         .investor-kicker {
           margin: 0 0 18px;
-          color: var(--copper);
-          font-family: 'Fira Mono', monospace;
+          color: var(--cl-cognac-ink);
+          font-family: 'Outfit', sans-serif;
           font-size: 12px;
           font-weight: 600;
           letter-spacing: 0.14em;
@@ -108,51 +101,51 @@ const InvestorsPage = () => {
         .investor-hero h1 {
           max-width: 850px;
           margin: 0 0 24px;
-          color: var(--navy);
+          color: var(--cl-charcoal);
           font-size: clamp(40px, 6vw, 68px);
           font-weight: 600;
         }
         .investor-hero-copy {
           max-width: 710px;
           margin: 0 0 34px;
-          color: var(--muted);
+          color: var(--cl-taupe-strong);
           font-size: clamp(17px, 2vw, 20px);
         }
         .investor-actions { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
         .investor-primary {
           display: inline-flex;
           padding: 14px 24px;
-          border-radius: 4px;
-          background: var(--copper);
-          color: white;
+          border-radius: 0;
+          background: var(--cl-olive);
+          color: var(--cl-white);
           font-weight: 600;
           text-decoration: none;
         }
-        .investor-text-link { color: var(--navy); font-weight: 600; text-underline-offset: 5px; }
+        .investor-text-link { color: var(--cl-charcoal); font-weight: 600; text-underline-offset: 5px; }
         .investor-section { padding: 88px 0; }
-        .investor-section.white { background: var(--white); }
+        .investor-section.white { background: var(--cl-white); }
         .investor-heading { max-width: 720px; margin-bottom: 44px; }
         .investor-heading h2 {
           margin: 0 0 18px;
-          color: var(--navy);
+          color: var(--cl-charcoal);
           font-size: clamp(30px, 4vw, 46px);
           font-weight: 600;
         }
-        .investor-heading > p:last-child { margin: 0; color: var(--muted); font-size: 17px; }
+        .investor-heading > p:last-child { margin: 0; color: var(--cl-taupe-strong); font-size: 17px; }
         .investor-options {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 1px;
           overflow: hidden;
-          border: 1px solid rgba(26,58,92,0.12);
-          border-radius: 6px;
-          background: rgba(26,58,92,0.12);
+          border: 1px solid rgba(41, 43, 39, 0.12);
+          border-radius: 0;
+          background: rgba(41, 43, 39, 0.12);
         }
-        .investor-option { padding: 30px; background: white; }
+        .investor-option { padding: 30px; background: var(--cl-white); }
         .investor-option span {
           display: block;
           margin-bottom: 10px;
-          color: var(--copper);
+          color: var(--cl-cognac-ink);
           font-size: 12px;
           font-weight: 700;
           letter-spacing: 0.08em;
@@ -160,10 +153,10 @@ const InvestorsPage = () => {
         }
         .investor-option h3, .investor-decision h3, .investor-resource h3 {
           margin: 0 0 10px;
-          color: var(--navy);
+          color: var(--cl-charcoal);
           font-size: 22px;
         }
-        .investor-option p, .investor-decision p, .investor-resource p { margin: 0; color: var(--muted); }
+        .investor-option p, .investor-decision p, .investor-resource p { margin: 0; color: var(--cl-taupe-strong); }
         .investor-split {
           display: grid;
           grid-template-columns: 0.85fr 1.15fr;
@@ -172,35 +165,35 @@ const InvestorsPage = () => {
         }
         .investor-split h2 {
           margin: 0;
-          color: var(--navy);
+          color: var(--cl-charcoal);
           font-size: clamp(32px, 4vw, 48px);
           font-weight: 600;
         }
-        .investor-decisions { border-top: 1px solid rgba(26,58,92,0.15); }
-        .investor-decision { padding: 26px 0; border-bottom: 1px solid rgba(26,58,92,0.15); }
+        .investor-decisions { border-top: 1px solid rgba(41, 43, 39, 0.15); }
+        .investor-decision { padding: 26px 0; border-bottom: 1px solid rgba(41, 43, 39, 0.15); }
         .investor-note {
           padding: 54px;
-          border-radius: 6px;
-          background: var(--navy);
-          color: white;
+          border-radius: 0;
+          background: var(--cl-stone);
+          color: var(--cl-charcoal);
         }
-        .investor-note h2 { max-width: 700px; margin: 0 0 18px; color: white; font-size: clamp(30px, 4vw, 46px); }
-        .investor-note p { max-width: 760px; margin: 0; color: rgba(255,255,255,0.78); font-size: 17px; }
+        .investor-note h2 { max-width: 700px; margin: 0 0 18px; color: var(--cl-charcoal); font-size: clamp(30px, 4vw, 46px); }
+        .investor-note p { max-width: 760px; margin: 0; color: var(--cl-taupe-strong); font-size: 17px; }
         .investor-resources { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
         .investor-resource {
           display: flex;
           min-height: 245px;
           flex-direction: column;
           padding: 28px;
-          border-top: 3px solid var(--copper);
-          background: white;
+          border-top: 3px solid var(--cl-cognac);
+          background: var(--cl-white);
         }
         .investor-resource p { flex: 1; }
-        .investor-resource a { margin-top: 24px; color: var(--copper); font-weight: 600; text-decoration: none; }
-        .investor-cta { padding: 88px 0; background: var(--navy); color: white; text-align: center; }
+        .investor-resource a { margin-top: 24px; color: var(--cl-cognac-ink); font-weight: 600; text-decoration: none; }
+        .investor-cta { padding: 88px 0; background: var(--cl-stone); color: var(--cl-charcoal); text-align: center; }
         .investor-cta .investor-wrap { max-width: 760px; }
-        .investor-cta h2 { margin: 0 0 18px; color: white; font-size: clamp(32px, 5vw, 50px); }
-        .investor-cta > div > p { margin: 0 auto 30px; color: rgba(255,255,255,0.78); font-size: 17px; }
+        .investor-cta h2 { margin: 0 0 18px; color: var(--cl-charcoal); font-size: clamp(32px, 5vw, 50px); }
+        .investor-cta > div > p { margin: 0 auto 30px; color: var(--cl-taupe-strong); font-size: 17px; }
         @media (max-width: 760px) {
           .investor-wrap { width: min(100% - 32px, 1120px); }
           .investor-hero, .investor-section, .investor-cta { padding: 64px 0; }
@@ -273,7 +266,7 @@ const InvestorsPage = () => {
         <section className="investor-section white">
           <div className="investor-wrap">
             <div className="investor-note">
-              <p className="investor-kicker" style={{ color: "#e8b47d" }}>A useful distinction</p>
+              <p className="investor-kicker" style={{ color: "var(--cl-cognac-ink)" }}>A useful distinction</p>
               <h2>DSCR is about the property. Bank statements are about the borrower.</h2>
               <p>
                 A rental may support its own financing through DSCR. A self-employed borrower buying a primary home may

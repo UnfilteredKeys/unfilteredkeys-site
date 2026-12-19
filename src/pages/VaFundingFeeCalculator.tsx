@@ -2,19 +2,19 @@ import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 import VaFundingFeeCalc from "@/components/calculators/VaFundingFeeCalc";
 
-const hero = "#1a2535";
-const navy = "#1a3a5c";
-const copper = "#b5621e";
-const white = "#ffffff";
-const ivory = "#faf8f4";
-const textPrimary = "#1c2630";
-const textSecondary = "#4a5568";
-const radius = 8;
-const border = "rgba(26,58,92,0.1)";
+const hero = "var(--cl-charcoal)";
+const navy = "var(--cl-charcoal)";
+const copper = "var(--cl-cognac-ink)";
+const white = "var(--cl-charcoal)";
+const ivory = "var(--cl-charcoal)";
+const textPrimary = "var(--cl-charcoal)";
+const textSecondary = "var(--cl-taupe-strong)";
+const radius = 0;
+const border = "rgba(41, 43, 39, 0.1)";
 
 const sectionPad = { padding: "72px 0" } as const;
-const container = { maxWidth: 1120, margin: "0 auto", padding: "0 24px" } as const;
-const tag = (c = copper) => ({ fontSize: 11, letterSpacing: "1.5px", textTransform: "uppercase" as const, color: c, fontFamily: "'Fira Mono', monospace", marginBottom: 12, fontWeight: 600 });
+const container = { maxWidth: 1180, margin: "0 auto", padding: "0 24px" } as const;
+const tag = (c = copper) => ({ fontSize: 11, letterSpacing: "1.5px", textTransform: "uppercase" as const, color: c, fontFamily: "'Outfit', sans-serif", marginBottom: 12, fontWeight: 600 });
 const h2Style = (c = textPrimary) => ({ fontFamily: "'Lora', serif", fontSize: 30, fontWeight: 700 as const, color: c, lineHeight: 1.25, marginBottom: 12 });
 
 const FAQS = [
@@ -44,41 +44,41 @@ export default function VaFundingFeeCalculatorPage() {
       />
 
       {/* HERO */}
-      <section style={{ backgroundColor: hero, ...sectionPad, paddingBottom: 56 }}>
+      <section style={{ backgroundColor: "var(--cl-ivory)", ...sectionPad, paddingBottom: 56 }}>
         <div style={container}>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, border: `1px solid ${copper}`, borderRadius: 999, padding: "6px 16px", marginBottom: 28 }}>
-            <span style={{ width: 6, height: 6, borderRadius: "50%", backgroundColor: copper, flexShrink: 0 }} />
-            <span style={{ fontSize: 12, fontFamily: "'Fira Mono', monospace", color: copper, letterSpacing: "0.04em" }}>Texas VA Loan Tool</span>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, border: `1px solid var(--cl-cognac)`, borderRadius: 999, padding: "6px 16px", marginBottom: 28 }}>
+            <span style={{ width: 6, height: 6, borderRadius: "50%", backgroundColor: "var(--cl-cognac)", flexShrink: 0 }} />
+            <span style={{ fontSize: 12, fontFamily: "'Outfit', sans-serif", color: "var(--cl-cognac-ink)", letterSpacing: "0.04em" }}>Texas VA Loan Tool</span>
           </div>
-          <h1 style={{ fontFamily: "'Lora', serif", fontSize: 42, fontWeight: 700, color: white, lineHeight: 1.15, marginBottom: 20, maxWidth: 760 }}>
+          <h1 style={{ fontFamily: "'Lora', serif", fontSize: 42, fontWeight: 700, color: "var(--cl-charcoal)", lineHeight: 1.15, marginBottom: 20, maxWidth: 760 }}>
             VA Funding Fee Calculator — Texas Veterans
           </h1>
-          <p style={{ fontSize: 17, color: "rgba(255,255,255,0.78)", lineHeight: 1.65, maxWidth: 720, margin: 0 }}>
+          <p style={{ fontSize: 17, color: "var(--cl-taupe-strong)", lineHeight: 1.65, maxWidth: 720, margin: 0 }}>
             Estimate the one-time VA funding fee for a purchase, an IRRRL, or a refinance from a non-VA loan into VA. See the base loan, fee, financed balance, and fee-payment choices without confusing a VA transaction label with a Texas home-equity loan.
           </p>
         </div>
       </section>
 
       {/* CALCULATOR */}
-      <section style={{ backgroundColor: ivory, ...sectionPad }}>
-        <div style={{ maxWidth: 900, margin: "0 auto", padding: "0 24px", fontFamily: "'Outfit', sans-serif", color: navy }}>
+      <section style={{ backgroundColor: "var(--cl-ivory)", ...sectionPad }}>
+        <div style={{ maxWidth: 900, margin: "0 auto", padding: "0 24px", fontFamily: "'Outfit', sans-serif", color: "var(--cl-charcoal)" }}>
           <VaFundingFeeCalc />
         </div>
       </section>
 
       {/* FAQ */}
-      <section style={{ backgroundColor: white, ...sectionPad }}>
+      <section style={{ backgroundColor: "var(--cl-white)", ...sectionPad }}>
         <div style={container}>
           <p style={tag()}>FAQ · VA Funding Fee</p>
           <h2 style={{ ...h2Style(), marginBottom: 32 }}>Common Questions About the VA Funding Fee</h2>
           <div style={{ display: "flex", flexDirection: "column", gap: 12, maxWidth: 880 }}>
             {FAQS.map((item, i) => (
-              <details key={i} style={{ border: `1px solid ${border}`, borderRadius: radius, padding: "18px 22px", backgroundColor: "#fbfaf7" }}>
-                <summary style={{ cursor: "pointer", fontFamily: "'Lora', serif", fontSize: 17, fontWeight: 600, color: textPrimary, listStyle: "none", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
+              <details key={i} style={{ border: `1px solid rgba(41, 43, 39, 0.1)`, borderRadius: radius, padding: "18px 22px", backgroundColor: "var(--cl-ivory)" }}>
+                <summary style={{ cursor: "pointer", fontFamily: "'Lora', serif", fontSize: 17, fontWeight: 600, color: "var(--cl-charcoal)", listStyle: "none", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
                   <span>{item.q}</span>
-                  <span style={{ color: copper, fontFamily: "'Fira Mono', monospace", fontSize: 18, flexShrink: 0 }}>+</span>
+                  <span style={{ color: "var(--cl-cognac-ink)", fontFamily: "'Outfit', sans-serif", fontSize: 18, flexShrink: 0 }}>+</span>
                 </summary>
-                <p style={{ fontSize: 15, color: textSecondary, lineHeight: 1.65, marginTop: 14, marginBottom: 0 }}>{item.a}</p>
+                <p style={{ fontSize: 15, color: "var(--cl-taupe-strong)", lineHeight: 1.65, marginTop: 14, marginBottom: 0 }}>{item.a}</p>
               </details>
             ))}
           </div>
@@ -86,18 +86,18 @@ export default function VaFundingFeeCalculatorPage() {
       </section>
 
       {/* INTERNAL LINKS */}
-      <section style={{ backgroundColor: ivory, ...sectionPad }}>
+      <section style={{ backgroundColor: "var(--cl-ivory)", ...sectionPad }}>
         <div style={container}>
-          <h2 style={{ fontFamily: "'Lora', serif", fontSize: 32, fontWeight: 700, color: navy, textAlign: "center", marginBottom: 40 }}>Explore More VA Loan Resources</h2>
+          <h2 style={{ fontFamily: "'Lora', serif", fontSize: 32, fontWeight: 700, color: "var(--cl-charcoal)", textAlign: "center", marginBottom: 40 }}>Explore More VA Loan Resources</h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 20 }}>
             {LINKS.map((c) => (
-              <div key={c.title} style={{ backgroundColor: white, borderRadius: radius, padding: 28, borderTop: `3px solid ${copper}`, boxShadow: "0 2px 12px rgba(26,58,92,0.07)", display: "flex", flexDirection: "column" }}>
-                <div style={{ color: copper, marginBottom: 14 }}>
+              <div key={c.title} style={{ backgroundColor: "var(--cl-white)", borderRadius: radius, padding: 28, borderTop: `3px solid var(--cl-cognac)`, boxShadow: "0 2px 12px rgba(41, 43, 39, 0.07)", display: "flex", flexDirection: "column" }}>
+                <div style={{ color: "var(--cl-cognac-ink)", marginBottom: 14 }}>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
                 </div>
-                <h3 style={{ fontFamily: "'Lora', serif", fontSize: 19, fontWeight: 700, color: navy, marginBottom: 10 }}>{c.title}</h3>
-                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 14, color: "#3d4f63", lineHeight: 1.6, marginBottom: 18, flexGrow: 1 }}>{c.desc}</p>
-                <Link to={c.to} style={{ fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 600, color: navy, textDecoration: "none" }}>{c.label}</Link>
+                <h3 style={{ fontFamily: "'Lora', serif", fontSize: 19, fontWeight: 700, color: "var(--cl-charcoal)", marginBottom: 10 }}>{c.title}</h3>
+                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 14, color: "var(--cl-taupe-strong)", lineHeight: 1.6, marginBottom: 18, flexGrow: 1 }}>{c.desc}</p>
+                <Link to={c.to} style={{ fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 600, color: "var(--cl-charcoal)", textDecoration: "none" }}>{c.label}</Link>
               </div>
             ))}
           </div>

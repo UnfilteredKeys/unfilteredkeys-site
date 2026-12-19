@@ -69,26 +69,18 @@ export default function VALoanTexas() {
 
       <style dangerouslySetInnerHTML={{ __html: `
         .va-page {
-          --navy: #1a3a5c;
-          --deep: #172f48;
-          --copper: #b5621e;
-          --ivory: #faf8f4;
-          --warm: #f3ece3;
-          --ink: #1c2630;
-          --muted: #5f6872;
-          --line: rgba(26, 58, 92, .14);
-          color: var(--ink);
+          color: var(--cl-charcoal);
           font-family: 'Outfit', sans-serif;
-          background: var(--ivory);
+          background: var(--cl-ivory);
         }
         .va-wrap {
-          width: min(1120px, calc(100% - 48px));
+          width: min(1180px, calc(100% - 48px));
           margin: 0 auto;
         }
         .va-kicker {
           margin: 0 0 14px;
-          color: var(--copper);
-          font: 600 11px/1.4 'Fira Mono', monospace;
+          color: var(--cl-cognac-ink);
+          font: 600 11px/1.4 'Outfit', sans-serif;
           letter-spacing: .15em;
           text-transform: uppercase;
         }
@@ -97,8 +89,8 @@ export default function VALoanTexas() {
         }
         .va-hero {
           padding: 88px 0 82px;
-          background: var(--warm);
-          border-bottom: 1px solid var(--line);
+          background: var(--cl-tint);
+          border-bottom: 1px solid rgba(41, 43, 39, 0.14);
         }
         .va-hero-grid {
           display: grid;
@@ -109,7 +101,7 @@ export default function VALoanTexas() {
         .va-hero h1 {
           max-width: 700px;
           margin: 0 0 22px;
-          color: var(--navy);
+          color: var(--cl-charcoal);
           font-size: clamp(42px, 5.5vw, 68px);
           line-height: 1.02;
           letter-spacing: -.035em;
@@ -117,7 +109,7 @@ export default function VALoanTexas() {
         .va-lead {
           max-width: 620px;
           margin: 0 0 30px;
-          color: var(--muted);
+          color: var(--cl-taupe-strong);
           font-size: 18px;
           line-height: 1.7;
         }
@@ -133,31 +125,31 @@ export default function VALoanTexas() {
           justify-content: center;
           min-height: 48px;
           padding: 0 24px;
-          border-radius: 6px;
-          background: var(--copper);
-          color: white;
+          border-radius: 0;
+          background: var(--cl-olive);
+          color: var(--cl-white);
           font-weight: 700;
           text-decoration: none;
         }
         .va-text-link {
-          color: var(--navy);
+          color: var(--cl-charcoal);
           font-weight: 700;
           text-underline-offset: 4px;
         }
         .va-summary {
           padding: 38px;
           border-radius: 18px;
-          background: var(--navy);
-          color: white;
-          box-shadow: 0 18px 50px rgba(26, 58, 92, .14);
+          background: var(--cl-stone);
+          color: var(--cl-charcoal);
+          box-shadow: 0 18px 50px rgba(41, 43, 39, 0.14);
         }
         .va-summary p {
           margin: 0;
         }
         .va-summary-title {
           margin-bottom: 24px !important;
-          color: #e8b087;
-          font: 600 11px/1.4 'Fira Mono', monospace;
+          color: var(--cl-cognac-ink);
+          font: 600 11px/1.4 'Outfit', sans-serif;
           letter-spacing: .14em;
           text-transform: uppercase;
         }
@@ -168,7 +160,7 @@ export default function VALoanTexas() {
         }
         .va-summary div {
           padding-bottom: 18px;
-          border-bottom: 1px solid rgba(255, 255, 255, .14);
+          border-bottom: 1px solid var(--cl-line);
         }
         .va-summary div:last-child {
           padding-bottom: 0;
@@ -176,7 +168,7 @@ export default function VALoanTexas() {
         }
         .va-summary dt {
           margin-bottom: 4px;
-          color: rgba(255, 255, 255, .62);
+          color: var(--cl-taupe-strong);
           font-size: 12px;
           letter-spacing: .08em;
           text-transform: uppercase;
@@ -191,7 +183,7 @@ export default function VALoanTexas() {
           padding: 82px 0;
         }
         .va-section.white {
-          background: #fff;
+          background: var(--cl-white);
         }
         .va-heading {
           max-width: 700px;
@@ -199,39 +191,39 @@ export default function VALoanTexas() {
         }
         .va-heading h2 {
           margin: 0 0 16px;
-          color: var(--navy);
+          color: var(--cl-charcoal);
           font-size: clamp(32px, 4vw, 46px);
           line-height: 1.12;
           letter-spacing: -.025em;
         }
         .va-heading p:last-child {
           margin: 0;
-          color: var(--muted);
+          color: var(--cl-taupe-strong);
           font-size: 17px;
           line-height: 1.7;
         }
         .va-benefits {
           display: grid;
           grid-template-columns: 1fr 1fr;
-          border-top: 1px solid var(--line);
+          border-top: 1px solid rgba(41, 43, 39, 0.14);
         }
         .va-benefit {
           padding: 30px 34px 30px 0;
-          border-bottom: 1px solid var(--line);
+          border-bottom: 1px solid rgba(41, 43, 39, 0.14);
         }
         .va-benefit:nth-child(even) {
           padding-right: 0;
           padding-left: 34px;
-          border-left: 1px solid var(--line);
+          border-left: 1px solid rgba(41, 43, 39, 0.14);
         }
         .va-benefit h3, .va-detail h3, .va-resource h3 {
           margin: 0 0 10px;
-          color: var(--navy);
+          color: var(--cl-charcoal);
           font-size: 20px;
         }
         .va-benefit p, .va-detail p, .va-resource p {
           margin: 0;
-          color: var(--muted);
+          color: var(--cl-taupe-strong);
           font-size: 15px;
           line-height: 1.7;
         }
@@ -243,30 +235,30 @@ export default function VALoanTexas() {
         }
         .va-tradeoff h2 {
           margin: 0 0 18px;
-          color: var(--navy);
+          color: var(--cl-charcoal);
           font-size: clamp(32px, 4vw, 46px);
           line-height: 1.12;
         }
         .va-tradeoff-copy > p {
-          color: var(--muted);
+          color: var(--cl-taupe-strong);
           font-size: 17px;
           line-height: 1.75;
         }
         .va-note {
           padding: 30px;
-          border-left: 4px solid var(--copper);
-          background: #fff;
+          border-left: 4px solid var(--cl-cognac);
+          background: var(--cl-white);
         }
         .va-note strong {
           display: block;
           margin-bottom: 8px;
-          color: var(--navy);
+          color: var(--cl-charcoal);
           font-family: 'Lora', serif;
           font-size: 20px;
         }
         .va-note p {
           margin: 0;
-          color: var(--muted);
+          color: var(--cl-taupe-strong);
           line-height: 1.7;
         }
         .va-details {
@@ -276,7 +268,7 @@ export default function VALoanTexas() {
         }
         .va-detail {
           padding-top: 24px;
-          border-top: 3px solid var(--copper);
+          border-top: 3px solid var(--cl-cognac);
         }
         .va-resources {
           display: grid;
@@ -288,23 +280,23 @@ export default function VALoanTexas() {
           min-height: 230px;
           flex-direction: column;
           padding: 28px;
-          border: 1px solid var(--line);
-          border-radius: 12px;
-          background: #fff;
+          border: 1px solid rgba(41, 43, 39, 0.14);
+          border-radius: 0;
+          background: var(--cl-white);
         }
         .va-resource p {
           flex: 1;
           margin-bottom: 24px;
         }
         .va-resource a {
-          color: var(--copper);
+          color: var(--cl-cognac-ink);
           font-weight: 700;
           text-decoration: none;
         }
         .va-cta {
           padding: 74px 0;
-          background: var(--navy);
-          color: white;
+          background: var(--cl-stone);
+          color: var(--cl-charcoal);
           text-align: center;
         }
         .va-cta h2 {
@@ -316,17 +308,17 @@ export default function VALoanTexas() {
         .va-cta p {
           max-width: 620px;
           margin: 0 auto 28px;
-          color: rgba(255, 255, 255, .7);
+          color: var(--cl-taupe-strong);
           font-size: 17px;
           line-height: 1.7;
         }
         .va-cta .va-primary {
-          background: #d08045;
+          background: var(--cl-olive);
         }
         /* Scoped contrast corrections: foreground colors only */
-        body:has(.va-page) .site-nav__wordmark-tag { color: #4a5568; }
-        .va-page .va-kicker, .va-page .va-resource a { color: #9f4f14; }
-        .va-page .va-primary { color: #080503; }
+        body:has(.va-page) .site-nav__wordmark-tag { color: var(--cl-taupe-strong); }
+        .va-page .va-kicker, .va-page .va-resource a { color: var(--cl-cognac-ink); }
+        .va-page .va-primary { color: var(--cl-white); }
 
         @media (max-width: 800px) {
           .va-wrap {
@@ -497,7 +489,7 @@ export default function VALoanTexas() {
           </a>
           <p style={{ marginTop: 18, marginBottom: 0, fontSize: 13 }}>
             Ready now?{" "}
-            <a href={APPLY} target="_blank" rel="noopener noreferrer" style={{ color: "white", textUnderlineOffset: 4 }}>
+            <a href={APPLY} target="_blank" rel="noopener noreferrer" style={{ color: "var(--cl-cognac-ink)", textUnderlineOffset: 4 }}>
               Apply Now
             </a>
           </p>

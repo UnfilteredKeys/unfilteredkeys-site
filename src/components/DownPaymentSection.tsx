@@ -6,20 +6,20 @@ export default function DownPaymentSection() {
     <section
       aria-label="Texas Down Payment Assistance Programs"
       style={{
-        backgroundColor: "#162030",
-        color: "#ffffff",
+        backgroundColor: "var(--cl-stone)",
+        color: "var(--cl-charcoal)",
         padding: "80px 24px",
         fontFamily: "'Outfit', sans-serif",
       }}
     >
-      <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
+      <div style={{ maxWidth: "1180px", margin: "0 auto" }}>
         {/* Eyebrow */}
         <p
           style={{
             fontSize: "11px",
             letterSpacing: "0.18em",
             textTransform: "uppercase",
-            color: "#b5621e",
+            color: "var(--cl-cognac-ink)",
             marginBottom: "20px",
             fontWeight: 500,
           }}
@@ -39,7 +39,7 @@ export default function DownPaymentSection() {
           }}
         >
           Texas Has Serious Down Payment Help Available.{" "}
-          <span style={{ color: "#b5621e" }}>Most Buyers Never Hear About It.</span>
+          <span style={{ color: "var(--cl-cognac-ink)" }}>Most Buyers Never Hear About It.</span>
         </h2>
 
         {/* Intro line */}
@@ -47,7 +47,7 @@ export default function DownPaymentSection() {
           style={{
             fontSize: "16px",
             lineHeight: 1.65,
-            color: "rgba(255,255,255,0.75)",
+            color: "var(--cl-taupe-strong)",
             maxWidth: "640px",
             marginBottom: "52px",
           }}
@@ -73,22 +73,22 @@ export default function DownPaymentSection() {
               style={{
                 display: "inline-block",
                 backgroundColor: "transparent",
-                color: "#ffffff",
+                color: "var(--cl-olive)",
                 padding: "16px 32px",
-                borderRadius: "6px",
+                borderRadius: 0,
                 fontWeight: 700,
                 fontSize: "15px",
                 textDecoration: "none",
-                border: "1px solid rgba(255,255,255,0.35)",
+                border: "1px solid var(--cl-olive)",
                 transition: "background-color 0.2s, border-color 0.2s",
               }}
               onMouseEnter={(e) => {
-                (e.target as HTMLElement).style.backgroundColor = "rgba(255,255,255,0.08)";
-                (e.target as HTMLElement).style.borderColor = "rgba(255,255,255,0.6)";
+                (e.target as HTMLElement).style.backgroundColor = "var(--cl-taupe-strong)";
+                (e.target as HTMLElement).style.borderColor = "var(--cl-line-strong)";
               }}
               onMouseLeave={(e) => {
                 (e.target as HTMLElement).style.backgroundColor = "transparent";
-                (e.target as HTMLElement).style.borderColor = "rgba(255,255,255,0.35)";
+                (e.target as HTMLElement).style.borderColor = "var(--cl-line-strong)";
               }}
             >
               See All Texas DPA Programs →
@@ -110,11 +110,11 @@ export default function DownPaymentSection() {
               rel="noopener noreferrer"
               style={{
                 display: "block",
-                backgroundColor: "#ffffff",
-                color: "#1a3a5c",
+                backgroundColor: "var(--cl-white)",
+                color: "var(--cl-charcoal)",
                 textAlign: "center",
                 padding: "16px 28px",
-                borderRadius: "6px",
+                borderRadius: 0,
                 fontWeight: 700,
                 fontSize: "15px",
                 textDecoration: "none",
@@ -122,10 +122,10 @@ export default function DownPaymentSection() {
                 transition: "background-color 0.2s, color 0.2s",
               }}
               onMouseEnter={(e) => {
-                (e.target as HTMLElement).style.backgroundColor = "#f0f4f8";
+                (e.target as HTMLElement).style.backgroundColor = "var(--cl-ivory)";
               }}
               onMouseLeave={(e) => {
-                (e.target as HTMLElement).style.backgroundColor = "#ffffff";
+                (e.target as HTMLElement).style.backgroundColor = "var(--cl-white)";
               }}
             >
               See If I Qualify
@@ -136,11 +136,11 @@ export default function DownPaymentSection() {
               rel="noopener noreferrer"
               style={{
                 display: "block",
-                backgroundColor: "#b5621e",
-                color: "#ffffff",
+                backgroundColor: "var(--cl-olive)",
+                color: "var(--cl-white)",
                 textAlign: "center",
                 padding: "16px 28px",
-                borderRadius: "6px",
+                borderRadius: 0,
                 fontWeight: 700,
                 fontSize: "15px",
                 textDecoration: "none",
@@ -148,10 +148,10 @@ export default function DownPaymentSection() {
                 transition: "background-color 0.2s",
               }}
               onMouseEnter={(e) => {
-                (e.target as HTMLElement).style.backgroundColor = "#9e5219";
+                (e.target as HTMLElement).style.backgroundColor = "var(--cl-cognac)";
               }}
               onMouseLeave={(e) => {
-                (e.target as HTMLElement).style.backgroundColor = "#b5621e";
+                (e.target as HTMLElement).style.backgroundColor = "var(--cl-cognac)";
               }}
             >
               Apply Now
@@ -159,7 +159,7 @@ export default function DownPaymentSection() {
             <p
               style={{
                 fontSize: "12px",
-                color: "rgba(255,255,255,0.45)",
+                color: "var(--cl-taupe-strong)",
                 textAlign: "center",
                 margin: 0,
                 lineHeight: 1.5,

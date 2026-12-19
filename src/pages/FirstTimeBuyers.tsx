@@ -3,12 +3,12 @@ import SEO from "@/components/SEO";
 import { seoMeta } from "@/lib/seoData";
 import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
-const NAVY = "#1a3a5c";
-const COPPER = "#b5621e";
-const IVORY = "#faf8f4";
-const PARCHMENT = "#f5efe2";
-const INK = "#1c2630";
-const MUTED = "#536170";
+const NAVY = "var(--cl-charcoal)";
+const COPPER = "var(--cl-cognac-ink)";
+const IVORY = "var(--cl-charcoal)";
+const PARCHMENT = "var(--cl-charcoal)";
+const INK = "var(--cl-charcoal)";
+const MUTED = "var(--cl-taupe-strong)";
 
 const CALL_URL = BOOKING_LINKS.homebuyer;
 
@@ -49,54 +49,54 @@ const FirstTimeBuyersPage = () => (
   <>
     <SEO {...seoMeta.firstTimeBuyers} />
     <style dangerouslySetInnerHTML={{ __html: `
-      .ftb { font-family: 'Outfit', sans-serif; background: ${IVORY}; color: ${INK}; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+      .ftb { font-family: 'Outfit', sans-serif; background: var(--cl-ivory); color: var(--cl-charcoal); line-height: 1.65; -webkit-font-smoothing: antialiased; }
       .ftb *, .ftb *::before, .ftb *::after { box-sizing: border-box; }
       .ftb h1, .ftb h2, .ftb h3 { font-family: 'Lora', Georgia, serif; letter-spacing: -0.02em; line-height: 1.12; }
-      .ftb .wrap { width: min(1080px, calc(100% - 48px)); margin: 0 auto; }
-      .ftb .eyebrow { margin: 0 0 18px; color: ${COPPER}; font-family: 'Fira Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+      .ftb .wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+      .ftb .eyebrow { margin: 0 0 18px; color: var(--cl-cognac-ink); font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
       .ftb .section { padding: 86px 0; }
-      .ftb .section-title { max-width: 720px; margin: 0 0 20px; color: ${NAVY}; font-size: clamp(30px, 4vw, 45px); font-weight: 600; }
-      .ftb .section-intro { max-width: 700px; margin: 0 0 42px; color: ${MUTED}; font-size: 17px; }
-      .ftb .primary { display: inline-flex; align-items: center; justify-content: center; padding: 13px 24px; border-radius: 5px; background: ${COPPER}; color: #fff; font-weight: 600; text-decoration: none; }
-      .ftb .text-link { color: ${NAVY}; font-weight: 600; text-underline-offset: 4px; }
+      .ftb .section-title { max-width: 720px; margin: 0 0 20px; color: var(--cl-charcoal); font-size: clamp(30px, 4vw, 45px); font-weight: 600; }
+      .ftb .section-intro { max-width: 700px; margin: 0 0 42px; color: var(--cl-taupe-strong); font-size: 17px; }
+      .ftb .primary { display: inline-flex; align-items: center; justify-content: center; padding: 13px 24px; border-radius: 0; background: var(--cl-olive); color: var(--cl-white); font-weight: 600; text-decoration: none; }
+      .ftb .text-link { color: var(--cl-charcoal); font-weight: 600; text-underline-offset: 4px; }
 
-      .ftb-hero { padding: 90px 0 94px; background: ${PARCHMENT}; }
+      .ftb-hero { padding: 90px 0 94px; background: var(--cl-tint); }
       .ftb-hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); gap: 74px; align-items: end; }
-      .ftb h1 { max-width: 760px; margin: 0 0 24px; color: ${NAVY}; font-size: clamp(40px, 6vw, 66px); font-weight: 600; }
-      .ftb-hero-copy { max-width: 660px; margin: 0; color: ${MUTED}; font-size: 19px; }
-      .ftb-hero-note { padding: 30px; border-top: 3px solid ${COPPER}; background: rgba(255,255,255,.62); color: ${NAVY}; font-family: 'Lora', Georgia, serif; font-size: 21px; line-height: 1.45; }
+      .ftb h1 { max-width: 760px; margin: 0 0 24px; color: var(--cl-charcoal); font-size: clamp(40px, 6vw, 66px); font-weight: 600; }
+      .ftb-hero-copy { max-width: 660px; margin: 0; color: var(--cl-taupe-strong); font-size: 19px; }
+      .ftb-hero-note { padding: 30px; border-top: 3px solid var(--cl-cognac); background: rgba(255, 255, 255, 0.62); color: var(--cl-charcoal); font-family: 'Lora', Georgia, serif; font-size: 21px; line-height: 1.45; }
 
-      .ftb-readiness { background: #fff; }
+      .ftb-readiness { background: var(--cl-white); }
       .ftb-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-      .ftb-card { padding: 30px 28px; border: 1px solid rgba(26,58,92,.12); background: ${IVORY}; }
-      .ftb-card h3 { margin: 0 0 13px; color: ${NAVY}; font-size: 22px; font-weight: 600; }
-      .ftb-card p { margin: 0; color: ${MUTED}; font-size: 15.5px; }
+      .ftb-card { padding: 30px 28px; border: 1px solid rgba(41, 43, 39, 0.12); background: var(--cl-ivory); }
+      .ftb-card h3 { margin: 0 0 13px; color: var(--cl-charcoal); font-size: 22px; font-weight: 600; }
+      .ftb-card p { margin: 0; color: var(--cl-taupe-strong); font-size: 15.5px; }
 
-      .ftb-options { background: ${NAVY}; color: ${IVORY}; }
-      .ftb-options .section-title { color: ${IVORY}; }
-      .ftb-options .section-intro { color: rgba(250,248,244,.78); }
+      .ftb-options { background: var(--cl-stone); color: var(--cl-charcoal); }
+      .ftb-options .section-title { color: var(--cl-charcoal); }
+      .ftb-options .section-intro { color: var(--cl-taupe-strong); }
       .ftb-option-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
-      .ftb-option { padding-top: 22px; border-top: 1px solid rgba(232,180,125,.45); }
-      .ftb-option h3 { margin: 0 0 12px; color: #e8b47d; font-size: 23px; }
-      .ftb-option p { margin: 0; color: rgba(250,248,244,.78); }
-      .ftb-options-note { margin: 32px 0 0; color: rgba(250,248,244,.6); font-size: 13px; }
+      .ftb-option { padding-top: 22px; border-top: 1px solid rgba(166, 107, 70, 0.45); }
+      .ftb-option h3 { margin: 0 0 12px; color: var(--cl-cognac-ink); font-size: 23px; }
+      .ftb-option p { margin: 0; color: var(--cl-taupe-strong); }
+      .ftb-options-note { margin: 32px 0 0; color: var(--cl-taupe-strong); font-size: 13px; }
 
-      .ftb-process { background: ${PARCHMENT}; }
+      .ftb-process { background: var(--cl-tint); }
       .ftb-step-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-      .ftb-step { padding: 30px 0 0; border-top: 2px solid ${COPPER}; }
-      .ftb-step-number { color: ${COPPER}; font-family: 'Fira Mono', monospace; font-size: 12px; letter-spacing: 2px; }
-      .ftb-step h3 { margin: 12px 0; color: ${NAVY}; font-size: 25px; }
-      .ftb-step p { margin: 0; color: ${MUTED}; }
+      .ftb-step { padding: 30px 0 0; border-top: 2px solid var(--cl-cognac); }
+      .ftb-step-number { color: var(--cl-cognac-ink); font-family: 'Outfit', sans-serif; font-size: 12px; letter-spacing: 2px; }
+      .ftb-step h3 { margin: 12px 0; color: var(--cl-charcoal); font-size: 25px; }
+      .ftb-step p { margin: 0; color: var(--cl-taupe-strong); }
 
-      .ftb-texas { background: #fff; }
+      .ftb-texas { background: var(--cl-white); }
       .ftb-texas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
       .ftb-checklist { margin: 4px 0 0; padding: 0; list-style: none; }
-      .ftb-checklist li { position: relative; padding: 0 0 18px 24px; color: ${MUTED}; }
-      .ftb-checklist li::before { content: ''; position: absolute; top: .65em; left: 0; width: 8px; height: 8px; border-radius: 50%; background: ${COPPER}; }
+      .ftb-checklist li { position: relative; padding: 0 0 18px 24px; color: var(--cl-taupe-strong); }
+      .ftb-checklist li::before { content: ''; position: absolute; top: .65em; left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--cl-olive); }
 
-      .ftb-final { padding: 86px 0; background: ${NAVY}; color: ${IVORY}; text-align: center; }
+      .ftb-final { padding: 86px 0; background: var(--cl-stone); color: var(--cl-charcoal); text-align: center; }
       .ftb-final h2 { max-width: 700px; margin: 0 auto 18px; font-size: clamp(31px, 4.5vw, 48px); font-weight: 600; }
-      .ftb-final p { max-width: 650px; margin: 0 auto 30px; color: rgba(250,248,244,.78); font-size: 17px; }
+      .ftb-final p { max-width: 650px; margin: 0 auto 30px; color: var(--cl-taupe-strong); font-size: 17px; }
 
       @media (max-width: 820px) {
         .ftb .wrap { width: min(100% - 36px, 1080px); }

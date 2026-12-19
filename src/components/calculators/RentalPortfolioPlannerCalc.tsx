@@ -1,11 +1,11 @@
 import { useId, useMemo, useState } from "react";
 
-const navy = "#1a3a5c";
-const copper = "#b5621e";
+const navy = "var(--cl-charcoal)";
+const copper = "var(--cl-cognac-ink)";
 const green = "#26734d";
 const red = "#a33a32";
-const muted = "#526171";
-const white = "#ffffff";
+const muted = "var(--cl-taupe-strong)";
+const white = "var(--cl-charcoal)";
 
 type Property = {
   id: number;
@@ -66,9 +66,9 @@ const starter: Property[] = [
 ];
 
 const inputStyle = {
-  width: "100%", border: "1px solid rgba(26,58,92,.2)", borderRadius: 6,
+  width: "100%", border: "1px solid rgba(41, 43, 39, 0.2)", borderRadius: 0,
   padding: "10px 11px", fontFamily: "'Outfit', sans-serif", fontSize: 14,
-  color: navy, backgroundColor: white, boxSizing: "border-box" as const,
+  color: "var(--cl-charcoal)", backgroundColor: "var(--cl-white)", boxSizing: "border-box" as const,
 };
 
 function Field({ label, value, onChange, min = 0, step = 1, help }: {
@@ -77,9 +77,9 @@ function Field({ label, value, onChange, min = 0, step = 1, help }: {
   const id = useId();
   return (
     <div>
-      <label htmlFor={id} style={{ display: "block", fontSize: 12, fontWeight: 700, color: navy, marginBottom: 5 }}>{label}</label>
+      <label htmlFor={id} style={{ display: "block", fontSize: 12, fontWeight: 700, color: "var(--cl-charcoal)", marginBottom: 5 }}>{label}</label>
       <input id={id} type="number" value={value} min={min} step={step} onChange={(e) => onChange(Number(e.target.value) || 0)} style={inputStyle} />
-      {help && <div style={{ fontSize: 11, color: muted, marginTop: 4, lineHeight: 1.35 }}>{help}</div>}
+      {help && <div style={{ fontSize: 11, color: "var(--cl-taupe-strong)", marginTop: 4, lineHeight: 1.35 }}>{help}</div>}
     </div>
   );
 }
@@ -134,10 +134,10 @@ export default function RentalPortfolioPlannerCalc() {
   };
 
   return (
-    <div className="calc-a11y" style={{ backgroundColor: white, borderRadius: 10, boxShadow: "0 8px 28px rgba(26,58,92,.09)", overflow: "hidden" }}>
-      <div style={{ padding: "28px 30px", backgroundColor: navy, color: white }}>
+    <div className="calc-a11y" style={{ backgroundColor: "var(--cl-white)", borderRadius: 0, boxShadow: "0 8px 28px rgba(41, 43, 39, 0.09)", overflow: "hidden" }}>
+      <div style={{ padding: "28px 30px", backgroundColor: "var(--cl-stone)", color: "var(--cl-charcoal)" }}>
         <h2 style={{ fontFamily: "'Lora', serif", fontSize: 25, margin: "0 0 8px" }}>Rental Portfolio Planner</h2>
-        <p style={{ margin: 0, color: "rgba(255,255,255,.75)", lineHeight: 1.55 }}>Model purchase timing, operating costs, debt service, equity, and estimated pre-tax cash flow.</p>
+        <p style={{ margin: 0, color: "var(--cl-taupe-strong)", lineHeight: 1.55 }}>Model purchase timing, operating costs, debt service, equity, and estimated pre-tax cash flow.</p>
       </div>
       <div style={{ padding: 30 }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 14 }}>
@@ -148,18 +148,18 @@ export default function RentalPortfolioPlannerCalc() {
           <Field label="Monthly cash-flow goal" value={goal} onChange={setGoal} step={100} />
         </div>
 
-        <div style={{ margin: "30px 0 14px", fontFamily: "'Lora', serif", color: navy, fontWeight: 700, fontSize: 20 }}>Properties</div>
+        <div style={{ margin: "30px 0 14px", fontFamily: "'Lora', serif", color: "var(--cl-charcoal)", fontWeight: 700, fontSize: 20 }}>Properties</div>
         {properties.map((p, index) => {
           const row = rows[index];
           return (
-            <div key={p.id} style={{ backgroundColor: "#f5f7f9", borderRadius: 8, padding: 20, marginBottom: 16 }}>
+            <div key={p.id} style={{ backgroundColor: "var(--cl-ivory)", borderRadius: 0, padding: 20, marginBottom: 16 }}>
               <div style={{ display: "flex", justifyContent: "space-between", gap: 16, alignItems: "center", marginBottom: 15 }}>
                 <input aria-label={`Property ${index + 1} name`} value={p.name} onChange={(e) => update(p.id, { name: e.target.value })} style={{ ...inputStyle, maxWidth: 330, fontWeight: 700 }} />
-                <button type="button" onClick={() => setProperties((items) => items.filter((item) => item.id !== p.id))} style={{ border: 0, background: "transparent", color: red, fontWeight: 700, cursor: "pointer" }}>Remove</button>
+                <button type="button" onClick={() => setProperties((items) => items.filter((item) => item.id !== p.id))} style={{ border: 0, background: "transparent", color: "#a33a32", fontWeight: 700, cursor: "pointer" }}>Remove</button>
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(145px,1fr))", gap: 12 }}>
                 <div>
-                  <label htmlFor={`rpp-${p.id}-status`} style={{ display: "block", fontSize: 12, fontWeight: 700, color: navy, marginBottom: 5 }}>Property status</label>
+                  <label htmlFor={`rpp-${p.id}-status`} style={{ display: "block", fontSize: 12, fontWeight: 700, color: "var(--cl-charcoal)", marginBottom: 5 }}>Property status</label>
                   <select id={`rpp-${p.id}-status`} value={p.status} onChange={(e) => update(p.id, { status: e.target.value as Property["status"] })} style={inputStyle}>
                     <option value="existing">Owned now</option>
                     <option value="future">Future purchase</option>
@@ -189,26 +189,26 @@ export default function RentalPortfolioPlannerCalc() {
                   ["Operating expenses", fmt(row.operating)],
                   ["Debt service", fmt(row.pi)],
                   ["Estimated cash flow", `${row.cashFlow >= 0 ? "+" : ""}${fmt(row.cashFlow)}`],
-                ].map(([label, value]) => <div key={label} style={{ background: white, padding: 12, borderRadius: 6 }}><div style={{ fontSize: 10, color: muted, textTransform: "uppercase", letterSpacing: ".06em" }}>{label}</div><div style={{ color: label === "Estimated cash flow" ? (row.cashFlow >= 0 ? green : red) : navy, fontWeight: 700, marginTop: 3 }}>{value}/mo</div></div>)}
+                ].map(([label, value]) => <div key={label} style={{ background: "var(--cl-white)", padding: 12, borderRadius: 0 }}><div style={{ fontSize: 10, color: "var(--cl-taupe-strong)", textTransform: "uppercase", letterSpacing: ".06em" }}>{label}</div><div style={{ color: label === "Estimated cash flow" ? (row.cashFlow >= 0 ? "#26734d" : "#a33a32") : "var(--cl-charcoal)", fontWeight: 700, marginTop: 3 }}>{value}/mo</div></div>)}
               </div>
             </div>
           );
         })}
-        {properties.length < 10 && <button type="button" onClick={addProperty} style={{ border: `1.5px dashed ${copper}`, color: copper, background: "transparent", borderRadius: 6, padding: "11px 18px", fontWeight: 700, cursor: "pointer" }}>+ Add Property</button>}
+        {properties.length < 10 && <button type="button" onClick={addProperty} style={{ border: `1.5px dashed var(--cl-olive)`, color: "var(--cl-cognac-ink)", background: "transparent", borderRadius: 0, padding: "11px 18px", fontWeight: 700, cursor: "pointer" }}>+ Add Property</button>}
 
-        <div style={{ margin: "34px 0 14px", fontFamily: "'Lora', serif", color: navy, fontWeight: 700, fontSize: 20 }}>Projected at Age {retirementAge}</div>
+        <div style={{ margin: "34px 0 14px", fontFamily: "'Lora', serif", color: "var(--cl-charcoal)", fontWeight: 700, fontSize: 20 }}>Projected at Age {retirementAge}</div>
         <div aria-live="polite" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 12, marginBottom: 18 }}>
-          <div style={{ padding: 18, borderRadius: 8, background: "#f5efe5" }}><div style={{ fontSize: 11, color: muted, textTransform: "uppercase" }}>Estimated pre-tax cash flow</div><div style={{ fontFamily: "'Lora',serif", color: totalFutureCash >= 0 ? green : red, fontSize: 25, fontWeight: 700 }}>{fmt(totalFutureCash)}/mo</div></div>
-          <div style={{ padding: 18, borderRadius: 8, background: "#f5efe5" }}><div style={{ fontSize: 11, color: muted, textTransform: "uppercase" }}>Goal progress</div><div style={{ fontFamily: "'Lora',serif", color: navy, fontSize: 25, fontWeight: 700 }}>{goal > 0 ? Math.round(totalFutureCash / goal * 100) : 0}%</div></div>
-          <div style={{ padding: 18, borderRadius: 8, background: "#f5efe5" }}><div style={{ fontSize: 11, color: muted, textTransform: "uppercase" }}>Future down payments</div><div style={{ fontFamily: "'Lora',serif", color: navy, fontSize: 25, fontWeight: 700 }}>{fmt(totalAcquisitionCash)}</div><div style={{ fontSize: 11, color: muted }}>Excludes closing costs and reserves</div></div>
+          <div style={{ padding: 18, borderRadius: 0, background: "var(--cl-tint)" }}><div style={{ fontSize: 11, color: "var(--cl-taupe-strong)", textTransform: "uppercase" }}>Estimated pre-tax cash flow</div><div style={{ fontFamily: "'Lora',serif", color: totalFutureCash >= 0 ? "#26734d" : "#a33a32", fontSize: 25, fontWeight: 700 }}>{fmt(totalFutureCash)}/mo</div></div>
+          <div style={{ padding: 18, borderRadius: 0, background: "var(--cl-tint)" }}><div style={{ fontSize: 11, color: "var(--cl-taupe-strong)", textTransform: "uppercase" }}>Goal progress</div><div style={{ fontFamily: "'Lora',serif", color: "var(--cl-charcoal)", fontSize: 25, fontWeight: 700 }}>{goal > 0 ? Math.round(totalFutureCash / goal * 100) : 0}%</div></div>
+          <div style={{ padding: 18, borderRadius: 0, background: "var(--cl-tint)" }}><div style={{ fontSize: 11, color: "var(--cl-taupe-strong)", textTransform: "uppercase" }}>Future down payments</div><div style={{ fontFamily: "'Lora',serif", color: "var(--cl-charcoal)", fontSize: 25, fontWeight: 700 }}>{fmt(totalAcquisitionCash)}</div><div style={{ fontSize: 11, color: "var(--cl-taupe-strong)" }}>Excludes closing costs and reserves</div></div>
         </div>
         <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 540 }}>
-            <thead><tr>{["Appreciation scenario", "Projected value", "Projected debt", "Projected equity"].map((h) => <th key={h} style={{ textAlign: "left", padding: 11, borderBottom: `2px solid ${navy}`, color: navy, fontSize: 12 }}>{h}</th>)}</tr></thead>
-            <tbody>{scenarios.map((s) => <tr key={s.label}><td style={{ padding: 11, borderBottom: "1px solid #e3e7eb", fontWeight: 700 }}>{s.label} ({s.rate}%)</td><td style={{ padding: 11, borderBottom: "1px solid #e3e7eb" }}>{fmt(s.value)}</td><td style={{ padding: 11, borderBottom: "1px solid #e3e7eb" }}>{fmt(s.debt)}</td><td style={{ padding: 11, borderBottom: "1px solid #e3e7eb", color: green, fontWeight: 700 }}>{fmt(s.value - s.debt)}</td></tr>)}</tbody>
+            <thead><tr>{["Appreciation scenario", "Projected value", "Projected debt", "Projected equity"].map((h) => <th key={h} style={{ textAlign: "left", padding: 11, borderBottom: `2px solid var(--cl-charcoal)`, color: "var(--cl-charcoal)", fontSize: 12 }}>{h}</th>)}</tr></thead>
+            <tbody>{scenarios.map((s) => <tr key={s.label}><td style={{ padding: 11, borderBottom: "1px solid var(--cl-line)", fontWeight: 700 }}>{s.label} ({s.rate}%)</td><td style={{ padding: 11, borderBottom: "1px solid var(--cl-line)" }}>{fmt(s.value)}</td><td style={{ padding: 11, borderBottom: "1px solid var(--cl-line)" }}>{fmt(s.debt)}</td><td style={{ padding: 11, borderBottom: "1px solid var(--cl-line)", color: "#26734d", fontWeight: 700 }}>{fmt(s.value - s.debt)}</td></tr>)}</tbody>
           </table>
         </div>
-        <p style={{ color: muted, fontSize: 12, lineHeight: 1.55, margin: "20px 0 0" }}>
+        <p style={{ color: "var(--cl-taupe-strong)", fontSize: 12, lineHeight: 1.55, margin: "20px 0 0" }}>
           Educational projection only. Results are pre-tax and do not include income taxes, depreciation recapture, transaction costs, closing costs, financing changes, major uninsured losses, or every ownership expense. Appreciation, rent growth, expenses, occupancy, and financing are assumptions, not guarantees.
         </p>
       </div>

@@ -9,11 +9,11 @@ export default function PostRichText({ text }: { text: string }) {
   return (
     <>
       {parts.map((part, i): ReactNode => {
-        if (part.startsWith("**")) return <strong key={i} className="font-semibold text-[#1a3a5c]">{part.slice(2, -2)}</strong>;
+        if (part.startsWith("**")) return <strong key={i} className="font-semibold text-[color:var(--cl-charcoal)]">{part.slice(2, -2)}</strong>;
         const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
         if (link) {
           const [, label, href] = link;
-          const cls = "font-medium text-[#8a4a16] underline decoration-[#b5621e]/60 underline-offset-4 hover:text-[#b5621e]";
+          const cls = "font-medium text-[color:var(--cl-cognac-ink)] underline decoration-[color:var(--cl-cognac)] underline-offset-4 hover:text-[color:var(--cl-cognac-ink)]";
           return href.startsWith("/")
             ? <Link key={i} to={href} className={cls}>{label}</Link>
             : <a key={i} href={href} target="_blank" rel="noopener noreferrer" className={cls}>{label}</a>;

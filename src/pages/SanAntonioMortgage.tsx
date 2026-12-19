@@ -6,25 +6,25 @@ import { BOOKING_LINKS } from "@/lib/bookingLinks";
 /* ── SEO ─────────────────────────────────────────────────────────────────── */
 
 /* ── TOKENS ──────────────────────────────────────────────────────────────── */
-const hero      = "#1a2535";
-const navy      = "#1a3a5c";
-const copper    = "#b5621e";
-const copperLight = "#fef0e6";
-const ivory     = "#faf8f4";
-const parchment = "#fdf9f3";
-const cream     = "#f6f1e7";
-const white     = "#ffffff";
-const soft      = "#f2efe9";
-const textPrimary   = "#1c2630";
-const textSecondary = "#4a5568";
-const textOnPale    = "#3a2a14";
-const radius = 8;
-const border = "rgba(26,58,92,0.1)";
+const hero      = "var(--cl-olive)";
+const navy      = "var(--cl-olive)";
+const copper    = "var(--cl-cognac-ink)";
+const copperLight = "var(--cl-charcoal)";
+const ivory     = "var(--cl-charcoal)";
+const parchment = "var(--cl-charcoal)";
+const cream     = "var(--cl-charcoal)";
+const white     = "var(--cl-charcoal)";
+const soft      = "var(--cl-charcoal)";
+const textPrimary   = "var(--cl-olive)";
+const textSecondary = "var(--cl-taupe-strong)";
+const textOnPale    = "var(--cl-charcoal)";
+const radius = 0;
+const border = "rgba(41, 43, 39, 0.1)";
 const sectionPad = { padding: "72px 0" } as const;
-const container  = { maxWidth: 1120, margin: "0 auto", padding: "0 24px" } as const;
+const container  = { maxWidth: 1180, margin: "0 auto", padding: "0 24px" } as const;
 const tag = (c = copper) => ({
   fontSize: 11, letterSpacing: "1.5px", textTransform: "uppercase" as const,
-  color: c, fontFamily: "'Fira Mono', monospace", marginBottom: 12, fontWeight: 600,
+  color: c, fontFamily: "'Outfit', sans-serif", marginBottom: 12, fontWeight: 600,
 });
 const h2Style = (c = textPrimary) => ({
   fontFamily: "'Lora', serif", fontSize: 32, fontWeight: 700 as const,
@@ -117,7 +117,7 @@ const programs = [
   },
   {
     title: "FHA + Down Payment Assistance",
-    badgeColor: "#2a7a7a",
+    badgeColor: "var(--cl-olive-mid)",
     items: [
       "Low down payment option with flexible credit guidelines",
       "TDHCA My First Texas Home (620 min) and TSAHC Homes for Texas Heroes (620 min — first responders, teachers, nurses)",
@@ -173,13 +173,13 @@ const SanAntonioMortgage = () => {
         .sa-faq summary {
           cursor: pointer; list-style: none; padding: 18px 0;
           font-family: 'Lora', serif; font-size: 18px; font-weight: 600;
-          color: ${navy}; display: flex; justify-content: space-between;
+          color: var(--cl-charcoal); display: flex; justify-content: space-between;
           align-items: center; gap: 16px;
         }
-        .sa-faq summary::after { content: "+"; color: ${copper}; font-size: 24px; font-weight: 300; }
+        .sa-faq summary::after { content: "+"; color: var(--cl-cognac-ink); font-size: 24px; font-weight: 300; }
         .sa-faq[open] summary::after { content: "−"; }
-        .sa-faq p { padding: 0 0 18px; color: ${textSecondary}; line-height: 1.7; margin: 0; font-size: 15px; }
-        .sa-faq { border-bottom: 1px solid ${border}; }
+        .sa-faq p { padding: 0 0 18px; color: var(--cl-taupe-strong); line-height: 1.7; margin: 0; font-size: 15px; }
+        .sa-faq { border-bottom: 1px solid rgba(41, 43, 39, 0.1); }
         @media (max-width: 900px) {
           .sa-hero h1 { font-size: 30px !important; }
           .sa-hero-btns { flex-direction: column; }
@@ -190,36 +190,36 @@ const SanAntonioMortgage = () => {
       ` }} />
 
       {/* ── 1. HERO ──────────────────────────────────────────────────────── */}
-      <section className="sa-hero" style={{ background: hero, padding: "96px 0 80px" }}>
+      <section className="sa-hero" style={{ background: "var(--cl-ivory)", padding: "96px 0 80px" }}>
         <div style={container}>
           <div style={tag(copper)}>San Antonio, TX · JBSA · Military City USA · Bexar County</div>
-          <h1 style={{ fontFamily: "'Lora', serif", fontSize: 44, fontWeight: 700, color: ivory, lineHeight: 1.15, marginBottom: 20, maxWidth: 920 }}>
+          <h1 style={{ fontFamily: "'Lora', serif", fontSize: 44, fontWeight: 700, color: "var(--cl-charcoal)", lineHeight: 1.15, marginBottom: 20, maxWidth: 920 }}>
             VA Loans & Home Buying Near JBSA.{" "}
-            <span style={{ color: copper }}>300 Years of History. The Most Affordable Major City in Texas.</span>
+            <span style={{ color: "var(--cl-cognac-ink)" }}>300 Years of History. The Most Affordable Major City in Texas.</span>
           </h1>
-          <p style={{ fontSize: 17, color: "rgba(250,248,244,0.85)", lineHeight: 1.7, maxWidth: 820, marginBottom: 32 }}>
+          <p style={{ fontSize: 17, color: "var(--cl-taupe-strong)", lineHeight: 1.7, maxWidth: 820, marginBottom: 32 }}>
             Joint Base San Antonio is one of the largest military installations in the DoD — 80,000+ active duty personnel across Lackland, Fort Sam Houston, and Randolph. Your BAH goes further here than almost anywhere in Texas. The missions are UNESCO World Heritage sites. The River Walk doesn't look like any other American city.
           </p>
           <div className="sa-hero-btns" style={{ display: "flex", gap: 14, flexWrap: "wrap", marginBottom: 28 }}>
-            <a className="sa-btn" href={apply} target="_blank" rel="noopener noreferrer" style={{ background: copper, color: white, padding: "14px 28px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15 }}>Apply Now</a>
-            <a className="sa-btn" href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ background: "transparent", color: ivory, padding: "14px 28px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15, border: `1px solid rgba(250,248,244,0.3)` }}>Book a Free Call</a>
+            <a className="sa-btn" href={apply} target="_blank" rel="noopener noreferrer" style={{ background: "var(--cl-olive)", color: "var(--cl-white)", padding: "14px 28px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15 }}>Apply Now</a>
+            <a className="sa-btn" href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ background: "transparent", color: "var(--cl-olive)", padding: "14px 28px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15, border: `1px solid var(--cl-olive)` }}>Book a Free Call</a>
           </div>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             {["JBSA Military Specialist", "VA · FHA · Conventional · DPA", "PCS Relocation", "Physician Loans", "Fast, Predictable Closings", "50+ Lender Network"].map((t) => (
-              <span key={t} style={{ fontSize: 11, color: "rgba(250,248,244,0.7)", padding: "6px 12px", border: "1px solid rgba(250,248,244,0.15)", borderRadius: 4, fontFamily: "'Fira Mono', monospace", letterSpacing: "0.5px" }}>{t}</span>
+              <span key={t} style={{ fontSize: 11, color: "var(--cl-taupe-strong)", padding: "6px 12px", border: "1px solid var(--cl-line)", borderRadius: 0, fontFamily: "'Outfit', sans-serif", letterSpacing: "0.5px" }}>{t}</span>
             ))}
           </div>
         </div>
       </section>
 
       {/* ── 2. COPPER STATS BAR ──────────────────────────────────────────── */}
-      <section style={{ background: copper, padding: "32px 0" }}>
+      <section style={{ background: "var(--cl-white)", borderTop: "1px solid var(--cl-line)", borderBottom: "1px solid var(--cl-line)", padding: "32px 0" }}>
         <div style={container}>
           <div className="sa-3col" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 24 }}>
             {stats.map((s) => (
               <div key={s.l}>
-                <div style={{ fontFamily: "'Lora', serif", fontSize: 28, fontWeight: 700, color: white }}>{s.v}</div>
-                <div style={{ fontSize: 12, color: "rgba(255,255,255,0.85)", textTransform: "uppercase", letterSpacing: "1px", marginTop: 4, fontFamily: "'Fira Mono', monospace" }}>{s.l}</div>
+                <div style={{ fontFamily: "'Lora', serif", fontSize: 28, fontWeight: 700, color: "var(--cl-charcoal)" }}>{s.v}</div>
+                <div style={{ fontSize: 12, color: "var(--cl-taupe-strong)", textTransform: "uppercase", letterSpacing: "1px", marginTop: 4, fontFamily: "'Outfit', sans-serif" }}>{s.l}</div>
               </div>
             ))}
           </div>
@@ -227,7 +227,7 @@ const SanAntonioMortgage = () => {
       </section>
 
       {/* ── 3. THE SAN ANTONIO STORY ─────────────────────────────────────── */}
-      <section style={{ ...sectionPad, background: parchment }}>
+      <section style={{ ...sectionPad, background: "var(--cl-ivory)" }}>
         <div style={container}>
           <div style={tag()}>The San Antonio Story</div>
           <h2 style={h2Style()}>A City That Has Never Been Generic</h2>
@@ -240,16 +240,16 @@ const SanAntonioMortgage = () => {
           <div className="sa-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, marginTop: 32 }}>
             {[
               { icon: copper, label: "Military City USA", body: "80,000+ active duty personnel across JBSA. More than 80 military installations and tenant commands. The largest joint base in the DoD. After separation, thousands of veterans choose to stay — San Antonio's veteran population shapes the city's culture and housing market." },
-              { icon: "#185FA5", label: "UNESCO World Heritage missions", body: "Five 18th-century Spanish colonial missions — including the Alamo — designated as UNESCO World Heritage Sites in 2015. Texas's only World Heritage Site. The Mission Reach trail connects all four park missions along the San Antonio River for 12.4 km." },
-              { icon: "#3B6D11", label: "The River Walk & the Pearl", body: "15 miles of riverfront dining, music, and culture through downtown. The Pearl District — a redeveloped brewery site — is one of the best urban food and market destinations in Texas. La Villita historic arts village. Fiesta San Antonio every April." },
-              { icon: "#7a3d9e", label: "Cybersecurity & tech economy", body: "San Antonio ranks #2 in the country for cybersecurity professionals — behind only Washington, D.C. The concentration of NSA and DoD cyber commands at JBSA has built a private sector ecosystem. Four Fortune 500 HQs: Valero, USAA, Tesoro, iHeartMedia." },
+              { icon: "var(--cl-charcoal)", label: "UNESCO World Heritage missions", body: "Five 18th-century Spanish colonial missions — including the Alamo — designated as UNESCO World Heritage Sites in 2015. Texas's only World Heritage Site. The Mission Reach trail connects all four park missions along the San Antonio River for 12.4 km." },
+              { icon: "var(--cl-olive-mid)", label: "The River Walk & the Pearl", body: "15 miles of riverfront dining, music, and culture through downtown. The Pearl District — a redeveloped brewery site — is one of the best urban food and market destinations in Texas. La Villita historic arts village. Fiesta San Antonio every April." },
+              { icon: "var(--cl-taupe-strong)", label: "Cybersecurity & tech economy", body: "San Antonio ranks #2 in the country for cybersecurity professionals — behind only Washington, D.C. The concentration of NSA and DoD cyber commands at JBSA has built a private sector ecosystem. Four Fortune 500 HQs: Valero, USAA, Tesoro, iHeartMedia." },
             ].map((c) => (
-              <div key={c.label} style={{ background: white, padding: 28, borderRadius: radius, border: `1px solid ${border}` }}>
+              <div key={c.label} style={{ background: "var(--cl-white)", padding: 28, borderRadius: radius, border: `1px solid rgba(41, 43, 39, 0.1)` }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
                   <span style={{ width: 10, height: 10, background: c.icon, borderRadius: "50%" }} />
-                  <span style={{ fontFamily: "'Lora', serif", fontSize: 18, fontWeight: 700, color: textPrimary }}>{c.label}</span>
+                  <span style={{ fontFamily: "'Lora', serif", fontSize: 18, fontWeight: 700, color: "var(--cl-charcoal)" }}>{c.label}</span>
                 </div>
-                <p style={{ color: textSecondary, lineHeight: 1.7, fontSize: 15, margin: 0 }}>{c.body}</p>
+                <p style={{ color: "var(--cl-taupe-strong)", lineHeight: 1.7, fontSize: 15, margin: 0 }}>{c.body}</p>
               </div>
             ))}
           </div>
@@ -257,62 +257,62 @@ const SanAntonioMortgage = () => {
       </section>
 
       {/* ── 4. MARKET STATS ──────────────────────────────────────────────── */}
-      <section style={{ ...sectionPad, background: navy }}>
+      <section style={{ ...sectionPad, background: "var(--cl-stone)" }}>
         <div style={container}>
           <div style={tag(copper)}>2026 Market</div>
           <h2 style={h2Style(ivory)}>The Most Affordable Major Texas Market — and Why It Stays That Way</h2>
-          <p style={{ ...subStyle("rgba(250,248,244,0.8)") }}>
+          <p style={{ ...subStyle("var(--cl-taupe-strong)") }}>
             Anchored by military, healthcare, and government employment — not speculative tech growth. Steady appreciation. No crash cycle like Austin. Your BAH goes further here than anywhere else in the state.
           </p>
 
           <div className="sa-3col" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20, marginBottom: 40 }}>
             {marketStats.map((s) => (
-              <div key={s.label} style={{ background: "rgba(255,255,255,0.05)", padding: 24, borderRadius: radius, border: `1px solid rgba(255,255,255,0.1)` }}>
-                <div style={{ fontSize: 12, color: "rgba(250,248,244,0.6)", textTransform: "uppercase", letterSpacing: "1px", fontFamily: "'Fira Mono', monospace", marginBottom: 8 }}>{s.label}</div>
+              <div key={s.label} style={{ background: "rgba(255, 255, 255, 0.6)", padding: 24, borderRadius: radius, border: `1px solid var(--cl-line)` }}>
+                <div style={{ fontSize: 12, color: "var(--cl-taupe-strong)", textTransform: "uppercase", letterSpacing: "1px", fontFamily: "'Outfit', sans-serif", marginBottom: 8 }}>{s.label}</div>
                 <div style={{ fontFamily: "'Lora', serif", fontSize: 32, fontWeight: 700, color: s.valueColor, marginBottom: 6 }}>{s.value}</div>
-                <div style={{ fontSize: 13, color: "rgba(250,248,244,0.7)" }}>{s.note}</div>
+                <div style={{ fontSize: 13, color: "var(--cl-taupe-strong)" }}>{s.note}</div>
               </div>
             ))}
           </div>
 
-          <div style={{ background: "rgba(181,98,30,0.12)", borderLeft: `3px solid ${copper}`, padding: "20px 24px", borderRadius: 4, marginBottom: 40 }}>
-            <p style={{ color: ivory, lineHeight: 1.7, margin: 0, fontSize: 15 }}>
-              <strong style={{ color: copper }}>San Antonio's stability is structural.</strong>{" "}
+          <div style={{ background: "rgba(166, 107, 70, 0.07)", borderLeft: `3px solid var(--cl-cognac)`, padding: "20px 24px", borderRadius: 0, marginBottom: 40 }}>
+            <p style={{ color: "var(--cl-charcoal)", lineHeight: 1.7, margin: 0, fontSize: 15 }}>
+              <strong style={{ color: "var(--cl-cognac-ink)" }}>San Antonio's stability is structural.</strong>{" "}
               While Austin corrected 20%+ from its 2022 peak, San Antonio's market has held steady. The military base, the medical center, and the government employment base don't leave during rate cycles. For military families buying with a VA loan, this is one of the strongest long-term value markets in Texas.
             </p>
           </div>
 
           {/* BAH Table */}
-          <h3 style={{ fontFamily: "'Lora', serif", fontSize: 22, fontWeight: 700, color: ivory, marginBottom: 8 }}>2026 JBSA BAH — MHA TX285</h3>
-          <p style={{ color: "rgba(250,248,244,0.75)", marginBottom: 20, fontSize: 14, lineHeight: 1.7 }}>
+          <h3 style={{ fontFamily: "'Lora', serif", fontSize: 22, fontWeight: 700, color: "var(--cl-charcoal)", marginBottom: 8 }}>2026 JBSA BAH — MHA TX285</h3>
+          <p style={{ color: "var(--cl-taupe-strong)", marginBottom: 20, fontSize: 14, lineHeight: 1.7 }}>
             All four JBSA installations share the same BAH rate. Your payment is identical whether your orders say Lackland, Fort Sam, Randolph, or Camp Bullis. Rates decreased approximately 2.9% from 2025.
           </p>
-          <div style={{ overflowX: "auto", background: "rgba(255,255,255,0.04)", borderRadius: radius, border: "1px solid rgba(255,255,255,0.1)" }}>
-            <table className="sa-bah" style={{ width: "100%", borderCollapse: "collapse", color: ivory }}>
+          <div style={{ overflowX: "auto", background: "rgba(255, 255, 255, 0.6)", borderRadius: radius, border: "1px solid var(--cl-line)" }}>
+            <table className="sa-bah" style={{ width: "100%", borderCollapse: "collapse", color: "var(--cl-charcoal)" }}>
               <thead>
-                <tr style={{ background: "rgba(255,255,255,0.06)" }}>
-                  <th style={{ padding: "14px 20px", textAlign: "left", fontSize: 12, fontFamily: "'Fira Mono', monospace", textTransform: "uppercase", letterSpacing: "1px", color: copper }}>Pay Grade</th>
-                  <th style={{ padding: "14px 20px", textAlign: "right", fontSize: 12, fontFamily: "'Fira Mono', monospace", textTransform: "uppercase", letterSpacing: "1px", color: copper }}>2026 BAH w/ Dependents</th>
+                <tr style={{ background: "rgba(255, 255, 255, 0.6)" }}>
+                  <th style={{ padding: "14px 20px", textAlign: "left", fontSize: 12, fontFamily: "'Outfit', sans-serif", textTransform: "uppercase", letterSpacing: "1px", color: "var(--cl-cognac-ink)" }}>Pay Grade</th>
+                  <th style={{ padding: "14px 20px", textAlign: "right", fontSize: 12, fontFamily: "'Outfit', sans-serif", textTransform: "uppercase", letterSpacing: "1px", color: "var(--cl-cognac-ink)" }}>2026 BAH w/ Dependents</th>
                 </tr>
               </thead>
               <tbody>
                 {bahRows.map((r, i) => (
-                  <tr key={r.grade} style={{ borderTop: i === 0 ? "none" : "1px solid rgba(255,255,255,0.08)" }}>
+                  <tr key={r.grade} style={{ borderTop: i === 0 ? "none" : "1px solid var(--cl-line)" }}>
                     <td style={{ padding: "12px 20px", fontSize: 14 }}>{r.grade}</td>
-                    <td style={{ padding: "12px 20px", fontSize: 14, textAlign: "right", fontFamily: "'Fira Mono', monospace", color: copper }}>{r.rate}</td>
+                    <td style={{ padding: "12px 20px", fontSize: 14, textAlign: "right", fontFamily: "'Outfit', sans-serif", color: "var(--cl-cognac-ink)" }}>{r.rate}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p style={{ color: "rgba(250,248,244,0.55)", fontSize: 12, marginTop: 12, fontStyle: "italic" }}>
+          <p style={{ color: "var(--cl-taupe-strong)", fontSize: 12, marginTop: 12, fontStyle: "italic" }}>
             Rates approximate — verify exact rate at travel.dod.mil before making housing commitments.
           </p>
         </div>
       </section>
 
       {/* ── 5. INSTALLATIONS ─────────────────────────────────────────────── */}
-      <section style={{ ...sectionPad, background: ivory }}>
+      <section style={{ ...sectionPad, background: "var(--cl-ivory)" }}>
         <div style={container}>
           <div style={tag()}>Know Your Base</div>
           <h2 style={h2Style()}>The Three JBSA Installations — and Where Families Live Near Each</h2>
@@ -321,13 +321,13 @@ const SanAntonioMortgage = () => {
           </p>
           <div className="sa-3col" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20 }}>
             {installations.map((inst) => (
-              <div key={inst.name} style={{ background: white, padding: 26, borderRadius: radius, border: `1px solid ${border}` }}>
-                <h3 style={{ fontFamily: "'Lora', serif", fontSize: 20, fontWeight: 700, color: navy, marginBottom: 4 }}>{inst.name}</h3>
-                <div style={{ fontSize: 12, color: copper, fontFamily: "'Fira Mono', monospace", textTransform: "uppercase", letterSpacing: "1px", marginBottom: 14 }}>{inst.sub}</div>
-                <p style={{ color: textSecondary, lineHeight: 1.7, fontSize: 14, marginBottom: 16 }}>{inst.desc}</p>
+              <div key={inst.name} style={{ background: "var(--cl-white)", padding: 26, borderRadius: radius, border: `1px solid rgba(41, 43, 39, 0.1)` }}>
+                <h3 style={{ fontFamily: "'Lora', serif", fontSize: 20, fontWeight: 700, color: "var(--cl-charcoal)", marginBottom: 4 }}>{inst.name}</h3>
+                <div style={{ fontSize: 12, color: "var(--cl-cognac-ink)", fontFamily: "'Outfit', sans-serif", textTransform: "uppercase", letterSpacing: "1px", marginBottom: 14 }}>{inst.sub}</div>
+                <p style={{ color: "var(--cl-taupe-strong)", lineHeight: 1.7, fontSize: 14, marginBottom: 16 }}>{inst.desc}</p>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                   {inst.corridors.map((c) => (
-                    <span key={c} style={{ fontSize: 11, padding: "4px 10px", background: copperLight, color: textOnPale, borderRadius: 4, fontWeight: 600 }}>{c}</span>
+                    <span key={c} style={{ fontSize: 11, padding: "4px 10px", background: "var(--cl-tint)", color: "var(--cl-charcoal)", borderRadius: 0, fontWeight: 600 }}>{c}</span>
                   ))}
                 </div>
               </div>
@@ -337,7 +337,7 @@ const SanAntonioMortgage = () => {
       </section>
 
       {/* ── 6. NEIGHBORHOODS ─────────────────────────────────────────────── */}
-      <section style={{ ...sectionPad, background: cream }}>
+      <section style={{ ...sectionPad, background: "var(--cl-tint)" }}>
         <div style={container}>
           <div style={tag()}>Where People Land</div>
           <h2 style={h2Style()}>San Antonio Neighborhoods for Military Families & Everyone Else</h2>
@@ -346,13 +346,13 @@ const SanAntonioMortgage = () => {
           </p>
           <div className="sa-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
             {neighborhoods.map((n) => (
-              <div key={n.name} style={{ background: white, padding: 26, borderRadius: radius, border: `1px solid ${border}` }}>
+              <div key={n.name} style={{ background: "var(--cl-white)", padding: 26, borderRadius: radius, border: `1px solid rgba(41, 43, 39, 0.1)` }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 8, gap: 12, flexWrap: "wrap" }}>
-                  <h3 style={{ fontFamily: "'Lora', serif", fontSize: 20, fontWeight: 700, color: navy, margin: 0 }}>{n.name}</h3>
-                  <span style={{ fontSize: 13, color: copper, fontFamily: "'Fira Mono', monospace", fontWeight: 600 }}>{n.price}</span>
+                  <h3 style={{ fontFamily: "'Lora', serif", fontSize: 20, fontWeight: 700, color: "var(--cl-charcoal)", margin: 0 }}>{n.name}</h3>
+                  <span style={{ fontSize: 13, color: "var(--cl-cognac-ink)", fontFamily: "'Outfit', sans-serif", fontWeight: 600 }}>{n.price}</span>
                 </div>
-                <div style={{ fontSize: 12, color: textOnPale, fontFamily: "'Fira Mono', monospace", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 12 }}>{n.tag}</div>
-                <p style={{ color: textSecondary, lineHeight: 1.7, fontSize: 14, margin: 0 }}>{n.desc}</p>
+                <div style={{ fontSize: 12, color: "var(--cl-charcoal)", fontFamily: "'Outfit', sans-serif", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 12 }}>{n.tag}</div>
+                <p style={{ color: "var(--cl-taupe-strong)", lineHeight: 1.7, fontSize: 14, margin: 0 }}>{n.desc}</p>
               </div>
             ))}
           </div>
@@ -360,7 +360,7 @@ const SanAntonioMortgage = () => {
       </section>
 
       {/* ── 7. LOAN PROGRAMS ─────────────────────────────────────────────── */}
-      <section style={{ ...sectionPad, background: parchment }}>
+      <section style={{ ...sectionPad, background: "var(--cl-ivory)" }}>
         <div style={container}>
           <div style={tag()}>Find Your Fit</div>
           <h2 style={h2Style()}>Loan Programs for San Antonio Buyers</h2>
@@ -369,17 +369,17 @@ const SanAntonioMortgage = () => {
           </p>
           <div className="sa-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
             {programs.map((p) => (
-              <div key={p.title} style={{ background: white, padding: 28, borderRadius: radius, border: `1px solid ${border}` }}>
-                <span style={{ display: "inline-block", padding: "4px 12px", background: p.badgeColor, color: white, fontSize: 11, fontFamily: "'Fira Mono', monospace", textTransform: "uppercase", letterSpacing: "1px", borderRadius: 3, marginBottom: 14, fontWeight: 600 }}>{p.title}</span>
+              <div key={p.title} style={{ background: "var(--cl-white)", padding: 28, borderRadius: radius, border: `1px solid rgba(41, 43, 39, 0.1)` }}>
+                <span style={{ display: "inline-block", padding: "4px 12px", background: p.badgeColor, color: "var(--cl-white)", fontSize: 11, fontFamily: "'Outfit', sans-serif", textTransform: "uppercase", letterSpacing: "1px", borderRadius: 0, marginBottom: 14, fontWeight: 600 }}>{p.title}</span>
                 <ul style={{ listStyle: "none", padding: 0, margin: "0 0 16px" }}>
                   {p.items.map((item, idx) => (
-                    <li key={idx} style={{ color: textSecondary, lineHeight: 1.7, fontSize: 14, marginBottom: 8, paddingLeft: 16, position: "relative" }}>
-                      <span style={{ position: "absolute", left: 0, color: copper, fontWeight: 700 }}>›</span>{item}
+                    <li key={idx} style={{ color: "var(--cl-taupe-strong)", lineHeight: 1.7, fontSize: 14, marginBottom: 8, paddingLeft: 16, position: "relative" }}>
+                      <span style={{ position: "absolute", left: 0, color: "var(--cl-cognac-ink)", fontWeight: 700 }}>›</span>{item}
                     </li>
                   ))}
                 </ul>
-                {p.note && <p style={{ color: textPrimary, lineHeight: 1.6, fontSize: 13, fontStyle: "italic", padding: "12px 14px", background: copperLight, borderRadius: 4, marginBottom: p.link ? 14 : 0 }}>{p.note}</p>}
-                {p.link && <Link to={p.link.to} style={{ color: copper, fontSize: 13, fontWeight: 600, textDecoration: "none", fontFamily: "'Fira Mono', monospace" }}>{p.link.text}</Link>}
+                {p.note && <p style={{ color: "var(--cl-charcoal)", lineHeight: 1.6, fontSize: 13, fontStyle: "italic", padding: "12px 14px", background: "var(--cl-tint)", borderRadius: 0, marginBottom: p.link ? 14 : 0 }}>{p.note}</p>}
+                {p.link && <Link to={p.link.to} style={{ color: "var(--cl-cognac-ink)", fontSize: 13, fontWeight: 600, textDecoration: "none", fontFamily: "'Outfit', sans-serif" }}>{p.link.text}</Link>}
               </div>
             ))}
           </div>
@@ -387,34 +387,34 @@ const SanAntonioMortgage = () => {
       </section>
 
       {/* ── 8. CALCULATOR CALLOUT ────────────────────────────────────────── */}
-      <section style={{ ...sectionPad, background: hero }}>
+      <section style={{ ...sectionPad, background: "var(--cl-ivory)" }}>
         <div style={container}>
           <div style={{ maxWidth: 820 }}>
             <div style={tag(copper)}>Run Your Numbers</div>
             <h2 style={h2Style(ivory)}>See Your Real Payment — PITI, Not Just Principal & Interest</h2>
-            <p style={{ ...subStyle("rgba(250,248,244,0.85)") }}>
+            <p style={{ ...subStyle("var(--cl-taupe-strong)") }}>
               Use the BAH & Buying Power calculator to see how far your specific pay grade and dependency status goes in San Antonio. The VA Loan Calculator estimates your monthly payment with the funding fee built in. The Texas Payment Calculator adds Bexar County property taxes and homeowners insurance for a real PITI number.
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <Link to="/calculators" className="sa-btn" style={{ background: copper, color: white, padding: "12px 22px", borderRadius: radius, textDecoration: "none", fontWeight: 600, fontSize: 14 }}>BAH & Buying Power →</Link>
-              <Link to="/calculators" className="sa-btn" style={{ background: "transparent", color: ivory, padding: "12px 22px", borderRadius: radius, textDecoration: "none", fontWeight: 600, fontSize: 14, border: `1px solid rgba(250,248,244,0.3)` }}>VA Loan Calculator →</Link>
-              <Link to="/calculators" className="sa-btn" style={{ background: "transparent", color: ivory, padding: "12px 22px", borderRadius: radius, textDecoration: "none", fontWeight: 600, fontSize: 14, border: `1px solid rgba(250,248,244,0.3)` }}>Texas Payment Calculator →</Link>
+              <Link to="/calculators" className="sa-btn" style={{ background: "var(--cl-olive)", color: "var(--cl-white)", padding: "12px 22px", borderRadius: radius, textDecoration: "none", fontWeight: 600, fontSize: 14 }}>BAH & Buying Power →</Link>
+              <Link to="/calculators" className="sa-btn" style={{ background: "transparent", color: "var(--cl-olive)", padding: "12px 22px", borderRadius: radius, textDecoration: "none", fontWeight: 600, fontSize: 14, border: `1px solid var(--cl-olive)` }}>VA Loan Calculator →</Link>
+              <Link to="/calculators" className="sa-btn" style={{ background: "transparent", color: "var(--cl-olive)", padding: "12px 22px", borderRadius: radius, textDecoration: "none", fontWeight: 600, fontSize: 14, border: `1px solid var(--cl-olive)` }}>Texas Payment Calculator →</Link>
             </div>
           </div>
         </div>
       </section>
 
       {/* ── 9. TEXAS-SPECIFIC ────────────────────────────────────────────── */}
-      <section style={{ ...sectionPad, background: soft }}>
+      <section style={{ ...sectionPad, background: "var(--cl-tint)" }}>
         <div style={container}>
           <div style={tag()}>Texas & Military Specific</div>
           <h2 style={h2Style()}>What Every JBSA Buyer Needs to Know Before Closing</h2>
           <p style={subStyle()}>Texas has benefits that other states don't. JBSA has rhythms that affect timing. Know both before you go under contract.</p>
           <div className="sa-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
             {texasItems.map((t, i) => (
-              <div key={i} style={{ background: white, padding: 24, borderRadius: radius, border: `1px solid ${border}` }}>
-                <div style={{ fontSize: 11, color: copper, fontFamily: "'Fira Mono', monospace", textTransform: "uppercase", letterSpacing: "1px", marginBottom: 8, fontWeight: 600 }}>{t.badge}</div>
-                <p style={{ color: textSecondary, lineHeight: 1.7, fontSize: 14, margin: 0 }}>{t.body}</p>
+              <div key={i} style={{ background: "var(--cl-white)", padding: 24, borderRadius: radius, border: `1px solid rgba(41, 43, 39, 0.1)` }}>
+                <div style={{ fontSize: 11, color: "var(--cl-cognac-ink)", fontFamily: "'Outfit', sans-serif", textTransform: "uppercase", letterSpacing: "1px", marginBottom: 8, fontWeight: 600 }}>{t.badge}</div>
+                <p style={{ color: "var(--cl-taupe-strong)", lineHeight: 1.7, fontSize: 14, margin: 0 }}>{t.body}</p>
               </div>
             ))}
           </div>
@@ -422,7 +422,7 @@ const SanAntonioMortgage = () => {
       </section>
 
       {/* ── 10. FAQ ──────────────────────────────────────────────────────── */}
-      <section style={{ ...sectionPad, background: ivory }}>
+      <section style={{ ...sectionPad, background: "var(--cl-ivory)" }}>
         <div style={container}>
           <div style={tag()}>Frequently Asked</div>
           <h2 style={h2Style()}>What JBSA Buyers Ask Us Most</h2>
@@ -438,40 +438,40 @@ const SanAntonioMortgage = () => {
       </section>
 
       {/* ── 11. FINAL CTA ────────────────────────────────────────────────── */}
-      <section style={{ ...sectionPad, background: navy, textAlign: "center" }}>
+      <section style={{ ...sectionPad, background: "var(--cl-stone)", textAlign: "center" }}>
         <div style={container}>
-          <div style={{ width: 64, height: 64, borderRadius: "50%", background: copper, color: white, display: "inline-flex", alignItems: "center", justifyContent: "center", fontFamily: "'Lora', serif", fontSize: 22, fontWeight: 700, marginBottom: 18 }}>SS</div>
+          <div style={{ width: 64, height: 64, borderRadius: "50%", background: "var(--cl-olive)", color: "var(--cl-white)", display: "inline-flex", alignItems: "center", justifyContent: "center", fontFamily: "'Lora', serif", fontSize: 22, fontWeight: 700, marginBottom: 18 }}>SS</div>
           <h2 style={{ ...h2Style(ivory), textAlign: "center" }}>Shalanda Smith</h2>
-          <p style={{ color: copper, fontFamily: "'Fira Mono', monospace", fontSize: 12, textTransform: "uppercase", letterSpacing: "1.5px", marginBottom: 24 }}>
+          <p style={{ color: "var(--cl-cognac-ink)", fontFamily: "'Outfit', sans-serif", fontSize: 12, textTransform: "uppercase", letterSpacing: "1.5px", marginBottom: 24 }}>
             NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · Licensed in Texas
           </p>
-          <p style={{ color: "rgba(250,248,244,0.85)", lineHeight: 1.7, fontSize: 16, maxWidth: 720, margin: "0 auto 28px" }}>
+          <p style={{ color: "var(--cl-taupe-strong)", lineHeight: 1.7, fontSize: 16, maxWidth: 720, margin: "0 auto 28px" }}>
             PCS orders just dropped? Retiring at JBSA and staying in San Antonio? First-time buyer at Lackland? Tell me your situation — your pay grade, your timeline, your installation. We'll run your real numbers, match the right program, and get you pre-approved before PCS season hits.
           </p>
           <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap", marginBottom: 18 }}>
-            <a className="sa-btn" href={apply} target="_blank" rel="noopener noreferrer" style={{ background: copper, color: white, padding: "14px 28px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15 }}>Apply Now</a>
-            <a className="sa-btn" href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ background: "transparent", color: ivory, padding: "14px 28px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15, border: `1px solid rgba(250,248,244,0.3)` }}>Book a Free Call</a>
+            <a className="sa-btn" href={apply} target="_blank" rel="noopener noreferrer" style={{ background: "var(--cl-olive)", color: "var(--cl-white)", padding: "14px 28px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15 }}>Apply Now</a>
+            <a className="sa-btn" href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ background: "transparent", color: "var(--cl-olive)", padding: "14px 28px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15, border: `1px solid var(--cl-olive)` }}>Book a Free Call</a>
           </div>
-          <p style={{ color: "rgba(250,248,244,0.6)", fontSize: 14, fontFamily: "'Fira Mono', monospace" }}>
+          <p style={{ color: "var(--cl-taupe-strong)", fontSize: 14, fontFamily: "'Outfit', sans-serif" }}>
             Or call/text: 254-935-9331
           </p>
         </div>
       </section>
 
       {/* ── 12. COMPLIANCE ───────────────────────────────────────────────── */}
-      <section style={{ background: hero, padding: "32px 0", borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+      <section style={{ background: "var(--cl-ivory)", padding: "32px 0", borderTop: "1px solid var(--cl-line)" }}>
         <div style={container}>
-          <p style={{ color: "rgba(250,248,244,0.55)", fontSize: 12, lineHeight: 1.7, marginBottom: 18 }}>
+          <p style={{ color: "var(--cl-taupe-strong)", fontSize: 12, lineHeight: 1.7, marginBottom: 18 }}>
             Shalanda Smith · NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · NMLS #1689518 · Licensed in Texas · Equal Housing Opportunity · This page is for educational purposes only and does not constitute a loan commitment or rate guarantee. BAH rates are approximate — verify at travel.dod.mil. VA loan limits and funding fees subject to change. Texas Veterans Land Board program availability subject to eligibility and program rules. Down payment assistance program credit score minimums subject to program rules in effect at time of application. Market data approximate and subject to change.
           </p>
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-            <Link to="/va-loan-texas" style={{ color: copper, fontSize: 12, textDecoration: "none", fontFamily: "'Fira Mono', monospace" }}>VA Loans Texas</Link>
-            <Link to="/pcs-to-portfolio" style={{ color: copper, fontSize: 12, textDecoration: "none", fontFamily: "'Fira Mono', monospace" }}>PCS to Portfolio</Link>
-            <Link to="/down-payment-assistance-texas" style={{ color: copper, fontSize: 12, textDecoration: "none", fontFamily: "'Fira Mono', monospace" }}>Down Payment Assistance</Link>
-            <Link to="/physician-loan-texas" style={{ color: copper, fontSize: 12, textDecoration: "none", fontFamily: "'Fira Mono', monospace" }}>Physician Loans</Link>
-            <Link to="/calculators" style={{ color: copper, fontSize: 12, textDecoration: "none", fontFamily: "'Fira Mono', monospace" }}>BAH Calculator</Link>
-            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ color: copper, fontSize: 12, textDecoration: "none", fontFamily: "'Fira Mono', monospace" }}>Book a Free Call</a>
-            <a href={apply} target="_blank" rel="noopener noreferrer" style={{ color: copper, fontSize: 12, textDecoration: "none", fontFamily: "'Fira Mono', monospace" }}>Apply Now</a>
+            <Link to="/va-loan-texas" style={{ color: "var(--cl-cognac-ink)", fontSize: 12, textDecoration: "none", fontFamily: "'Outfit', sans-serif" }}>VA Loans Texas</Link>
+            <Link to="/pcs-to-portfolio" style={{ color: "var(--cl-cognac-ink)", fontSize: 12, textDecoration: "none", fontFamily: "'Outfit', sans-serif" }}>PCS to Portfolio</Link>
+            <Link to="/down-payment-assistance-texas" style={{ color: "var(--cl-cognac-ink)", fontSize: 12, textDecoration: "none", fontFamily: "'Outfit', sans-serif" }}>Down Payment Assistance</Link>
+            <Link to="/physician-loan-texas" style={{ color: "var(--cl-cognac-ink)", fontSize: 12, textDecoration: "none", fontFamily: "'Outfit', sans-serif" }}>Physician Loans</Link>
+            <Link to="/calculators" style={{ color: "var(--cl-cognac-ink)", fontSize: 12, textDecoration: "none", fontFamily: "'Outfit', sans-serif" }}>BAH Calculator</Link>
+            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ color: "var(--cl-cognac-ink)", fontSize: 12, textDecoration: "none", fontFamily: "'Outfit', sans-serif" }}>Book a Free Call</a>
+            <a href={apply} target="_blank" rel="noopener noreferrer" style={{ color: "var(--cl-cognac-ink)", fontSize: 12, textDecoration: "none", fontFamily: "'Outfit', sans-serif" }}>Apply Now</a>
           </div>
         </div>
       </section>

@@ -2,15 +2,15 @@ import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 import VaEntitlementCalc from "@/components/calculators/VaEntitlementCalc";
 
-const hero = "#1a2535";
-const navy = "#1a3a5c";
-const copper = "#b5621e";
-const white = "#ffffff";
-const ivory = "#faf8f4";
-const textPrimary = "#1c2630";
-const textSecondary = "#4a5568";
-const border = "rgba(26,58,92,0.1)";
-const container = { maxWidth: 1120, margin: "0 auto", padding: "0 24px" } as const;
+const hero = "var(--cl-charcoal)";
+const navy = "var(--cl-charcoal)";
+const copper = "var(--cl-cognac-ink)";
+const white = "var(--cl-charcoal)";
+const ivory = "var(--cl-charcoal)";
+const textPrimary = "var(--cl-charcoal)";
+const textSecondary = "var(--cl-taupe-strong)";
+const border = "rgba(41, 43, 39, 0.1)";
+const container = { maxWidth: 1180, margin: "0 auto", padding: "0 24px" } as const;
 const sectionPad = { padding: "72px 0" } as const;
 
 const FAQS = [
@@ -61,60 +61,60 @@ export default function VaEntitlementCalculatorPage() {
         canonical="/calculators/va-entitlement"
       />
 
-      <section style={{ backgroundColor: hero, ...sectionPad, paddingBottom: 56 }}>
+      <section style={{ backgroundColor: "var(--cl-ivory)", ...sectionPad, paddingBottom: 56 }}>
         <div style={container}>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, border: `1px solid ${copper}`, borderRadius: 999, padding: "6px 16px", marginBottom: 28 }}>
-            <span style={{ width: 6, height: 6, borderRadius: "50%", backgroundColor: copper }} />
-            <span style={{ fontSize: 12, fontFamily: "'Fira Mono', monospace", color: copper, letterSpacing: "0.04em" }}>Texas VA Loan Tool</span>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, border: `1px solid var(--cl-cognac)`, borderRadius: 999, padding: "6px 16px", marginBottom: 28 }}>
+            <span style={{ width: 6, height: 6, borderRadius: "50%", backgroundColor: "var(--cl-cognac)" }} />
+            <span style={{ fontSize: 12, fontFamily: "'Outfit', sans-serif", color: "var(--cl-cognac-ink)", letterSpacing: "0.04em" }}>Texas VA Loan Tool</span>
           </div>
-          <h1 style={{ fontFamily: "'Lora', serif", fontSize: 42, fontWeight: 700, color: white, lineHeight: 1.15, marginBottom: 20, maxWidth: 790 }}>
+          <h1 style={{ fontFamily: "'Lora', serif", fontSize: 42, fontWeight: 700, color: "var(--cl-charcoal)", lineHeight: 1.15, marginBottom: 20, maxWidth: 790 }}>
             VA Entitlement Calculator for Texas Homebuyers
           </h1>
-          <p style={{ fontSize: 17, color: "rgba(255,255,255,0.78)", lineHeight: 1.65, maxWidth: 760, margin: 0 }}>
+          <p style={{ fontSize: 17, color: "var(--cl-taupe-strong)", lineHeight: 1.65, maxWidth: 760, margin: 0 }}>
             Use the entitlement figures from your Certificate of Eligibility to estimate remaining guaranty and whether an entitlement-based down payment may be required for another Texas home.
           </p>
         </div>
       </section>
 
-      <section style={{ backgroundColor: ivory, ...sectionPad }}>
-        <div style={{ maxWidth: 920, margin: "0 auto", padding: "0 24px", fontFamily: "'Outfit', sans-serif", color: navy }}>
+      <section style={{ backgroundColor: "var(--cl-ivory)", ...sectionPad }}>
+        <div style={{ maxWidth: 920, margin: "0 auto", padding: "0 24px", fontFamily: "'Outfit', sans-serif", color: "var(--cl-charcoal)" }}>
           <VaEntitlementCalc />
         </div>
       </section>
 
-      <section style={{ backgroundColor: white, ...sectionPad }}>
+      <section style={{ backgroundColor: "var(--cl-white)", ...sectionPad }}>
         <div style={container}>
-          <p style={{ fontSize: 11, letterSpacing: "1.5px", textTransform: "uppercase", color: copper, fontFamily: "'Fira Mono', monospace", marginBottom: 12, fontWeight: 600 }}>
+          <p style={{ fontSize: 11, letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--cl-cognac-ink)", fontFamily: "'Outfit', sans-serif", marginBottom: 12, fontWeight: 600 }}>
             FAQ · VA Entitlement
           </p>
-          <h2 style={{ fontFamily: "'Lora', serif", fontSize: 30, color: textPrimary, lineHeight: 1.25, marginBottom: 32 }}>
+          <h2 style={{ fontFamily: "'Lora', serif", fontSize: 30, color: "var(--cl-charcoal)", lineHeight: 1.25, marginBottom: 32 }}>
             Understanding Remaining Entitlement and Restoration
           </h2>
           <div style={{ display: "flex", flexDirection: "column", gap: 12, maxWidth: 900 }}>
             {FAQS.map((item) => (
-              <details key={item.q} style={{ border: `1px solid ${border}`, borderRadius: 8, padding: "18px 22px", backgroundColor: "#fbfaf7" }}>
-                <summary style={{ cursor: "pointer", fontFamily: "'Lora', serif", fontSize: 17, fontWeight: 600, color: textPrimary, listStyle: "none", display: "flex", justifyContent: "space-between", gap: 16 }}>
+              <details key={item.q} style={{ border: `1px solid rgba(41, 43, 39, 0.1)`, borderRadius: 0, padding: "18px 22px", backgroundColor: "var(--cl-ivory)" }}>
+                <summary style={{ cursor: "pointer", fontFamily: "'Lora', serif", fontSize: 17, fontWeight: 600, color: "var(--cl-charcoal)", listStyle: "none", display: "flex", justifyContent: "space-between", gap: 16 }}>
                   <span>{item.q}</span>
-                  <span style={{ color: copper, fontFamily: "'Fira Mono', monospace", fontSize: 18 }}>+</span>
+                  <span style={{ color: "var(--cl-cognac-ink)", fontFamily: "'Outfit', sans-serif", fontSize: 18 }}>+</span>
                 </summary>
-                <p style={{ fontSize: 15, color: textSecondary, lineHeight: 1.65, margin: "14px 0 0" }}>{item.a}</p>
+                <p style={{ fontSize: 15, color: "var(--cl-taupe-strong)", lineHeight: 1.65, margin: "14px 0 0" }}>{item.a}</p>
               </details>
             ))}
           </div>
         </div>
       </section>
 
-      <section style={{ backgroundColor: ivory, ...sectionPad }}>
+      <section style={{ backgroundColor: "var(--cl-ivory)", ...sectionPad }}>
         <div style={container}>
-          <h2 style={{ fontFamily: "'Lora', serif", fontSize: 32, fontWeight: 700, color: navy, textAlign: "center", marginBottom: 40 }}>
+          <h2 style={{ fontFamily: "'Lora', serif", fontSize: 32, fontWeight: 700, color: "var(--cl-charcoal)", textAlign: "center", marginBottom: 40 }}>
             Continue Your Texas VA Loan Research
           </h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 20 }}>
             {LINKS.map((item) => (
-              <div key={item.title} style={{ backgroundColor: white, borderRadius: 8, padding: 28, borderTop: `3px solid ${copper}`, boxShadow: "0 2px 12px rgba(26,58,92,0.07)", display: "flex", flexDirection: "column" }}>
-                <h3 style={{ fontFamily: "'Lora', serif", fontSize: 19, color: navy, margin: "0 0 10px" }}>{item.title}</h3>
-                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 14, color: "#3d4f63", lineHeight: 1.6, margin: "0 0 18px", flexGrow: 1 }}>{item.desc}</p>
-                <Link to={item.to} style={{ color: navy, fontWeight: 700, textDecoration: "none", fontSize: 14 }}>Explore Resource →</Link>
+              <div key={item.title} style={{ backgroundColor: "var(--cl-white)", borderRadius: 0, padding: 28, borderTop: `3px solid var(--cl-cognac)`, boxShadow: "0 2px 12px rgba(41, 43, 39, 0.07)", display: "flex", flexDirection: "column" }}>
+                <h3 style={{ fontFamily: "'Lora', serif", fontSize: 19, color: "var(--cl-charcoal)", margin: "0 0 10px" }}>{item.title}</h3>
+                <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 14, color: "var(--cl-taupe-strong)", lineHeight: 1.6, margin: "0 0 18px", flexGrow: 1 }}>{item.desc}</p>
+                <Link to={item.to} style={{ color: "var(--cl-charcoal)", fontWeight: 700, textDecoration: "none", fontSize: 14 }}>Explore Resource →</Link>
               </div>
             ))}
           </div>

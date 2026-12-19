@@ -31,7 +31,7 @@ export default function BlogPost() {
   };
 
   return (
-    <div className="bg-[#faf8f4] font-['Outfit',sans-serif] text-[#1c2630]">
+    <div className="bg-[var(--cl-ivory)] font-['Outfit',sans-serif] text-[color:var(--cl-charcoal)]">
       <SEO title={post.seoTitle} description={post.metaDescription} canonical={`/blog/${post.slug}`} faqs={post.faqs} />
       <Helmet>
         <meta property="og:type" content="article" />
@@ -39,20 +39,20 @@ export default function BlogPost() {
       </Helmet>
 
       <article className="mx-auto max-w-[700px] px-6 py-12 md:py-16">
-        <p className="font-['Fira_Mono',monospace] text-xs uppercase tracking-[0.18em] text-[#8a4a16]">
-          <Link to="/blog" className="hover:text-[#b5621e]">The Blog</Link>
+        <p className="font-['Outfit',sans-serif] text-xs uppercase tracking-[0.18em] text-[color:var(--cl-cognac-ink)]">
+          <Link to="/blog" className="hover:text-[color:var(--cl-cognac-ink)]">The Blog</Link>
         </p>
-        <h1 className="mt-3 font-['Lora',serif] text-3xl font-bold leading-tight text-[#1a3a5c] md:text-[2.6rem]">{post.title}</h1>
-        <p className="mt-5 text-sm font-medium text-[#1a3a5c]">By Shalanda Smith, Senior Loan Originator, NMLS #554554</p>
-        <p className="mt-1 font-['Fira_Mono',monospace] text-xs uppercase tracking-wider text-[#1c2630]/70">
+        <h1 className="mt-3 font-['Lora',serif] text-3xl font-bold leading-tight text-[color:var(--cl-charcoal)] md:text-[2.6rem]">{post.title}</h1>
+        <p className="mt-5 text-sm font-medium text-[color:var(--cl-charcoal)]">By Shalanda Smith, Senior Loan Originator, NMLS #554554</p>
+        <p className="mt-1 font-['Outfit',sans-serif] text-xs uppercase tracking-wider text-[color:var(--cl-taupe-strong)]">
           <time dateTime={post.date}>{formatPostDate(post.date)}</time> · {post.readTime}
         </p>
-        <hr className="my-8 border-[#b5621e]/40" />
+        <hr className="my-8 border-[color:var(--cl-line-strong)]" />
 
         <div className="space-y-5 text-[1.075rem] leading-[1.8]">
           {post.body.map((b, i) =>
             b.type === "h2" ? (
-              <h2 key={i} className="pt-6 font-['Lora',serif] text-2xl font-bold leading-snug text-[#1a3a5c]">{b.text}</h2>
+              <h2 key={i} className="pt-6 font-['Lora',serif] text-2xl font-bold leading-snug text-[color:var(--cl-charcoal)]">{b.text}</h2>
             ) : b.type === "ul" ? (
               <ul key={i} className="list-disc space-y-2 pl-6">
                 {b.items.map((item) => <li key={item}><PostRichText text={item} /></li>)}
@@ -64,43 +64,43 @@ export default function BlogPost() {
 
           {post.faqs.length > 0 && (
             <section aria-labelledby="quick-answers">
-              <h2 id="quick-answers" className="pt-6 font-['Lora',serif] text-2xl font-bold text-[#1a3a5c]">Quick Answers</h2>
+              <h2 id="quick-answers" className="pt-6 font-['Lora',serif] text-2xl font-bold text-[color:var(--cl-charcoal)]">Quick Answers</h2>
               <dl className="mt-4 space-y-5">
                 {post.faqs.map((f) => (
                   <div key={f.q}>
-                    <dt className="font-semibold text-[#1a3a5c]">{f.q}</dt>
+                    <dt className="font-semibold text-[color:var(--cl-charcoal)]">{f.q}</dt>
                     <dd className="mt-1">{f.a}</dd>
                   </div>
                 ))}
               </dl>
               <p className="mt-5">
-                <Link to="/va-loan-faq-texas" className="font-medium text-[#8a4a16] underline decoration-[#b5621e]/60 underline-offset-4 hover:text-[#b5621e]">More VA loan questions answered →</Link>
+                <Link to="/va-loan-faq-texas" className="font-medium text-[color:var(--cl-cognac-ink)] underline decoration-[color:var(--cl-cognac)] underline-offset-4 hover:text-[color:var(--cl-cognac-ink)]">More VA loan questions answered →</Link>
               </p>
             </section>
           )}
 
-          {post.disclaimer && <p className="pt-4 text-sm italic leading-relaxed text-[#1c2630]/70">{post.disclaimer}</p>}
+          {post.disclaimer && <p className="pt-4 text-sm italic leading-relaxed text-[color:var(--cl-taupe-strong)]">{post.disclaimer}</p>}
         </div>
 
         <NewsletterSignup variant="post" postSlug={post.slug} />
 
-        <aside className="mt-12 rounded-lg border-t-2 border-[#b5621e] bg-[#1a3a5c] p-7 text-[#faf8f4] md:p-9">
+        <aside className="mt-12 border-t-2 border-[color:var(--cl-cognac)] bg-[var(--cl-stone)] p-7 text-[color:var(--cl-charcoal)] md:p-9">
           <h2 className="font-['Lora',serif] text-2xl font-bold">Let's Look at Your File Together</h2>
-          <p className="mt-3 leading-relaxed text-[#faf8f4]/85">Whether you've been told no or you just want a straight answer, I'm here.</p>
+          <p className="mt-3 leading-relaxed text-[color:var(--cl-taupe-strong)]">Whether you've been told no or you just want a straight answer, I'm here.</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center justify-center rounded-md bg-[#b5621e] px-6 font-semibold text-white hover:bg-[#9c5318]">Book a Free Call</a>
-            <a href={APPLY} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center justify-center rounded-md border border-[#faf8f4]/70 px-6 font-semibold text-[#faf8f4] hover:bg-[#faf8f4]/10">Apply Now</a>
+            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center justify-center bg-[var(--cl-olive)] px-6 font-semibold text-white hover:bg-[var(--cl-olive-deep)]">Book a Free Call</a>
+            <a href={APPLY} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center justify-center border border-[color:var(--cl-olive)] px-6 font-semibold text-[color:var(--cl-charcoal)] hover:bg-[rgba(62,73,56,0.07)]">Apply Now</a>
           </div>
         </aside>
 
         {readNext && (
           <p className="mt-8">
-            <Link to={`/blog/${readNext.slug}`} className="font-semibold text-[#9f4f14] underline underline-offset-4 hover:text-[#8a4614]">Read next: {readNext.title} →</Link>
+            <Link to={`/blog/${readNext.slug}`} className="font-semibold text-[color:var(--cl-cognac-ink)] underline underline-offset-4 hover:text-[color:var(--cl-cognac-ink)]">Read next: {readNext.title} →</Link>
           </p>
         )}
 
         <p className="mt-8">
-          <Link to="/blog" className="font-semibold text-[#8a4a16] underline underline-offset-4 hover:text-[#b5621e]">← More from Unfiltered Keys</Link>
+          <Link to="/blog" className="font-semibold text-[color:var(--cl-cognac-ink)] underline underline-offset-4 hover:text-[color:var(--cl-cognac-ink)]">← More from Unfiltered Keys</Link>
         </p>
       </article>
     </div>

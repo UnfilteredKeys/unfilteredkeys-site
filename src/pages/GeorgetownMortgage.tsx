@@ -6,25 +6,25 @@ import { BOOKING_LINKS } from "@/lib/bookingLinks";
 /* ── SEO ─────────────────────────────────────────────────────────────────── */
 
 /* ── TOKENS ──────────────────────────────────────────────────────────────── */
-const hero      = "#1a2535";
-const navy      = "#1a3a5c";
-const copper    = "#b5621e";
-const copperLight = "#fef0e6";
-const ivory     = "#faf8f4";
-const parchment = "#fdf9f3";
-const cream     = "#f6f1e7";
-const white     = "#ffffff";
-const soft      = "#f2efe9";
-const textPrimary   = "#1c2630";
-const textSecondary = "#4a5568";
-const textOnPale    = "#3a2a14";
-const radius = 8;
-const border = "rgba(26,58,92,0.1)";
+const hero      = "var(--cl-olive)";
+const navy      = "var(--cl-olive)";
+const copper    = "var(--cl-cognac-ink)";
+const copperLight = "var(--cl-charcoal)";
+const ivory     = "var(--cl-charcoal)";
+const parchment = "var(--cl-charcoal)";
+const cream     = "var(--cl-charcoal)";
+const white     = "var(--cl-charcoal)";
+const soft      = "var(--cl-charcoal)";
+const textPrimary   = "var(--cl-olive)";
+const textSecondary = "var(--cl-taupe-strong)";
+const textOnPale    = "var(--cl-charcoal)";
+const radius = 0;
+const border = "rgba(41, 43, 39, 0.1)";
 const sectionPad = { padding: "72px 0" } as const;
-const container  = { maxWidth: 1120, margin: "0 auto", padding: "0 24px" } as const;
+const container  = { maxWidth: 1180, margin: "0 auto", padding: "0 24px" } as const;
 const tag = (c = copper) => ({
   fontSize: 11, letterSpacing: "1.5px", textTransform: "uppercase" as const,
-  color: c, fontFamily: "'Fira Mono', monospace", marginBottom: 12, fontWeight: 600,
+  color: c, fontFamily: "'Outfit', sans-serif", marginBottom: 12, fontWeight: 600,
 });
 const h2Style = (c: string = textPrimary) => ({
   fontFamily: "'Lora', serif", fontSize: 32, fontWeight: 700 as const,
@@ -61,10 +61,10 @@ const neighborhoods = [
 
 const programs = [
   { title: "Conventional", badgeColor: navy, items: ["Low down payment options for qualified buyers", "PMI removable at 20% equity", "620 minimum credit score, best pricing at 740+", "HomeReady and Home Possible: Low down payment options for buyers who meet income limits"], note: "Strong fit for move-up buyers, dual-income households, and buyers with equity from a prior home. Georgetown's resale neighborhoods are well-suited to conventional financing.", link: { to: "/conventional-loan-texas", text: "Conventional Loan Details →" } },
-  { title: "FHA + Down Payment Assistance", badgeColor: "#2a7a7a", items: ["Low down payment option with flexible credit guidelines", "TDHCA My First Texas Home (620 min) and TSAHC Homes for Texas Heroes (620 min — nurses, teachers, first responders)", "SETH 5 Star (640 min) and SETH GoldStar (620 min) — both available in Williamson County", "Chenoa Fund (600 min) for buyers with thinner credit profiles"], note: "Morningstar's entry-level price points are a natural fit for DPA-assisted FHA buyers. We run your eligibility at no cost on our first call.", link: { to: "/down-payment-assistance-texas", text: "All DPA Programs →" } },
+  { title: "FHA + Down Payment Assistance", badgeColor: "var(--cl-olive-mid)", items: ["Low down payment option with flexible credit guidelines", "TDHCA My First Texas Home (620 min) and TSAHC Homes for Texas Heroes (620 min — nurses, teachers, first responders)", "SETH 5 Star (640 min) and SETH GoldStar (620 min) — both available in Williamson County", "Chenoa Fund (600 min) for buyers with thinner credit profiles"], note: "Morningstar's entry-level price points are a natural fit for DPA-assisted FHA buyers. We run your eligibility at no cost on our first call.", link: { to: "/down-payment-assistance-texas", text: "All DPA Programs →" } },
   { title: "VA Loans", badgeColor: copper, items: ["Down payment may not be required (eligible borrowers)", "No PMI — ever", "$855,400: the 2027 conforming loan limit for a one-unit home in most Texas counties (effective January 1, 2027)", "Georgetown's veteran population is 10.9% of residents — well above the Texas average of 6.1%"], note: "VA loans work at Sun City too — age restrictions on the community don't affect VA loan eligibility.", link: { to: "/va-loan-texas", text: "VA Loan Details →" } },
   { title: "Physician Loans", badgeColor: copper, items: ["Low or no down payment options, depending on the loan amount, the lender and your profile", "No PMI regardless of down payment", "Student loan debt excluded or IBR payment used for DTI", "Available to MDs, DOs, DMDs, DVMs and in some programs NPs and PAs"], note: "Cimarron Hills and the upper end of Wolf Ranch are where physician loan buyers tend to land in Georgetown. 1-day-out-of-residency programs available.", link: { to: "/physician-loan-texas", text: "Physician Loan Details →" } },
-  { title: "USDA Rural Development", badgeColor: "#3B6D11", items: ["Some addresses qualify for USDA financing, which may not require a down payment.", "No monthly mortgage insurance premium", "Income limits apply by household size", "Some addresses on Georgetown's rural western and northern edges may qualify"], note: "Georgetown's core and most master-planned communities do not qualify. We check every address at no cost before you assume ineligibility.", link: null as null | { to: string; text: string } },
+  { title: "USDA Rural Development", badgeColor: "var(--cl-olive-mid)", items: ["Some addresses qualify for USDA financing, which may not require a down payment.", "No monthly mortgage insurance premium", "Income limits apply by household size", "Some addresses on Georgetown's rural western and northern edges may qualify"], note: "Georgetown's core and most master-planned communities do not qualify. We check every address at no cost before you assume ineligibility.", link: null as null | { to: string; text: string } },
 ];
 
 const texasItems = [
@@ -89,9 +89,9 @@ const faqs = [
 
 const cityFeatures = [
   { icon: copper, label: "The Square & downtown", body: "Victorian storefronts, three wineries, Georgetown Palace Theatre, boutique shops, and live music — all within walking distance of the 1911 courthouse. Residents here don't need a reason to go downtown. It's already outside." },
-  { icon: "#534AB7", label: "Sun City — built for 55+", body: "Over 9,000 homes, three golf courses, multiple amenity centers, 100+ resident clubs. One of the largest active adult communities in Texas. VA loans are fully available to eligible veterans regardless of the community's age restriction." },
-  { icon: "#3B6D11", label: "Nature & outdoors", body: "San Gabriel Park, Lake Georgetown, Blue Hole Regional Park, 26 miles of regional trail. Inner Space Cavern for something different. Georgetown was recognized as the 2nd healthiest county in Texas in part because of trail and park access." },
-  { icon: "#185FA5", label: "Georgetown ISD", body: "Consistently A-rated. Georgetown High School and East View High School serve the full city. Strong elementary campuses throughout, including in Wolf Ranch and the established resale neighborhoods. Always verify campus assignment for your specific address." },
+  { icon: "var(--cl-taupe-strong)", label: "Sun City — built for 55+", body: "Over 9,000 homes, three golf courses, multiple amenity centers, 100+ resident clubs. One of the largest active adult communities in Texas. VA loans are fully available to eligible veterans regardless of the community's age restriction." },
+  { icon: "var(--cl-olive-mid)", label: "Nature & outdoors", body: "San Gabriel Park, Lake Georgetown, Blue Hole Regional Park, 26 miles of regional trail. Inner Space Cavern for something different. Georgetown was recognized as the 2nd healthiest county in Texas in part because of trail and park access." },
+  { icon: "var(--cl-charcoal)", label: "Georgetown ISD", body: "Consistently A-rated. Georgetown High School and East View High School serve the full city. Strong elementary campuses throughout, including in Wolf Ranch and the established resale neighborhoods. Always verify campus assignment for your specific address." },
 ];
 
 const heroChips = ["Williamson County Specialist", "VA · FHA · Conventional · DPA", "Sun City 55+ Eligible", "Physician Loans", "Fast, Predictable Closings", "50+ Lender Network"];
@@ -99,8 +99,8 @@ const heroChips = ["Williamson County Specialist", "VA · FHA · Conventional ·
 /* ── COMPONENT ───────────────────────────────────────────────────────────── */
 const GeorgetownMortgage = () => {
 
-  const btnPrimary: React.CSSProperties = { background: copper, color: white, padding: "14px 28px", borderRadius: radius, fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 15, textDecoration: "none", display: "inline-block", border: "none", cursor: "pointer" };
-  const btnGhost: React.CSSProperties   = { background: "transparent", color: ivory, padding: "14px 28px", borderRadius: radius, fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 15, textDecoration: "none", display: "inline-block", border: `1px solid ${ivory}` };
+  const btnPrimary: React.CSSProperties = { background: "var(--cl-olive)", color: "var(--cl-white)", padding: "14px 28px", borderRadius: radius, fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 15, textDecoration: "none", display: "inline-block", border: "none", cursor: "pointer" };
+  const btnGhost: React.CSSProperties   = { background: "transparent", color: "var(--cl-olive)", padding: "14px 28px", borderRadius: radius, fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 15, textDecoration: "none", display: "inline-block", border: `1px solid var(--cl-olive)` };
 
   return (
     <>
@@ -110,13 +110,13 @@ const GeorgetownMortgage = () => {
         .gtx-faq summary {
           cursor: pointer; list-style: none; padding: 18px 0;
           font-family: 'Lora', serif; font-size: 18px; font-weight: 600;
-          color: ${navy}; display: flex; justify-content: space-between;
+          color: var(--cl-charcoal); display: flex; justify-content: space-between;
           align-items: center; gap: 16px;
         }
-        .gtx-faq summary::after { content: "+"; color: ${copper}; font-size: 24px; font-weight: 300; }
+        .gtx-faq summary::after { content: "+"; color: var(--cl-cognac-ink); font-size: 24px; font-weight: 300; }
         .gtx-faq[open] summary::after { content: "−"; }
-        .gtx-faq p { padding: 0 0 18px; color: ${textSecondary}; line-height: 1.7; margin: 0; font-size: 15px; }
-        .gtx-faq { border-bottom: 1px solid ${border}; }
+        .gtx-faq p { padding: 0 0 18px; color: var(--cl-taupe-strong); line-height: 1.7; margin: 0; font-size: 15px; }
+        .gtx-faq { border-bottom: 1px solid rgba(41, 43, 39, 0.1); }
         @media (max-width: 900px) {
           .gtx-hero h1 { font-size: 30px !important; }
           .gtx-hero-btns { flex-direction: column; }
@@ -127,12 +127,12 @@ const GeorgetownMortgage = () => {
       ` }} />
 
       {/* ── 1. HERO ──────────────────────────────────────────────────────── */}
-      <section className="gtx-hero" style={{ background: hero, color: ivory, padding: "96px 0 80px" }}>
+      <section className="gtx-hero" style={{ background: "var(--cl-ivory)", color: "var(--cl-charcoal)", padding: "96px 0 80px" }}>
         <div style={container}>
           <div style={tag(copper)}>Georgetown, TX · Williamson County Seat · Most Beautiful Town Square in Texas</div>
           <h1 style={{ fontFamily: "'Lora', serif", fontSize: 44, lineHeight: 1.15, fontWeight: 700, margin: "0 0 20px", maxWidth: 920 }}>
             Buying a Home in Georgetown, TX.{" "}
-            <span style={{ color: copper }}>The City That Grew Without Losing Its Soul.</span>
+            <span style={{ color: "var(--cl-cognac-ink)" }}>The City That Grew Without Losing Its Soul.</span>
           </h1>
           <p style={{ fontSize: 18, lineHeight: 1.7, maxWidth: 820, opacity: 0.92, marginBottom: 32 }}>
             Georgetown was the fastest-growing city in America for two straight years and still has a courthouse square that looks like 1911. Three wineries. A Red Poppy Festival. Victorian storefronts that have been there since the cattle drives. That combination — real history plus real growth — is why buyers choose Georgetown over every other Williamson County option. And right now, it's a buyer's market.
@@ -143,20 +143,20 @@ const GeorgetownMortgage = () => {
           </div>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             {heroChips.map((t) => (
-              <span key={t} style={{ fontSize: 12, fontFamily: "'Fira Mono', monospace", color: ivory, opacity: 0.85, border: `1px solid rgba(250,248,244,0.25)`, padding: "6px 12px", borderRadius: 999 }}>{t}</span>
+              <span key={t} style={{ fontSize: 12, fontFamily: "'Outfit', sans-serif", color: "var(--cl-charcoal)", opacity: 0.85, border: `1px solid var(--cl-line)`, padding: "6px 12px", borderRadius: 999 }}>{t}</span>
             ))}
           </div>
         </div>
       </section>
 
       {/* ── 2. COPPER STATS BAR ──────────────────────────────────────────── */}
-      <section style={{ background: copper, color: white, padding: "32px 0" }}>
+      <section style={{ background: "var(--cl-white)", borderTop: "1px solid var(--cl-line)", borderBottom: "1px solid var(--cl-line)", padding: "32px 0", color: "var(--cl-charcoal)" }}>
         <div style={container}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 24 }} className="gtx-2col">
             {stats.map((s) => (
               <div key={s.l} style={{ textAlign: "center" }}>
                 <div style={{ fontFamily: "'Lora', serif", fontSize: 26, fontWeight: 700, marginBottom: 4 }}>{s.v}</div>
-                <div style={{ fontSize: 11, fontFamily: "'Fira Mono', monospace", letterSpacing: 1, opacity: 0.95, textTransform: "uppercase" }}>{s.l}</div>
+                <div style={{ fontSize: 11, fontFamily: "'Outfit', sans-serif", letterSpacing: 1, opacity: 0.95, textTransform: "uppercase" }}>{s.l}</div>
               </div>
             ))}
           </div>
@@ -164,7 +164,7 @@ const GeorgetownMortgage = () => {
       </section>
 
       {/* ── 3. THE GEORGETOWN STORY ──────────────────────────────────────── */}
-      <section style={{ background: parchment, ...sectionPad }}>
+      <section style={{ background: "var(--cl-ivory)", ...sectionPad }}>
         <div style={container}>
           <div style={tag()}>The Georgetown Story</div>
           <h2 style={h2Style(textOnPale)}>America's Fastest-Growing City Still Has a Real Downtown</h2>
@@ -176,12 +176,12 @@ const GeorgetownMortgage = () => {
           </p>
           <div className="gtx-2col" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 20, marginTop: 32 }}>
             {cityFeatures.map((c) => (
-              <div key={c.label} style={{ background: white, border: `1px solid ${border}`, borderRadius: radius, padding: 24 }}>
+              <div key={c.label} style={{ background: "var(--cl-white)", border: `1px solid rgba(41, 43, 39, 0.1)`, borderRadius: radius, padding: 24 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 10 }}>
                   <span style={{ width: 10, height: 10, borderRadius: 999, background: c.icon, display: "inline-block" }} />
-                  <div style={{ fontFamily: "'Lora', serif", fontSize: 18, fontWeight: 700, color: textPrimary }}>{c.label}</div>
+                  <div style={{ fontFamily: "'Lora', serif", fontSize: 18, fontWeight: 700, color: "var(--cl-charcoal)" }}>{c.label}</div>
                 </div>
-                <p style={{ color: textSecondary, lineHeight: 1.7, margin: 0, fontSize: 15 }}>{c.body}</p>
+                <p style={{ color: "var(--cl-taupe-strong)", lineHeight: 1.7, margin: 0, fontSize: 15 }}>{c.body}</p>
               </div>
             ))}
           </div>
@@ -189,7 +189,7 @@ const GeorgetownMortgage = () => {
       </section>
 
       {/* ── 4. MARKET STATS ──────────────────────────────────────────────── */}
-      <section style={{ background: navy, color: ivory, ...sectionPad }}>
+      <section style={{ background: "var(--cl-stone)", color: "var(--cl-charcoal)", ...sectionPad }}>
         <div style={container}>
           <div style={tag(copper)}>2026 Market Reality</div>
           <h2 style={{ ...h2Style(ivory) }}>Georgetown Is a Buyer's Market Right Now — Here's Why</h2>
@@ -197,39 +197,39 @@ const GeorgetownMortgage = () => {
 
           <div className="gtx-3col" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20, marginBottom: 32 }}>
             {marketStats.map((s) => (
-              <div key={s.label} style={{ background: "rgba(255,255,255,0.05)", border: `1px solid rgba(255,255,255,0.12)`, borderRadius: radius, padding: 24 }}>
-                <div style={{ fontSize: 11, fontFamily: "'Fira Mono', monospace", letterSpacing: 1, opacity: 0.75, marginBottom: 8, textTransform: "uppercase" }}>{s.label}</div>
+              <div key={s.label} style={{ background: "rgba(255, 255, 255, 0.6)", border: `1px solid var(--cl-line)`, borderRadius: radius, padding: 24 }}>
+                <div style={{ fontSize: 11, fontFamily: "'Outfit', sans-serif", letterSpacing: 1, opacity: 0.75, marginBottom: 8, textTransform: "uppercase" }}>{s.label}</div>
                 <div style={{ fontFamily: "'Lora', serif", fontSize: 30, fontWeight: 700, color: s.valueColor, marginBottom: 6 }}>{s.value}</div>
                 <div style={{ fontSize: 13, opacity: 0.8 }}>{s.note}</div>
               </div>
             ))}
           </div>
 
-          <div style={{ background: "rgba(181,98,30,0.12)", border: `1px solid ${copper}`, borderRadius: radius, padding: 24, marginBottom: 32 }}>
+          <div style={{ background: "rgba(166, 107, 70, 0.07)", border: `1px solid var(--cl-cognac)`, borderRadius: radius, padding: 24, marginBottom: 32 }}>
             <p style={{ margin: 0, lineHeight: 1.7, fontSize: 15 }}>
-              <strong style={{ color: copper }}>The median drop from $490K to $405K is a mix story, not a crash.</strong>{" "}
+              <strong style={{ color: "var(--cl-cognac-ink)" }}>The median drop from $490K to $405K is a mix story, not a crash.</strong>{" "}
               Entry-level new construction in Morningstar, Wolf Ranch, and Sun City closed in high volume in early 2026, pulling the citywide median down — not a broad price collapse in established neighborhoods. What is real: 1,000+ active listings, 6.3 months of supply, 61% of listings with price reductions, and builders offering rate buydowns. If your timeline is three or more years, Georgetown in 2026 is a genuine opportunity.
             </p>
           </div>
 
           <div style={{ marginBottom: 20 }}>
-            <div style={{ fontSize: 13, fontFamily: "'Fira Mono', monospace", letterSpacing: 1, opacity: 0.85, marginBottom: 12, textTransform: "uppercase" }}>National builders — Wolf Ranch, Morningstar · captive lenders, rate buydown incentives highest here</div>
+            <div style={{ fontSize: 13, fontFamily: "'Outfit', sans-serif", letterSpacing: 1, opacity: 0.85, marginBottom: 12, textTransform: "uppercase" }}>National builders — Wolf Ranch, Morningstar · captive lenders, rate buydown incentives highest here</div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 20 }}>
               {["D.R. Horton", "Lennar", "Taylor Morrison", "Meritage Homes"].map((b) => (
-                <span key={b} style={{ background: "rgba(255,255,255,0.08)", padding: "6px 12px", borderRadius: 999, fontSize: 13 }}>{b}</span>
+                <span key={b} style={{ background: "rgba(255, 255, 255, 0.6)", padding: "6px 12px", borderRadius: 999, fontSize: 13 }}>{b}</span>
               ))}
             </div>
-            <div style={{ fontSize: 13, fontFamily: "'Fira Mono', monospace", letterSpacing: 1, opacity: 0.85, marginBottom: 12, textTransform: "uppercase" }}>Local and regional builders — often more flexible on outside financing</div>
+            <div style={{ fontSize: 13, fontFamily: "'Outfit', sans-serif", letterSpacing: 1, opacity: 0.85, marginBottom: 12, textTransform: "uppercase" }}>Local and regional builders — often more flexible on outside financing</div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
               {["Scott Felder Homes", "Coventry Homes", "Pacesetter Homes", "Saratoga Homes"].map((b) => (
-                <span key={b} style={{ background: "rgba(255,255,255,0.08)", padding: "6px 12px", borderRadius: 999, fontSize: 13 }}>{b}</span>
+                <span key={b} style={{ background: "rgba(255, 255, 255, 0.6)", padding: "6px 12px", borderRadius: 999, fontSize: 13 }}>{b}</span>
               ))}
             </div>
           </div>
 
-          <div style={{ background: "rgba(255,255,255,0.06)", borderLeft: `3px solid ${copper}`, padding: "16px 20px", borderRadius: 4 }}>
+          <div style={{ background: "rgba(255, 255, 255, 0.6)", borderLeft: `3px solid var(--cl-cognac)`, padding: "16px 20px", borderRadius: 0 }}>
             <p style={{ margin: 0, lineHeight: 1.7, fontSize: 14 }}>
-              <strong style={{ color: copper }}>Builder incentives are real — but they're tied to their lender.</strong>{" "}
+              <strong style={{ color: "var(--cl-cognac-ink)" }}>Builder incentives are real — but they're tied to their lender.</strong>{" "}
               A builder's rate buydown through their in-house lender sounds great until you realize their overlays may not fit your file. We can frequently match the economics of a builder buydown using our 50+ lender network. Call us before you walk into a model home — not after you've already fallen in love with the floor plan.
             </p>
           </div>
@@ -237,7 +237,7 @@ const GeorgetownMortgage = () => {
       </section>
 
       {/* ── 5. NEIGHBORHOODS ─────────────────────────────────────────────── */}
-      <section style={{ background: cream, ...sectionPad }}>
+      <section style={{ background: "var(--cl-tint)", ...sectionPad }}>
         <div style={container}>
           <div style={tag()}>Know the Area</div>
           <h2 style={h2Style(textOnPale)}>Georgetown Neighborhoods — What You're Actually Choosing Between</h2>
@@ -246,13 +246,13 @@ const GeorgetownMortgage = () => {
           </p>
           <div className="gtx-2col" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 20 }}>
             {neighborhoods.map((n) => (
-              <div key={n.name} style={{ background: white, border: `1px solid ${border}`, borderRadius: radius, padding: 24 }}>
+              <div key={n.name} style={{ background: "var(--cl-white)", border: `1px solid rgba(41, 43, 39, 0.1)`, borderRadius: radius, padding: 24 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, marginBottom: 6, flexWrap: "wrap" }}>
-                  <h3 style={{ fontFamily: "'Lora', serif", fontSize: 20, fontWeight: 700, color: textPrimary, margin: 0 }}>{n.name}</h3>
-                  <span style={{ fontSize: 13, fontFamily: "'Fira Mono', monospace", color: copper, fontWeight: 600 }}>{n.price}</span>
+                  <h3 style={{ fontFamily: "'Lora', serif", fontSize: 20, fontWeight: 700, color: "var(--cl-charcoal)", margin: 0 }}>{n.name}</h3>
+                  <span style={{ fontSize: 13, fontFamily: "'Outfit', sans-serif", color: "var(--cl-cognac-ink)", fontWeight: 600 }}>{n.price}</span>
                 </div>
-                <div style={{ fontSize: 12, fontFamily: "'Fira Mono', monospace", color: textSecondary, marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.5 }}>{n.tag}</div>
-                <p style={{ color: textSecondary, lineHeight: 1.7, margin: 0, fontSize: 14 }}>{n.desc}</p>
+                <div style={{ fontSize: 12, fontFamily: "'Outfit', sans-serif", color: "var(--cl-taupe-strong)", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.5 }}>{n.tag}</div>
+                <p style={{ color: "var(--cl-taupe-strong)", lineHeight: 1.7, margin: 0, fontSize: 14 }}>{n.desc}</p>
               </div>
             ))}
           </div>
@@ -260,7 +260,7 @@ const GeorgetownMortgage = () => {
       </section>
 
       {/* ── 6. LOAN PROGRAMS ─────────────────────────────────────────────── */}
-      <section style={{ background: white, ...sectionPad }}>
+      <section style={{ background: "var(--cl-white)", ...sectionPad }}>
         <div style={container}>
           <div style={tag()}>Find Your Fit</div>
           <h2 style={h2Style()}>Loan Programs for Georgetown Buyers</h2>
@@ -269,17 +269,17 @@ const GeorgetownMortgage = () => {
           </p>
           <div className="gtx-2col" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 20 }}>
             {programs.map((p) => (
-              <div key={p.title} style={{ background: parchment, border: `1px solid ${border}`, borderRadius: radius, padding: 24 }}>
-                <div style={{ display: "inline-block", background: p.badgeColor, color: white, padding: "4px 10px", borderRadius: 4, fontSize: 11, fontFamily: "'Fira Mono', monospace", letterSpacing: 1, marginBottom: 14, textTransform: "uppercase" }}>{p.title}</div>
+              <div key={p.title} style={{ background: "var(--cl-ivory)", border: `1px solid rgba(41, 43, 39, 0.1)`, borderRadius: radius, padding: 24 }}>
+                <div style={{ display: "inline-block", background: p.badgeColor, color: "var(--cl-white)", padding: "4px 10px", borderRadius: 0, fontSize: 11, fontFamily: "'Outfit', sans-serif", letterSpacing: 1, marginBottom: 14, textTransform: "uppercase" }}>{p.title}</div>
                 <ul style={{ listStyle: "none", padding: 0, margin: "0 0 14px" }}>
                   {p.items.map((item, idx) => (
-                    <li key={idx} style={{ color: textOnPale, lineHeight: 1.65, marginBottom: 8, fontSize: 14, paddingLeft: 16, position: "relative" }}>
-                      <span style={{ position: "absolute", left: 0, color: copper, fontWeight: 700 }}>›</span>{item}
+                    <li key={idx} style={{ color: "var(--cl-charcoal)", lineHeight: 1.65, marginBottom: 8, fontSize: 14, paddingLeft: 16, position: "relative" }}>
+                      <span style={{ position: "absolute", left: 0, color: "var(--cl-cognac-ink)", fontWeight: 700 }}>›</span>{item}
                     </li>
                   ))}
                 </ul>
-                {p.note && <p style={{ background: copperLight, color: textOnPale, padding: 12, borderRadius: 4, fontSize: 13, lineHeight: 1.6, margin: "0 0 12px" }}>{p.note}</p>}
-                {p.link && <Link to={p.link.to} style={{ color: copper, fontFamily: "'Fira Mono', monospace", fontSize: 13, fontWeight: 600, textDecoration: "none" }}>{p.link.text}</Link>}
+                {p.note && <p style={{ background: "var(--cl-tint)", color: "var(--cl-charcoal)", padding: 12, borderRadius: 0, fontSize: 13, lineHeight: 1.6, margin: "0 0 12px" }}>{p.note}</p>}
+                {p.link && <Link to={p.link.to} style={{ color: "var(--cl-cognac-ink)", fontFamily: "'Outfit', sans-serif", fontSize: 13, fontWeight: 600, textDecoration: "none" }}>{p.link.text}</Link>}
               </div>
             ))}
           </div>
@@ -287,7 +287,7 @@ const GeorgetownMortgage = () => {
       </section>
 
       {/* ── 7. CALCULATOR CALLOUT ────────────────────────────────────────── */}
-      <section style={{ background: navy, color: ivory, ...sectionPad }}>
+      <section style={{ background: "var(--cl-stone)", color: "var(--cl-charcoal)", ...sectionPad }}>
         <div style={container}>
           <div style={{ maxWidth: 820 }}>
             <div style={tag(copper)}>Run Your Numbers</div>
@@ -304,16 +304,16 @@ const GeorgetownMortgage = () => {
       </section>
 
       {/* ── 8. TEXAS-SPECIFIC ────────────────────────────────────────────── */}
-      <section style={{ background: parchment, ...sectionPad }}>
+      <section style={{ background: "var(--cl-ivory)", ...sectionPad }}>
         <div style={container}>
           <div style={tag()}>Texas-Specific</div>
           <h2 style={h2Style(textOnPale)}>Georgetown Details That Affect Your Real Monthly Payment</h2>
           <p style={subStyle(textOnPale)}>Georgetown has a few wrinkles that other Williamson County cities don't. Know these before you close.</p>
           <div className="gtx-2col" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 20 }}>
             {texasItems.map((t) => (
-              <div key={t.badge} style={{ background: white, border: `1px solid ${border}`, borderRadius: radius, padding: 22 }}>
-                <div style={{ display: "inline-block", background: navy, color: white, padding: "4px 10px", borderRadius: 4, fontSize: 11, fontFamily: "'Fira Mono', monospace", letterSpacing: 1, marginBottom: 12, textTransform: "uppercase" }}>{t.badge}</div>
-                <p style={{ color: textOnPale, lineHeight: 1.7, margin: 0, fontSize: 14 }}>{t.body}</p>
+              <div key={t.badge} style={{ background: "var(--cl-white)", border: `1px solid rgba(41, 43, 39, 0.1)`, borderRadius: radius, padding: 22 }}>
+                <div style={{ display: "inline-block", background: "var(--cl-stone)", color: "var(--cl-charcoal)", padding: "4px 10px", borderRadius: 0, fontSize: 11, fontFamily: "'Outfit', sans-serif", letterSpacing: 1, marginBottom: 12, textTransform: "uppercase" }}>{t.badge}</div>
+                <p style={{ color: "var(--cl-charcoal)", lineHeight: 1.7, margin: 0, fontSize: 14 }}>{t.body}</p>
               </div>
             ))}
           </div>
@@ -321,7 +321,7 @@ const GeorgetownMortgage = () => {
       </section>
 
       {/* ── 9. FAQ ───────────────────────────────────────────────────────── */}
-      <section style={{ background: white, ...sectionPad }}>
+      <section style={{ background: "var(--cl-white)", ...sectionPad }}>
         <div style={container}>
           <div style={tag()}>Frequently Asked</div>
           <h2 style={h2Style()}>What Georgetown Buyers Ask Us Most</h2>
@@ -337,11 +337,11 @@ const GeorgetownMortgage = () => {
       </section>
 
       {/* ── 10. FINAL CTA ────────────────────────────────────────────────── */}
-      <section style={{ background: hero, color: ivory, ...sectionPad }}>
+      <section style={{ background: "var(--cl-ivory)", color: "var(--cl-charcoal)", ...sectionPad }}>
         <div style={{ ...container, textAlign: "center", maxWidth: 760 }}>
-          <div style={{ width: 64, height: 64, borderRadius: 999, background: copper, color: white, display: "inline-flex", alignItems: "center", justifyContent: "center", fontFamily: "'Lora', serif", fontSize: 22, fontWeight: 700, marginBottom: 16 }}>SS</div>
+          <div style={{ width: 64, height: 64, borderRadius: 999, background: "var(--cl-olive)", color: "var(--cl-white)", display: "inline-flex", alignItems: "center", justifyContent: "center", fontFamily: "'Lora', serif", fontSize: 22, fontWeight: 700, marginBottom: 16 }}>SS</div>
           <h2 style={{ ...h2Style(ivory), textAlign: "center" }}>Shalanda Smith</h2>
-          <p style={{ fontSize: 13, fontFamily: "'Fira Mono', monospace", opacity: 0.8, marginBottom: 20, letterSpacing: 0.5 }}>
+          <p style={{ fontSize: 13, fontFamily: "'Outfit', sans-serif", opacity: 0.8, marginBottom: 20, letterSpacing: 0.5 }}>
             NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · Licensed in Texas
           </p>
           <p style={{ fontSize: 16, lineHeight: 1.7, opacity: 0.92, marginBottom: 28 }}>
@@ -356,18 +356,18 @@ const GeorgetownMortgage = () => {
       </section>
 
       {/* ── 11. COMPLIANCE ───────────────────────────────────────────────── */}
-      <section style={{ background: soft, padding: "32px 0", borderTop: `1px solid ${border}` }}>
+      <section style={{ background: "var(--cl-tint)", padding: "32px 0", borderTop: `1px solid rgba(41, 43, 39, 0.1)` }}>
         <div style={container}>
-          <p style={{ fontSize: 12, lineHeight: 1.7, color: textSecondary, margin: "0 0 16px" }}>
+          <p style={{ fontSize: 12, lineHeight: 1.7, color: "var(--cl-taupe-strong)", margin: "0 0 16px" }}>
             Shalanda Smith · NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · NMLS #1689518 · Licensed in Texas · Equal Housing Opportunity · This page is for educational purposes only and does not constitute a loan commitment or rate guarantee. Market data approximate and subject to change. Property tax rates including MUD overlays vary by address and taxing entity — verify the specific rate for any property before relying on payment estimates. Down payment assistance program availability and credit score minimums subject to program rules in effect at time of application.
           </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 14, fontSize: 13, fontFamily: "'Fira Mono', monospace" }}>
-            <Link to="/va-loan-texas" style={{ color: copper, textDecoration: "none" }}>VA Loans Texas</Link>
-            <Link to="/down-payment-assistance-texas" style={{ color: copper, textDecoration: "none" }}>Down Payment Assistance</Link>
-            <Link to="/physician-loan-texas" style={{ color: copper, textDecoration: "none" }}>Physician Loans</Link>
-            <Link to="/conventional-loan-texas" style={{ color: copper, textDecoration: "none" }}>Conventional Loans</Link>
-            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ color: copper, textDecoration: "none" }}>Book a Free Call</a>
-            <a href={apply} target="_blank" rel="noopener noreferrer" style={{ color: copper, textDecoration: "none" }}>Apply Now</a>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 14, fontSize: 13, fontFamily: "'Outfit', sans-serif" }}>
+            <Link to="/va-loan-texas" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>VA Loans Texas</Link>
+            <Link to="/down-payment-assistance-texas" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>Down Payment Assistance</Link>
+            <Link to="/physician-loan-texas" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>Physician Loans</Link>
+            <Link to="/conventional-loan-texas" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>Conventional Loans</Link>
+            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>Book a Free Call</a>
+            <a href={apply} target="_blank" rel="noopener noreferrer" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>Apply Now</a>
           </div>
         </div>
       </section>

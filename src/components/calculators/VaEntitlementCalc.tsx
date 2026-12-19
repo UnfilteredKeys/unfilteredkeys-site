@@ -4,11 +4,11 @@ import { BOOKING_LINKS } from "@/lib/bookingLinks";
 const TEXAS_2027_LIMIT = 855400;
 const TEXAS_2027_MAX_GUARANTY = TEXAS_2027_LIMIT * 0.25;
 
-const navy = "#1a3a5c";
-const copper = "#b5621e";
-const copperOnNavy = "#e1a06d";
-const white = "#ffffff";
-const muted = "#3d4f63";
+const navy = "var(--cl-charcoal)";
+const copper = "var(--cl-cognac-ink)";
+const copperOnNavy = "var(--cl-cognac-ink)";
+const white = "var(--cl-charcoal)";
+const muted = "var(--cl-taupe-strong)";
 const green = "#2d6f4e";
 
 const fmt = (value: number) =>
@@ -21,12 +21,12 @@ const fmt = (value: number) =>
 const inputStyle: React.CSSProperties = {
   width: "100%",
   padding: "11px 14px",
-  border: "1.5px solid rgba(26,58,92,0.18)",
-  borderRadius: 7,
+  border: "1.5px solid rgba(41, 43, 39, 0.18)",
+  borderRadius: 0,
   fontSize: 15,
   fontFamily: "'Outfit', sans-serif",
-  color: navy,
-  backgroundColor: "#fff",
+  color: "var(--cl-charcoal)",
+  backgroundColor: "var(--cl-white)",
   boxSizing: "border-box",
 };
 
@@ -36,7 +36,7 @@ const labelStyle: React.CSSProperties = {
   fontWeight: 700,
   letterSpacing: "0.05em",
   textTransform: "uppercase",
-  color: muted,
+  color: "var(--cl-taupe-strong)",
   marginBottom: 7,
 };
 
@@ -53,8 +53,8 @@ function Result({
     <div
       style={{
         padding: "17px 18px",
-        borderRadius: 8,
-        backgroundColor: highlight ? navy : "#eef3f7",
+        borderRadius: 0,
+        backgroundColor: highlight ? "var(--cl-stone)" : "var(--cl-tint)",
         textAlign: "center",
       }}
     >
@@ -64,7 +64,7 @@ function Result({
           fontWeight: 700,
           letterSpacing: "0.07em",
           textTransform: "uppercase",
-          color: highlight ? "rgba(255,255,255,0.64)" : muted,
+          color: highlight ? "var(--cl-taupe-strong)" : "var(--cl-taupe-strong)",
           marginBottom: 7,
         }}
       >
@@ -75,7 +75,7 @@ function Result({
           fontFamily: "'Lora', serif",
           fontSize: 23,
           fontWeight: 700,
-          color: highlight ? copperOnNavy : navy,
+          color: highlight ? "var(--cl-cognac-ink)" : "var(--cl-charcoal)",
         }}
       >
         {value}
@@ -143,7 +143,7 @@ export default function VaEntitlementCalc() {
       ? {
           title: "Full entitlement shown",
           body: "No entitlement-based down payment is indicated. With full entitlement, VA doesn't cap how much you can borrow. Lenders still set their own limits. If part of your entitlement is tied up in another VA loan, the county limit is used to work out whether a down payment may be needed.",
-          color: green,
+          color: "#2d6f4e",
           bg: "#edf7f1",
         }
       : values.result === "none"
@@ -157,13 +157,13 @@ export default function VaEntitlementCalc() {
           ? {
               title: "Additional down payment may be needed",
               body: `Based on the COE charge and proposed down payment entered, the estimated additional down payment is ${fmt(values.additionalDown)}. Final guaranty and down-payment requirements must be confirmed from the COE, contract price, appraisal, and lender review.`,
-              color: copper,
-              bg: "#fdf4e8",
+              color: "var(--cl-cognac-ink)",
+              bg: "var(--cl-tint)",
             }
           : {
               title: "Remaining entitlement appears sufficient",
               body: "The proposed down payment plus the estimated remaining VA guaranty appears to meet the 25% coverage calculation. This is not a loan approval or a guarantee that zero additional down payment will be accepted.",
-              color: green,
+              color: "#2d6f4e",
               bg: "#edf7f1",
             };
 
@@ -171,24 +171,24 @@ export default function VaEntitlementCalc() {
     <div
       className="calc-a11y"
       style={{
-        backgroundColor: white,
-        borderRadius: 12,
-        boxShadow: "0 2px 18px rgba(26,58,92,0.09)",
+        backgroundColor: "var(--cl-white)",
+        borderRadius: 0,
+        boxShadow: "0 2px 18px rgba(41, 43, 39, 0.09)",
         overflow: "hidden",
       }}
     >
-      <div style={{ backgroundColor: navy, padding: "25px 30px" }}>
+      <div style={{ backgroundColor: "var(--cl-stone)", padding: "25px 30px" }}>
         <h2
           style={{
             margin: 0,
-            color: white,
+            color: "var(--cl-charcoal)",
             fontFamily: "'Lora', serif",
             fontSize: 23,
           }}
         >
           VA Entitlement Calculator
         </h2>
-        <p style={{ margin: "6px 0 0", color: "rgba(255,255,255,0.68)", fontSize: 14 }}>
+        <p style={{ margin: "6px 0 0", color: "var(--cl-taupe-strong)", fontSize: 14 }}>
           Estimate remaining entitlement and any entitlement-based down payment for a Texas purchase
         </p>
       </div>
@@ -197,10 +197,10 @@ export default function VaEntitlementCalc() {
         <div
           style={{
             padding: "16px 18px",
-            borderLeft: `4px solid ${copper}`,
-            borderRadius: 7,
-            backgroundColor: "#f7efe7",
-            color: navy,
+            borderLeft: `4px solid var(--cl-cognac)`,
+            borderRadius: 0,
+            backgroundColor: "var(--cl-tint)",
+            color: "var(--cl-charcoal)",
             fontSize: 14,
             lineHeight: 1.65,
             marginBottom: 24,
@@ -218,10 +218,10 @@ export default function VaEntitlementCalc() {
               onClick={() => setStatus("full")}
               style={{
                 padding: "13px 15px",
-                borderRadius: 7,
-                border: `1.5px solid ${status === "full" ? copper : "rgba(26,58,92,0.18)"}`,
-                backgroundColor: status === "full" ? "#f7efe7" : white,
-                color: navy,
+                borderRadius: 0,
+                border: `1.5px solid ${status === "full" ? copper : "rgba(41, 43, 39, 0.18)"}`,
+                backgroundColor: status === "full" ? "var(--cl-tint)" : "var(--cl-white)",
+                color: "var(--cl-charcoal)",
                 fontWeight: 700,
                 cursor: "pointer",
               }}
@@ -234,10 +234,10 @@ export default function VaEntitlementCalc() {
               onClick={() => setStatus("partial")}
               style={{
                 padding: "13px 15px",
-                borderRadius: 7,
-                border: `1.5px solid ${status === "partial" ? copper : "rgba(26,58,92,0.18)"}`,
-                backgroundColor: status === "partial" ? "#f7efe7" : white,
-                color: navy,
+                borderRadius: 0,
+                border: `1.5px solid ${status === "partial" ? copper : "rgba(41, 43, 39, 0.18)"}`,
+                backgroundColor: status === "partial" ? "var(--cl-tint)" : "var(--cl-white)",
+                color: "var(--cl-charcoal)",
                 fontWeight: 700,
                 cursor: "pointer",
               }}
@@ -267,7 +267,7 @@ export default function VaEntitlementCalc() {
                 value={entitlementCharged}
                 onChange={(event) => setEntitlementCharged(event.target.value)}
               />
-              <div style={{ color: muted, fontSize: 11, lineHeight: 1.45, marginTop: 5 }}>
+              <div style={{ color: "var(--cl-taupe-strong)", fontSize: 11, lineHeight: 1.45, marginTop: 5 }}>
                 This amount does not decrease as the mortgage balance is paid down. Entitlement becomes available again only after an eligible restoration or qualified substitution is approved by VA.
               </div>
             </div>
@@ -298,16 +298,16 @@ export default function VaEntitlementCalc() {
           </div>
           <div>
             <div id="entitlement-county-limit-label" style={labelStyle}>2027 Texas county loan limit</div>
-            <div role="group" aria-labelledby="entitlement-county-limit-label" style={{ ...inputStyle, backgroundColor: "#eef3f7", fontWeight: 700 }}>
+            <div role="group" aria-labelledby="entitlement-county-limit-label" style={{ ...inputStyle, backgroundColor: "var(--cl-tint)", fontWeight: 700 }}>
               {fmt(TEXAS_2027_LIMIT)}
             </div>
-            <div style={{ color: muted, fontSize: 11, lineHeight: 1.45, marginTop: 5 }}>
+            <div style={{ color: "var(--cl-taupe-strong)", fontSize: 11, lineHeight: 1.45, marginTop: 5 }}>
               With full entitlement, VA doesn't cap how much you can borrow. Lenders still set their own limits. If part of your entitlement is tied up in another VA loan, the county limit is used to work out whether a down payment may be needed.
             </div>
           </div>
         </div>
 
-        <hr style={{ border: 0, borderTop: "1px solid rgba(26,58,92,0.11)", margin: "28px 0" }} />
+        <hr style={{ border: 0, borderTop: "1px solid rgba(41, 43, 39, 0.11)", margin: "28px 0" }} />
 
         <div aria-live="polite">
         <div
@@ -335,10 +335,10 @@ export default function VaEntitlementCalc() {
           style={{
             marginTop: 22,
             padding: "17px 20px",
-            borderRadius: 8,
+            borderRadius: 0,
             borderLeft: `4px solid ${callout.color}`,
             backgroundColor: callout.bg,
-            color: "#243342",
+            color: "var(--cl-olive)",
             lineHeight: 1.6,
             fontSize: 14,
           }}
@@ -352,14 +352,14 @@ export default function VaEntitlementCalc() {
           style={{
             marginTop: 16,
             padding: "17px 20px",
-            borderRadius: 8,
-            backgroundColor: navy,
-            color: "rgba(255,255,255,0.9)",
+            borderRadius: 0,
+            backgroundColor: "var(--cl-stone)",
+            color: "var(--cl-charcoal)",
             lineHeight: 1.6,
             fontSize: 13,
           }}
         >
-          <strong style={{ display: "block", color: copper, marginBottom: 5 }}>Keeping a current VA-financed home?</strong>
+          <strong style={{ display: "block", color: "var(--cl-cognac-ink)", marginBottom: 5 }}>Keeping a current VA-financed home?</strong>
           A PCS move may allow you to retain and rent the current property while using remaining entitlement for another primary residence. The full loan file still must support both properties and the new occupancy.
         </div>
 
@@ -367,10 +367,10 @@ export default function VaEntitlementCalc() {
           style={{
             marginTop: 18,
             padding: 16,
-            borderRadius: 7,
-            backgroundColor: "#eef3f7",
-            borderLeft: `3px solid ${copper}`,
-            color: muted,
+            borderRadius: 0,
+            backgroundColor: "var(--cl-tint)",
+            borderLeft: `3px solid var(--cl-cognac)`,
+            color: "var(--cl-taupe-strong)",
             lineHeight: 1.6,
             fontSize: 11,
           }}
@@ -386,9 +386,9 @@ export default function VaEntitlementCalc() {
             display: "inline-block",
             marginTop: 20,
             padding: "14px 27px",
-            borderRadius: 7,
-            backgroundColor: copper,
-            color: white,
+            borderRadius: 0,
+            backgroundColor: "var(--cl-olive)",
+            color: "var(--cl-white)",
             textDecoration: "none",
             fontWeight: 700,
           }}

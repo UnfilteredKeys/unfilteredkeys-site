@@ -26,8 +26,8 @@ const GuideePage = () => {
       <style dangerouslySetInnerHTML={{ __html: `
         .guide-page {
           font-family: 'Outfit', sans-serif;
-          background: #faf8f4;
-          color: #1c2630;
+          background: var(--cl-ivory);
+          color: var(--cl-charcoal);
           line-height: 1.7;
           -webkit-font-smoothing: antialiased;
         }
@@ -38,7 +38,7 @@ const GuideePage = () => {
         }
         /* UTIL BAR */
         .g-util-bar {
-          background: #1a2535;
+          background: var(--cl-ivory);
           padding: 8px 24px;
           display: flex;
           justify-content: center;
@@ -46,18 +46,18 @@ const GuideePage = () => {
           flex-wrap: wrap;
         }
         .g-util-bar span, .g-util-bar a {
-          font-family: 'Fira Mono', monospace;
+          font-family: 'Outfit', sans-serif;
           font-size: 11px;
           letter-spacing: 1px;
-          color: rgba(240,237,230,0.55);
+          color: var(--cl-taupe-strong);
           text-decoration: none;
         }
-        .g-util-bar a:hover { color: #e8b47d; }
-        .g-sep { color: rgba(255,255,255,0.15) !important; }
+        .g-util-bar a:hover { color: var(--cl-cognac-ink); }
+        .g-sep { color: var(--cl-taupe-strong) !important; }
 
         /* HERO */
         .g-hero {
-          background: #1a2535;
+          background: var(--cl-ivory);
           position: relative;
           overflow: hidden;
           padding: 72px 24px 80px;
@@ -67,7 +67,7 @@ const GuideePage = () => {
           position: absolute;
           top: -120px; right: -100px;
           width: 600px; height: 600px;
-          background: radial-gradient(circle, rgba(181,98,30,0.18) 0%, transparent 65%);
+          background: none;
           pointer-events: none;
         }
         .g-hero::after {
@@ -75,7 +75,7 @@ const GuideePage = () => {
           position: absolute;
           bottom: -80px; left: -80px;
           width: 500px; height: 500px;
-          background: radial-gradient(circle, rgba(26,58,92,0.5) 0%, transparent 70%);
+          background: none;
           pointer-events: none;
         }
         .g-hero-inner {
@@ -89,34 +89,34 @@ const GuideePage = () => {
           z-index: 1;
         }
         .g-hero-tag {
-          font-family: 'Fira Mono', monospace;
+          font-family: 'Outfit', sans-serif;
           font-size: 10px;
           letter-spacing: 2.5px;
           text-transform: uppercase;
-          color: #e8b47d;
+          color: var(--cl-cognac-ink);
           margin-bottom: 28px;
           display: flex;
           align-items: center;
           gap: 12px;
         }
-        .g-hero-tag::before { content: ''; width: 32px; height: 1px; background: #e8b47d; }
+        .g-hero-tag::before { content: ''; width: 32px; height: 1px; background: var(--cl-cognac-tint); }
         .g-hero h1 {
           font-family: 'Lora', Georgia, serif;
           font-size: clamp(36px, 5vw, 56px);
           font-weight: 700;
           line-height: 1.05;
-          color: #f0ede6;
+          color: var(--cl-charcoal);
           letter-spacing: -0.5px;
           margin-bottom: 8px;
         }
         .g-hero h1 em {
           font-style: italic;
-          color: #e8b47d;
+          color: var(--cl-cognac-ink);
           display: block;
         }
         .g-hero-sub {
           font-size: 17px;
-          color: rgba(240,237,230,0.65);
+          color: var(--cl-taupe-strong);
           margin-bottom: 40px;
           max-width: 480px;
           line-height: 1.65;
@@ -124,26 +124,26 @@ const GuideePage = () => {
         .g-hero-bullets { list-style: none; margin-bottom: 48px; }
         .g-hero-bullets li {
           font-size: 14px;
-          color: rgba(240,237,230,0.75);
+          color: var(--cl-taupe-strong);
           padding: 7px 0 7px 24px;
           position: relative;
-          border-bottom: 1px solid rgba(255,255,255,0.06);
+          border-bottom: 1px solid var(--cl-line);
         }
         .g-hero-bullets li:last-child { border-bottom: none; }
         .g-hero-bullets li::before {
           content: '✓';
           position: absolute;
           left: 0;
-          color: #e8b47d;
+          color: var(--cl-cognac-ink);
           font-weight: 600;
         }
 
         /* FORM CARD */
         .g-form-card {
-          background: #faf8f4;
-          border-radius: 16px;
+          background: var(--cl-ivory);
+          border-radius: 0;
           padding: 40px 36px;
-          box-shadow: 0 24px 64px rgba(0,0,0,0.35), 0 4px 16px rgba(0,0,0,0.2);
+          box-shadow: 0 24px 64px rgba(41, 43, 39, 0.35), 0 4px 16px rgba(41, 43, 39, 0.2);
           position: relative;
         }
         .g-form-card::before {
@@ -151,55 +151,55 @@ const GuideePage = () => {
           position: absolute;
           top: 0; left: 0; right: 0;
           height: 3px;
-          background: linear-gradient(90deg, #b5621e, #e8b47d);
+          background: var(--cl-cognac);
           border-radius: 16px 16px 0 0;
         }
         .g-form-card-tag {
-          font-family: 'Fira Mono', monospace;
+          font-family: 'Outfit', sans-serif;
           font-size: 10px;
           letter-spacing: 2px;
           text-transform: uppercase;
-          color: #b5621e;
+          color: var(--cl-cognac-ink);
           margin-bottom: 10px;
         }
         .g-form-card h2 {
           font-family: 'Lora', Georgia, serif;
           font-size: 22px;
           font-weight: 700;
-          color: #1a2535;
+          color: var(--cl-charcoal);
           line-height: 1.25;
           margin-bottom: 6px;
         }
         .g-form-card-sub {
           font-size: 14px;
-          color: #4a5568;
+          color: var(--cl-taupe-strong);
           margin-bottom: 28px;
           line-height: 1.55;
         }
         .g-form-placeholder {
-          background: #f2efe9;
-          border: 2px dashed #ddd8cf;
-          border-radius: 10px;
+          background: var(--cl-tint);
+          border: 2px dashed var(--cl-line);
+          border-radius: 0;
           padding: 32px 24px;
           text-align: center;
           margin-bottom: 16px;
         }
         .g-form-placeholder p {
-          font-family: 'Fira Mono', monospace;
+          font-family: 'Outfit', sans-serif;
           font-size: 11px;
           letter-spacing: 1px;
-          color: #8898aa;
+          color: var(--cl-taupe-strong);
           text-transform: uppercase;
         }
         .g-form-placeholder span {
           display: block;
           font-size: 13px;
-          color: #4a5568;
+          color: var(--cl-taupe-strong);
           margin-top: 6px;
         }
         .g-form-privacy {
           font-size: 12px;
-          color: #8898aa;
+          color: var(--cl-taupe-strong);
           text-align: center;
           line-height: 1.5;
         }
@@ -208,35 +208,34 @@ const GuideePage = () => {
         .g-rule {
           width: 100%;
           height: 1px;
-          background: linear-gradient(90deg, transparent, #b5621e, #e8b47d, #1a3a5c, transparent);
-          opacity: 0.35;
+          background: var(--cl-line-strong);
         }
 
         /* SECTION SHARED */
         .g-section-tag {
-          font-family: 'Fira Mono', monospace;
+          font-family: 'Outfit', sans-serif;
           font-size: 10px;
           letter-spacing: 2.5px;
           text-transform: uppercase;
-          color: #b5621e;
+          color: var(--cl-cognac-ink);
           margin-bottom: 12px;
           display: flex;
           align-items: center;
           gap: 10px;
         }
-        .g-section-tag::before { content: '—'; color: #ddd8cf; }
+        .g-section-tag::before { content: '—'; color: var(--cl-charcoal); }
         .g-section-heading {
           font-family: 'Lora', Georgia, serif;
           font-size: clamp(26px, 3.5vw, 38px);
           font-weight: 700;
-          color: #1a2535;
+          color: var(--cl-charcoal);
           line-height: 1.15;
           margin-bottom: 10px;
           letter-spacing: -0.3px;
         }
         .g-section-sub {
           font-size: 16px;
-          color: #4a5568;
+          color: var(--cl-taupe-strong);
           max-width: 560px;
           margin-bottom: 52px;
           line-height: 1.65;
@@ -244,7 +243,7 @@ const GuideePage = () => {
 
         /* INSIDE */
         .g-inside {
-          background: #fff;
+          background: var(--cl-white);
           padding: 80px 24px;
         }
         .g-inside-inner { max-width: 960px; margin: 0 auto; }
@@ -254,43 +253,43 @@ const GuideePage = () => {
           gap: 24px;
         }
         .g-chapter {
-          background: #f2efe9;
-          border-radius: 12px;
+          background: var(--cl-tint);
+          border-radius: 0;
           padding: 28px 28px 24px;
-          border: 1px solid #ddd8cf;
+          border: 1px solid var(--cl-line);
           transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
         .g-chapter:hover {
           transform: translateY(-3px);
-          box-shadow: 0 8px 32px rgba(26,37,53,0.1);
+          box-shadow: 0 8px 32px rgba(41, 43, 39, 0.1);
         }
         .g-chapter-num {
           font-family: 'Lora', Georgia, serif;
-          font-size: 52px;
-          font-weight: 700;
-          color: #ddd8cf;
-          line-height: 1;
-          margin-bottom: -8px;
-          letter-spacing: -2px;
+          font-size: 40px;
+          font-weight: 600;
+          color: var(--cl-charcoal);
+          line-height: 1.1;
+          margin-bottom: 8px;
+          letter-spacing: -1px;
         }
         .g-chapter h3 {
           font-family: 'Lora', Georgia, serif;
           font-size: 17px;
           font-weight: 700;
-          color: #1a3a5c;
+          color: var(--cl-charcoal);
           margin-bottom: 8px;
           line-height: 1.25;
         }
-        .g-chapter p { font-size: 14px; color: #4a5568; line-height: 1.6; }
+        .g-chapter p { font-size: 14px; color: var(--cl-taupe-strong); line-height: 1.6; }
         .g-chapter-bonus {
-          background: #fef0e6;
-          border-color: rgba(181,98,30,0.2);
+          background: var(--cl-tint);
+          border-color: rgba(166, 107, 70, 0.2);
         }
-        .g-chapter-bonus .g-chapter-num { color: rgba(181,98,30,0.2); }
+        .g-chapter-bonus .g-chapter-num { color: var(--cl-cognac); }
 
         /* FOR */
         .g-for {
-          background: #1a2535;
+          background: var(--cl-ivory);
           padding: 80px 24px;
           position: relative;
           overflow: hidden;
@@ -300,7 +299,7 @@ const GuideePage = () => {
           position: absolute;
           top: -60px; right: -60px;
           width: 400px; height: 400px;
-          background: radial-gradient(circle, rgba(181,98,30,0.12) 0%, transparent 65%);
+          background: none;
           pointer-events: none;
         }
         .g-for-inner {
@@ -313,17 +312,17 @@ const GuideePage = () => {
           position: relative;
           z-index: 1;
         }
-        .g-for .g-section-tag { color: #e8b47d; }
-        .g-for .g-section-tag::before { color: rgba(255,255,255,0.15); }
-        .g-for .g-section-heading { color: #f0ede6; }
-        .g-for .g-section-sub { color: rgba(240,237,230,0.6); margin-bottom: 0; }
+        .g-for .g-section-tag { color: var(--cl-cognac-ink); }
+        .g-for .g-section-tag::before { color: var(--cl-taupe-strong); }
+        .g-for .g-section-heading { color: var(--cl-charcoal); }
+        .g-for .g-section-sub { color: var(--cl-taupe-strong); margin-bottom: 0; }
         .g-for-list { list-style: none; padding-top: 8px; }
         .g-for-list li {
           font-size: 15px;
-          color: rgba(240,237,230,0.8);
+          color: var(--cl-taupe-strong);
           padding: 12px 0 12px 28px;
           position: relative;
-          border-bottom: 1px solid rgba(255,255,255,0.07);
+          border-bottom: 1px solid var(--cl-line);
           line-height: 1.5;
         }
         .g-for-list li:last-child { border-bottom: none; }
@@ -331,13 +330,13 @@ const GuideePage = () => {
           content: '→';
           position: absolute;
           left: 0;
-          color: #e8b47d;
+          color: var(--cl-cognac-ink);
           font-weight: 600;
         }
 
         /* ABOUT */
         .g-about {
-          background: #f2efe9;
+          background: var(--cl-tint);
           padding: 80px 24px;
         }
         .g-about-inner {
@@ -352,7 +351,7 @@ const GuideePage = () => {
         .g-about-photo {
           width: 100%;
           aspect-ratio: 3/4;
-          border-radius: 12px;
+          border-radius: 0;
           object-fit: cover;
           object-position: top center;
           display: block;
@@ -360,45 +359,45 @@ const GuideePage = () => {
         .g-about-badge {
           position: absolute;
           bottom: -12px; right: -12px;
-          background: #b5621e;
-          color: #fff;
+          background: var(--cl-olive);
+          color: var(--cl-white);
           padding: 12px 16px;
-          border-radius: 8px;
-          font-family: 'Fira Mono', monospace;
+          border-radius: 0;
+          font-family: 'Outfit', sans-serif;
           font-size: 10px;
           letter-spacing: 1px;
           line-height: 1.5;
           text-transform: uppercase;
-          box-shadow: 0 4px 16px rgba(181,98,30,0.3);
+          box-shadow: 0 4px 16px rgba(166, 107, 70, 0.3);
         }
         .g-about-content p {
           font-size: 16px;
-          color: #4a5568;
+          color: var(--cl-taupe-strong);
           line-height: 1.75;
           margin-bottom: 20px;
         }
-        .g-about-content p strong { color: #1c2630; font-weight: 600; }
+        .g-about-content p strong { color: var(--cl-charcoal); font-weight: 600; }
         .g-about-sig {
           font-family: 'Lora', Georgia, serif;
           font-style: italic;
           font-size: 18px;
-          color: #1a3a5c;
+          color: var(--cl-charcoal);
           margin-top: 28px;
         }
         .g-about-sig span {
           display: block;
-          font-family: 'Fira Mono', monospace;
+          font-family: 'Outfit', sans-serif;
           font-style: normal;
           font-size: 10px;
           letter-spacing: 1.5px;
-          color: #b5621e;
+          color: var(--cl-cognac-ink);
           margin-top: 4px;
           text-transform: uppercase;
         }
 
         /* CTA BAND */
         .g-cta-band {
-          background: linear-gradient(135deg, #1a2535 0%, #1a3a5c 100%);
+          background: var(--cl-stone);
           padding: 72px 24px;
           text-align: center;
           position: relative;
@@ -408,66 +407,66 @@ const GuideePage = () => {
           content: '';
           position: absolute;
           inset: 0;
-          background: radial-gradient(ellipse at center, rgba(181,98,30,0.12) 0%, transparent 70%);
+          background: none;
         }
         .g-cta-band-inner { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
         .g-cta-band h2 {
           font-family: 'Lora', Georgia, serif;
           font-size: clamp(28px, 4vw, 42px);
           font-weight: 700;
-          color: #f0ede6;
+          color: var(--cl-charcoal);
           margin-bottom: 16px;
           line-height: 1.15;
           letter-spacing: -0.3px;
         }
-        .g-cta-band h2 em { font-style: italic; color: #e8b47d; }
+        .g-cta-band h2 em { font-style: italic; color: var(--cl-cognac-ink); }
         .g-cta-band p {
           font-size: 16px;
-          color: rgba(240,237,230,0.65);
+          color: var(--cl-taupe-strong);
           margin-bottom: 40px;
           line-height: 1.65;
         }
         .g-cta-form-placeholder {
           max-width: 420px;
           margin: 0 auto;
-          background: rgba(255,255,255,0.06);
-          border: 2px dashed rgba(255,255,255,0.15);
-          border-radius: 10px;
+          background: rgba(255, 255, 255, 0.6);
+          border: 2px dashed var(--cl-olive);
+          border-radius: 0;
           padding: 32px 24px;
           text-align: center;
         }
         .g-cta-form-placeholder p {
-          font-family: 'Fira Mono', monospace;
+          font-family: 'Outfit', sans-serif;
           font-size: 11px;
           letter-spacing: 1px;
-          color: rgba(240,237,230,0.4);
+          color: var(--cl-taupe-strong);
           text-transform: uppercase;
         }
         .g-cta-form-placeholder span {
           display: block;
           font-size: 13px;
-          color: rgba(240,237,230,0.5);
+          color: var(--cl-taupe-strong);
           margin-top: 6px;
         }
 
         /* FOOTER */
         .g-footer {
-          background: #1a2535;
+          background: var(--cl-ivory);
           padding: 32px 24px;
           text-align: center;
-          border-top: 1px solid rgba(255,255,255,0.06);
+          border-top: 1px solid var(--cl-line);
         }
         .g-footer p {
-          font-family: 'Fira Mono', monospace;
+          font-family: 'Outfit', sans-serif;
           font-size: 10px;
           letter-spacing: 0.8px;
-          color: rgba(240,237,230,0.35);
+          color: var(--cl-taupe-strong);
           line-height: 1.9;
           max-width: 720px;
           margin: 0 auto;
         }
-        .g-footer a { color: rgba(240,237,230,0.45); text-decoration: none; }
-        .g-footer a:hover { color: #e8b47d; }
+        .g-footer a { color: var(--cl-taupe-strong); text-decoration: none; }
+        .g-footer a:hover { color: var(--cl-cognac-ink); }
 
 
         /* KIT FORM OVERRIDES */
@@ -492,38 +491,38 @@ const GuideePage = () => {
           font-family: 'Outfit', sans-serif !important;
           font-size: 15px !important;
           padding: 12px 16px !important;
-          border: 1.5px solid #ddd8cf !important;
-          border-radius: 6px !important;
-          background: #fff !important;
-          color: #1c2630 !important;
+          border: 1.5px solid var(--cl-line) !important;
+          border-radius: 0 !important;
+          background: var(--cl-white) !important;
+          color: var(--cl-charcoal) !important;
           transition: border-color 0.2s ease !important;
         }
         .formkit-form .formkit-input:focus {
-          border-color: #b5621e !important;
+          border-color: var(--cl-cognac) !important;
           outline: none !important;
         }
         .formkit-form .formkit-input::placeholder {
-          color: #8898aa !important;
+          color: var(--cl-taupe-strong) !important;
           opacity: 1 !important;
         }
         .formkit-form .formkit-submit {
           width: 100% !important;
-          background: #b5621e !important;
-          border-radius: 6px !important;
+          background: var(--cl-olive) !important;
+          border-radius: 0 !important;
           margin: 4px 0 0 0 !important;
           padding: 0 !important;
           flex: none !important;
         }
         .formkit-form .formkit-submit span {
-          font-family: 'Fira Mono', monospace !important;
+          font-family: 'Outfit', sans-serif !important;
           font-size: 12px !important;
           letter-spacing: 1.5px !important;
           text-transform: uppercase !important;
           padding: 14px 24px !important;
-          color: #fff !important;
+          color: var(--cl-white) !important;
         }
         .formkit-form .formkit-submit:hover span {
-          background-color: rgba(0,0,0,0.08) !important;
+          background-color: rgba(41, 43, 39, 0.08) !important;
         }
         .formkit-form .formkit-powered-by-convertkit-container {
           justify-content: center !important;
@@ -591,7 +590,7 @@ const GuideePage = () => {
               <h2>Start with the full picture.</h2>
               <p className="g-form-card-sub">Get the overview that helps you prepare better questions and a smarter homebuying strategy.</p>
               <div dangerouslySetInnerHTML={{__html: `<script src="https://f.convertkit.com/ckjs/ck.5.js"></script>
-      <form action="https://app.kit.com/forms/9273888/subscriptions" class="seva-form formkit-form" method="post" data-sv-form="9273888" data-uid="5485421258" data-format="inline" data-version="5" data-options="{&quot;settings&quot;:{&quot;after_subscribe&quot;:{&quot;action&quot;:&quot;message&quot;,&quot;success_message&quot;:&quot;Success! Now check your email to confirm your subscription.&quot;,&quot;redirect_url&quot;:&quot;&quot;},&quot;analytics&quot;:{&quot;google&quot;:null,&quot;fathom&quot;:null,&quot;facebook&quot;:null,&quot;segment&quot;:null,&quot;pinterest&quot;:null,&quot;sparkloop&quot;:null,&quot;googletagmanager&quot;:null},&quot;modal&quot;:{&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;powered_by&quot;:{&quot;show&quot;:false,&quot;url&quot;:&quot;https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic&quot;},&quot;recaptcha&quot;:{&quot;enabled&quot;:false},&quot;return_visitor&quot;:{&quot;action&quot;:&quot;show&quot;,&quot;custom_content&quot;:&quot;&quot;},&quot;slide_in&quot;:{&quot;display_in&quot;:&quot;bottom_right&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;sticky_bar&quot;:{&quot;display_in&quot;:&quot;top&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15}},&quot;version&quot;:&quot;5&quot;}" min-width="400 500 600 700 800"><div data-style="clean"><ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul><div data-element="fields" data-stacked="false" class="seva-fields formkit-fields"><div class="formkit-field"><input class="formkit-input" aria-label="First Name" name="fields[first_name]" required="" placeholder="First Name" type="text" style="color: rgb(0, 0, 0); border-color: rgb(227, 227, 227); border-radius: 4px; font-weight: 400;"></div><div class="formkit-field"><input class="formkit-input" name="email_address" aria-label="Email Address" placeholder="Email Address" required="" type="email" style="color: rgb(0, 0, 0); border-color: rgb(227, 227, 227); border-radius: 4px; font-weight: 400;"></div><button data-element="submit" class="formkit-submit formkit-submit" style="color: rgb(250, 248, 244); background-color: rgb(26, 58, 92); border-radius: 4px; font-weight: 400;"><div class="formkit-spinner"><div></div><div></div><div></div></div><span class="">Send Me the Guide →</span></button></div></div></form>`}} />
+      <form action="https://app.kit.com/forms/9273888/subscriptions" class="seva-form formkit-form" method="post" data-sv-form="9273888" data-uid="5485421258" data-format="inline" data-version="5" data-options="{&quot;settings&quot;:{&quot;after_subscribe&quot;:{&quot;action&quot;:&quot;message&quot;,&quot;success_message&quot;:&quot;Success! Now check your email to confirm your subscription.&quot;,&quot;redirect_url&quot;:&quot;&quot;},&quot;analytics&quot;:{&quot;google&quot;:null,&quot;fathom&quot;:null,&quot;facebook&quot;:null,&quot;segment&quot;:null,&quot;pinterest&quot;:null,&quot;sparkloop&quot;:null,&quot;googletagmanager&quot;:null},&quot;modal&quot;:{&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;powered_by&quot;:{&quot;show&quot;:false,&quot;url&quot;:&quot;https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic&quot;},&quot;recaptcha&quot;:{&quot;enabled&quot;:false},&quot;return_visitor&quot;:{&quot;action&quot;:&quot;show&quot;,&quot;custom_content&quot;:&quot;&quot;},&quot;slide_in&quot;:{&quot;display_in&quot;:&quot;bottom_right&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;sticky_bar&quot;:{&quot;display_in&quot;:&quot;top&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15}},&quot;version&quot;:&quot;5&quot;}" min-width="400 500 600 700 800"><div data-style="clean"><ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul><div data-element="fields" data-stacked="false" class="seva-fields formkit-fields"><div class="formkit-field"><input class="formkit-input" aria-label="First Name" name="fields[first_name]" required="" placeholder="First Name" type="text" style="color: rgb(0, 0, 0); border-color: rgb(227, 227, 227); border-radius: 0; font-weight: 400;"></div><div class="formkit-field"><input class="formkit-input" name="email_address" aria-label="Email Address" placeholder="Email Address" required="" type="email" style="color: rgb(0, 0, 0); border-color: rgb(227, 227, 227); border-radius: 0; font-weight: 400;"></div><button data-element="submit" class="formkit-submit formkit-submit" style="color: rgb(250, 248, 244); background-color: rgb(26, 58, 92); border-radius: 0; font-weight: 400;"><div class="formkit-spinner"><div></div><div></div><div></div></div><span class="">Send Me the Guide →</span></button></div></div></form>`}} />
               <p className="g-form-privacy">Your information stays private. Unsubscribe anytime.</p>
             </div>
           </div>
@@ -694,7 +693,7 @@ const GuideePage = () => {
             <h2>Understand the overview.<em>Then build your strategy.</em></h2>
             <p>Use the guide to prepare, spot questions, and see the full terrain. When the details become personal, your mortgage strategy should too.</p>
             <div dangerouslySetInnerHTML={{__html: `<script src="https://f.convertkit.com/ckjs/ck.5.js"></script>
-      <form action="https://app.kit.com/forms/9273888/subscriptions" class="seva-form formkit-form" method="post" data-sv-form="9273888" data-uid="5485421258" data-format="inline" data-version="5" data-options="{&quot;settings&quot;:{&quot;after_subscribe&quot;:{&quot;action&quot;:&quot;message&quot;,&quot;success_message&quot;:&quot;Success! Now check your email to confirm your subscription.&quot;,&quot;redirect_url&quot;:&quot;&quot;},&quot;analytics&quot;:{&quot;google&quot;:null,&quot;fathom&quot;:null,&quot;facebook&quot;:null,&quot;segment&quot;:null,&quot;pinterest&quot;:null,&quot;sparkloop&quot;:null,&quot;googletagmanager&quot;:null},&quot;modal&quot;:{&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;powered_by&quot;:{&quot;show&quot;:false,&quot;url&quot;:&quot;https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic&quot;},&quot;recaptcha&quot;:{&quot;enabled&quot;:false},&quot;return_visitor&quot;:{&quot;action&quot;:&quot;show&quot;,&quot;custom_content&quot;:&quot;&quot;},&quot;slide_in&quot;:{&quot;display_in&quot;:&quot;bottom_right&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;sticky_bar&quot;:{&quot;display_in&quot;:&quot;top&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15}},&quot;version&quot;:&quot;5&quot;}" min-width="400 500 600 700 800"><div data-style="clean"><ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul><div data-element="fields" data-stacked="false" class="seva-fields formkit-fields"><div class="formkit-field"><input class="formkit-input" aria-label="First Name" name="fields[first_name]" required="" placeholder="First Name" type="text" style="color: rgb(0, 0, 0); border-color: rgb(227, 227, 227); border-radius: 4px; font-weight: 400;"></div><div class="formkit-field"><input class="formkit-input" name="email_address" aria-label="Email Address" placeholder="Email Address" required="" type="email" style="color: rgb(0, 0, 0); border-color: rgb(227, 227, 227); border-radius: 4px; font-weight: 400;"></div><button data-element="submit" class="formkit-submit formkit-submit" style="color: rgb(250, 248, 244); background-color: rgb(26, 58, 92); border-radius: 4px; font-weight: 400;"><div class="formkit-spinner"><div></div><div></div><div></div></div><span class="">Send Me the Guide →</span></button></div></div></form>`}} />
+      <form action="https://app.kit.com/forms/9273888/subscriptions" class="seva-form formkit-form" method="post" data-sv-form="9273888" data-uid="5485421258" data-format="inline" data-version="5" data-options="{&quot;settings&quot;:{&quot;after_subscribe&quot;:{&quot;action&quot;:&quot;message&quot;,&quot;success_message&quot;:&quot;Success! Now check your email to confirm your subscription.&quot;,&quot;redirect_url&quot;:&quot;&quot;},&quot;analytics&quot;:{&quot;google&quot;:null,&quot;fathom&quot;:null,&quot;facebook&quot;:null,&quot;segment&quot;:null,&quot;pinterest&quot;:null,&quot;sparkloop&quot;:null,&quot;googletagmanager&quot;:null},&quot;modal&quot;:{&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;powered_by&quot;:{&quot;show&quot;:false,&quot;url&quot;:&quot;https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic&quot;},&quot;recaptcha&quot;:{&quot;enabled&quot;:false},&quot;return_visitor&quot;:{&quot;action&quot;:&quot;show&quot;,&quot;custom_content&quot;:&quot;&quot;},&quot;slide_in&quot;:{&quot;display_in&quot;:&quot;bottom_right&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;sticky_bar&quot;:{&quot;display_in&quot;:&quot;top&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15}},&quot;version&quot;:&quot;5&quot;}" min-width="400 500 600 700 800"><div data-style="clean"><ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul><div data-element="fields" data-stacked="false" class="seva-fields formkit-fields"><div class="formkit-field"><input class="formkit-input" aria-label="First Name" name="fields[first_name]" required="" placeholder="First Name" type="text" style="color: rgb(0, 0, 0); border-color: rgb(227, 227, 227); border-radius: 0; font-weight: 400;"></div><div class="formkit-field"><input class="formkit-input" name="email_address" aria-label="Email Address" placeholder="Email Address" required="" type="email" style="color: rgb(0, 0, 0); border-color: rgb(227, 227, 227); border-radius: 0; font-weight: 400;"></div><button data-element="submit" class="formkit-submit formkit-submit" style="color: rgb(250, 248, 244); background-color: rgb(26, 58, 92); border-radius: 0; font-weight: 400;"><div class="formkit-spinner"><div></div><div></div><div></div></div><span class="">Send Me the Guide →</span></button></div></div></form>`}} />
           </div>
         </section>
 

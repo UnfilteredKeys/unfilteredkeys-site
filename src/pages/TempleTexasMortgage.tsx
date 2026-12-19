@@ -4,23 +4,23 @@ import { seoMeta } from "@/lib/seoData";
 import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
 
-const hero      = "#1a2535";
-const navy      = "#1a3a5c";
-const copper    = "#b5621e";
-const copperLight = "#fef0e6";
-const ivory     = "#faf8f4";
-const parchment = "#fdf9f3";
-const cream     = "#f6f1e7";
-const white     = "#ffffff";
-const soft      = "#f2efe9";
-const textPrimary   = "#1c2630";
-const textSecondary = "#4a5568";
-const textOnPale    = "#3a2a14";
-const radius = 8;
-const border = "rgba(26,58,92,0.1)";
+const hero      = "var(--cl-olive)";
+const navy      = "var(--cl-olive)";
+const copper    = "var(--cl-cognac-ink)";
+const copperLight = "var(--cl-charcoal)";
+const ivory     = "var(--cl-charcoal)";
+const parchment = "var(--cl-charcoal)";
+const cream     = "var(--cl-charcoal)";
+const white     = "var(--cl-charcoal)";
+const soft      = "var(--cl-charcoal)";
+const textPrimary   = "var(--cl-olive)";
+const textSecondary = "var(--cl-taupe-strong)";
+const textOnPale    = "var(--cl-charcoal)";
+const radius = 0;
+const border = "rgba(41, 43, 39, 0.1)";
 const sectionPad = { padding: "72px 0" } as const;
-const container  = { maxWidth: 1120, margin: "0 auto", padding: "0 24px" } as const;
-const tag = (c = copper) => ({ fontSize: 11, letterSpacing: "1.5px", textTransform: "uppercase" as const, color: c, fontFamily: "'Fira Mono', monospace", marginBottom: 12, fontWeight: 600 });
+const container  = { maxWidth: 1180, margin: "0 auto", padding: "0 24px" } as const;
+const tag = (c = copper) => ({ fontSize: 11, letterSpacing: "1.5px", textTransform: "uppercase" as const, color: c, fontFamily: "'Outfit', sans-serif", marginBottom: 12, fontWeight: 600 });
 const h2Style = (c = textPrimary) => ({ fontFamily: "'Lora', serif", fontSize: 32, fontWeight: 700 as const, color: c, lineHeight: 1.25, marginBottom: 14 });
 const subStyle = (c = textSecondary) => ({ fontSize: 16, color: c, lineHeight: 1.7, maxWidth: 760, marginBottom: 32 });
 const bookingUrl = BOOKING_LINKS.homebuyer;
@@ -105,7 +105,7 @@ const programs = [
   },
   {
     title: "Conventional",
-    badgeColor: "#185FA5",
+    badgeColor: "var(--cl-charcoal)",
     items: [
       "Low down payment options for qualified buyers",
       "PMI removable at 20% equity — no lifetime premium like FHA",
@@ -117,7 +117,7 @@ const programs = [
   },
   {
     title: "FHA + Down Payment Assistance",
-    badgeColor: "#2a7a7a",
+    badgeColor: "var(--cl-olive-mid)",
     items: [
       "Low down payment option with flexible credit guidelines",
       "TDHCA My First Texas Home (620 min) and TSAHC Homes for Texas Heroes (620 min — nurses, teachers, first responders)",
@@ -129,7 +129,7 @@ const programs = [
   },
   {
     title: "USDA Rural Development",
-    badgeColor: "#3B6D11",
+    badgeColor: "var(--cl-olive-mid)",
     items: [
       "Some addresses qualify for USDA financing, which may not require a down payment.",
       "No monthly mortgage insurance premium",
@@ -213,13 +213,13 @@ const TempleTexasMortgage = () => {
         .ttx-faq summary {
           cursor: pointer; list-style: none; padding: 18px 0;
           font-family: 'Lora', serif; font-size: 18px; font-weight: 600;
-          color: ${navy}; display: flex; justify-content: space-between;
+          color: var(--cl-charcoal); display: flex; justify-content: space-between;
           align-items: center; gap: 16px;
         }
-        .ttx-faq summary::after { content: "+"; color: ${copper}; font-size: 24px; font-weight: 300; }
+        .ttx-faq summary::after { content: "+"; color: var(--cl-cognac-ink); font-size: 24px; font-weight: 300; }
         .ttx-faq[open] summary::after { content: "−"; }
-        .ttx-faq p { padding: 0 0 18px; color: ${textSecondary}; line-height: 1.7; margin: 0; font-size: 15px; }
-        .ttx-faq { border-bottom: 1px solid ${border}; }
+        .ttx-faq p { padding: 0 0 18px; color: var(--cl-taupe-strong); line-height: 1.7; margin: 0; font-size: 15px; }
+        .ttx-faq { border-bottom: 1px solid rgba(41, 43, 39, 0.1); }
         @media (max-width: 900px) {
           .ttx-hero h1 { font-size: 30px !important; }
           .ttx-hero-btns { flex-direction: column; }
@@ -229,38 +229,38 @@ const TempleTexasMortgage = () => {
       ` }} />
 
       {/* ── 1. HERO ──────────────────────────────────────────────────────── */}
-      <section className="ttx-hero" style={{ background: hero, color: ivory, padding: "96px 0 80px" }}>
+      <section className="ttx-hero" style={{ background: "var(--cl-ivory)", color: "var(--cl-charcoal)", padding: "96px 0 80px" }}>
         <div style={container}>
           <div style={tag(copper)}>
             Temple, TX · Bell County · Healthcare Capital of Central Texas
           </div>
-          <h1 style={{ fontFamily: "'Lora', serif", fontSize: 44, fontWeight: 700, lineHeight: 1.15, marginBottom: 20, color: ivory }}>
+          <h1 style={{ fontFamily: "'Lora', serif", fontSize: 44, fontWeight: 700, lineHeight: 1.15, marginBottom: 20, color: "var(--cl-charcoal)" }}>
             Buying a Home in Temple, TX.{" "}
-            <span style={{ color: copper }}>The Only Level I Trauma Center Between Dallas and Austin Started as a Railroad Doctor's Practice in 1897.</span>
+            <span style={{ color: "var(--cl-cognac-ink)" }}>The Only Level I Trauma Center Between Dallas and Austin Started as a Railroad Doctor's Practice in 1897.</span>
           </h1>
-          <p style={{ fontSize: 17, lineHeight: 1.7, maxWidth: 780, marginBottom: 32, color: "rgba(250,248,244,0.85)" }}>
+          <p style={{ fontSize: 17, lineHeight: 1.7, maxWidth: 780, marginBottom: 32, color: "var(--cl-taupe-strong)" }}>
             Temple started as a railroad town and grew into a healthcare anchor. Baylor Scott & White Medical Center has operated continuously since 1897 — 125+ years, 8,800+ employees, 42 residency programs, and Baylor College of Medicine affiliation. Fort Hood is 30 minutes west. Belton Lake is 15 minutes east. The price point is accessible. We close here regularly.
           </p>
           <div className="ttx-hero-btns" style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 36 }}>
-            <a className="ttx-btn" href={apply} target="_blank" rel="noopener noreferrer" style={{ background: copper, color: white, padding: "14px 28px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15 }}>Apply Now</a>
-            <a className="ttx-btn" href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ background: "transparent", color: ivory, padding: "14px 28px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15, border: `1px solid rgba(250,248,244,0.3)` }}>Book a Free Call</a>
+            <a className="ttx-btn" href={apply} target="_blank" rel="noopener noreferrer" style={{ background: "var(--cl-olive)", color: "var(--cl-white)", padding: "14px 28px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15 }}>Apply Now</a>
+            <a className="ttx-btn" href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ background: "transparent", color: "var(--cl-olive)", padding: "14px 28px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15, border: `1px solid var(--cl-olive)` }}>Book a Free Call</a>
           </div>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             {["BSW Physician Loan Specialist", "VA · FHA · Conventional · DPA", "Fort Hood Corridor", "Belton ISD Expertise", "Fast, Predictable Closings", "50+ Lender Network"].map((t) => (
-              <span key={t} style={{ fontSize: 12, padding: "6px 12px", border: `1px solid rgba(250,248,244,0.2)`, borderRadius: 999, color: "rgba(250,248,244,0.8)", fontFamily: "'Fira Mono', monospace" }}>{t}</span>
+              <span key={t} style={{ fontSize: 12, padding: "6px 12px", border: `1px solid var(--cl-line)`, borderRadius: 999, color: "var(--cl-taupe-strong)", fontFamily: "'Outfit', sans-serif" }}>{t}</span>
             ))}
           </div>
         </div>
       </section>
 
       {/* ── 2. COPPER STATS BAR ──────────────────────────────────────────── */}
-      <section style={{ background: copper, padding: "32px 0" }}>
+      <section style={{ background: "var(--cl-white)", borderTop: "1px solid var(--cl-line)", borderBottom: "1px solid var(--cl-line)", padding: "32px 0" }}>
         <div style={container}>
           <div className="ttx-2col" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 24 }}>
             {stats.map((s) => (
-              <div key={s.l} style={{ textAlign: "center", color: white }}>
+              <div key={s.l} style={{ textAlign: "center", color: "var(--cl-charcoal)" }}>
                 <div style={{ fontFamily: "'Lora', serif", fontSize: 28, fontWeight: 700 }}>{s.v}</div>
-                <div style={{ fontSize: 11, fontFamily: "'Fira Mono', monospace", letterSpacing: "0.5px", marginTop: 4, opacity: 0.95 }}>{s.l}</div>
+                <div style={{ fontSize: 11, fontFamily: "'Outfit', sans-serif", letterSpacing: "0.5px", marginTop: 4, opacity: 0.95 }}>{s.l}</div>
               </div>
             ))}
           </div>
@@ -268,7 +268,7 @@ const TempleTexasMortgage = () => {
       </section>
 
       {/* ── 3. THE TEMPLE STORY ──────────────────────────────────────────── */}
-      <section style={{ ...sectionPad, background: ivory }}>
+      <section style={{ ...sectionPad, background: "var(--cl-ivory)" }}>
         <div style={container}>
           <div style={tag()}>The Temple Story</div>
           <h2 style={h2Style()}>A Railroad Town That Became a Medical City</h2>
@@ -282,15 +282,15 @@ const TempleTexasMortgage = () => {
             {[
               { icon: copper, label: "BSW Medical Center — 125+ years", body: "640 beds, 42 residency and fellowship programs, Baylor College of Medicine affiliation, No. 5 nationally among major teaching hospitals (Fortune/Merative 2022). The only Level I trauma center between Dallas and Austin. McLane Children's is the only pediatric hospital in Central Texas in the same span." },
               { icon: navy, label: "Fort Hood corridor — 30 min west", body: "Fort Hood is 30 minutes on US-190. Temple and Belton serve a significant population of active-duty families and veterans who want Belton ISD schools and a slightly more suburban character than Killeen. $855,400: the 2027 conforming loan limit for a one-unit home in most Texas counties (effective January 1, 2027). With full entitlement, VA doesn't cap how much you can borrow. Lenders still set their own limits. If part of your entitlement is tied up in another VA loan, the county limit is used to work out whether a down payment may be needed." },
-              { icon: "#3B6D11", label: "Lakes & outdoors", body: "Belton Lake and Stillhouse Hollow Reservoir are 10 to 20 minutes east of Temple. Fishing, boating, camping, kayaking. Miller Springs Nature Center. Mother Neff State Park along the Leon River. The outdoor access is a significant quality-of-life differentiator for BSW families choosing Temple over a larger metro." },
-              { icon: "#534AB7", label: "Railroad heritage & downtown", body: "The Temple Railroad & Heritage Museum occupies the historic Santa Fe Depot at 315 West Avenue B. The Czech Heritage Museum documents the immigrant communities that built Bell County. The Yard Food Truck Plaza anchors a revitalized downtown block. The Amtrak Texas Eagle still stops here." },
+              { icon: "var(--cl-olive-mid)", label: "Lakes & outdoors", body: "Belton Lake and Stillhouse Hollow Reservoir are 10 to 20 minutes east of Temple. Fishing, boating, camping, kayaking. Miller Springs Nature Center. Mother Neff State Park along the Leon River. The outdoor access is a significant quality-of-life differentiator for BSW families choosing Temple over a larger metro." },
+              { icon: "var(--cl-taupe-strong)", label: "Railroad heritage & downtown", body: "The Temple Railroad & Heritage Museum occupies the historic Santa Fe Depot at 315 West Avenue B. The Czech Heritage Museum documents the immigrant communities that built Bell County. The Yard Food Truck Plaza anchors a revitalized downtown block. The Amtrak Texas Eagle still stops here." },
             ].map((c) => (
-              <div key={c.label} style={{ background: white, padding: 24, borderRadius: radius, border: `1px solid ${border}` }}>
+              <div key={c.label} style={{ background: "var(--cl-white)", padding: 24, borderRadius: radius, border: `1px solid rgba(41, 43, 39, 0.1)` }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
                   <span style={{ width: 10, height: 10, borderRadius: 999, background: c.icon, display: "inline-block" }} />
-                  <span style={{ fontFamily: "'Lora', serif", fontSize: 18, fontWeight: 700, color: textPrimary }}>{c.label}</span>
+                  <span style={{ fontFamily: "'Lora', serif", fontSize: 18, fontWeight: 700, color: "var(--cl-charcoal)" }}>{c.label}</span>
                 </div>
-                <p style={{ color: textSecondary, lineHeight: 1.7, fontSize: 15, margin: 0 }}>{c.body}</p>
+                <p style={{ color: "var(--cl-taupe-strong)", lineHeight: 1.7, fontSize: 15, margin: 0 }}>{c.body}</p>
               </div>
             ))}
           </div>
@@ -298,41 +298,41 @@ const TempleTexasMortgage = () => {
       </section>
 
       {/* ── 4. MARKET STATS ──────────────────────────────────────────────── */}
-      <section style={{ ...sectionPad, background: navy, color: ivory }}>
+      <section style={{ ...sectionPad, background: "var(--cl-stone)", color: "var(--cl-charcoal)" }}>
         <div style={container}>
           <div style={tag(copper)}>2026 Market</div>
           <h2 style={h2Style(ivory)}>Temple's Market Right Now — Stable Anchor in a Correcting State</h2>
-          <p style={{ ...subStyle("rgba(250,248,244,0.8)") }}>While Austin corrected 20%+ and Georgetown softened, Temple barely moved. The employment anchor holds the floor.</p>
+          <p style={{ ...subStyle("var(--cl-taupe-strong)") }}>While Austin corrected 20%+ and Georgetown softened, Temple barely moved. The employment anchor holds the floor.</p>
           <div className="ttx-3col" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20, marginBottom: 32 }}>
             {marketStats.map((s) => (
-              <div key={s.label} style={{ background: "rgba(255,255,255,0.05)", padding: 24, borderRadius: radius, border: `1px solid rgba(255,255,255,0.1)` }}>
-                <div style={{ fontSize: 11, fontFamily: "'Fira Mono', monospace", letterSpacing: "1px", color: copper, marginBottom: 8 }}>{s.label}</div>
+              <div key={s.label} style={{ background: "rgba(255, 255, 255, 0.6)", padding: 24, borderRadius: radius, border: `1px solid var(--cl-line)` }}>
+                <div style={{ fontSize: 11, fontFamily: "'Outfit', sans-serif", letterSpacing: "1px", color: "var(--cl-cognac-ink)", marginBottom: 8 }}>{s.label}</div>
                 <div style={{ fontFamily: "'Lora', serif", fontSize: 32, fontWeight: 700, color: s.valueColor, marginBottom: 6 }}>{s.value}</div>
-                <div style={{ fontSize: 13, color: "rgba(250,248,244,0.7)" }}>{s.note}</div>
+                <div style={{ fontSize: 13, color: "var(--cl-taupe-strong)" }}>{s.note}</div>
               </div>
             ))}
           </div>
-          <div style={{ background: "rgba(181,98,30,0.12)", padding: 24, borderRadius: radius, border: `1px solid rgba(181,98,30,0.3)`, marginBottom: 32 }}>
-            <p style={{ color: ivory, lineHeight: 1.7, margin: 0, fontSize: 15 }}>
-              <strong style={{ color: copper }}>Temple's price has held because its employment anchor is structural.</strong>{" "}
+          <div style={{ background: "rgba(166, 107, 70, 0.07)", padding: 24, borderRadius: radius, border: `1px solid rgba(166, 107, 70, 0.3)`, marginBottom: 32 }}>
+            <p style={{ color: "var(--cl-charcoal)", lineHeight: 1.7, margin: 0, fontSize: 15 }}>
+              <strong style={{ color: "var(--cl-cognac-ink)" }}>Temple's price has held because its employment anchor is structural.</strong>{" "}
               BSW hires 200+ annually and expanded again in January 2026 with a new rehabilitation hospital. Fort Hood's BAH cycle runs on military budget decisions, not real estate speculation. Add $1.6B+ in commercial investment — a Meta data center, a Rowan data center, and SeAH Steel manufacturing — and you have a market where the floor is built on something more durable than momentum.
             </p>
           </div>
           <div className="ttx-2col" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 20 }}>
-            <div style={{ background: "rgba(255,255,255,0.05)", padding: 24, borderRadius: radius, border: `1px solid rgba(255,255,255,0.1)` }}>
-              <h3 style={{ fontFamily: "'Lora', serif", fontSize: 18, fontWeight: 700, color: copper, marginBottom: 14 }}>By city · Bell County · 2026</h3>
+            <div style={{ background: "rgba(255, 255, 255, 0.6)", padding: 24, borderRadius: radius, border: `1px solid var(--cl-line)` }}>
+              <h3 style={{ fontFamily: "'Lora', serif", fontSize: 18, fontWeight: 700, color: "var(--cl-cognac-ink)", marginBottom: 14 }}>By city · Bell County · 2026</h3>
               {[{ city: "Temple", price: "$274,300" }, { city: "Belton", price: "$326,420" }, { city: "Harker Heights", price: "$320,000" }, { city: "Killeen", price: "$240,000" }].map((r) => (
-                <div key={r.city} style={{ display: "flex", justifyContent: "space-between", padding: "10px 0", borderBottom: `1px solid rgba(255,255,255,0.08)`, fontSize: 14 }}>
-                  <span style={{ color: ivory }}>{r.city}</span>
-                  <span style={{ color: copper, fontFamily: "'Fira Mono', monospace" }}>{r.price}</span>
+                <div key={r.city} style={{ display: "flex", justifyContent: "space-between", padding: "10px 0", borderBottom: `1px solid var(--cl-line)`, fontSize: 14 }}>
+                  <span style={{ color: "var(--cl-charcoal)" }}>{r.city}</span>
+                  <span style={{ color: "var(--cl-cognac-ink)", fontFamily: "'Outfit', sans-serif" }}>{r.price}</span>
                 </div>
               ))}
             </div>
-            <div style={{ background: "rgba(255,255,255,0.05)", padding: 24, borderRadius: radius, border: `1px solid rgba(255,255,255,0.1)` }}>
-              <h3 style={{ fontFamily: "'Lora', serif", fontSize: 18, fontWeight: 700, color: copper, marginBottom: 14 }}>Buyer advantages right now</h3>
+            <div style={{ background: "rgba(255, 255, 255, 0.6)", padding: 24, borderRadius: radius, border: `1px solid var(--cl-line)` }}>
+              <h3 style={{ fontFamily: "'Lora', serif", fontSize: 18, fontWeight: 700, color: "var(--cl-cognac-ink)", marginBottom: 14 }}>Buyer advantages right now</h3>
               {["61 days average on market — time to inspect and negotiate", "Correctly priced homes still sell near full ask", "BSW hiring cycle drives consistent demand spring through fall", "DPA programs fully funded in Bell County", "VA loan: down payment may not be required, no PMI"].map((b, i) => (
-                <div key={i} style={{ display: "flex", gap: 8, padding: "8px 0", fontSize: 14, color: "rgba(250,248,244,0.85)", lineHeight: 1.6 }}>
-                  <span style={{ color: copper }}>›</span>
+                <div key={i} style={{ display: "flex", gap: 8, padding: "8px 0", fontSize: 14, color: "var(--cl-taupe-strong)", lineHeight: 1.6 }}>
+                  <span style={{ color: "var(--cl-cognac-ink)" }}>›</span>
                   <span>{b}</span>
                 </div>
               ))}
@@ -342,7 +342,7 @@ const TempleTexasMortgage = () => {
       </section>
 
       {/* ── 5. NEIGHBORHOODS ─────────────────────────────────────────────── */}
-      <section style={{ ...sectionPad, background: parchment }}>
+      <section style={{ ...sectionPad, background: "var(--cl-ivory)" }}>
         <div style={container}>
           <div style={tag()}>Know the Area</div>
           <h2 style={h2Style()}>Temple, Belton & the Bell County Corridor</h2>
@@ -351,13 +351,13 @@ const TempleTexasMortgage = () => {
           </p>
           <div className="ttx-2col" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 20 }}>
             {neighborhoods.map((n) => (
-              <div key={n.name} style={{ background: white, padding: 24, borderRadius: radius, border: `1px solid ${border}` }}>
+              <div key={n.name} style={{ background: "var(--cl-white)", padding: 24, borderRadius: radius, border: `1px solid rgba(41, 43, 39, 0.1)` }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 6, gap: 12 }}>
-                  <h3 style={{ fontFamily: "'Lora', serif", fontSize: 20, fontWeight: 700, color: textPrimary, margin: 0 }}>{n.name}</h3>
-                  <span style={{ fontFamily: "'Fira Mono', monospace", fontSize: 13, color: copper, whiteSpace: "nowrap" }}>{n.price}</span>
+                  <h3 style={{ fontFamily: "'Lora', serif", fontSize: 20, fontWeight: 700, color: "var(--cl-charcoal)", margin: 0 }}>{n.name}</h3>
+                  <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 13, color: "var(--cl-cognac-ink)", whiteSpace: "nowrap" }}>{n.price}</span>
                 </div>
-                <div style={{ fontSize: 12, fontFamily: "'Fira Mono', monospace", color: navy, marginBottom: 12, letterSpacing: "0.3px" }}>{n.tag}</div>
-                <p style={{ color: textSecondary, lineHeight: 1.7, fontSize: 14, margin: 0 }}>{n.desc}</p>
+                <div style={{ fontSize: 12, fontFamily: "'Outfit', sans-serif", color: "var(--cl-charcoal)", marginBottom: 12, letterSpacing: "0.3px" }}>{n.tag}</div>
+                <p style={{ color: "var(--cl-taupe-strong)", lineHeight: 1.7, fontSize: 14, margin: 0 }}>{n.desc}</p>
               </div>
             ))}
           </div>
@@ -365,7 +365,7 @@ const TempleTexasMortgage = () => {
       </section>
 
       {/* ── 6. LOAN PROGRAMS ─────────────────────────────────────────────── */}
-      <section style={{ ...sectionPad, background: ivory }}>
+      <section style={{ ...sectionPad, background: "var(--cl-ivory)" }}>
         <div style={container}>
           <div style={tag()}>Find Your Fit</div>
           <h2 style={h2Style()}>Loan Programs for Temple & Bell County Buyers</h2>
@@ -374,17 +374,17 @@ const TempleTexasMortgage = () => {
           </p>
           <div className="ttx-2col" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 20 }}>
             {programs.map((p) => (
-              <div key={p.title} style={{ background: white, padding: 28, borderRadius: radius, border: `1px solid ${border}` }}>
-                <div style={{ display: "inline-block", padding: "4px 10px", background: p.badgeColor, color: white, fontSize: 11, fontFamily: "'Fira Mono', monospace", borderRadius: 4, marginBottom: 14, letterSpacing: "0.5px" }}>{p.title}</div>
+              <div key={p.title} style={{ background: "var(--cl-white)", padding: 28, borderRadius: radius, border: `1px solid rgba(41, 43, 39, 0.1)` }}>
+                <div style={{ display: "inline-block", padding: "4px 10px", background: p.badgeColor, color: "var(--cl-white)", fontSize: 11, fontFamily: "'Outfit', sans-serif", borderRadius: 0, marginBottom: 14, letterSpacing: "0.5px" }}>{p.title}</div>
                 <ul style={{ listStyle: "none", padding: 0, margin: "0 0 14px 0" }}>
                   {p.items.map((item, idx) => (
-                    <li key={idx} style={{ display: "flex", gap: 8, padding: "6px 0", fontSize: 14, color: textPrimary, lineHeight: 1.6 }}>
-                      <span style={{ color: copper }}>›</span><span>{item}</span>
+                    <li key={idx} style={{ display: "flex", gap: 8, padding: "6px 0", fontSize: 14, color: "var(--cl-charcoal)", lineHeight: 1.6 }}>
+                      <span style={{ color: "var(--cl-cognac-ink)" }}>›</span><span>{item}</span>
                     </li>
                   ))}
                 </ul>
-                {p.note && <p style={{ fontSize: 13, color: textSecondary, lineHeight: 1.7, padding: 12, background: cream, borderRadius: 6, margin: "0 0 14px 0", borderLeft: `3px solid ${copper}` }}>{p.note}</p>}
-                {p.link && <Link to={p.link.to} style={{ color: copper, fontSize: 14, fontWeight: 600, textDecoration: "none" }}>{p.link.text}</Link>}
+                {p.note && <p style={{ fontSize: 13, color: "var(--cl-taupe-strong)", lineHeight: 1.7, padding: 12, background: "var(--cl-tint)", borderRadius: 0, margin: "0 0 14px 0", borderLeft: `3px solid var(--cl-cognac)` }}>{p.note}</p>}
+                {p.link && <Link to={p.link.to} style={{ color: "var(--cl-cognac-ink)", fontSize: 14, fontWeight: 600, textDecoration: "none" }}>{p.link.text}</Link>}
               </div>
             ))}
           </div>
@@ -392,34 +392,34 @@ const TempleTexasMortgage = () => {
       </section>
 
       {/* ── 7. CALCULATOR CALLOUT ────────────────────────────────────────── */}
-      <section style={{ ...sectionPad, background: copperLight }}>
+      <section style={{ ...sectionPad, background: "var(--cl-tint)" }}>
         <div style={container}>
-          <div style={{ background: white, padding: 40, borderRadius: radius, border: `1px solid ${border}` }}>
+          <div style={{ background: "var(--cl-white)", padding: 40, borderRadius: radius, border: `1px solid rgba(41, 43, 39, 0.1)` }}>
             <div style={tag()}>Run Your Numbers</div>
             <h2 style={h2Style(textOnPale)}>What Does a Temple or Belton Mortgage Actually Cost?</h2>
-            <p style={{ color: textOnPale, lineHeight: 1.7, marginBottom: 24, fontSize: 15 }}>
+            <p style={{ color: "var(--cl-charcoal)", lineHeight: 1.7, marginBottom: 24, fontSize: 15 }}>
               The Texas Payment Calculator models your full PITI at any Bell County price point — including Bell County property taxes and homeowners insurance. The VA Loan Calculator estimates your monthly payment with the funding fee built in. If you're at Fort Hood, the BAH & Buying Power calculator shows you how your pay grade maps to Temple and Belton price points. No email required.
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <Link to="/calculators" className="ttx-btn" style={{ background: copper, color: white, padding: "12px 22px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 14 }}>Texas Payment Calculator →</Link>
-              <Link to="/calculators" className="ttx-btn" style={{ background: navy, color: white, padding: "12px 22px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 14 }}>VA Loan Calculator →</Link>
-              <Link to="/calculators" className="ttx-btn" style={{ background: "transparent", color: navy, padding: "12px 22px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 14, border: `1px solid ${navy}` }}>BAH & Buying Power →</Link>
+              <Link to="/calculators" className="ttx-btn" style={{ background: "var(--cl-olive)", color: "var(--cl-white)", padding: "12px 22px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 14 }}>Texas Payment Calculator →</Link>
+              <Link to="/calculators" className="ttx-btn" style={{ background: "var(--cl-olive)", color: "var(--cl-white)", padding: "12px 22px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 14 }}>VA Loan Calculator →</Link>
+              <Link to="/calculators" className="ttx-btn" style={{ background: "transparent", color: "var(--cl-olive)", padding: "12px 22px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 14, border: `1px solid var(--cl-olive)` }}>BAH & Buying Power →</Link>
             </div>
           </div>
         </div>
       </section>
 
       {/* ── 8. TEXAS-SPECIFIC ────────────────────────────────────────────── */}
-      <section style={{ ...sectionPad, background: soft }}>
+      <section style={{ ...sectionPad, background: "var(--cl-tint)" }}>
         <div style={container}>
           <div style={tag()}>Texas-Specific</div>
           <h2 style={h2Style()}>Bell County Details That Affect Your Payment and Your Taxes</h2>
           <p style={subStyle()}>These apply to every buyer in Temple and the Bell County corridor. Know them before you close.</p>
           <div className="ttx-2col" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 16 }}>
             {texasItems.map((t, i) => (
-              <div key={i} style={{ background: white, padding: 22, borderRadius: radius, border: `1px solid ${border}` }}>
-                <div style={{ display: "inline-block", padding: "3px 8px", background: copper, color: white, fontSize: 10, fontFamily: "'Fira Mono', monospace", borderRadius: 3, marginBottom: 10, letterSpacing: "0.5px", textTransform: "uppercase" }}>{t.badge}</div>
-                <p style={{ color: textSecondary, lineHeight: 1.7, fontSize: 14, margin: 0 }}>{t.body}</p>
+              <div key={i} style={{ background: "var(--cl-white)", padding: 22, borderRadius: radius, border: `1px solid rgba(41, 43, 39, 0.1)` }}>
+                <div style={{ display: "inline-block", padding: "3px 8px", background: "var(--cl-olive)", color: "var(--cl-white)", fontSize: 10, fontFamily: "'Outfit', sans-serif", borderRadius: 0, marginBottom: 10, letterSpacing: "0.5px", textTransform: "uppercase" }}>{t.badge}</div>
+                <p style={{ color: "var(--cl-taupe-strong)", lineHeight: 1.7, fontSize: 14, margin: 0 }}>{t.body}</p>
               </div>
             ))}
           </div>
@@ -427,7 +427,7 @@ const TempleTexasMortgage = () => {
       </section>
 
       {/* ── 9. FAQ ───────────────────────────────────────────────────────── */}
-      <section style={{ ...sectionPad, background: ivory }}>
+      <section style={{ ...sectionPad, background: "var(--cl-ivory)" }}>
         <div style={{ ...container, maxWidth: 880 }}>
           <div style={tag()}>Frequently Asked</div>
           <h2 style={h2Style()}>What Temple Buyers Ask Us Most</h2>
@@ -443,39 +443,39 @@ const TempleTexasMortgage = () => {
       </section>
 
       {/* ── 10. FINAL CTA ────────────────────────────────────────────────── */}
-      <section style={{ ...sectionPad, background: hero, color: ivory, textAlign: "center" }}>
+      <section style={{ ...sectionPad, background: "var(--cl-ivory)", color: "var(--cl-charcoal)", textAlign: "center" }}>
         <div style={{ ...container, maxWidth: 760 }}>
-          <div style={{ width: 70, height: 70, borderRadius: 999, background: copper, color: white, fontFamily: "'Lora', serif", fontSize: 26, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 18px" }}>SS</div>
+          <div style={{ width: 70, height: 70, borderRadius: 999, background: "var(--cl-olive)", color: "var(--cl-white)", fontFamily: "'Lora', serif", fontSize: 26, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 18px" }}>SS</div>
           <h2 style={{ ...h2Style(ivory), textAlign: "center" }}>Shalanda Smith</h2>
-          <p style={{ fontSize: 13, fontFamily: "'Fira Mono', monospace", color: copper, marginBottom: 20, letterSpacing: "0.5px" }}>
+          <p style={{ fontSize: 13, fontFamily: "'Outfit', sans-serif", color: "var(--cl-cognac-ink)", marginBottom: 20, letterSpacing: "0.5px" }}>
             NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · Licensed in Texas
           </p>
-          <p style={{ fontSize: 16, lineHeight: 1.7, color: "rgba(250,248,244,0.85)", marginBottom: 28 }}>
+          <p style={{ fontSize: 16, lineHeight: 1.7, color: "var(--cl-taupe-strong)", marginBottom: 28 }}>
             Relocating to BSW for residency or an attending position? PCS orders to Fort Hood and considering Temple or Belton for schools? First-time buyer targeting Belton ISD? Tell me your situation and timeline — we'll match the right program and run your real numbers before you shop a single home.
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap", marginBottom: 18 }}>
-            <a className="ttx-btn" href={apply} target="_blank" rel="noopener noreferrer" style={{ background: copper, color: white, padding: "14px 28px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15 }}>Apply Now</a>
-            <a className="ttx-btn" href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ background: "transparent", color: ivory, padding: "14px 28px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15, border: `1px solid rgba(250,248,244,0.3)` }}>Book a Free Call</a>
+            <a className="ttx-btn" href={apply} target="_blank" rel="noopener noreferrer" style={{ background: "var(--cl-olive)", color: "var(--cl-white)", padding: "14px 28px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15 }}>Apply Now</a>
+            <a className="ttx-btn" href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ background: "transparent", color: "var(--cl-olive)", padding: "14px 28px", borderRadius: radius, fontWeight: 600, textDecoration: "none", fontSize: 15, border: `1px solid var(--cl-olive)` }}>Book a Free Call</a>
           </div>
-          <p style={{ fontSize: 13, color: "rgba(250,248,244,0.6)", fontFamily: "'Fira Mono', monospace" }}>
+          <p style={{ fontSize: 13, color: "var(--cl-taupe-strong)", fontFamily: "'Outfit', sans-serif" }}>
             Or call/text: 254-935-9331
           </p>
         </div>
       </section>
 
       {/* ── 11. COMPLIANCE ───────────────────────────────────────────────── */}
-      <section style={{ background: "#0f1822", color: "rgba(250,248,244,0.6)", padding: "40px 0" }}>
+      <section style={{ background: "var(--cl-stone)", color: "var(--cl-taupe-strong)", padding: "40px 0" }}>
         <div style={container}>
           <p style={{ fontSize: 12, lineHeight: 1.7, marginBottom: 16 }}>
             Shalanda Smith · NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · NMLS #1689518 · Licensed in Texas · Equal Housing Opportunity · This page is for educational purposes only and does not constitute a loan commitment or rate guarantee. Market data approximate and subject to change. Physician loan program availability, credit requirements, and income verification requirements vary by lender. Down payment assistance program availability and credit score minimums subject to program rules in effect at time of application.
           </p>
           <div style={{ display: "flex", gap: 16, flexWrap: "wrap", fontSize: 12 }}>
-            <Link to="/physician-loan-texas" style={{ color: copper, textDecoration: "none" }}>Physician Loans</Link>
-            <Link to="/va-loan-texas" style={{ color: copper, textDecoration: "none" }}>VA Loans Texas</Link>
-            <Link to="/down-payment-assistance-texas" style={{ color: copper, textDecoration: "none" }}>Down Payment Assistance</Link>
-            <Link to="/killeen-va-loan" style={{ color: copper, textDecoration: "none" }}>Fort Hood VA Loans</Link>
-            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ color: copper, textDecoration: "none" }}>Book a Free Call</a>
-            <a href={apply} target="_blank" rel="noopener noreferrer" style={{ color: copper, textDecoration: "none" }}>Apply Now</a>
+            <Link to="/physician-loan-texas" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>Physician Loans</Link>
+            <Link to="/va-loan-texas" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>VA Loans Texas</Link>
+            <Link to="/down-payment-assistance-texas" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>Down Payment Assistance</Link>
+            <Link to="/killeen-va-loan" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>Fort Hood VA Loans</Link>
+            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>Book a Free Call</a>
+            <a href={apply} target="_blank" rel="noopener noreferrer" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>Apply Now</a>
           </div>
         </div>
       </section>

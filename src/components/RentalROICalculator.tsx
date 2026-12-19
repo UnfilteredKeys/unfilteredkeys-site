@@ -1,8 +1,8 @@
 import { useState, useEffect, useId } from "react";
 import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
-const NAVY = "#1a3a5c";
-const COPPER = "#b5621e";
+const NAVY = "var(--cl-charcoal)";
+const COPPER = "var(--cl-cognac-ink)";
 
 function fmt(n: number): string {
   return "$" + Math.round(n).toLocaleString();
@@ -41,7 +41,7 @@ function NumberInput({
   const id = useId();
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-      <label htmlFor={id} style={{ fontSize: 13, color: "#5a6a7a", fontFamily: "inherit" }}>
+      <label htmlFor={id} style={{ fontSize: 13, color: "var(--cl-taupe-strong)", fontFamily: "inherit" }}>
         {label}
       </label>
       <div style={{ position: "relative", display: "flex", alignItems: "center" }}>
@@ -51,7 +51,7 @@ function NumberInput({
               position: "absolute",
               left: 10,
               fontSize: 14,
-              color: "#8898aa",
+              color: "var(--cl-taupe-strong)",
               pointerEvents: "none",
             }}
           >
@@ -69,15 +69,15 @@ function NumberInput({
             width: "100%",
             height: 38,
             padding: prefix ? "0 10px 0 22px" : suffix ? "0 28px 0 10px" : "0 10px",
-            border: "1px solid #dce3ea",
-            borderRadius: 8,
+            border: "1px solid var(--cl-line)",
+            borderRadius: 0,
             fontSize: 14,
-            background: "#fff",
-            color: "#1c2630",
+            background: "var(--cl-white)",
+            color: "var(--cl-charcoal)",
             fontFamily: "inherit",
           }}
-          onFocus={(e) => (e.target.style.borderColor = NAVY)}
-          onBlur={(e) => (e.target.style.borderColor = "#dce3ea")}
+          onFocus={(e) => (e.target.style.borderColor = "var(--cl-charcoal)")}
+          onBlur={(e) => (e.target.style.borderColor = "var(--cl-line)")}
         />
         {suffix && (
           <span
@@ -85,7 +85,7 @@ function NumberInput({
               position: "absolute",
               right: 10,
               fontSize: 13,
-              color: "#8898aa",
+              color: "var(--cl-taupe-strong)",
               pointerEvents: "none",
             }}
           >
@@ -94,7 +94,7 @@ function NumberInput({
         )}
       </div>
       {hint && (
-        <span style={{ fontSize: 11, color: "#8898aa", lineHeight: 1.4 }}>{hint}</span>
+        <span style={{ fontSize: 11, color: "var(--cl-taupe-strong)", lineHeight: 1.4 }}>{hint}</span>
       )}
     </div>
   );
@@ -112,14 +112,14 @@ function MetricCard({
   return (
     <div
       style={{
-        background: "#f7f9fb",
-        borderRadius: 8,
+        background: "var(--cl-ivory)",
+        borderRadius: 0,
         padding: "14px 16px",
-        border: "1px solid #e8edf2",
+        border: "1px solid var(--cl-line)",
       }}
     >
-      <div style={{ fontSize: 12, color: "#7a8fa0", marginBottom: 4 }}>{label}</div>
-      <div style={{ fontSize: 20, fontWeight: 500, color: color || "#1c2630", fontFamily: "inherit" }}>
+      <div style={{ fontSize: 12, color: "var(--cl-taupe-strong)", marginBottom: 4 }}>{label}</div>
+      <div style={{ fontSize: 20, fontWeight: 500, color: color || "var(--cl-charcoal)", fontFamily: "inherit" }}>
         {value}
       </div>
     </div>
@@ -200,13 +200,13 @@ export default function RentalROICalculator() {
     <section
       className="calc-a11y rental-roi"
       style={{
-        background: "#fff",
-        border: "1px solid #dce3ea",
-        borderRadius: 16,
+        background: "var(--cl-white)",
+        border: "1px solid var(--cl-line)",
+        borderRadius: 0,
         padding: "2rem",
         maxWidth: 780,
         margin: "2.5rem auto",
-        fontFamily: "'Outfit', 'Inter', sans-serif",
+        fontFamily: "'Outfit', 'Outfit', sans-serif",
       }}
     >
       {/* Badge + header */}
@@ -214,30 +214,30 @@ export default function RentalROICalculator() {
         <div
           style={{
             display: "inline-block",
-            background: "#fdf3e8",
-            color: COPPER,
+            background: "var(--cl-tint)",
+            color: "var(--cl-cognac-ink)",
             fontSize: 11,
             fontWeight: 500,
             letterSpacing: "0.07em",
             textTransform: "uppercase",
             padding: "4px 12px",
-            borderRadius: 6,
+            borderRadius: 0,
             marginBottom: 10,
           }}
         >
           PCS Wealth Builder
         </div>
-        <h3 style={{ fontSize: 22, fontWeight: 500, color: NAVY, marginBottom: 6, lineHeight: 1.3 }}>
+        <h3 style={{ fontSize: 22, fontWeight: 500, color: "var(--cl-charcoal)", marginBottom: 6, lineHeight: 1.3 }}>
           Does the math work on keeping your home?
         </h3>
-        <p style={{ fontSize: 14, color: "#5a6a7a", lineHeight: 1.6, margin: 0 }}>
+        <p style={{ fontSize: 14, color: "var(--cl-taupe-strong)", lineHeight: 1.6, margin: 0 }}>
           Enter your numbers. See your monthly cash flow, equity position, and projected portfolio
           value at retirement — before you decide whether to sell or hold.
         </p>
       </div>
 
       {/* Section label: home */}
-      <div style={{ fontSize: 11, fontWeight: 500, letterSpacing: "0.07em", textTransform: "uppercase", color: "#8898aa", marginBottom: "0.85rem" }}>
+      <div style={{ fontSize: 11, fontWeight: 500, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--cl-taupe-strong)", marginBottom: "0.85rem" }}>
         Your current home
       </div>
       <div className="rental-roi-inputs" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))", gap: 12, marginBottom: "1.5rem" }}>
@@ -248,7 +248,7 @@ export default function RentalROICalculator() {
       </div>
 
       {/* Section label: rental + strategy */}
-      <div style={{ fontSize: 11, fontWeight: 500, letterSpacing: "0.07em", textTransform: "uppercase", color: "#8898aa", marginBottom: "0.85rem" }}>
+      <div style={{ fontSize: 11, fontWeight: 500, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--cl-taupe-strong)", marginBottom: "0.85rem" }}>
         Rental assumptions &amp; retirement timeline
       </div>
       <div className="rental-roi-inputs" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))", gap: 12, marginBottom: "1.75rem" }}>
@@ -270,16 +270,16 @@ export default function RentalROICalculator() {
       {/* Metric cards — today */}
       <div className="rental-roi-metrics" aria-live="polite" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 10, marginBottom: "1.5rem" }}>
         <MetricCard label="Monthly cash flow" value={fmt(res.monthlyCF) + "/mo"} color={cfPositive ? "#1a7a3a" : "#c0392b"} />
-        <MetricCard label="Break-even rent" value={fmt(res.breakEven) + "/mo"} color={NAVY} />
-        <MetricCard label="Current equity" value={fmt(res.equity)} color={NAVY} />
+        <MetricCard label="Break-even rent" value={fmt(res.breakEven) + "/mo"} color={"var(--cl-charcoal)"} />
+        <MetricCard label="Current equity" value={fmt(res.equity)} color={"var(--cl-charcoal)"} />
         {res.cashOnCash !== null && (
           <MetricCard label="Cash-on-cash ROI" value={res.cashOnCash.toFixed(1) + "%"} color={cfPositive ? "#1a7a3a" : "#c0392b"} />
         )}
       </div>
 
       {/* Breakdown */}
-      <div style={{ background: "#f7f9fb", borderRadius: 10, padding: "1rem 1.25rem", marginBottom: "1.5rem", border: "1px solid #e8edf2" }}>
-        <div style={{ fontSize: 12, fontWeight: 500, color: "#8898aa", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 10 }}>
+      <div style={{ background: "var(--cl-ivory)", borderRadius: 0, padding: "1rem 1.25rem", marginBottom: "1.5rem", border: "1px solid var(--cl-line)" }}>
+        <div style={{ fontSize: 12, fontWeight: 500, color: "var(--cl-taupe-strong)", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 10 }}>
           Monthly breakdown
         </div>
         {[
@@ -289,13 +289,13 @@ export default function RentalROICalculator() {
           { label: `Property management (${mgmt}%)`, val: fmt(res.mgmtAmt), sign: "−" },
           { label: `Vacancy / maintenance (${vacancy}%)`, val: fmt(res.vacAmt), sign: "−" },
         ].map((row) => (
-          <div key={row.label} style={{ display: "flex", justifyContent: "space-between", fontSize: 13, padding: "4px 0", color: "#5a6a7a" }}>
+          <div key={row.label} style={{ display: "flex", justifyContent: "space-between", fontSize: 13, padding: "4px 0", color: "var(--cl-taupe-strong)" }}>
             <span>{row.label}</span>
-            <span style={{ fontWeight: 500, color: "#1c2630" }}>{row.sign}{row.val}</span>
+            <span style={{ fontWeight: 500, color: "var(--cl-charcoal)" }}>{row.sign}{row.val}</span>
           </div>
         ))}
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, fontWeight: 500, padding: "10px 0 0", marginTop: 6, borderTop: "1px solid #dce3ea", color: cfPositive ? "#1a7a3a" : "#c0392b" }}>
-          <span style={{ color: "#1c2630" }}>Net monthly cash flow</span>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, fontWeight: 500, padding: "10px 0 0", marginTop: 6, borderTop: "1px solid var(--cl-line)", color: cfPositive ? "#1a7a3a" : "#c0392b" }}>
+          <span style={{ color: "var(--cl-charcoal)" }}>Net monthly cash flow</span>
           <span>{fmt(res.monthlyCF)}/mo</span>
         </div>
         {!cfPositive && (
@@ -310,8 +310,8 @@ export default function RentalROICalculator() {
         className="rental-roi-retirement"
         aria-live="polite"
         style={{
-          background: NAVY,
-          borderRadius: 12,
+          background: "var(--cl-stone)",
+          borderRadius: 0,
           padding: "1.25rem 1.5rem",
           marginBottom: "1.5rem",
           display: "grid",
@@ -320,36 +320,36 @@ export default function RentalROICalculator() {
         }}
       >
         <div>
-          <div style={{ fontSize: 11, color: "rgba(255,255,255,0.55)", marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+          <div style={{ fontSize: 11, color: "var(--cl-taupe-strong)", marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.05em" }}>
             Equity at retirement
           </div>
-          <div style={{ fontSize: 24, fontWeight: 500, color: "#fff" }}>{fmtK(res.retEquity)}</div>
-          <div style={{ fontSize: 11, color: "rgba(255,255,255,0.45)", marginTop: 2 }}>in {yearsToRetirement} years</div>
+          <div style={{ fontSize: 24, fontWeight: 500, color: "var(--cl-charcoal)" }}>{fmtK(res.retEquity)}</div>
+          <div style={{ fontSize: 11, color: "var(--cl-taupe-strong)", marginTop: 2 }}>in {yearsToRetirement} years</div>
         </div>
         <div>
-          <div style={{ fontSize: 11, color: "rgba(255,255,255,0.55)", marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+          <div style={{ fontSize: 11, color: "var(--cl-taupe-strong)", marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.05em" }}>
             Cumulative cash flow
           </div>
-          <div style={{ fontSize: 24, fontWeight: 500, color: cfPositive ? "#6ecbbf" : "#f09595" }}>{fmtK(res.retCumCF)}</div>
+          <div style={{ fontSize: 24, fontWeight: 500, color: cfPositive ? "#1a7a3a" : "#c0392b" }}>{fmtK(res.retCumCF)}</div>
         </div>
         <div>
-          <div style={{ fontSize: 11, color: "rgba(255,255,255,0.55)", marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+          <div style={{ fontSize: 11, color: "var(--cl-taupe-strong)", marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.05em" }}>
             Total portfolio value
           </div>
-          <div style={{ fontSize: 24, fontWeight: 500, color: "#e8b47d" }}>{fmtK(res.retEquity + res.retCumCF)}</div>
+          <div style={{ fontSize: 24, fontWeight: 500, color: "var(--cl-cognac-ink)" }}>{fmtK(res.retEquity + res.retCumCF)}</div>
         </div>
         <div>
-          <div style={{ fontSize: 11, color: "rgba(255,255,255,0.55)", marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+          <div style={{ fontSize: 11, color: "var(--cl-taupe-strong)", marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.05em" }}>
             Cash flow at retirement
           </div>
-          <div style={{ fontSize: 24, fontWeight: 500, color: cfPositive ? "#6ecbbf" : "#f09595" }}>{fmt(res.monthlyCF)}/mo</div>
+          <div style={{ fontSize: 24, fontWeight: 500, color: cfPositive ? "#1a7a3a" : "#c0392b" }}>{fmt(res.monthlyCF)}/mo</div>
         </div>
       </div>
 
       {/* Milestone strip */}
       {res.displayYears.length > 0 && (
         <>
-          <div style={{ fontSize: 11, fontWeight: 500, letterSpacing: "0.07em", textTransform: "uppercase", color: "#8898aa", marginBottom: "0.85rem" }}>
+          <div style={{ fontSize: 11, fontWeight: 500, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--cl-taupe-strong)", marginBottom: "0.85rem" }}>
             Equity growth milestones
           </div>
           <div
@@ -367,18 +367,18 @@ export default function RentalROICalculator() {
                 <div
                   key={p.year}
                   style={{
-                    background: isRetirement ? "#fdf3e8" : "#f7f9fb",
-                    border: `1px solid ${isRetirement ? COPPER : "#e8edf2"}`,
-                    borderRadius: 8,
+                    background: isRetirement ? "var(--cl-tint)" : "var(--cl-ivory)",
+                    border: `1px solid ${isRetirement ? COPPER : "var(--cl-line)"}`,
+                    borderRadius: 0,
                     padding: "10px 8px",
                     textAlign: "center",
                   }}
                 >
-                  <div style={{ fontSize: 11, color: isRetirement ? COPPER : "#8898aa", marginBottom: 4, fontWeight: isRetirement ? 600 : 400 }}>
+                  <div style={{ fontSize: 11, color: isRetirement ? "var(--cl-cognac-ink)" : "var(--cl-taupe-strong)", marginBottom: 4, fontWeight: isRetirement ? 600 : 400 }}>
                     {isRetirement ? `Yr ${p.year} 🎖️` : `Year ${p.year}`}
                   </div>
-                  <div style={{ fontSize: 14, fontWeight: 500, color: NAVY }}>{fmtK(p.equity)}</div>
-                  <div style={{ fontSize: 11, color: "#8898aa", marginTop: 2 }}>+{fmtK(p.cumCF)} CF</div>
+                  <div style={{ fontSize: 14, fontWeight: 500, color: "var(--cl-charcoal)" }}>{fmtK(p.equity)}</div>
+                  <div style={{ fontSize: 11, color: "var(--cl-taupe-strong)", marginTop: 2 }}>+{fmtK(p.cumCF)} CF</div>
                 </div>
               );
             })}
@@ -389,8 +389,8 @@ export default function RentalROICalculator() {
       {/* CTA */}
       <div
         style={{
-          background: NAVY,
-          borderRadius: 12,
+          background: "var(--cl-stone)",
+          borderRadius: 0,
           padding: "1.25rem 1.5rem",
           display: "flex",
           flexWrap: "wrap",
@@ -400,10 +400,10 @@ export default function RentalROICalculator() {
         }}
       >
         <div>
-          <p style={{ fontSize: 15, fontWeight: 500, color: "#fff", marginBottom: 4 }}>
+          <p style={{ fontSize: 15, fontWeight: 500, color: "var(--cl-charcoal)", marginBottom: 4 }}>
             Want to map out your full PCS strategy?
           </p>
-          <span style={{ fontSize: 13, color: "rgba(255,255,255,0.7)" }}>
+          <span style={{ fontSize: 13, color: "var(--cl-taupe-strong)" }}>
             Shalanda runs the real numbers — which homes to keep, when to use VA entitlement again, and how to structure your portfolio.
           </span>
         </div>
@@ -412,10 +412,10 @@ export default function RentalROICalculator() {
           target="_blank"
           rel="noopener noreferrer"
           style={{
-            background: COPPER,
-            color: "#fff",
+            background: "var(--cl-olive)",
+            color: "var(--cl-white)",
             border: "none",
-            borderRadius: 8,
+            borderRadius: 0,
             padding: "11px 22px",
             fontSize: 14,
             fontWeight: 500,
@@ -429,7 +429,7 @@ export default function RentalROICalculator() {
         </a>
       </div>
 
-      <p style={{ fontSize: 11, color: "#9aaab8", marginTop: "1rem", lineHeight: 1.6 }}>
+      <p style={{ fontSize: 11, color: "var(--cl-taupe-strong)", marginTop: "1rem", lineHeight: 1.6 }}>
         Educational planning tool only — not a loan commitment or financial advice. Does not include rental income taxes, HOA fees, or capital expenditure reserves. Principal paydown uses a simplified average. Consult a CPA for tax guidance. Shalanda Smith · NMLS #554554 · Powered by Secure Choice Lending · NMLS #1689518
       </p>
     </section>

@@ -65,12 +65,12 @@ function pct(n: number): string {
 
 // ── STYLES ────────────────────────────────────────────────────────────────────
 
-const navy = "#1a3a5c";
-const copper = "#b5621e";
-const copperOnNavy = "#e1a06d";
-const bg = "#f7f5f2";
-const white = "#ffffff";
-const muted = "#3d4f63";
+const navy = "var(--cl-charcoal)";
+const copper = "var(--cl-cognac-ink)";
+const copperOnNavy = "var(--cl-cognac-ink)";
+const bg = "var(--cl-charcoal)";
+const white = "var(--cl-charcoal)";
+const muted = "var(--cl-taupe-strong)";
 const green = "#2d7a2d";
 const greenBg = "#e8f2e8";
 const red = "#8b1a1a";
@@ -79,42 +79,42 @@ const yellow = "#7a6000";
 const yellowBg = "#f5f0e0";
 
 const S = {
-  page: { backgroundColor: bg, minHeight: "100vh", fontFamily: "'Outfit', sans-serif", color: navy } as React.CSSProperties,
-  hero: { backgroundColor: navy, padding: "64px 24px 48px", textAlign: "center" as const },
-  eyebrow: { fontSize: "11px", letterSpacing: "0.18em", textTransform: "uppercase" as const, color: copperOnNavy, marginBottom: "16px", fontWeight: 500 },
-  heroH1: { fontFamily: "'Lora', serif", fontSize: "clamp(26px, 4vw, 42px)", fontWeight: 700, color: white, lineHeight: 1.15, marginBottom: "16px" },
-  heroSub: { fontSize: "16px", color: "rgba(255,255,255,0.7)", maxWidth: "560px", margin: "0 auto 32px", lineHeight: 1.6 },
+  page: { backgroundColor: "var(--cl-ivory)", minHeight: "100vh", fontFamily: "'Outfit', sans-serif", color: "var(--cl-charcoal)" } as React.CSSProperties,
+  hero: { backgroundColor: "var(--cl-stone)", padding: "64px 24px 48px", textAlign: "center" as const },
+  eyebrow: { fontSize: "11px", letterSpacing: "0.18em", textTransform: "uppercase" as const, color: "var(--cl-cognac-ink)", marginBottom: "16px", fontWeight: 500 },
+  heroH1: { fontFamily: "'Lora', serif", fontSize: "clamp(26px, 4vw, 42px)", fontWeight: 700, color: "var(--cl-charcoal)", lineHeight: 1.15, marginBottom: "16px" },
+  heroSub: { fontSize: "16px", color: "var(--cl-taupe-strong)", maxWidth: "560px", margin: "0 auto 32px", lineHeight: 1.6 },
   tabBar: { display: "flex", justifyContent: "center", gap: "8px", flexWrap: "wrap" as const },
   tabBtn: (active: boolean): React.CSSProperties => ({
-    padding: "10px 22px", borderRadius: "6px",
-    border: active ? "none" : "1px solid rgba(255,255,255,0.25)",
-    backgroundColor: active ? copper : "transparent",
-    color: active ? white : "rgba(255,255,255,0.75)",
+    padding: "10px 22px", borderRadius: 0,
+    border: active ? "none" : "1px solid var(--cl-olive)",
+    backgroundColor: active ? "var(--cl-olive)" : "transparent",
+    color: active ? "var(--cl-white)" : "var(--cl-olive)",
     fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: "14px",
     cursor: "pointer", transition: "all 0.2s", letterSpacing: "0.01em",
   }),
   body: { maxWidth: "900px", margin: "0 auto", padding: "48px 24px 80px" },
-  card: { backgroundColor: white, borderRadius: "12px", boxShadow: "0 2px 16px rgba(26,58,92,0.08)", overflow: "hidden" as const },
-  cardHeader: { backgroundColor: navy, padding: "24px 32px" },
-  cardTitle: { fontFamily: "'Lora', serif", fontSize: "20px", fontWeight: 700, color: white, margin: 0 },
-  cardSub: { fontSize: "13px", color: "rgba(255,255,255,0.65)", marginTop: "4px" },
+  card: { backgroundColor: "var(--cl-white)", borderRadius: 0, boxShadow: "0 2px 16px rgba(41, 43, 39, 0.08)", overflow: "hidden" as const },
+  cardHeader: { backgroundColor: "var(--cl-stone)", padding: "24px 32px" },
+  cardTitle: { fontFamily: "'Lora', serif", fontSize: "20px", fontWeight: 700, color: "var(--cl-charcoal)", margin: 0 },
+  cardSub: { fontSize: "13px", color: "var(--cl-taupe-strong)", marginTop: "4px" },
   cardBody: { padding: "32px" },
   grid2: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "20px", marginBottom: "24px" } as React.CSSProperties,
-  label: { display: "block", fontSize: "12px", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase" as const, color: muted, marginBottom: "6px" },
-  input: { width: "100%", padding: "10px 14px", border: "1.5px solid rgba(26,58,92,0.18)", borderRadius: "6px", fontSize: "15px", fontFamily: "'Outfit', sans-serif", color: navy, backgroundColor: "#fafafa", boxSizing: "border-box" as const },
-  select: { width: "100%", padding: "10px 14px", border: "1.5px solid rgba(26,58,92,0.18)", borderRadius: "6px", fontSize: "15px", fontFamily: "'Outfit', sans-serif", color: navy, backgroundColor: "#fafafa", boxSizing: "border-box" as const },
-  divider: { border: "none", borderTop: "1px solid rgba(26,58,92,0.1)", margin: "28px 0" },
+  label: { display: "block", fontSize: "12px", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase" as const, color: "var(--cl-taupe-strong)", marginBottom: "6px" },
+  input: { width: "100%", padding: "10px 14px", border: "1.5px solid rgba(41, 43, 39, 0.18)", borderRadius: 0, fontSize: "15px", fontFamily: "'Outfit', sans-serif", color: "var(--cl-charcoal)", backgroundColor: "var(--cl-ivory)", boxSizing: "border-box" as const },
+  select: { width: "100%", padding: "10px 14px", border: "1.5px solid rgba(41, 43, 39, 0.18)", borderRadius: 0, fontSize: "15px", fontFamily: "'Outfit', sans-serif", color: "var(--cl-charcoal)", backgroundColor: "var(--cl-ivory)", boxSizing: "border-box" as const },
+  divider: { border: "none", borderTop: "1px solid rgba(41, 43, 39, 0.1)", margin: "28px 0" },
   resultsGrid: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "16px", marginBottom: "20px" } as React.CSSProperties,
-  resultBox: (highlight?: boolean): React.CSSProperties => ({ backgroundColor: highlight ? navy : "#f0f4f8", borderRadius: "8px", padding: "16px 20px", textAlign: "center" as const }),
-  resultLabel: (highlight?: boolean): React.CSSProperties => ({ fontSize: "11px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" as const, color: highlight ? "rgba(255,255,255,0.6)" : muted, marginBottom: "6px" }),
-  resultValue: (highlight?: boolean): React.CSSProperties => ({ fontFamily: "'Lora', serif", fontSize: "22px", fontWeight: 700, color: highlight ? copperOnNavy : navy }),
-  disclaimer: { fontSize: "11px", color: muted, lineHeight: 1.6, marginTop: "20px", padding: "16px", backgroundColor: "#f0f4f8", borderRadius: "6px", borderLeft: `3px solid ${copper}` },
-  cta: { display: "inline-block", marginTop: "20px", backgroundColor: copper, color: white, padding: "14px 28px", borderRadius: "6px", fontWeight: 700, fontSize: "14px", textDecoration: "none", letterSpacing: "0.02em" },
-  toggle: (active: boolean): React.CSSProperties => ({ background: "none", border: 0, padding: 0, fontFamily: "inherit", textAlign: "left" as const, display: "inline-flex", alignItems: "center", gap: "10px", cursor: "pointer", fontSize: "14px", color: navy, fontWeight: active ? 600 : 400, userSelect: "none" as const }),
-  toggleBox: (active: boolean): React.CSSProperties => ({ width: "40px", height: "22px", borderRadius: "11px", backgroundColor: active ? copper : "rgba(26,58,92,0.2)", position: "relative" as const, transition: "background-color 0.2s", flexShrink: 0 }),
-  toggleKnob: (active: boolean): React.CSSProperties => ({ position: "absolute" as const, top: "3px", left: active ? "21px" : "3px", width: "16px", height: "16px", borderRadius: "50%", backgroundColor: white, transition: "left 0.2s", boxShadow: "0 1px 4px rgba(0,0,0,0.2)" }),
-  compareCol: { flex: 1, backgroundColor: "#f0f4f8", borderRadius: "10px", padding: "20px" } as React.CSSProperties,
-  compareColHighlight: { flex: 1, backgroundColor: navy, borderRadius: "10px", padding: "20px" } as React.CSSProperties,
+  resultBox: (highlight?: boolean): React.CSSProperties => ({ backgroundColor: highlight ? "var(--cl-stone)" : "var(--cl-ivory)", borderRadius: 0, padding: "16px 20px", textAlign: "center" as const }),
+  resultLabel: (highlight?: boolean): React.CSSProperties => ({ fontSize: "11px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" as const, color: highlight ? "var(--cl-taupe-strong)" : "var(--cl-taupe-strong)", marginBottom: "6px" }),
+  resultValue: (highlight?: boolean): React.CSSProperties => ({ fontFamily: "'Lora', serif", fontSize: "22px", fontWeight: 700, color: highlight ? "var(--cl-cognac-ink)" : "var(--cl-charcoal)" }),
+  disclaimer: { fontSize: "11px", color: "var(--cl-taupe-strong)", lineHeight: 1.6, marginTop: "20px", padding: "16px", backgroundColor: "var(--cl-ivory)", borderRadius: 0, borderLeft: `3px solid var(--cl-cognac)` },
+  cta: { display: "inline-block", marginTop: "20px", backgroundColor: "var(--cl-olive)", color: "var(--cl-white)", padding: "14px 28px", borderRadius: 0, fontWeight: 700, fontSize: "14px", textDecoration: "none", letterSpacing: "0.02em" },
+  toggle: (active: boolean): React.CSSProperties => ({ background: "none", border: 0, padding: 0, fontFamily: "inherit", textAlign: "left" as const, display: "inline-flex", alignItems: "center", gap: "10px", cursor: "pointer", fontSize: "14px", color: "var(--cl-charcoal)", fontWeight: active ? 600 : 400, userSelect: "none" as const }),
+  toggleBox: (active: boolean): React.CSSProperties => ({ width: "40px", height: "22px", borderRadius: 0, backgroundColor: active ? "var(--cl-olive)" : "rgba(41, 43, 39, 0.2)", position: "relative" as const, transition: "background-color 0.2s", flexShrink: 0 }),
+  toggleKnob: (active: boolean): React.CSSProperties => ({ position: "absolute" as const, top: "3px", left: active ? "21px" : "3px", width: "16px", height: "16px", borderRadius: "50%", backgroundColor: "var(--cl-white)", transition: "left 0.2s", boxShadow: "0 1px 4px rgba(41, 43, 39, 0.2)" }),
+  compareCol: { flex: 1, backgroundColor: "var(--cl-ivory)", borderRadius: 0, padding: "20px" } as React.CSSProperties,
+  compareColHighlight: { flex: 1, backgroundColor: "var(--cl-stone)", borderRadius: 0, padding: "20px" } as React.CSSProperties,
 };
 
 function Toggle({ active, onToggle, label }: { active: boolean; onToggle: () => void; label: string }) {
@@ -146,16 +146,16 @@ function DTIGauge({ dti }: { dti: number }) {
   return (
     <div style={{ marginBottom: "24px" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "8px" }}>
-        <span style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase" as const, color: muted }}>Debt-to-Income Ratio</span>
+        <span style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase" as const, color: "var(--cl-taupe-strong)" }}>Debt-to-Income Ratio</span>
         <span style={{ fontFamily: "'Lora', serif", fontSize: "28px", fontWeight: 700, color }}>{pct(dti)}</span>
       </div>
-      <div style={{ height: "10px", backgroundColor: "#e0e8f0", borderRadius: "5px", overflow: "hidden" as const }}>
-        <div style={{ height: "100%", width: `${barWidth}%`, backgroundColor: color, borderRadius: "5px", transition: "width 0.4s ease" }} />
+      <div style={{ height: "10px", backgroundColor: "var(--cl-tint)", borderRadius: 0, overflow: "hidden" as const }}>
+        <div style={{ height: "100%", width: `${barWidth}%`, backgroundColor: color, borderRadius: 0, transition: "width 0.4s ease" }} />
       </div>
-      <div style={{ display: "flex", justifyContent: "space-between", fontSize: "11px", color: muted, marginTop: "4px" }}>
-        <span>0%</span><span style={{ color: green }}>36%</span><span style={{ color: copper }}>43%</span><span style={{ color: red }}>50%+</span><span>60%</span>
+      <div style={{ display: "flex", justifyContent: "space-between", fontSize: "11px", color: "var(--cl-taupe-strong)", marginTop: "4px" }}>
+        <span>0%</span><span style={{ color: "#2d7a2d" }}>36%</span><span style={{ color: "var(--cl-cognac-ink)" }}>43%</span><span style={{ color: "#8b1a1a" }}>50%+</span><span>60%</span>
       </div>
-      <div style={{ marginTop: "10px", padding: "10px 14px", backgroundColor: dti <= 36 ? greenBg : dti <= 43 ? yellowBg : redBg, borderRadius: "6px", fontSize: "13px", color: dti <= 36 ? green : dti <= 43 ? yellow : red, fontWeight: 500 }}>
+      <div style={{ marginTop: "10px", padding: "10px 14px", backgroundColor: dti <= 36 ? "#e8f2e8" : dti <= 43 ? "#f5f0e0" : "#f5e8e8", borderRadius: 0, fontSize: "13px", color: dti <= 36 ? "#2d7a2d" : dti <= 43 ? "#7a6000" : "#8b1a1a", fontWeight: 500 }}>
         {label}
       </div>
     </div>
@@ -249,7 +249,7 @@ export function TexasPaymentCalc() {
         <p style={S.cardSub}>Estimate the complete monthly housing expense for a specific Texas property</p>
       </div>
       <div style={S.cardBody}>
-        <div style={{ fontSize: "14px", lineHeight: 1.65, color: navy, marginBottom: "24px", padding: "16px 18px", backgroundColor: "#f7efe7", borderRadius: "8px", borderLeft: `4px solid ${copper}` }}>
+        <div style={{ fontSize: "14px", lineHeight: 1.65, color: "var(--cl-charcoal)", marginBottom: "24px", padding: "16px 18px", backgroundColor: "var(--cl-tint)", borderRadius: 0, borderLeft: `4px solid var(--cl-cognac)` }}>
           Use the property’s full combined tax rate and actual insurance quotes when available. County averages can miss city, school district, MUD, and other local taxes.
         </div>
         <div style={S.grid2}>
@@ -278,7 +278,7 @@ export function TexasPaymentCalc() {
           <div>
             <label htmlFor="txpay-combined-property-tax-rate" style={S.label}>Combined Property Tax Rate (%)</label>
             <input id="txpay-combined-property-tax-rate" style={S.input} type="number" value={taxRate} onChange={e => setTaxRate(e.target.value)} min="0" max="10" step="0.01" />
-            <div style={{ fontSize: "11px", color: muted, marginTop: "4px", lineHeight: 1.4 }}>Include every taxing jurisdiction for the property, including any MUD.</div>
+            <div style={{ fontSize: "11px", color: "var(--cl-taupe-strong)", marginTop: "4px", lineHeight: 1.4 }}>Include every taxing jurisdiction for the property, including any MUD.</div>
           </div>
           <div><label htmlFor="txpay-annual-homeowners-insurance" style={S.label}>Annual Homeowners Insurance ($)</label><input id="txpay-annual-homeowners-insurance" style={S.input} type="number" value={insurance} onChange={e => setInsurance(e.target.value)} min="0" step="100" /></div>
           <div><label htmlFor="txpay-annual-flood-insurance-optional" style={S.label}>Annual Flood Insurance ($, Optional)</label><input id="txpay-annual-flood-insurance-optional" style={S.input} type="number" value={floodInsurance} onChange={e => setFloodInsurance(e.target.value)} min="0" step="100" /></div>
@@ -287,7 +287,7 @@ export function TexasPaymentCalc() {
             <div>
               <label htmlFor="txpay-monthly-pmi-quote" style={S.label}>Monthly PMI Quote ($)</label>
               <input id="txpay-monthly-pmi-quote" style={S.input} type="number" value={monthlyPmi} onChange={e => setMonthlyPmi(e.target.value)} min="0" step="10" />
-              <div style={{ fontSize: "11px", color: muted, marginTop: "4px", lineHeight: 1.4 }}>Enter 0 if PMI does not apply. Actual PMI requires a quote.</div>
+              <div style={{ fontSize: "11px", color: "var(--cl-taupe-strong)", marginTop: "4px", lineHeight: 1.4 }}>Enter 0 if PMI does not apply. Actual PMI requires a quote.</div>
             </div>
           )}
           {loanType === "va" && (
@@ -311,8 +311,8 @@ export function TexasPaymentCalc() {
           )}
         </div>
 
-        <div style={{ backgroundColor: "#f0f4f8", borderRadius: "8px", padding: "16px 20px", fontSize: "13px", color: muted, lineHeight: 1.65 }}>
-          <strong style={{ color: navy }}>Loan structure</strong><br />
+        <div style={{ backgroundColor: "var(--cl-ivory)", borderRadius: 0, padding: "16px 20px", fontSize: "13px", color: "var(--cl-taupe-strong)", lineHeight: 1.65 }}>
+          <strong style={{ color: "var(--cl-charcoal)" }}>Loan structure</strong><br />
           Down payment: {fmt(downAmt)} ({downPct.toFixed(2)}%)<br />
           Base loan amount: {fmt(baseLoan)}
           {hasUpfrontFee && <><br />{upfrontFeeLabel}: {fmt(upfrontFee)} ({upfrontFeePct.toFixed(2)}%)</>}
@@ -321,7 +321,7 @@ export function TexasPaymentCalc() {
         </div>
 
         <hr style={S.divider} />
-        <h3 style={{ fontFamily: "'Lora', serif", fontSize: "18px", color: navy, margin: "0 0 16px" }}>Estimated monthly housing expense</h3>
+        <h3 style={{ fontFamily: "'Lora', serif", fontSize: "18px", color: "var(--cl-charcoal)", margin: "0 0 16px" }}>Estimated monthly housing expense</h3>
         <div aria-live="polite" style={S.resultsGrid}>
           <ResultBox label="Principal & Interest" value={fmtDec(pi)} />
           <ResultBox label="Property Taxes" value={fmtDec(monthlyTax)} />
@@ -331,12 +331,12 @@ export function TexasPaymentCalc() {
           {monthlyMI > 0 && <ResultBox label={miLabel + " / Mo"} value={fmtDec(monthlyMI)} />}
           <ResultBox label="Estimated Total Monthly" value={fmtDec(total)} highlight />
         </div>
-        <div style={{ fontSize: "13px", color: navy, marginBottom: "12px", lineHeight: 1.6 }}>
+        <div style={{ fontSize: "13px", color: "var(--cl-charcoal)", marginBottom: "12px", lineHeight: 1.6 }}>
           Estimated down payment plus any fee paid upfront: <strong>{fmt(estimatedUpfront)}</strong>. This is not cash to close and does not include closing costs, prepaid expenses, credits, or reserves.
         </div>
-        {loanType === "fha" && <div style={{ fontSize: "13px", color: copper, marginBottom: "12px", fontWeight: 500 }}>FHA monthly MIP is estimated at 0.55% annually. The actual amount and duration depend on the final loan structure and current FHA rules.</div>}
-        {loanType === "usda" && <div style={{ fontSize: "13px", color: copper, marginBottom: "12px", fontWeight: 500 }}>USDA calculations use a 1.00% upfront guarantee fee and 0.35% annual fee. Eligibility and final fees must be verified.</div>}
-        {loanType === "va" && <div style={{ fontSize: "13px", color: copper, marginBottom: "12px", fontWeight: 500 }}>VA loans have no monthly mortgage insurance. Funding-fee exemption and the applicable fee must be verified with the Certificate of Eligibility and loan file.</div>}
+        {loanType === "fha" && <div style={{ fontSize: "13px", color: "var(--cl-cognac-ink)", marginBottom: "12px", fontWeight: 500 }}>FHA monthly MIP is estimated at 0.55% annually. The actual amount and duration depend on the final loan structure and current FHA rules.</div>}
+        {loanType === "usda" && <div style={{ fontSize: "13px", color: "var(--cl-cognac-ink)", marginBottom: "12px", fontWeight: 500 }}>USDA calculations use a 1.00% upfront guarantee fee and 0.35% annual fee. Eligibility and final fees must be verified.</div>}
+        {loanType === "va" && <div style={{ fontSize: "13px", color: "var(--cl-cognac-ink)", marginBottom: "12px", fontWeight: 500 }}>VA loans have no monthly mortgage insurance. Funding-fee exemption and the applicable fee must be verified with the Certificate of Eligibility and loan file.</div>}
         <div style={S.disclaimer}>Educational estimate only. This calculator does not determine eligibility, approval, cash to close, or final loan terms. Property taxes, insurance, HOA dues, mortgage insurance, agency fees, and rates must be verified for the specific borrower and property. Shalanda Smith · NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · NMLS #1689518</div>
       </div>
     </div>
@@ -391,20 +391,20 @@ export function VALoanCalc() {
           <ResultBox label="Monthly PMI" value="$0 — Never" />
           <ResultBox label="Monthly P&I" value={fmtDec(vaPI)} highlight />
         </div>
-        <div style={{ fontFamily: "'Lora', serif", fontSize: "16px", fontWeight: 700, color: navy, marginBottom: "16px" }}>VA vs. Conventional — Side by Side</div>
+        <div style={{ fontFamily: "'Lora', serif", fontSize: "16px", fontWeight: 700, color: "var(--cl-charcoal)", marginBottom: "16px" }}>VA vs. Conventional — Side by Side</div>
         <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" as const }}>
           <div style={S.compareColHighlight}>
-            <div style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase" as const, color: copperOnNavy, fontWeight: 700, marginBottom: "12px" }}>VA Loan</div>
-            {[["Down Payment", fmt(downAmt)], ["Monthly PMI", "$0 — Ever"], ["Monthly P&I", fmtDec(vaPI)]].map(([l, v]) => (<div key={l} style={{ marginBottom: "12px" }}><div style={{ color: "rgba(255,255,255,0.65)", fontSize: "13px", marginBottom: "2px" }}>{l}</div><div style={{ color: l === "Monthly P&I" ? copper : white, fontFamily: l === "Monthly P&I" ? "'Lora', serif" : "inherit", fontWeight: 700, fontSize: l === "Monthly P&I" ? "22px" : "16px" }}>{v}</div></div>))}
+            <div style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "var(--cl-cognac-ink)", fontWeight: 700, marginBottom: "12px" }}>VA Loan</div>
+            {[["Down Payment", fmt(downAmt)], ["Monthly PMI", "$0 — Ever"], ["Monthly P&I", fmtDec(vaPI)]].map(([l, v]) => (<div key={l} style={{ marginBottom: "12px" }}><div style={{ color: "var(--cl-taupe-strong)", fontSize: "13px", marginBottom: "2px" }}>{l}</div><div style={{ color: l === "Monthly P&I" ? "var(--cl-cognac-ink)" : "var(--cl-charcoal)", fontFamily: l === "Monthly P&I" ? "'Lora', serif" : "inherit", fontWeight: 700, fontSize: l === "Monthly P&I" ? "22px" : "16px" }}>{v}</div></div>))}
           </div>
           <div style={S.compareCol}>
-            <div style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase" as const, color: muted, fontWeight: 700, marginBottom: "12px" }}>Conventional</div>
-            <div style={{ marginBottom: "12px" }}><div style={{ color: muted, fontSize: "13px", marginBottom: "2px" }}>Down Payment</div><div style={{ fontWeight: 700, fontSize: "16px", color: navy }}>{fmt(downAmt)}</div></div>
-            <div style={{ marginBottom: "12px" }}><div style={{ color: muted, fontSize: "13px", marginBottom: "2px" }}>Monthly PMI</div><div style={{ fontWeight: 700, fontSize: "16px", color: navy }}>{convPMI > 0 ? fmtDec(convPMI) : "$0 (20%+ down)"}</div></div>
-            <div><div style={{ color: muted, fontSize: "13px", marginBottom: "2px" }}>Monthly P&I + PMI</div><div style={{ fontFamily: "'Lora', serif", fontWeight: 700, fontSize: "22px", color: navy }}>{fmtDec(convTotal)}</div></div>
+            <div style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "var(--cl-taupe-strong)", fontWeight: 700, marginBottom: "12px" }}>Conventional</div>
+            <div style={{ marginBottom: "12px" }}><div style={{ color: "var(--cl-taupe-strong)", fontSize: "13px", marginBottom: "2px" }}>Down Payment</div><div style={{ fontWeight: 700, fontSize: "16px", color: "var(--cl-charcoal)" }}>{fmt(downAmt)}</div></div>
+            <div style={{ marginBottom: "12px" }}><div style={{ color: "var(--cl-taupe-strong)", fontSize: "13px", marginBottom: "2px" }}>Monthly PMI</div><div style={{ fontWeight: 700, fontSize: "16px", color: "var(--cl-charcoal)" }}>{convPMI > 0 ? fmtDec(convPMI) : "$0 (20%+ down)"}</div></div>
+            <div><div style={{ color: "var(--cl-taupe-strong)", fontSize: "13px", marginBottom: "2px" }}>Monthly P&I + PMI</div><div style={{ fontFamily: "'Lora', serif", fontWeight: 700, fontSize: "22px", color: "var(--cl-charcoal)" }}>{fmtDec(convTotal)}</div></div>
           </div>
         </div>
-        {vaSavingsPerMonth > 0 && <div style={{ marginTop: "16px", padding: "14px 20px", backgroundColor: greenBg, borderRadius: "8px", borderLeft: `3px solid ${green}` }}><span style={{ fontWeight: 700, color: green }}>VA saves you {fmtDec(vaSavingsPerMonth)}/month</span><span style={{ color: green, fontSize: "14px" }}> — that's {fmt(vaSavings5yr)} over 5 years.</span></div>}
+        {vaSavingsPerMonth > 0 && <div style={{ marginTop: "16px", padding: "14px 20px", backgroundColor: "#e8f2e8", borderRadius: 0, borderLeft: `3px solid #2d7a2d` }}><span style={{ fontWeight: 700, color: "#2d7a2d" }}>VA saves you {fmtDec(vaSavingsPerMonth)}/month</span><span style={{ color: "#2d7a2d", fontSize: "14px" }}> — that's {fmt(vaSavings5yr)} over 5 years.</span></div>}
         <div style={{ marginBottom: "8px" }}><label htmlFor="valoan-conventional-rate-for-comparison" style={{ ...S.label, marginTop: "20px" }}>Conventional Rate for Comparison (%)</label><input id="valoan-conventional-rate-for-comparison" style={{ ...S.input, maxWidth: "160px" }} type="number" value={convRate} onChange={e => setConvRate(e.target.value)} min="1" max="15" step="0.05" /></div>
         <div style={S.disclaimer}>VA loan estimates include the VA funding fee financed into the loan. Funding fee percentages per VA guidelines as of 2024. A service-connected disability rating may waive the funding fee — verify with your lender. Shalanda Smith · NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · NMLS #1689518</div>
         <a href={BOOKING_LINKS.preapproval} target="_blank" rel="noopener noreferrer" style={S.cta}>Check Your VA Eligibility →</a>
@@ -444,15 +444,15 @@ export function VAFundingFeeCalc() {
   const totalLoan = loan + fundingFee;
 
   const calloutBox: React.CSSProperties = {
-    backgroundColor: "#fdf4e8",
-    border: `1.5px solid ${copper}`,
-    borderLeft: `4px solid ${copper}`,
-    borderRadius: "8px",
+    backgroundColor: "var(--cl-tint)",
+    border: `1.5px solid var(--cl-cognac)`,
+    borderLeft: `4px solid var(--cl-cognac)`,
+    borderRadius: 0,
     padding: "16px 20px",
     marginTop: "16px",
     fontSize: "13px",
     lineHeight: 1.6,
-    color: "#5a3210",
+    color: "var(--cl-cognac-ink)",
   };
 
   const radio: React.CSSProperties = {
@@ -461,7 +461,7 @@ export function VAFundingFeeCalc() {
     gap: "8px",
     cursor: "pointer",
     fontSize: "14px",
-    color: navy,
+    color: "var(--cl-charcoal)",
     marginRight: "20px",
   };
 
@@ -518,7 +518,7 @@ export function VAFundingFeeCalc() {
 
         {loanType === "cashout" && (
           <div style={calloutBox}>
-            <strong style={{ color: copper, display: "block", marginBottom: "6px" }}>Texas homestead law note</strong>
+            <strong style={{ color: "var(--cl-cognac-ink)", display: "block", marginBottom: "6px" }}>Texas homestead law note</strong>
             In Texas, a VA cash-out refinance is governed by Article XVI Section 50(a)(6) of the Texas Constitution. This is commonly used to convert an existing conventional loan to a VA loan — even if you are not taking cash out. However, Texas requires this transaction to be structured as a cash-out refinance, which carries a higher funding fee than an IRRRL. If your goal is simply to move from a conventional loan to a VA loan without taking cash, contact us before applying — the structure of your transaction affects your costs.
           </div>
         )}
@@ -576,7 +576,7 @@ function TempBuydownCalc() {
     gap: "8px",
     cursor: "pointer",
     fontSize: "14px",
-    color: navy,
+    color: "var(--cl-charcoal)",
     marginRight: "20px",
   };
 
@@ -587,16 +587,16 @@ function TempBuydownCalc() {
     fontWeight: 600,
     letterSpacing: "0.08em",
     textTransform: "uppercase" as const,
-    color: "rgba(255,255,255,0.7)",
-    backgroundColor: navy,
+    color: "var(--cl-taupe-strong)",
+    backgroundColor: "var(--cl-stone)",
   };
   const td = (sub: boolean): React.CSSProperties => ({
     padding: "10px 14px",
     fontSize: "14px",
-    color: sub ? copper : navy,
+    color: sub ? "var(--cl-cognac-ink)" : "var(--cl-charcoal)",
     fontWeight: sub ? 700 : 500,
-    backgroundColor: sub ? "#fdf4e8" : "#ffffff",
-    borderBottom: "1px solid rgba(26,58,92,0.08)",
+    backgroundColor: sub ? "var(--cl-tint)" : "var(--cl-white)",
+    borderBottom: "1px solid rgba(41, 43, 39, 0.08)",
   });
 
   return (
@@ -651,7 +651,7 @@ function TempBuydownCalc() {
 
         <hr style={S.divider} />
 
-        <div style={{ overflowX: "auto" as const, borderRadius: "8px", border: "1px solid rgba(26,58,92,0.1)" }}>
+        <div style={{ overflowX: "auto" as const, borderRadius: 0, border: "1px solid rgba(41, 43, 39, 0.1)" }}>
           <table style={{ width: "100%", borderCollapse: "collapse" as const }}>
             <thead>
               <tr>
@@ -676,7 +676,7 @@ function TempBuydownCalc() {
           <div style={S.resultBox(false)}>
             <div style={S.resultLabel(false)}>Estimated Buydown Cost</div>
             <div style={S.resultValue(false)}>{fmt(totalCost)}</div>
-            <div style={{ fontSize: "11px", color: muted, marginTop: "8px", lineHeight: 1.5 }}>
+            <div style={{ fontSize: "11px", color: "var(--cl-taupe-strong)", marginTop: "8px", lineHeight: 1.5 }}>
               This is what the builder, seller, or lender pays upfront to fund your reduced payments
             </div>
           </div>
@@ -686,7 +686,7 @@ function TempBuydownCalc() {
           </div>
         </div>
 
-        <div style={{ marginTop: "20px", padding: "16px 20px", backgroundColor: "#fdf4e8", borderLeft: `4px solid ${copper}`, borderRadius: "8px", fontSize: "13px", lineHeight: 1.6, color: "#5a3210" }}>
+        <div style={{ marginTop: "20px", padding: "16px 20px", backgroundColor: "var(--cl-tint)", borderLeft: `4px solid var(--cl-cognac)`, borderRadius: 0, fontSize: "13px", lineHeight: 1.6, color: "var(--cl-cognac-ink)" }}>
           Temporary buydowns are commonly offered as builder and seller concessions. The cost is paid upfront at closing — your reduced payments in the early years are funded from that escrow account, not from a change in your actual loan rate.
         </div>
 
@@ -718,28 +718,28 @@ function VAEntitlementCalc() {
   const downPaymentRequired = overLimit ? (price - maxPurchaseNoDown) * 0.25 : 0;
 
   const copperCallout: React.CSSProperties = {
-    backgroundColor: "#fdf4e8",
-    borderLeft: `4px solid ${copper}`,
-    borderRadius: "8px",
+    backgroundColor: "var(--cl-tint)",
+    borderLeft: `4px solid var(--cl-cognac)`,
+    borderRadius: 0,
     padding: "16px 20px",
     marginTop: "16px",
     fontSize: "13px",
     lineHeight: 1.6,
-    color: "#5a3210",
+    color: "var(--cl-cognac-ink)",
   };
   const navyCallout: React.CSSProperties = {
-    backgroundColor: navy,
-    borderLeft: `4px solid ${copper}`,
-    borderRadius: "8px",
+    backgroundColor: "var(--cl-stone)",
+    borderLeft: `4px solid var(--cl-cognac)`,
+    borderRadius: 0,
     padding: "16px 20px",
     marginTop: "12px",
     fontSize: "13px",
     lineHeight: 1.6,
-    color: "rgba(255,255,255,0.92)",
+    color: "var(--cl-charcoal)",
   };
   const helper: React.CSSProperties = {
     fontSize: "11px",
-    color: muted,
+    color: "var(--cl-taupe-strong)",
     marginTop: "4px",
     lineHeight: 1.4,
   };
@@ -751,7 +751,7 @@ function VAEntitlementCalc() {
         <p style={S.cardSub}>How much VA entitlement do you have left for a second home?</p>
       </div>
       <div style={S.cardBody}>
-        <p style={{ fontSize: "14px", lineHeight: 1.6, color: navy, marginBottom: "24px" }}>
+        <p style={{ fontSize: "14px", lineHeight: 1.6, color: "var(--cl-charcoal)", marginBottom: "24px" }}>
           If you already have a VA loan, you may still have remaining entitlement to buy another home — without selling your current one. This is common for PCS moves. Here's how to calculate what you have left.
         </p>
 
@@ -771,12 +771,12 @@ function VAEntitlementCalc() {
             <input id="vaent-hub-purchase-price-of-new-home" style={S.input} type="number" value={purchasePrice} onChange={e => setPurchasePrice(e.target.value)} min="0" step="1000" />
           </div>
           <div style={{ gridColumn: "1 / -1" }}>
-            <label htmlFor="vaent-hub-disabled" style={{ display: "inline-flex", alignItems: "center", gap: "8px", cursor: "pointer", fontSize: "14px", color: navy, fontWeight: 600 }}>
+            <label htmlFor="vaent-hub-disabled" style={{ display: "inline-flex", alignItems: "center", gap: "8px", cursor: "pointer", fontSize: "14px", color: "var(--cl-charcoal)", fontWeight: 600 }}>
               <input id="vaent-hub-disabled" type="checkbox" checked={disabled} onChange={e => setDisabled(e.target.checked)} />
               I have a service-connected disability rating of 10% or higher
             </label>
             {disabled && (
-              <div style={{ fontSize: "13px", color: copper, marginTop: "8px", fontWeight: 500 }}>
+              <div style={{ fontSize: "13px", color: "var(--cl-cognac-ink)", marginTop: "8px", fontWeight: 500 }}>
                 ✓ VA funding fee is waived. (Does not affect your entitlement math.)
               </div>
             )}
@@ -794,19 +794,19 @@ function VAEntitlementCalc() {
 
         {exhausted && (
           <div style={copperCallout}>
-            <strong style={{ color: copper, display: "block", marginBottom: "6px" }}>Full entitlement in use</strong>
+            <strong style={{ color: "var(--cl-cognac-ink)", display: "block", marginBottom: "6px" }}>Full entitlement in use</strong>
             Based on these numbers, your full entitlement is in use. You may still be able to purchase using VA financing with a down payment, or by restoring your entitlement. Contact us to review your options — 254-935-9331.
           </div>
         )}
         {!exhausted && !overLimit && (
           <div style={copperCallout}>
-            <strong style={{ color: copper, display: "block", marginBottom: "6px" }}>A down payment may not be required</strong>
+            <strong style={{ color: "var(--cl-cognac-ink)", display: "block", marginBottom: "6px" }}>A down payment may not be required</strong>
             You can purchase this home using your remaining VA entitlement; a down payment may not be required for eligible borrowers.
           </div>
         )}
         {overLimit && (
           <div style={copperCallout}>
-            <strong style={{ color: copper, display: "block", marginBottom: "6px" }}>Partial entitlement — small down payment needed</strong>
+            <strong style={{ color: "var(--cl-cognac-ink)", display: "block", marginBottom: "6px" }}>Partial entitlement — small down payment needed</strong>
             You can still use your remaining VA entitlement on this purchase. Estimated down payment required: <strong>{fmt(downPaymentRequired)}</strong>. This covers the gap between your remaining entitlement and the purchase price.
           </div>
         )}
@@ -816,7 +816,7 @@ function VAEntitlementCalc() {
         </div>
 
         <div style={navyCallout}>
-          <strong style={{ color: copper, display: "block", marginBottom: "6px" }}>PCS move?</strong>
+          <strong style={{ color: "var(--cl-cognac-ink)", display: "block", marginBottom: "6px" }}>PCS move?</strong>
           You may be able to rent your current home and use remaining entitlement to buy at your new duty station — even if you still owe on the first VA loan. This is one of the most powerful and underused VA benefits available.
         </div>
 
@@ -864,8 +864,8 @@ function FHAvsConvCalc() {
   const winner = fha5yr < conv5yr ? "fha" : "conv";
 
   const colStyle = (w: "fha" | "conv"): React.CSSProperties => ({
-    flex: 1, minWidth: "220px", backgroundColor: winner === w ? greenBg : "#f0f4f8",
-    borderRadius: "10px", padding: "20px", borderLeft: winner === w ? `3px solid ${green}` : "none",
+    flex: 1, minWidth: "220px", backgroundColor: winner === w ? "#e8f2e8" : "var(--cl-ivory)",
+    borderRadius: 0, padding: "20px", borderLeft: winner === w ? `3px solid #2d7a2d` : "none",
   });
 
   return (
@@ -883,17 +883,17 @@ function FHAvsConvCalc() {
         <hr style={S.divider} />
         <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" as const, marginBottom: "24px" }}>
           <div style={colStyle("fha")}>
-            <div style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase" as const, color: winner === "fha" ? green : muted, fontWeight: 700, marginBottom: "12px" }}>FHA Loan {winner === "fha" ? "★ Lower 5-yr Cost" : ""}</div>
-            {[["Down Payment", fmt(downAmt)], ["Upfront MIP (1.75%)", fmt(fhaUpfront) + " (financed)"], ["Monthly P&I", fmtDec(fhaPI)], ["Monthly MIP", fmtDec(fhaMIP)], ["Total Monthly", fmtDec(fhaTotal)], ["MIP Duration", fhaMIPForLife ? "Life of loan ⚠" : "Removed at 11 yrs"], ["5-Year Total", fmt(fha5yr)]].map(([l, v]) => (<div key={l} style={{ marginBottom: "10px" }}><div style={{ fontSize: "12px", color: muted }}>{l}</div><div style={{ fontWeight: 700, fontSize: "15px", color: l === "MIP Duration" && fhaMIPForLife ? red : navy }}>{v}</div></div>))}
+            <div style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase" as const, color: winner === "fha" ? "#2d7a2d" : "var(--cl-taupe-strong)", fontWeight: 700, marginBottom: "12px" }}>FHA Loan {winner === "fha" ? "★ Lower 5-yr Cost" : ""}</div>
+            {[["Down Payment", fmt(downAmt)], ["Upfront MIP (1.75%)", fmt(fhaUpfront) + " (financed)"], ["Monthly P&I", fmtDec(fhaPI)], ["Monthly MIP", fmtDec(fhaMIP)], ["Total Monthly", fmtDec(fhaTotal)], ["MIP Duration", fhaMIPForLife ? "Life of loan ⚠" : "Removed at 11 yrs"], ["5-Year Total", fmt(fha5yr)]].map(([l, v]) => (<div key={l} style={{ marginBottom: "10px" }}><div style={{ fontSize: "12px", color: "var(--cl-taupe-strong)" }}>{l}</div><div style={{ fontWeight: 700, fontSize: "15px", color: l === "MIP Duration" && fhaMIPForLife ? "#8b1a1a" : "var(--cl-charcoal)" }}>{v}</div></div>))}
           </div>
           <div style={colStyle("conv")}>
-            <div style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase" as const, color: winner === "conv" ? green : muted, fontWeight: 700, marginBottom: "12px" }}>Conventional {winner === "conv" ? "★ Lower 5-yr Cost" : ""}</div>
-            {[["Down Payment", fmt(downAmt)], ["Upfront Cost", "$0"], ["Monthly P&I", fmtDec(convPI)], ["Monthly PMI", convPMI > 0 ? fmtDec(convPMI) : "$0 (20%+ down)"], ["Total Monthly", fmtDec(convTotal)], ["PMI Duration", convPMI > 0 ? `Removed ~${Math.max(0, Math.round(pmiDropMonth / 12))} yrs (80% LTV)` : "No PMI"], ["5-Year Total", fmt(conv5yr)]].map(([l, v]) => (<div key={l} style={{ marginBottom: "10px" }}><div style={{ fontSize: "12px", color: muted }}>{l}</div><div style={{ fontWeight: 700, fontSize: "15px", color: navy }}>{v}</div></div>))}
+            <div style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase" as const, color: winner === "conv" ? "#2d7a2d" : "var(--cl-taupe-strong)", fontWeight: 700, marginBottom: "12px" }}>Conventional {winner === "conv" ? "★ Lower 5-yr Cost" : ""}</div>
+            {[["Down Payment", fmt(downAmt)], ["Upfront Cost", "$0"], ["Monthly P&I", fmtDec(convPI)], ["Monthly PMI", convPMI > 0 ? fmtDec(convPMI) : "$0 (20%+ down)"], ["Total Monthly", fmtDec(convTotal)], ["PMI Duration", convPMI > 0 ? `Removed ~${Math.max(0, Math.round(pmiDropMonth / 12))} yrs (80% LTV)` : "No PMI"], ["5-Year Total", fmt(conv5yr)]].map(([l, v]) => (<div key={l} style={{ marginBottom: "10px" }}><div style={{ fontSize: "12px", color: "var(--cl-taupe-strong)" }}>{l}</div><div style={{ fontWeight: 700, fontSize: "15px", color: "var(--cl-charcoal)" }}>{v}</div></div>))}
           </div>
         </div>
-        <div style={{ padding: "16px 20px", backgroundColor: navy, borderRadius: "8px", marginBottom: "8px" }}>
-          <div style={{ fontSize: "13px", color: "rgba(255,255,255,0.65)", marginBottom: "4px" }}>Key insight</div>
-          <div style={{ color: white, fontSize: "14px", lineHeight: 1.6 }}>{fhaMIPForLife ? `With less than 10% down, FHA MIP never goes away. That's ${fmtDec(fhaMIP)}/month for the life of the loan. If your credit supports conventional, PMI drops at 80% LTV — making it cheaper long-term in most cases.` : `With 10%+ down, FHA MIP drops off at year 11. Conventional PMI removes at ~80% LTV. The right choice depends on your rate spread and how long you plan to stay.`}</div>
+        <div style={{ padding: "16px 20px", backgroundColor: "var(--cl-stone)", borderRadius: 0, marginBottom: "8px" }}>
+          <div style={{ fontSize: "13px", color: "var(--cl-taupe-strong)", marginBottom: "4px" }}>Key insight</div>
+          <div style={{ color: "var(--cl-charcoal)", fontSize: "14px", lineHeight: 1.6 }}>{fhaMIPForLife ? `With less than 10% down, FHA MIP never goes away. That's ${fmtDec(fhaMIP)}/month for the life of the loan. If your credit supports conventional, PMI drops at 80% LTV — making it cheaper long-term in most cases.` : `With 10%+ down, FHA MIP drops off at year 11. Conventional PMI removes at ~80% LTV. The right choice depends on your rate spread and how long you plan to stay.`}</div>
         </div>
         <div style={S.disclaimer}>Results are estimates for educational purposes only. PMI rates vary by lender, credit, and LTV. FHA MIP rates reflect current HUD guidelines. Shalanda Smith · NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · NMLS #1689518</div>
         <a href={BOOKING_LINKS.preapproval} target="_blank" rel="noopener noreferrer" style={S.cta}>Run My Actual Scenario →</a>
@@ -983,43 +983,43 @@ function BudgetCalc() {
       </div>
       <div style={S.cardBody}>
         <div style={{ marginBottom: "28px" }}>
-          <div style={{ fontFamily: "'Lora', serif", fontSize: "16px", fontWeight: 700, color: navy, marginBottom: "16px", paddingBottom: "8px", borderBottom: `2px solid ${copper}` }}>
+          <div style={{ fontFamily: "'Lora', serif", fontSize: "16px", fontWeight: 700, color: "var(--cl-charcoal)", marginBottom: "16px", paddingBottom: "8px", borderBottom: `2px solid var(--cl-cognac)` }}>
             01 — Your Income
           </div>
           <div style={{ maxWidth: "320px" }}>
             <label htmlFor="budget-hub-gross-monthly-income-before-taxes" style={S.label}>Gross Monthly Income (before taxes)</label>
             <input id="budget-hub-gross-monthly-income-before-taxes" style={S.input} type="number" value={grossMonthly} onChange={e => setGrossMonthly(e.target.value)} min="1000" step="100" />
-            <div style={{ fontSize: "12px", color: muted, marginTop: "6px" }}>Annual: {fmt((parseFloat(grossMonthly) || 0) * 12)}</div>
+            <div style={{ fontSize: "12px", color: "var(--cl-taupe-strong)", marginTop: "6px" }}>Annual: {fmt((parseFloat(grossMonthly) || 0) * 12)}</div>
           </div>
         </div>
 
         <div style={{ marginBottom: "28px" }}>
-          <div style={{ fontFamily: "'Lora', serif", fontSize: "16px", fontWeight: 700, color: navy, marginBottom: "16px", paddingBottom: "8px", borderBottom: `2px solid ${copper}` }}>
+          <div style={{ fontFamily: "'Lora', serif", fontSize: "16px", fontWeight: 700, color: "var(--cl-charcoal)", marginBottom: "16px", paddingBottom: "8px", borderBottom: `2px solid var(--cl-cognac)` }}>
             02 — Monthly Debt Payments
           </div>
-          <div style={{ fontSize: "13px", color: muted, marginBottom: "14px" }}>Include minimum payments only — car, student loans, credit cards, personal loans. Do not include rent or utilities.</div>
+          <div style={{ fontSize: "13px", color: "var(--cl-taupe-strong)", marginBottom: "14px" }}>Include minimum payments only — car, student loans, credit cards, personal loans. Do not include rent or utilities.</div>
           {debts.map(row => (
             <div key={row.id} style={{ display: "flex", gap: "12px", marginBottom: "10px", alignItems: "center" }}>
               <input style={{ ...S.input, flex: 2 }} type="text" aria-label="Debt type" placeholder="Debt type (e.g. Car Payment)" value={row.label} onChange={e => updateDebt(row.id, "label", e.target.value)} />
               <input style={{ ...S.input, flex: 1, maxWidth: "140px" }} type="number" aria-label="Monthly payment" placeholder="$/mo" value={row.amount} onChange={e => updateDebt(row.id, "amount", e.target.value)} min="0" />
-              <button type="button" onClick={() => removeDebt(row.id)} style={{ background: "none", border: "none", color: muted, cursor: "pointer", fontSize: "18px", lineHeight: 1, padding: "0 4px" }} title="Remove" aria-label="Remove debt">×</button>
+              <button type="button" onClick={() => removeDebt(row.id)} style={{ background: "none", border: "none", color: "var(--cl-taupe-strong)", cursor: "pointer", fontSize: "18px", lineHeight: 1, padding: "0 4px" }} title="Remove" aria-label="Remove debt">×</button>
             </div>
           ))}
-          <button onClick={addDebt} style={{ marginTop: "4px", background: "none", border: `1px dashed rgba(26,58,92,0.3)`, borderRadius: "6px", padding: "8px 16px", color: navy, fontSize: "13px", cursor: "pointer", width: "100%" }}>
+          <button onClick={addDebt} style={{ marginTop: "4px", background: "none", border: `1px dashed rgba(41, 43, 39, 0.3)`, borderRadius: 0, padding: "8px 16px", color: "var(--cl-olive)", fontSize: "13px", cursor: "pointer", width: "100%" }}>
             + Add another debt
           </button>
           <div style={{ marginTop: "12px", display: "flex", justifyContent: "space-between", fontSize: "14px" }}>
-            <span style={{ color: muted }}>Total existing monthly debt</span>
-            <span style={{ fontWeight: 700, color: navy }}>{fmtDec(totalExistingDebt)}</span>
+            <span style={{ color: "var(--cl-taupe-strong)" }}>Total existing monthly debt</span>
+            <span style={{ fontWeight: 700, color: "var(--cl-charcoal)" }}>{fmtDec(totalExistingDebt)}</span>
           </div>
           {gross > 0 && <div style={{ marginTop: "4px", display: "flex", justifyContent: "space-between", fontSize: "13px" }}>
-            <span style={{ color: muted }}>Debt-only DTI (before housing)</span>
-            <span style={{ fontWeight: 600, color: currentDebtDTI > 25 ? red : green }}>{pct(currentDebtDTI)}</span>
+            <span style={{ color: "var(--cl-taupe-strong)" }}>Debt-only DTI (before housing)</span>
+            <span style={{ fontWeight: 600, color: currentDebtDTI > 25 ? "#8b1a1a" : "#2d7a2d" }}>{pct(currentDebtDTI)}</span>
           </div>}
         </div>
 
         <div style={{ marginBottom: "28px" }}>
-          <div style={{ fontFamily: "'Lora', serif", fontSize: "16px", fontWeight: 700, color: navy, marginBottom: "16px", paddingBottom: "8px", borderBottom: `2px solid ${copper}` }}>
+          <div style={{ fontFamily: "'Lora', serif", fontSize: "16px", fontWeight: 700, color: "var(--cl-charcoal)", marginBottom: "16px", paddingBottom: "8px", borderBottom: `2px solid var(--cl-cognac)` }}>
             03 — Loan Assumptions
           </div>
           <div style={S.grid2}>
@@ -1037,36 +1037,36 @@ function BudgetCalc() {
         {gross > 0 && <DTIGauge dti={comfortDTI} />}
 
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", marginBottom: "24px" }}>
-          <div style={{ backgroundColor: greenBg, borderRadius: "10px", padding: "20px", borderLeft: `3px solid ${green}` }}>
-            <div style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase" as const, color: green, fontWeight: 700, marginBottom: "12px" }}>Comfortable Range (36% DTI)</div>
-            <div style={{ marginBottom: "8px" }}><div style={{ fontSize: "12px", color: muted }}>Max Home Price</div><div style={{ fontFamily: "'Lora', serif", fontSize: "24px", fontWeight: 700, color: navy }}>{fmt(comfortPrice)}</div></div>
-            <div style={{ marginBottom: "8px" }}><div style={{ fontSize: "12px", color: muted }}>Max Housing Payment</div><div style={{ fontWeight: 700, color: navy }}>{fmtDec(comfortHousing)}/mo</div></div>
-            <div><div style={{ fontSize: "12px", color: muted }}>Down Payment Needed</div><div style={{ fontWeight: 700, color: navy }}>{fmt(comfortDown)}</div></div>
+          <div style={{ backgroundColor: "#e8f2e8", borderRadius: 0, padding: "20px", borderLeft: `3px solid #2d7a2d` }}>
+            <div style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "#2d7a2d", fontWeight: 700, marginBottom: "12px" }}>Comfortable Range (36% DTI)</div>
+            <div style={{ marginBottom: "8px" }}><div style={{ fontSize: "12px", color: "var(--cl-taupe-strong)" }}>Max Home Price</div><div style={{ fontFamily: "'Lora', serif", fontSize: "24px", fontWeight: 700, color: "var(--cl-charcoal)" }}>{fmt(comfortPrice)}</div></div>
+            <div style={{ marginBottom: "8px" }}><div style={{ fontSize: "12px", color: "var(--cl-taupe-strong)" }}>Max Housing Payment</div><div style={{ fontWeight: 700, color: "var(--cl-charcoal)" }}>{fmtDec(comfortHousing)}/mo</div></div>
+            <div><div style={{ fontSize: "12px", color: "var(--cl-taupe-strong)" }}>Down Payment Needed</div><div style={{ fontWeight: 700, color: "var(--cl-charcoal)" }}>{fmt(comfortDown)}</div></div>
           </div>
-          <div style={{ backgroundColor: "#f0f4f8", borderRadius: "10px", padding: "20px", borderLeft: `3px solid ${copper}` }}>
-            <div style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase" as const, color: copper, fontWeight: 700, marginBottom: "12px" }}>Max Approved (43% DTI)</div>
-            <div style={{ marginBottom: "8px" }}><div style={{ fontSize: "12px", color: muted }}>Max Home Price</div><div style={{ fontFamily: "'Lora', serif", fontSize: "24px", fontWeight: 700, color: navy }}>{fmt(maxPrice)}</div></div>
-            <div style={{ marginBottom: "8px" }}><div style={{ fontSize: "12px", color: muted }}>Max Housing Payment</div><div style={{ fontWeight: 700, color: navy }}>{fmtDec(maxHousing)}/mo</div></div>
-            <div><div style={{ fontSize: "12px", color: muted }}>Down Payment Needed</div><div style={{ fontWeight: 700, color: navy }}>{fmt(maxDown)}</div></div>
+          <div style={{ backgroundColor: "var(--cl-ivory)", borderRadius: 0, padding: "20px", borderLeft: `3px solid var(--cl-cognac)` }}>
+            <div style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "var(--cl-cognac-ink)", fontWeight: 700, marginBottom: "12px" }}>Max Approved (43% DTI)</div>
+            <div style={{ marginBottom: "8px" }}><div style={{ fontSize: "12px", color: "var(--cl-taupe-strong)" }}>Max Home Price</div><div style={{ fontFamily: "'Lora', serif", fontSize: "24px", fontWeight: 700, color: "var(--cl-charcoal)" }}>{fmt(maxPrice)}</div></div>
+            <div style={{ marginBottom: "8px" }}><div style={{ fontSize: "12px", color: "var(--cl-taupe-strong)" }}>Max Housing Payment</div><div style={{ fontWeight: 700, color: "var(--cl-charcoal)" }}>{fmtDec(maxHousing)}/mo</div></div>
+            <div><div style={{ fontSize: "12px", color: "var(--cl-taupe-strong)" }}>Down Payment Needed</div><div style={{ fontWeight: 700, color: "var(--cl-charcoal)" }}>{fmt(maxDown)}</div></div>
           </div>
         </div>
 
-        <div style={{ padding: "14px 18px", backgroundColor: navy, borderRadius: "8px", marginBottom: "20px", fontSize: "13px", color: "rgba(255,255,255,0.8)", lineHeight: 1.6 }}>
-          <strong style={{ color: white }}>Comfortable vs. Max:</strong> The "comfortable" range keeps your total DTI at 36% — what most conventional lenders prefer. The "max approved" figure reflects 43% back-end DTI, which VA and FHA will often approve but leaves less monthly cushion.
+        <div style={{ padding: "14px 18px", backgroundColor: "var(--cl-stone)", borderRadius: 0, marginBottom: "20px", fontSize: "13px", color: "var(--cl-taupe-strong)", lineHeight: 1.6 }}>
+          <strong style={{ color: "var(--cl-charcoal)" }}>Comfortable vs. Max:</strong> The "comfortable" range keeps your total DTI at 36% — what most conventional lenders prefer. The "max approved" figure reflects 43% back-end DTI, which VA and FHA will often approve but leaves less monthly cushion.
         </div>
 
         <button
           onClick={handleShowSummary}
-          style={{ width: "100%", padding: "14px", backgroundColor: copper, color: white, border: "none", borderRadius: "8px", fontFamily: "'Outfit', sans-serif", fontWeight: 700, fontSize: "15px", cursor: "pointer", marginBottom: "8px" }}
+          style={{ width: "100%", padding: "14px", backgroundColor: "var(--cl-olive)", color: "var(--cl-white)", border: "none", borderRadius: 0, fontFamily: "'Outfit', sans-serif", fontWeight: 700, fontSize: "15px", cursor: "pointer", marginBottom: "8px" }}
         >
           Show My Full Summary →
         </button>
 
         {showSummary && (
-          <div ref={summaryRef} style={{ marginTop: "32px", backgroundColor: "#f7f5f2", borderRadius: "12px", border: `2px solid rgba(26,58,92,0.12)`, overflow: "hidden" as const }}>
-            <div style={{ backgroundColor: navy, padding: "20px 28px" }}>
-              <div style={{ fontFamily: "'Lora', serif", fontSize: "18px", fontWeight: 700, color: white }}>Your Mortgage Budget Summary</div>
-              <div style={{ fontSize: "13px", color: "rgba(255,255,255,0.6)", marginTop: "4px" }}>Based on your inputs — save a screenshot or book a call to make it official</div>
+          <div ref={summaryRef} style={{ marginTop: "32px", backgroundColor: "var(--cl-ivory)", borderRadius: 0, border: `2px solid rgba(41, 43, 39, 0.12)`, overflow: "hidden" as const }}>
+            <div style={{ backgroundColor: "var(--cl-stone)", padding: "20px 28px" }}>
+              <div style={{ fontFamily: "'Lora', serif", fontSize: "18px", fontWeight: 700, color: "var(--cl-charcoal)" }}>Your Mortgage Budget Summary</div>
+              <div style={{ fontSize: "13px", color: "var(--cl-taupe-strong)", marginTop: "4px" }}>Based on your inputs — save a screenshot or book a call to make it official</div>
             </div>
             <div style={{ padding: "28px" }}>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "16px", marginBottom: "24px" }}>
@@ -1084,18 +1084,18 @@ function BudgetCalc() {
                   ["Rate Assumption", rate + "%"],
                   ["Loan Type", loanType.toUpperCase()],
                 ].map(([l, v]) => (
-                  <div key={l} style={{ backgroundColor: white, borderRadius: "8px", padding: "14px 16px" }}>
-                    <div style={{ fontSize: "11px", color: muted, marginBottom: "4px", textTransform: "uppercase" as const, letterSpacing: "0.05em" }}>{l}</div>
-                    <div style={{ fontWeight: 700, fontSize: "15px", color: navy }}>{v}</div>
+                  <div key={l} style={{ backgroundColor: "var(--cl-white)", borderRadius: 0, padding: "14px 16px" }}>
+                    <div style={{ fontSize: "11px", color: "var(--cl-taupe-strong)", marginBottom: "4px", textTransform: "uppercase" as const, letterSpacing: "0.05em" }}>{l}</div>
+                    <div style={{ fontWeight: 700, fontSize: "15px", color: "var(--cl-charcoal)" }}>{v}</div>
                   </div>
                 ))}
               </div>
               {debts.filter(d => d.amount).length > 0 && (
                 <div style={{ marginBottom: "24px" }}>
-                  <div style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase" as const, color: muted, marginBottom: "10px" }}>Debts Included</div>
+                  <div style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase" as const, color: "var(--cl-taupe-strong)", marginBottom: "10px" }}>Debts Included</div>
                   {debts.filter(d => d.amount).map(d => (
-                    <div key={d.id} style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", borderBottom: "1px solid rgba(26,58,92,0.08)", fontSize: "14px" }}>
-                      <span style={{ color: navy }}>{d.label || "Debt"}</span>
+                    <div key={d.id} style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", borderBottom: "1px solid rgba(41, 43, 39, 0.08)", fontSize: "14px" }}>
+                      <span style={{ color: "var(--cl-charcoal)" }}>{d.label || "Debt"}</span>
                       <span style={{ fontWeight: 600 }}>{fmtDec(parseFloat(d.amount) || 0)}/mo</span>
                     </div>
                   ))}
@@ -1104,18 +1104,18 @@ function BudgetCalc() {
               <div style={S.disclaimer}>
                 This summary is for educational purposes only. Actual approval amounts depend on credit score, employment history, assets, and lender-specific guidelines. DTI thresholds vary by loan type — VA and FHA may allow higher DTI. This does not constitute a loan commitment or rate guarantee. Shalanda Smith · NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · NMLS #1689518
               </div>
-              <div style={{ marginTop: "24px", textAlign: "center" as const, padding: "24px", backgroundColor: navy, borderRadius: "10px" }}>
-                <div style={{ fontFamily: "'Lora', serif", fontSize: "18px", color: white, marginBottom: "8px" }}>
-                  Numbers make sense? <em style={{ color: copperOnNavy }}>Let's make them real.</em>
+              <div style={{ marginTop: "24px", textAlign: "center" as const, padding: "24px", backgroundColor: "var(--cl-stone)", borderRadius: 0 }}>
+                <div style={{ fontFamily: "'Lora', serif", fontSize: "18px", color: "var(--cl-charcoal)", marginBottom: "8px" }}>
+                  Numbers make sense? <em style={{ color: "var(--cl-cognac-ink)" }}>Let's make them real.</em>
                 </div>
-                <div style={{ fontSize: "13px", color: "rgba(255,255,255,0.65)", marginBottom: "20px" }}>
+                <div style={{ fontSize: "13px", color: "var(--cl-taupe-strong)", marginBottom: "20px" }}>
                   A free strategy call turns this estimate into an actual pre-approval — with your real credit file, income structure, and the right loan product for your situation.
                 </div>
                 <a href={BOOKING_LINKS.preapproval} target="_blank" rel="noopener noreferrer"
-                  style={{ display: "inline-block", backgroundColor: copper, color: white, padding: "14px 32px", borderRadius: "6px", fontWeight: 700, fontSize: "15px", textDecoration: "none" }}>
+                  style={{ display: "inline-block", backgroundColor: "var(--cl-olive)", color: "var(--cl-white)", padding: "14px 32px", borderRadius: 0, fontWeight: 700, fontSize: "15px", textDecoration: "none" }}>
                   Book a Free Call →
                 </a>
-                <div style={{ marginTop: "12px", fontSize: "12px", color: "rgba(255,255,255,0.45)" }}>
+                <div style={{ marginTop: "12px", fontSize: "12px", color: "var(--cl-taupe-strong)" }}>
                   No obligation · shalandasmith.com
                 </div>
               </div>
@@ -1250,7 +1250,7 @@ export function BAHCalc() {
             <input id="bah-hub-annual-insurance" style={S.input} type="number" value={insurance} onChange={e => setInsurance(e.target.value)} min="500" step="100" />
           </div>
           <div style={{ display: "flex", flexDirection: "column" as const, justifyContent: "flex-end" }}>
-            <div style={{ fontSize: "13px", color: muted, lineHeight: 1.6 }}>
+            <div style={{ fontSize: "13px", color: "var(--cl-taupe-strong)", lineHeight: 1.6 }}>
               County tax rate: {(countyTaxRate * 100).toFixed(2)}%/yr<br />
               Loan type: VA (0% down, no PMI)<br />
               Term: 30-year fixed
@@ -1261,14 +1261,14 @@ export function BAHCalc() {
         <hr style={S.divider} />
 
         {/* BAH result row */}
-        <div style={{ backgroundColor: copper, borderRadius: "10px", padding: "20px 24px", marginBottom: "24px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap" as const, gap: "16px" }}>
+        <div style={{ backgroundColor: "var(--cl-stone)", borderRadius: 0, padding: "20px 24px", marginBottom: "24px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap" as const, gap: "16px" }}>
           <div>
-            <div style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.7)", marginBottom: "4px" }}>
+            <div style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "var(--cl-taupe-strong)", marginBottom: "4px" }}>
               2026 BAH — {rank} · {installation.split("(")[0].trim()} · {hasDeps ? "With Dependents" : "Without Dependents"}
             </div>
-            <div style={{ fontFamily: "'Lora', serif", fontSize: "32px", fontWeight: 700, color: white }}>{fmt(bah)}<span style={{ fontSize: "16px", fontWeight: 400, marginLeft: "4px" }}>/mo</span></div>
+            <div style={{ fontFamily: "'Lora', serif", fontSize: "32px", fontWeight: 700, color: "var(--cl-charcoal)" }}>{fmt(bah)}<span style={{ fontSize: "16px", fontWeight: 400, marginLeft: "4px" }}>/mo</span></div>
           </div>
-          <div style={{ fontSize: "13px", color: "rgba(255,255,255,0.75)", lineHeight: 1.6 }}>
+          <div style={{ fontSize: "13px", color: "var(--cl-taupe-strong)", lineHeight: 1.6 }}>
             Tax-free · Paid monthly with LES<br />
             Grossed up by most VA lenders for DTI
           </div>
@@ -1285,8 +1285,8 @@ export function BAHCalc() {
 
         {/* Surplus / shortfall */}
         {surplus >= 0 ? (
-          <div style={{ backgroundColor: greenBg, borderRadius: "8px", padding: "16px 20px", borderLeft: `3px solid ${green}`, marginBottom: "20px" }}>
-            <div style={{ fontWeight: 700, color: green, marginBottom: "4px" }}>
+          <div style={{ backgroundColor: "#e8f2e8", borderRadius: 0, padding: "16px 20px", borderLeft: `3px solid #2d7a2d`, marginBottom: "20px" }}>
+            <div style={{ fontWeight: 700, color: "#2d7a2d", marginBottom: "4px" }}>
               BAH covers PITI — with {fmt(surplus)}/mo remaining
             </div>
             <div style={{ fontSize: "13px", color: "#1a5c1a", lineHeight: 1.6 }}>
@@ -1294,8 +1294,8 @@ export function BAHCalc() {
             </div>
           </div>
         ) : (
-          <div style={{ backgroundColor: redBg, borderRadius: "8px", padding: "16px 20px", borderLeft: `3px solid ${red}`, marginBottom: "20px" }}>
-            <div style={{ fontWeight: 700, color: red, marginBottom: "4px" }}>
+          <div style={{ backgroundColor: "#f5e8e8", borderRadius: 0, padding: "16px 20px", borderLeft: `3px solid #8b1a1a`, marginBottom: "20px" }}>
+            <div style={{ fontWeight: 700, color: "#8b1a1a", marginBottom: "4px" }}>
               BAH is {fmt(Math.abs(surplus))}/mo short of full PITI coverage
             </div>
             <div style={{ fontSize: "13px", color: "#6b1a1a", lineHeight: 1.6 }}>
@@ -1305,33 +1305,33 @@ export function BAHCalc() {
         )}
 
         {/* Buy vs Rent */}
-        <div style={{ fontFamily: "'Lora', serif", fontSize: "16px", fontWeight: 700, color: navy, marginBottom: "16px" }}>Buy vs. Rent With Your BAH</div>
+        <div style={{ fontFamily: "'Lora', serif", fontSize: "16px", fontWeight: 700, color: "var(--cl-charcoal)", marginBottom: "16px" }}>Buy vs. Rent With Your BAH</div>
         <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" as const, marginBottom: "24px" }}>
           <div style={S.compareColHighlight}>
-            <div style={{ fontSize: "11px", textTransform: "uppercase" as const, letterSpacing: "0.1em", color: copperOnNavy, fontWeight: 700, marginBottom: "12px" }}>Buy with VA Loan</div>
+            <div style={{ fontSize: "11px", textTransform: "uppercase" as const, letterSpacing: "0.1em", color: "var(--cl-cognac-ink)", fontWeight: 700, marginBottom: "12px" }}>Buy with VA Loan</div>
             {[["Monthly Payment", fmtDec(totalPayment)], ["Down Payment", "$0"], ["Monthly PMI", "$0 — Ever"], ["Building Equity", "From day one"], ["BAH Covers It", surplus >= 0 ? "✓ Yes" : "Partially"]].map(([l, v]) => (
               <div key={l} style={{ marginBottom: "10px" }}>
-                <div style={{ color: "rgba(255,255,255,0.5)", fontSize: "12px" }}>{l}</div>
-                <div style={{ fontWeight: 600, color: white, fontSize: "14px" }}>{v}</div>
+                <div style={{ color: "var(--cl-taupe-strong)", fontSize: "12px" }}>{l}</div>
+                <div style={{ fontWeight: 600, color: "var(--cl-charcoal)", fontSize: "14px" }}>{v}</div>
               </div>
             ))}
           </div>
           <div style={S.compareCol}>
-            <div style={{ fontSize: "11px", textTransform: "uppercase" as const, letterSpacing: "0.1em", color: muted, fontWeight: 700, marginBottom: "12px" }}>Rent Off-Post</div>
+            <div style={{ fontSize: "11px", textTransform: "uppercase" as const, letterSpacing: "0.1em", color: "var(--cl-taupe-strong)", fontWeight: 700, marginBottom: "12px" }}>Rent Off-Post</div>
             {[["Est. Median Rent", fmt(medianRent) + "/mo"], ["Deposit", "Typically 1–2 months"], ["Monthly PMI", "N/A"], ["Building Equity", "None"], ["BAH Surplus", rentSurplus >= 0 ? fmt(rentSurplus) + "/mo" : "(" + fmt(Math.abs(rentSurplus)) + ") short"]].map(([l, v]) => (
               <div key={l} style={{ marginBottom: "10px" }}>
-                <div style={{ fontSize: "12px", color: muted }}>{l}</div>
-                <div style={{ fontWeight: 600, color: navy, fontSize: "14px" }}>{v}</div>
+                <div style={{ fontSize: "12px", color: "var(--cl-taupe-strong)" }}>{l}</div>
+                <div style={{ fontWeight: 600, color: "var(--cl-charcoal)", fontSize: "14px" }}>{v}</div>
               </div>
             ))}
-            <div style={{ fontSize: "11px", color: muted, marginTop: "8px" }}>Median rent estimates are approximate and vary by bedroom count and neighborhood.</div>
+            <div style={{ fontSize: "11px", color: "var(--cl-taupe-strong)", marginTop: "8px" }}>Median rent estimates are approximate and vary by bedroom count and neighborhood.</div>
           </div>
         </div>
 
         {/* Key insight */}
-        <div style={{ backgroundColor: navy, borderRadius: "8px", padding: "18px 20px", marginBottom: "20px" }}>
-          <div style={{ fontSize: "13px", color: "rgba(255,255,255,0.6)", marginBottom: "6px" }}>The VA loan advantage for PCS buyers</div>
-          <div style={{ fontSize: "14px", color: white, lineHeight: 1.7 }}>
+        <div style={{ backgroundColor: "var(--cl-stone)", borderRadius: 0, padding: "18px 20px", marginBottom: "20px" }}>
+          <div style={{ fontSize: "13px", color: "var(--cl-taupe-strong)", marginBottom: "6px" }}>The VA loan advantage for PCS buyers</div>
+          <div style={{ fontSize: "14px", color: "var(--cl-charcoal)", lineHeight: 1.7 }}>
             BAH is tax-free, which means most VA lenders can "gross it up" — treating it as if it were a higher pre-tax amount for qualification purposes. Combined with no PMI, and a down payment that may not be required for eligible borrowers, your BAH often goes further toward a mortgage payment than toward rent.
           </div>
         </div>
@@ -1402,7 +1402,7 @@ function PortfolioSlider({
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "6px" }}>
         <label htmlFor={id} style={{ ...S.label, marginBottom: 0 }}>{label}</label>
-        <span style={{ fontFamily: "'Lora', serif", fontSize: "16px", fontWeight: 700, color: navy }}>
+        <span style={{ fontFamily: "'Lora', serif", fontSize: "16px", fontWeight: 700, color: "var(--cl-charcoal)" }}>
           {value}{suffix || ""}
         </span>
       </div>
@@ -1414,7 +1414,7 @@ function PortfolioSlider({
         step={step}
         value={value}
         onChange={(e) => onChange(parseFloat(e.target.value))}
-        style={{ width: "100%", accentColor: copper }}
+        style={{ width: "100%", accentColor: "var(--cl-cognac)" }}
       />
     </div>
   );
@@ -1550,15 +1550,15 @@ function PortfolioBuilderCalc() {
 
   // ─ Styles helpers ─
   const subTabBtn = (active: boolean): React.CSSProperties => ({
-    flex: 1, padding: "10px 16px", borderRadius: "6px",
-    border: active ? "none" : "1.5px solid rgba(26,58,92,0.18)",
-    backgroundColor: active ? navy : "transparent",
-    color: active ? white : navy,
+    flex: 1, padding: "10px 16px", borderRadius: 0,
+    border: active ? "none" : "1.5px solid rgba(41, 43, 39, 0.18)",
+    backgroundColor: active ? "var(--cl-olive)" : "transparent",
+    color: active ? "var(--cl-white)" : "var(--cl-olive)",
     fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: "14px",
     cursor: "pointer",
   });
-  const propCardStyle: React.CSSProperties = { backgroundColor: "#f0f4f8", borderRadius: "8px", padding: "20px", marginBottom: "14px" };
-  const goalColor = goalPct == null ? muted : goalPct >= 100 ? green : goalPct >= 75 ? "#1e6fb5" : copper;
+  const propCardStyle: React.CSSProperties = { backgroundColor: "var(--cl-ivory)", borderRadius: 0, padding: "20px", marginBottom: "14px" };
+  const goalColor = goalPct == null ? muted : goalPct >= 100 ? green : goalPct >= 75 ? "var(--cl-charcoal)" : copper;
 
   // ─ Per-property summary row helper ─
   const summaryRow = (
@@ -1568,12 +1568,12 @@ function PortfolioBuilderCalc() {
     const positive = cf >= 0;
     return (
       <div style={{ marginTop: "14px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "10px", fontSize: "12px" }}>
-        <div><div style={{ color: muted, textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600, fontSize: "10px" }}>Monthly P&amp;I</div><div style={{ color: navy, fontWeight: 600, fontSize: "14px" }}>{fmt(payment)}</div></div>
+        <div><div style={{ color: "var(--cl-taupe-strong)", textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600, fontSize: "10px" }}>Monthly P&amp;I</div><div style={{ color: "var(--cl-charcoal)", fontWeight: 600, fontSize: "14px" }}>{fmt(payment)}</div></div>
         {equity !== null && (
-          <div><div style={{ color: muted, textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600, fontSize: "10px" }}>Current Equity</div><div style={{ color: navy, fontWeight: 600, fontSize: "14px" }}>{fmt(equity)}</div></div>
+          <div><div style={{ color: "var(--cl-taupe-strong)", textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600, fontSize: "10px" }}>Current Equity</div><div style={{ color: "var(--cl-charcoal)", fontWeight: 600, fontSize: "14px" }}>{fmt(equity)}</div></div>
         )}
-        <div><div style={{ color: muted, textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600, fontSize: "10px" }}>Gross Rent</div><div style={{ color: navy, fontWeight: 600, fontSize: "14px" }}>{fmt(rentNow)}/mo</div></div>
-        <div><div style={{ color: muted, textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600, fontSize: "10px" }}>Today's Cash Flow</div><div style={{ color: positive ? green : red, fontWeight: 700, fontSize: "14px" }}>{positive ? "+" : "−"}{fmt(Math.abs(cf))}/mo</div></div>
+        <div><div style={{ color: "var(--cl-taupe-strong)", textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600, fontSize: "10px" }}>Gross Rent</div><div style={{ color: "var(--cl-charcoal)", fontWeight: 600, fontSize: "14px" }}>{fmt(rentNow)}/mo</div></div>
+        <div><div style={{ color: "var(--cl-taupe-strong)", textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600, fontSize: "10px" }}>Today's Cash Flow</div><div style={{ color: positive ? "#2d7a2d" : "#8b1a1a", fontWeight: 700, fontSize: "14px" }}>{positive ? "+" : "−"}{fmt(Math.abs(cf))}/mo</div></div>
       </div>
     );
   };
@@ -1588,15 +1588,15 @@ function PortfolioBuilderCalc() {
       <div style={S.cardBody}>
 
         {/* 1. Portfolio Settings */}
-        <h3 style={{ fontFamily: "'Lora', serif", fontSize: "18px", color: navy, marginBottom: "16px" }}>Portfolio Settings</h3>
+        <h3 style={{ fontFamily: "'Lora', serif", fontSize: "18px", color: "var(--cl-charcoal)", marginBottom: "16px" }}>Portfolio Settings</h3>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "20px", marginBottom: "8px" }}>
           <PortfolioSlider label="Current Age" value={curAge} onChange={(v) => { setCurAge(v); if (retAge <= v) setRetAge(v + 1); }} min={18} max={65} step={1} />
           <PortfolioSlider label="Retirement Age" value={retAge} onChange={setRetAge} min={Math.max(45, curAge + 1)} max={80} step={1} />
           <PortfolioSlider label="Annual Appreciation %" value={appRate} onChange={setAppRate} min={1} max={8} step={0.5} suffix="%" />
           <PortfolioSlider label="Annual Rent Growth %" value={rentGrow} onChange={setRentGrow} min={1} max={6} step={0.5} suffix="%" />
         </div>
-        <div style={{ fontSize: "13px", color: muted, marginTop: "8px" }}>
-          Years to retirement: <strong style={{ color: navy }}>{years}</strong>  ·  Properties: <strong style={{ color: navy }}>{totalCount} / 10</strong>
+        <div style={{ fontSize: "13px", color: "var(--cl-taupe-strong)", marginTop: "8px" }}>
+          Years to retirement: <strong style={{ color: "var(--cl-charcoal)" }}>{years}</strong>  ·  Properties: <strong style={{ color: "var(--cl-charcoal)" }}>{totalCount} / 10</strong>
         </div>
 
         <hr style={S.divider} />
@@ -1613,8 +1613,8 @@ function PortfolioBuilderCalc() {
 
         {propTab === "existing" && (
           <div>
-            <div style={{ borderLeft: "4px solid #1e6fb5", backgroundColor: "#eef4fb", padding: "12px 16px", borderRadius: "4px", marginBottom: "16px", fontSize: "13px", color: navy, lineHeight: 1.55 }}>
-              <strong>Estimating your property value?</strong> Use <a href="https://www.har.com/track-home-value" target="_blank" rel="noopener noreferrer" style={{ color: copper }}>HAR Track Home Value</a> (Texas-specific, free), <a href="https://www.redfin.com/what-is-my-home-worth" target="_blank" rel="noopener noreferrer" style={{ color: copper }}>Redfin Estimate</a> (~2% median error, on-market), or <a href="https://www.realtor.com/myhome" target="_blank" rel="noopener noreferrer" style={{ color: copper }}>Realtor.com My Home</a> (uses CoreLogic + 2 other AVM providers). These are estimates — a local CMA from an agent is most accurate.
+            <div style={{ borderLeft: "4px solid var(--cl-charcoal)", backgroundColor: "var(--cl-ivory)", padding: "12px 16px", borderRadius: 0, marginBottom: "16px", fontSize: "13px", color: "var(--cl-charcoal)", lineHeight: 1.55 }}>
+              <strong>Estimating your property value?</strong> Use <a href="https://www.har.com/track-home-value" target="_blank" rel="noopener noreferrer" style={{ color: "var(--cl-cognac-ink)" }}>HAR Track Home Value</a> (Texas-specific, free), <a href="https://www.redfin.com/what-is-my-home-worth" target="_blank" rel="noopener noreferrer" style={{ color: "var(--cl-cognac-ink)" }}>Redfin Estimate</a> (~2% median error, on-market), or <a href="https://www.realtor.com/myhome" target="_blank" rel="noopener noreferrer" style={{ color: "var(--cl-cognac-ink)" }}>Realtor.com My Home</a> (uses CoreLogic + 2 other AVM providers). These are estimates — a local CMA from an agent is most accurate.
             </div>
 
             {existingProps.map((p, idx) => {
@@ -1624,8 +1624,8 @@ function PortfolioBuilderCalc() {
               return (
                 <div key={p.id} style={propCardStyle}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
-                    <div style={{ fontWeight: 700, color: navy, fontSize: "15px" }}>Existing Property {idx + 1}</div>
-                    <button onClick={() => removeEx(p.id)} aria-label="Remove" style={{ background: "none", border: "none", color: red, fontSize: "20px", cursor: "pointer", fontWeight: 700, lineHeight: 1 }}>×</button>
+                    <div style={{ fontWeight: 700, color: "var(--cl-charcoal)", fontSize: "15px" }}>Existing Property {idx + 1}</div>
+                    <button onClick={() => removeEx(p.id)} aria-label="Remove" style={{ background: "none", border: "none", color: "#8b1a1a", fontSize: "20px", cursor: "pointer", fontWeight: 700, lineHeight: 1 }}>×</button>
                   </div>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "12px", marginBottom: "12px" }}>
                     <div>
@@ -1665,15 +1665,15 @@ function PortfolioBuilderCalc() {
                   </div>
 
                   <hr style={{ ...S.divider, margin: "20px 0 14px" }} />
-                  <div style={{ fontSize: "12px", fontWeight: 600, color: muted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: "10px" }}>Unit Rents</div>
+                  <div style={{ fontSize: "12px", fontWeight: 600, color: "var(--cl-taupe-strong)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: "10px" }}>Unit Rents</div>
                   {p.units.map((u, i) => (
                     <div key={i} style={{ display: "grid", gridTemplateColumns: p.units.length > 1 ? "80px 1fr auto" : "80px 1fr", gap: "10px", alignItems: "center", marginBottom: "8px" }}>
-                      <div style={{ fontSize: "13px", color: navy, fontWeight: 600 }}>{u.label}</div>
+                      <div style={{ fontSize: "13px", color: "var(--cl-charcoal)", fontWeight: 600 }}>{u.label}</div>
                       <input aria-label={`${u.label} monthly rent`} style={{ ...S.input, opacity: u.oo ? 0.5 : 1 }} type="number" disabled={u.oo} value={u.oo ? 0 : u.rent} onChange={(e) => updateExUnit(p.id, i, { rent: parseFloat(e.target.value) || 0 })} step="50" />
                       {p.units.length > 1 && (
                         <button
                           onClick={() => updateExUnit(p.id, i, { oo: !u.oo, rent: !u.oo ? 0 : u.rent || 1200 })}
-                          style={{ padding: "8px 12px", border: `1.5px solid ${u.oo ? copper : "rgba(26,58,92,0.18)"}`, borderRadius: "6px", background: u.oo ? copper : white, color: u.oo ? white : navy, fontSize: "12px", fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap" }}
+                          style={{ padding: "8px 12px", border: `1.5px solid ${u.oo ? copper : "rgba(41, 43, 39, 0.18)"}`, borderRadius: 0, background: u.oo ? "var(--cl-olive)" : "var(--cl-white)", color: u.oo ? "var(--cl-white)" : "var(--cl-charcoal)", fontSize: "12px", fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap" }}
                         >
                           {u.oo ? "✓ Owner-occupied" : "Owner-occupy"}
                         </button>
@@ -1688,7 +1688,7 @@ function PortfolioBuilderCalc() {
 
             {/* Today snapshot */}
             <div style={{ marginTop: "20px", marginBottom: "16px" }}>
-              <div style={{ fontFamily: "'Lora', serif", fontSize: "16px", color: navy, fontWeight: 700, marginBottom: "10px" }}>Your equity position today</div>
+              <div style={{ fontFamily: "'Lora', serif", fontSize: "16px", color: "var(--cl-charcoal)", fontWeight: 700, marginBottom: "10px" }}>Your equity position today</div>
               <div aria-live="polite" style={S.resultsGrid}>
                 <ResultBox label="Portfolio Value Today" value={fmt(todayValue)} />
                 <ResultBox label="Current Loan Balances" value={fmt(todayDebt)} />
@@ -1697,7 +1697,7 @@ function PortfolioBuilderCalc() {
             </div>
 
             {totalCount < 10 && (
-              <button onClick={addEx} style={{ marginTop: "8px", padding: "10px 18px", border: `1.5px dashed ${copper}`, borderRadius: "6px", background: "transparent", color: copper, fontWeight: 600, fontSize: "14px", cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}>
+              <button onClick={addEx} style={{ marginTop: "8px", padding: "10px 18px", border: `1.5px dashed var(--cl-olive)`, borderRadius: 0, background: "transparent", color: "var(--cl-cognac-ink)", fontWeight: 600, fontSize: "14px", cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}>
                 + Add Existing Property ({totalCount}/10)
               </button>
             )}
@@ -1714,8 +1714,8 @@ function PortfolioBuilderCalc() {
               return (
                 <div key={p.id} style={propCardStyle}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
-                    <div style={{ fontWeight: 700, color: navy, fontSize: "15px" }}>Target Property {idx + 1}</div>
-                    <button onClick={() => removeTg(p.id)} aria-label="Remove" style={{ background: "none", border: "none", color: red, fontSize: "20px", cursor: "pointer", fontWeight: 700, lineHeight: 1 }}>×</button>
+                    <div style={{ fontWeight: 700, color: "var(--cl-charcoal)", fontSize: "15px" }}>Target Property {idx + 1}</div>
+                    <button onClick={() => removeTg(p.id)} aria-label="Remove" style={{ background: "none", border: "none", color: "#8b1a1a", fontSize: "20px", cursor: "pointer", fontWeight: 700, lineHeight: 1 }}>×</button>
                   </div>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "12px", marginBottom: "12px" }}>
                     <div>
@@ -1746,20 +1746,20 @@ function PortfolioBuilderCalc() {
                     </div>
                     <div>
                       <div style={S.label}>Units</div>
-                      <div style={{ ...S.input, display: "flex", alignItems: "center", backgroundColor: white, color: navy, fontWeight: 600 }}>{units}</div>
+                      <div style={{ ...S.input, display: "flex", alignItems: "center", backgroundColor: "var(--cl-white)", color: "var(--cl-charcoal)", fontWeight: 600 }}>{units}</div>
                     </div>
                   </div>
 
                   <hr style={{ ...S.divider, margin: "20px 0 14px" }} />
-                  <div style={{ fontSize: "12px", fontWeight: 600, color: muted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: "10px" }}>Unit Rents</div>
+                  <div style={{ fontSize: "12px", fontWeight: 600, color: "var(--cl-taupe-strong)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: "10px" }}>Unit Rents</div>
                   {p.units.map((u, i) => (
                     <div key={i} style={{ display: "grid", gridTemplateColumns: p.units.length > 1 ? "80px 1fr auto" : "80px 1fr", gap: "10px", alignItems: "center", marginBottom: "8px" }}>
-                      <div style={{ fontSize: "13px", color: navy, fontWeight: 600 }}>{u.label}</div>
+                      <div style={{ fontSize: "13px", color: "var(--cl-charcoal)", fontWeight: 600 }}>{u.label}</div>
                       <input aria-label={`${u.label} monthly rent`} style={{ ...S.input, opacity: u.oo ? 0.5 : 1 }} type="number" disabled={u.oo} value={u.oo ? 0 : u.rent} onChange={(e) => updateTgUnit(p.id, i, { rent: parseFloat(e.target.value) || 0 })} step="50" />
                       {p.units.length > 1 && (
                         <button
                           onClick={() => updateTgUnit(p.id, i, { oo: !u.oo, rent: !u.oo ? 0 : u.rent || 1200 })}
-                          style={{ padding: "8px 12px", border: `1.5px solid ${u.oo ? copper : "rgba(26,58,92,0.18)"}`, borderRadius: "6px", background: u.oo ? copper : white, color: u.oo ? white : navy, fontSize: "12px", fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap" }}
+                          style={{ padding: "8px 12px", border: `1.5px solid ${u.oo ? copper : "rgba(41, 43, 39, 0.18)"}`, borderRadius: 0, background: u.oo ? "var(--cl-olive)" : "var(--cl-white)", color: u.oo ? "var(--cl-white)" : "var(--cl-charcoal)", fontSize: "12px", fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap" }}
                         >
                           {u.oo ? "✓ Owner-occupied" : "Owner-occupy"}
                         </button>
@@ -1768,17 +1768,17 @@ function PortfolioBuilderCalc() {
                   ))}
 
                   <div style={{ marginTop: "14px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "10px", fontSize: "12px" }}>
-                    <div><div style={{ color: muted, textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600, fontSize: "10px" }}>Loan Amount</div><div style={{ color: navy, fontWeight: 600, fontSize: "14px" }}>{fmt(loan)}</div></div>
-                    <div><div style={{ color: muted, textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600, fontSize: "10px" }}>Monthly P&amp;I</div><div style={{ color: navy, fontWeight: 600, fontSize: "14px" }}>{fmt(pmt)}</div></div>
-                    <div><div style={{ color: muted, textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600, fontSize: "10px" }}>Gross Rent</div><div style={{ color: navy, fontWeight: 600, fontSize: "14px" }}>{fmt(rentNow)}/mo</div></div>
-                    <div><div style={{ color: muted, textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600, fontSize: "10px" }}>Cash Flow</div><div style={{ color: rentNow - pmt >= 0 ? green : red, fontWeight: 700, fontSize: "14px" }}>{rentNow - pmt >= 0 ? "+" : "−"}{fmt(Math.abs(rentNow - pmt))}/mo</div></div>
+                    <div><div style={{ color: "var(--cl-taupe-strong)", textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600, fontSize: "10px" }}>Loan Amount</div><div style={{ color: "var(--cl-charcoal)", fontWeight: 600, fontSize: "14px" }}>{fmt(loan)}</div></div>
+                    <div><div style={{ color: "var(--cl-taupe-strong)", textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600, fontSize: "10px" }}>Monthly P&amp;I</div><div style={{ color: "var(--cl-charcoal)", fontWeight: 600, fontSize: "14px" }}>{fmt(pmt)}</div></div>
+                    <div><div style={{ color: "var(--cl-taupe-strong)", textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600, fontSize: "10px" }}>Gross Rent</div><div style={{ color: "var(--cl-charcoal)", fontWeight: 600, fontSize: "14px" }}>{fmt(rentNow)}/mo</div></div>
+                    <div><div style={{ color: "var(--cl-taupe-strong)", textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600, fontSize: "10px" }}>Cash Flow</div><div style={{ color: rentNow - pmt >= 0 ? "#2d7a2d" : "#8b1a1a", fontWeight: 700, fontSize: "14px" }}>{rentNow - pmt >= 0 ? "+" : "−"}{fmt(Math.abs(rentNow - pmt))}/mo</div></div>
                   </div>
                 </div>
               );
             })}
 
             {totalCount < 10 && (
-              <button onClick={addTg} style={{ marginTop: "8px", padding: "10px 18px", border: `1.5px dashed ${copper}`, borderRadius: "6px", background: "transparent", color: copper, fontWeight: 600, fontSize: "14px", cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}>
+              <button onClick={addTg} style={{ marginTop: "8px", padding: "10px 18px", border: `1.5px dashed var(--cl-olive)`, borderRadius: 0, background: "transparent", color: "var(--cl-cognac-ink)", fontWeight: 600, fontSize: "14px", cursor: "pointer", fontFamily: "'Outfit', sans-serif" }}>
                 + Add Target Property ({totalCount}/10)
               </button>
             )}
@@ -1788,7 +1788,7 @@ function PortfolioBuilderCalc() {
         <hr style={S.divider} />
 
         {/* 3. Retirement Income Goal */}
-        <div style={{ backgroundColor: "#f0f4f8", borderRadius: "8px", padding: "20px", marginBottom: "24px" }}>
+        <div style={{ backgroundColor: "var(--cl-ivory)", borderRadius: 0, padding: "20px", marginBottom: "24px" }}>
           <label htmlFor="pf-what-monthly-cash-flow-do-you-want-at-retirement" style={{ ...S.label, marginBottom: "8px" }}>What monthly cash flow do you want at retirement?</label>
           <input id="pf-what-monthly-cash-flow-do-you-want-at-retirement"
             type="number"
@@ -1797,13 +1797,13 @@ function PortfolioBuilderCalc() {
             min={500} max={50000} step={500}
             style={{ ...S.input, width: "160px", display: "inline-block" }}
           />
-          <div style={{ fontSize: "12px", color: muted, marginTop: "6px" }}>per month after mortgage payments</div>
+          <div style={{ fontSize: "12px", color: "var(--cl-taupe-strong)", marginTop: "6px" }}>per month after mortgage payments</div>
         </div>
 
         {/* 4. Summary cards at retirement */}
-        <h3 style={{ fontFamily: "'Lora', serif", fontSize: "18px", color: navy, marginBottom: "16px" }}>At Retirement (Age {retAge})</h3>
+        <h3 style={{ fontFamily: "'Lora', serif", fontSize: "18px", color: "var(--cl-charcoal)", marginBottom: "16px" }}>At Retirement (Age {retAge})</h3>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "12px", marginBottom: "24px" }}>
-          <div style={{ ...S.resultBox(false), borderLeft: "4px solid #1e6fb5" }}>
+          <div style={{ ...S.resultBox(false), borderLeft: "4px solid var(--cl-charcoal)" }}>
             <div style={S.resultLabel(false)}>Years to Retirement</div>
             <div style={S.resultValue(false)}>{years}</div>
           </div>
@@ -1811,23 +1811,23 @@ function PortfolioBuilderCalc() {
             <div style={S.resultLabel(false)}>Total Properties</div>
             <div style={S.resultValue(false)}>{totalCount}</div>
           </div>
-          <div style={{ ...S.resultBox(false), borderLeft: `4px solid ${green}` }}>
+          <div style={{ ...S.resultBox(false), borderLeft: `4px solid #2d7a2d` }}>
             <div style={S.resultLabel(false)}>Portfolio Value</div>
             <div style={S.resultValue(false)}>{fmt(totalFV)}</div>
           </div>
-          <div style={{ ...S.resultBox(false), borderLeft: "4px solid #6b3fa0" }}>
+          <div style={{ ...S.resultBox(false), borderLeft: "4px solid var(--cl-taupe-strong)" }}>
             <div style={S.resultLabel(false)}>Total Equity</div>
             <div style={S.resultValue(false)}>{fmt(totalEq)}</div>
           </div>
-          <div style={{ ...S.resultBox(false), borderLeft: "4px solid #EF9F27" }}>
+          <div style={{ ...S.resultBox(false), borderLeft: "4px solid var(--cl-cognac)" }}>
             <div style={S.resultLabel(false)}>Remaining Debt</div>
             <div style={S.resultValue(false)}>{fmt(totalDebt)}</div>
           </div>
-          <div style={{ ...S.resultBox(false), borderLeft: `4px solid ${green}` }}>
+          <div style={{ ...S.resultBox(false), borderLeft: `4px solid #2d7a2d` }}>
             <div style={S.resultLabel(false)}>Monthly Gross Rent</div>
             <div style={S.resultValue(false)}>{fmt(totalRent)}/mo</div>
           </div>
-          <div style={{ ...S.resultBox(false), borderLeft: "4px solid #EF9F27" }}>
+          <div style={{ ...S.resultBox(false), borderLeft: "4px solid var(--cl-cognac)" }}>
             <div style={S.resultLabel(false)}>Monthly Payments</div>
             <div style={S.resultValue(false)}>{fmt(totalPmt)}/mo</div>
           </div>
@@ -1842,45 +1842,45 @@ function PortfolioBuilderCalc() {
         </div>
 
         {/* 5. Stacked bar chart */}
-        <div style={{ marginTop: "16px", backgroundColor: "#fafafa", borderRadius: "8px", padding: "20px 12px 8px" }}>
-          <div style={{ fontSize: "13px", fontWeight: 600, color: navy, marginBottom: "12px", padding: "0 8px" }}>
+        <div style={{ marginTop: "16px", backgroundColor: "var(--cl-ivory)", borderRadius: 0, padding: "20px 12px 8px" }}>
+          <div style={{ fontSize: "13px", fontWeight: 600, color: "var(--cl-charcoal)", marginBottom: "12px", padding: "0 8px" }}>
             Equity vs. Remaining Debt — Year by Year
           </div>
           <ResponsiveContainer width="100%" height={340}>
             <BarChart data={chartData} margin={{ top: 8, right: 16, bottom: 8, left: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(26,58,92,0.08)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(41, 43, 39, 0.08)" />
               <XAxis
                 dataKey="age"
-                tick={{ fontSize: 11, fill: navy }}
-                label={{ value: "Age", position: "insideBottom", offset: -2, fontSize: 11, fill: muted }}
+                tick={{ fontSize: 11, fill: "var(--cl-olive)" }}
+                label={{ value: "Age", position: "insideBottom", offset: -2, fontSize: 11, fill: "var(--cl-taupe-strong)" }}
               />
               <YAxis
-                tick={{ fontSize: 11, fill: navy }}
+                tick={{ fontSize: 11, fill: "var(--cl-olive)" }}
                 tickFormatter={(v) => v >= 1_000_000 ? `$${(v / 1_000_000).toFixed(1)}M` : `$${Math.round(v / 1000)}K`}
               />
               <Tooltip
                 formatter={(v: number) => fmt(v)}
                 labelFormatter={(age) => `Age ${age}`}
-                contentStyle={{ borderRadius: 6, border: `1px solid ${navy}`, fontSize: 12 }}
+                contentStyle={{ borderRadius: 0, border: `1px solid var(--cl-charcoal)`, fontSize: 12 }}
               />
               <Legend wrapperStyle={{ fontSize: 12 }} />
               <Bar dataKey="existingEquity" stackId="a" fill="#3B6D11" name="Existing Equity" />
               <Bar dataKey="targetEquity" stackId="a" fill="#6dbf6d" name="Target Equity" />
-              <Bar dataKey="debt" stackId="a" fill="#EF9F27" name="Remaining Debt" />
+              <Bar dataKey="debt" stackId="a" fill="var(--cl-cognac)" name="Remaining Debt" />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
-        <div style={{ marginTop: "12px", fontSize: "12px", color: muted, fontStyle: "italic", lineHeight: 1.5 }}>
+        <div style={{ marginTop: "12px", fontSize: "12px", color: "var(--cl-taupe-strong)", fontStyle: "italic", lineHeight: 1.5 }}>
           Appreciation {appRate}% · Rent growth {rentGrow}%/yr · Pre-tax only · Excludes vacancy, maintenance, insurance, and property taxes.
         </div>
 
         {/* Insight callout */}
-        <div style={{ marginTop: "20px", borderLeft: `4px solid ${green}`, backgroundColor: "#eef7e8", padding: "16px 20px", borderRadius: "4px" }}>
-          <div style={{ fontFamily: "'Lora', serif", fontWeight: 700, color: navy, fontSize: "15px", marginBottom: "10px" }}>
+        <div style={{ marginTop: "20px", borderLeft: `4px solid #2d7a2d`, backgroundColor: "#eef7e8", padding: "16px 20px", borderRadius: 0 }}>
+          <div style={{ fontFamily: "'Lora', serif", fontWeight: 700, color: "var(--cl-charcoal)", fontSize: "15px", marginBottom: "10px" }}>
             Your projection at a glance
           </div>
-          <div style={{ fontSize: "13px", color: "#1c2630", lineHeight: 1.6 }}>
+          <div style={{ fontSize: "13px", color: "var(--cl-charcoal)", lineHeight: 1.6 }}>
             You hold <strong>{fmt(todayEquity)}</strong> in equity today. By age <strong>{retAge}</strong>, your portfolio is projected to be worth <strong>{fmt(totalFV)}</strong> with <strong>{fmt(totalEq)}</strong> in equity and an estimated <strong>{fmt(netCF)}/mo</strong> in net cash flow.
             {goalPct !== null && goalPct >= 100 && (
               <> You hit <strong>{goalPct}%</strong> of your <strong>{fmt(goalCash)}/mo</strong> goal — strategy is on track.</>
@@ -1892,11 +1892,11 @@ function PortfolioBuilderCalc() {
         </div>
 
         {/* 6. Tax disclaimer */}
-        <div style={{ marginTop: "20px", borderLeft: "4px solid #EF9F27", backgroundColor: "#fffaf0", padding: "16px 20px", borderRadius: "4px" }}>
-          <div style={{ fontFamily: "'Lora', serif", fontWeight: 700, color: navy, fontSize: "15px", marginBottom: "10px" }}>
+        <div style={{ marginTop: "20px", borderLeft: "4px solid var(--cl-cognac)", backgroundColor: "var(--cl-ivory)", padding: "16px 20px", borderRadius: 0 }}>
+          <div style={{ fontFamily: "'Lora', serif", fontWeight: 700, color: "var(--cl-charcoal)", fontSize: "15px", marginBottom: "10px" }}>
             Tax disclaimer — connect with a CPA
           </div>
-          <div style={{ fontSize: "13px", color: "#1c2630", lineHeight: 1.6 }}>
+          <div style={{ fontSize: "13px", color: "var(--cl-charcoal)", lineHeight: 1.6 }}>
             <p style={{ margin: "0 0 10px 0" }}>
               This calculator shows pre-tax projections only. It does not account for income taxes on rental income, capital gains taxes at sale, depreciation recapture, pass-through deduction rules (Section 199A), LLC versus personal ownership tax treatment, cost segregation studies, or 1031 exchange planning.
             </p>
@@ -1972,7 +1972,7 @@ export default function Calculators() {
     <div className="calc-a11y" style={S.page}>
       <div className="calc-a11y-dark" style={S.hero}>
         <p style={S.eyebrow}>Mortgage Calculators · Texas · Keys by Shalanda</p>
-        <h1 style={S.heroH1}>Real numbers. <em style={{ color: copperOnNavy }}>Not estimates built for someone else's state.</em></h1>
+        <h1 style={S.heroH1}>Real numbers. <em style={{ color: "var(--cl-cognac-ink)" }}>Not estimates built for someone else's state.</em></h1>
         <p style={S.heroSub}>These calculators include Texas property taxes, VA funding fees, MIP permanence, and DTI — everything generic calculators leave out.</p>
         <div style={S.tabBar}>
           <Link
@@ -2027,8 +2027,8 @@ export default function Calculators() {
       </div>
       <div style={S.body}>
         <div style={{ textAlign: "center" as const, marginTop: "48px" }}>
-          <p style={{ fontFamily: "'Lora', serif", fontSize: "20px", color: navy, marginBottom: "8px" }}>Numbers look right? <em>Let's make them official.</em></p>
-          <p style={{ color: muted, fontSize: "14px", marginBottom: "20px" }}>A free strategy call turns estimates into a real pre-approval.</p>
+          <p style={{ fontFamily: "'Lora', serif", fontSize: "20px", color: "var(--cl-charcoal)", marginBottom: "8px" }}>Numbers look right? <em>Let's make them official.</em></p>
+          <p style={{ color: "var(--cl-taupe-strong)", fontSize: "14px", marginBottom: "20px" }}>A free strategy call turns estimates into a real pre-approval.</p>
           <a href={BOOKING_LINKS.preapproval} target="_blank" rel="noopener noreferrer"
             style={{ ...S.cta, fontSize: "16px", padding: "16px 36px" }}>Book a Free Call →</a>
         </div>

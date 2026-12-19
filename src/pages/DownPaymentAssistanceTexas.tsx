@@ -4,13 +4,13 @@ import SEO from "@/components/SEO";
 import { seoMeta } from "@/lib/seoData";
 import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
-const NAVY = "#1a3a5c";
-const COPPER = "#b5621e";
-const GOLD = "#e8b47d";
-const IVORY = "#faf8f4";
-const PARCHMENT = "#f5efe2";
-const CREAM = "#f9f5ec";
-const INK = "#1c2630";
+const NAVY = "var(--cl-charcoal)";
+const COPPER = "var(--cl-cognac-ink)";
+const GOLD = "var(--cl-cognac-ink)";
+const IVORY = "var(--cl-charcoal)";
+const PARCHMENT = "var(--cl-charcoal)";
+const CREAM = "var(--cl-charcoal)";
+const INK = "var(--cl-charcoal)";
 
 const CALL_URL = BOOKING_LINKS.homebuyer;
 
@@ -67,69 +67,69 @@ const DownPaymentAssistanceTexasPage = () => {
       <SEO {...seoMeta.downPaymentAssistanceTexas} faqs={faqs} />
 
       <style dangerouslySetInnerHTML={{ __html: `
-        .dpa { font-family: 'Outfit', sans-serif; background: ${IVORY}; color: ${INK}; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+        .dpa { font-family: 'Outfit', sans-serif; background: var(--cl-ivory); color: var(--cl-charcoal); line-height: 1.7; -webkit-font-smoothing: antialiased; }
         .dpa *, .dpa *::before, .dpa *::after { box-sizing: border-box; }
         .dpa h1, .dpa h2, .dpa h3 { font-family: 'Lora', Georgia, serif; letter-spacing: -0.01em; line-height: 1.15; }
-        .dpa .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+        .dpa .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
 
-        .dpa-hero { background: ${NAVY}; color: ${IVORY}; padding: 88px 0 96px; }
-        .dpa-eyebrow { font-family: 'Fira Mono', monospace; font-size: 12px; letter-spacing: 2.4px; text-transform: uppercase; color: ${GOLD}; margin-bottom: 22px; }
+        .dpa-hero { background: var(--cl-stone); color: var(--cl-charcoal); padding: 88px 0 96px; }
+        .dpa-eyebrow { font-family: 'Outfit', sans-serif; font-size: 12px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--cl-cognac-ink); margin-bottom: 22px; }
         .dpa-h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 600; max-width: 900px; margin: 0 0 22px; }
-        .dpa-sub { font-size: 18px; line-height: 1.65; color: rgba(250,248,244,0.82); max-width: 750px; margin: 0 0 34px; }
-        .dpa-btn { background: ${COPPER}; color: #fff; padding: 14px 28px; border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none; display: inline-block; transition: background .18s; }
-        .dpa-btn:hover { background: #9d521a; }
+        .dpa-sub { font-size: 18px; line-height: 1.65; color: var(--cl-taupe-strong); max-width: 750px; margin: 0 0 34px; }
+        .dpa-btn { background: var(--cl-olive); color: var(--cl-white); padding: 14px 28px; border-radius: 0; font-weight: 600; font-size: 15px; text-decoration: none; display: inline-block; transition: background .18s; }
+        .dpa-btn:hover { background: var(--cl-olive-deep); }
 
         .dpa-section { padding: 88px 0; }
-        .dpa-white { background: #fff; }
-        .dpa-parchment { background: ${PARCHMENT}; }
-        .dpa-cream { background: ${CREAM}; }
-        .dpa-navy { background: ${NAVY}; color: ${IVORY}; }
-        .dpa-h2 { font-size: clamp(28px, 3.8vw, 42px); font-weight: 600; color: ${NAVY}; max-width: 820px; margin: 0 0 22px; }
-        .dpa-navy .dpa-h2 { color: ${IVORY}; }
-        .dpa-lede { font-size: 17px; color: #3d4754; max-width: 800px; margin: 0 0 38px; }
-        .dpa-navy .dpa-lede { color: rgba(250,248,244,0.8); }
+        .dpa-white { background: var(--cl-white); }
+        .dpa-parchment { background: var(--cl-tint); }
+        .dpa-cream { background: var(--cl-tint); }
+        .dpa-navy { background: var(--cl-stone); color: var(--cl-charcoal); }
+        .dpa-h2 { font-size: clamp(28px, 3.8vw, 42px); font-weight: 600; color: var(--cl-charcoal); max-width: 820px; margin: 0 0 22px; }
+        .dpa-navy .dpa-h2 { color: var(--cl-charcoal); }
+        .dpa-lede { font-size: 17px; color: var(--cl-charcoal); max-width: 800px; margin: 0 0 38px; }
+        .dpa-navy .dpa-lede { color: var(--cl-taupe-strong); }
 
         .truth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 46px; align-items: start; }
         .truth-list { display: grid; gap: 18px; }
-        .truth-item { border-left: 3px solid ${COPPER}; padding-left: 20px; }
-        .truth-item h3 { color: ${NAVY}; font-size: 20px; margin: 0 0 7px; }
-        .truth-item p { color: #3d4754; font-size: 15px; margin: 0; }
+        .truth-item { border-left: 3px solid var(--cl-cognac); padding-left: 20px; }
+        .truth-item h3 { color: var(--cl-charcoal); font-size: 20px; margin: 0 0 7px; }
+        .truth-item p { color: var(--cl-charcoal); font-size: 15px; margin: 0; }
 
         .structure-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-        .structure-card { border: 1px solid rgba(232,180,125,0.28); border-top: 3px solid ${COPPER}; padding: 30px 27px; background: rgba(255,255,255,0.04); border-radius: 4px; }
-        .structure-card h3 { color: ${GOLD}; font-size: 21px; margin: 0 0 12px; }
-        .structure-card p { color: rgba(250,248,244,0.82); font-size: 15px; margin: 0; }
+        .structure-card { border: 1px solid rgba(166, 107, 70, 0.28); border-top: 3px solid var(--cl-cognac); padding: 30px 27px; background: rgba(255, 255, 255, 0.6); border-radius: 0; }
+        .structure-card h3 { color: var(--cl-cognac-ink); font-size: 21px; margin: 0 0 12px; }
+        .structure-card p { color: var(--cl-taupe-strong); font-size: 15px; margin: 0; }
 
         .eligibility-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 32px; max-width: 900px; }
-        .eligibility-item { background: #fff; padding: 18px 20px 18px 46px; position: relative; color: #3d4754; border-radius: 4px; }
-        .eligibility-item::before { content: '✓'; position: absolute; left: 20px; color: ${COPPER}; font-weight: 700; }
-        .note { margin-top: 30px; max-width: 850px; color: #5b6470; font-size: 14px; font-style: italic; }
+        .eligibility-item { background: var(--cl-white); padding: 18px 20px 18px 46px; position: relative; color: var(--cl-charcoal); border-radius: 0; }
+        .eligibility-item::before { content: '✓'; position: absolute; left: 20px; color: var(--cl-cognac-ink); font-weight: 700; }
+        .note { margin-top: 30px; max-width: 850px; color: var(--cl-taupe-strong); font-size: 14px; font-style: italic; }
 
         .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-        .compare-card { background: #fff; padding: 32px 30px; border-radius: 4px; }
-        .compare-card h3 { color: ${NAVY}; font-size: 22px; margin: 0 0 16px; }
-        .compare-card ul { margin: 0; padding-left: 20px; color: #3d4754; display: grid; gap: 10px; }
-        .compare-card.cost { border-top: 3px solid ${COPPER}; }
-        .compare-card.fit { border-top: 3px solid ${GOLD}; }
+        .compare-card { background: var(--cl-white); padding: 32px 30px; border-radius: 0; }
+        .compare-card h3 { color: var(--cl-charcoal); font-size: 22px; margin: 0 0 16px; }
+        .compare-card ul { margin: 0; padding-left: 20px; color: var(--cl-charcoal); display: grid; gap: 10px; }
+        .compare-card.cost { border-top: 3px solid var(--cl-cognac); }
+        .compare-card.fit { border-top: 3px solid var(--cl-cognac); }
 
         .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
-        .process-step { background: ${CREAM}; padding: 30px 27px; border-radius: 4px; }
-        .process-number { font-family: 'Fira Mono', monospace; color: ${COPPER}; letter-spacing: 2px; font-size: 12px; margin-bottom: 12px; }
-        .process-step h3 { color: ${NAVY}; font-size: 21px; margin: 0 0 10px; }
-        .process-step p { color: #3d4754; font-size: 15px; margin: 0; }
+        .process-step { background: var(--cl-tint); padding: 30px 27px; border-radius: 0; }
+        .process-number { font-family: 'Outfit', sans-serif; color: var(--cl-cognac-ink); letter-spacing: 2px; font-size: 12px; margin-bottom: 12px; }
+        .process-step h3 { color: var(--cl-charcoal); font-size: 21px; margin: 0 0 10px; }
+        .process-step p { color: var(--cl-charcoal); font-size: 15px; margin: 0; }
 
         .faq-list { max-width: 820px; }
-        .faq-item { border-bottom: 1px solid #ddd8cf; }
-        .faq-item summary { list-style: none; cursor: pointer; padding: 22px 0; font-family: 'Lora', Georgia, serif; font-size: 19px; font-weight: 600; color: ${NAVY}; display: flex; justify-content: space-between; gap: 18px; }
+        .faq-item { border-bottom: 1px solid var(--cl-line); }
+        .faq-item summary { list-style: none; cursor: pointer; padding: 22px 0; font-family: 'Lora', Georgia, serif; font-size: 19px; font-weight: 600; color: var(--cl-charcoal); display: flex; justify-content: space-between; gap: 18px; }
         .faq-item summary::-webkit-details-marker { display: none; }
-        .faq-item summary::after { content: '+'; color: ${COPPER}; font-size: 25px; font-weight: 400; }
+        .faq-item summary::after { content: '+'; color: var(--cl-cognac-ink); font-size: 25px; font-weight: 400; }
         .faq-item[open] summary::after { content: '−'; }
-        .faq-answer { padding: 0 0 22px; color: #3d4754; max-width: 760px; }
+        .faq-answer { padding: 0 0 22px; color: var(--cl-charcoal); max-width: 760px; }
 
         .dpa-final { text-align: center; padding: 92px 0; }
-        .dpa-final .dpa-h2 { margin-left: auto; margin-right: auto; color: ${IVORY}; }
-        .dpa-final p { color: rgba(250,248,244,0.8); max-width: 700px; margin: 0 auto 30px; font-size: 17px; }
-        .dpa-text-link { display: block; margin-top: 22px; color: ${GOLD}; text-decoration: none; font-weight: 600; }
+        .dpa-final .dpa-h2 { margin-left: auto; margin-right: auto; color: var(--cl-charcoal); }
+        .dpa-final p { color: var(--cl-taupe-strong); max-width: 700px; margin: 0 auto 30px; font-size: 17px; }
+        .dpa-text-link { display: block; margin-top: 22px; color: var(--cl-cognac-ink); text-decoration: none; font-weight: 600; }
 
         @media (max-width: 850px) {
           .truth-grid, .structure-grid, .compare, .process-grid { grid-template-columns: 1fr; }
@@ -156,7 +156,7 @@ const DownPaymentAssistanceTexasPage = () => {
         <section className="dpa-section dpa-white">
           <div className="wrap truth-grid">
             <div>
-              <div className="dpa-eyebrow" style={{ color: COPPER }}>Start With the Full Picture</div>
+              <div className="dpa-eyebrow" style={{ color: "var(--cl-cognac-ink)" }}>Start With the Full Picture</div>
               <h2 className="dpa-h2">What assistance may cover</h2>
               <p className="dpa-lede">
                 Depending on the program, assistance may help with the minimum down payment, eligible closing costs, or both. It does not remove the need to qualify for the first mortgage or prepare for homeownership.
@@ -197,7 +197,7 @@ const DownPaymentAssistanceTexasPage = () => {
 
         <section className="dpa-section dpa-parchment">
           <div className="wrap">
-            <div className="dpa-eyebrow" style={{ color: COPPER }}>Eligibility</div>
+            <div className="dpa-eyebrow" style={{ color: "var(--cl-cognac-ink)" }}>Eligibility</div>
             <h2 className="dpa-h2">Qualification is more than a credit score</h2>
             <p className="dpa-lede">Texas programs do not share one universal set of rules. A useful review checks the buyer, the property, the first mortgage, and the program together.</p>
             <div className="eligibility-grid">
@@ -209,7 +209,7 @@ const DownPaymentAssistanceTexasPage = () => {
 
         <section className="dpa-section dpa-cream">
           <div className="wrap">
-            <div className="dpa-eyebrow" style={{ color: COPPER }}>Compare the Entire Loan</div>
+            <div className="dpa-eyebrow" style={{ color: "var(--cl-cognac-ink)" }}>Compare the Entire Loan</div>
             <h2 className="dpa-h2">The largest assistance amount is not always the best option</h2>
             <p className="dpa-lede">We compare assistance against a standard loan, seller contributions, gift funds, and other available structures. The winner should improve the complete plan, not merely produce the biggest headline number.</p>
             <div className="compare">
@@ -237,7 +237,7 @@ const DownPaymentAssistanceTexasPage = () => {
 
         <section className="dpa-section dpa-white">
           <div className="wrap">
-            <div className="dpa-eyebrow" style={{ color: COPPER }}>A Practical Review</div>
+            <div className="dpa-eyebrow" style={{ color: "var(--cl-cognac-ink)" }}>A Practical Review</div>
             <h2 className="dpa-h2">How we evaluate assistance</h2>
             <div className="process-grid">
               <article className="process-step">

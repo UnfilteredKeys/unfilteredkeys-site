@@ -1,53 +1,52 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=Space+Mono&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  /* Sitewide Phase 2 palette for utility classes and shared UI parts (olive, ivory, cognac, charcoal). */
   :root {
-    --background: 0 0% 97%;
-    --foreground: 0 0% 94.5%;
+    --background: 43 33% 96%;
+    --foreground: 90 5% 16%;
 
-    --card: 0 0% 8.2%;
-    --card-foreground: 0 0% 94.5%;
+    --card: 0 0% 100%;
+    --card-foreground: 90 5% 16%;
 
-    --popover: 0 0% 8.2%;
-    --popover-foreground: 0 0% 94.5%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 90 5% 16%;
 
-    --primary: 73 100% 47%;
-    --primary-foreground: 0 0% 4%;
+    --primary: 99 13% 25%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 8.2%;
-    --secondary-foreground: 0 0% 94.5%;
+    --secondary: 38 26% 88%;
+    --secondary-foreground: 90 5% 16%;
 
-    --muted: 0 0% 12%;
-    --muted-foreground: 0 0% 60.4%;
+    --muted: 38 26% 88%;
+    --muted-foreground: 38 7% 31%;
 
-    --accent: 73 100% 47%;
-    --accent-foreground: 0 0% 4%;
+    --accent: 99 13% 25%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 94.5%;
+    --destructive: 6 69% 37%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 16%;
-    --input: 0 0% 16%;
-    --ring: 73 100% 47%;
+    --border: 38 21% 83%;
+    --input: 38 6% 49%;
+    --ring: 99 13% 25%;
 
-    --radius: 0.25rem;
+    --radius: 0rem;
 
-    --sidebar-background: 0 0% 5.9%;
-    --sidebar-foreground: 0 0% 60.4%;
-    --sidebar-primary: 75 85% 50%;
-    --sidebar-primary-foreground: 0 0% 5.9%;
-    --sidebar-accent: 0 0% 12%;
-    --sidebar-accent-foreground: 0 0% 94.5%;
-    --sidebar-border: 0 0% 16%;
-    --sidebar-ring: 75 85% 50%;
+    --sidebar-background: 43 33% 96%;
+    --sidebar-foreground: 38 7% 31%;
+    --sidebar-primary: 99 13% 25%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 38 26% 88%;
+    --sidebar-accent-foreground: 90 5% 16%;
+    --sidebar-border: 38 21% 83%;
+    --sidebar-ring: 99 13% 25%;
 
-    --font-serif: 'Playfair Display', Georgia, serif;
-    --font-sans: 'Inter', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    --font-serif: "Lora", "Lora Fallback", Georgia, serif;
+    --font-sans: "Outfit", "Outfit Fallback", system-ui, sans-serif;
+    --font-mono: "Outfit", "Outfit Fallback", system-ui, sans-serif;
   }
 }
 
@@ -66,54 +65,17 @@
   }
 }
 
-/* Legacy Apply page: copper accent in place of the old template lime (scoped; the page is not routed). */
-.apply-page {
-  --primary: 26 78% 35%;
-  --primary-foreground: 40 43% 97%;
-  --accent: 26 78% 35%;
-  --accent-foreground: 40 43% 97%;
-  --ring: 26 78% 35%;
-}
-
-/* Moving abroad guide: scoped colors from the supplied page brief. */
-.moving-abroad {
-  --background: 40 43% 93%;
-  --foreground: 217 41% 18%;
-  --card: 0 0% 100%;
-  --card-foreground: 217 41% 18%;
-  --primary: 29 47% 45%;
-  --primary-foreground: 0 0% 100%;
-  --secondary: 217 41% 18%;
-  --secondary-foreground: 40 43% 93%;
-  --border: 217 41% 18% / 0.18;
-  --input: 217 41% 18% / 0.3;
-  --ring: 29 47% 45%;
-  --font-sans: "Outfit", system-ui, sans-serif;
-  --font-serif: "Lora", Georgia, serif;
-  font-family: var(--font-sans);
-}
+/* Moving abroad guide: inherits the sitewide palette. */
+.moving-abroad { font-family: var(--font-sans); }
 .moving-abroad h1, .moving-abroad h2, .moving-abroad h3 {
   font-family: var(--font-serif);
 }
 .moving-abroad summary::-webkit-details-marker { display: none; }
 
-/* Houston VA guide: scoped Killeen-style editorial sections. */
+/* Houston VA guide: editorial sections on the sitewide palette. */
 .houston-va {
-  --background: 0 0% 100%;
-  --foreground: 210 26% 15%;
-  --primary: 27 72% 41%;
-  --primary-foreground: 40 43% 97%;
-  --secondary: 210 56% 23%;
-  --secondary-foreground: 40 43% 97%;
-  --muted: 40 26% 93%;
-  --muted-foreground: 218 17% 35%;
-  --border: 210 56% 23% / 0.14;
-  --input: 40 43% 97% / 0.4;
-  --ring: 27 72% 41%;
-  --hero: 216 34% 15%;
-  --compliance: 213 32% 12%;
-  --font-serif: "Lora", Georgia, serif;
-  --font-sans: "Outfit", system-ui, sans-serif;
+  --hero: 43 33% 96%;
+  --compliance: 38 26% 88%;
   color: hsl(var(--foreground));
   background: hsl(var(--background));
   font-family: var(--font-sans);
@@ -124,7 +86,7 @@
 .hva-section { padding: 48px 0; }
 .hva-hero { background: hsl(var(--hero)); color: hsl(var(--secondary-foreground)); }
 .hva-dark { background: hsl(var(--secondary)); color: hsl(var(--secondary-foreground)); }
-.hva-compliance { background: hsl(var(--compliance)); color: hsl(var(--secondary-foreground) / 0.7); padding: 40px 0; }
+.hva-compliance { background: hsl(var(--compliance)); color: hsl(var(--muted-foreground)); padding: 40px 0; }
 .hva-title { font-size: 28px; font-weight: 700; line-height: 1.2; max-width: 900px; margin-bottom: 20px; }
 .hva-heading { font-size: 26px; font-weight: 700; line-height: 1.3; margin-bottom: 20px; }
 .hva-copy { font-size: 16px; line-height: 1.7; max-width: 880px; }
@@ -132,17 +94,17 @@
 .hva-list { list-style: disc; padding-left: 22px; }
 .hva-list li + li { margin-top: 12px; }
 .hva-links { display: flex; flex-wrap: wrap; gap: 16px 24px; margin-top: 24px; }
-.hva-links a, .hva-contact { color: hsl(var(--primary)); font-weight: 600; text-decoration: none; }
+.hva-links a, .hva-contact { color: var(--cl-cognac-ink); font-weight: 600; text-decoration: none; }
 .hva-links a:hover, .hva-contact:hover { text-decoration: underline; }
-.hva-dark .hva-links a { color: hsl(var(--secondary-foreground)); }
+.hva-dark .hva-links a { color: var(--cl-cognac-ink); }
 .hva-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
 .hva-actions a { height: auto; min-height: 50px; padding: 14px 32px; font-size: 15px; font-weight: 600; }
-.hva-outline { background: transparent; color: hsl(var(--secondary-foreground)); border-color: hsl(var(--input)); }
-.hva-outline:hover { background: hsl(var(--secondary-foreground) / 0.08); color: hsl(var(--secondary-foreground)); }
-.hva-faq { border: 1px solid hsl(var(--border)); border-radius: 8px; padding: 18px 22px; background: hsl(var(--muted)); }
+.hva-outline { background: transparent; color: hsl(var(--primary)); border-color: hsl(var(--primary)); }
+.hva-outline:hover { background: hsl(var(--primary) / 0.07); color: hsl(var(--primary)); }
+.hva-faq { border: 1px solid hsl(var(--border)); padding: 18px 22px; background: var(--cl-white); }
 .hva-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; cursor: pointer; font-family: var(--font-serif); font-size: 17px; font-weight: 600; list-style: none; }
 .hva-faq summary::-webkit-details-marker { display: none; }
-.hva-faq summary::after { content: "+"; color: hsl(var(--primary)); font-size: 22px; flex-shrink: 0; }
+.hva-faq summary::after { content: "+"; color: var(--cl-cognac-ink); font-size: 22px; flex-shrink: 0; }
 .hva-faq[open] summary::after { content: "−"; }
 .hva-faq p { margin-top: 14px; color: hsl(var(--muted-foreground)); line-height: 1.7; }
 @media (min-width: 768px) {
@@ -154,16 +116,16 @@
 
 /* Reusable Kit newsletter signup: scoped editorial palette and typography. */
 .newsletter-signup {
-  --newsletter-background: #f5f0e6;
-  --newsletter-foreground: #1b2a41;
-  --newsletter-accent: #9f5118;
-  --newsletter-border: #1b2a41;
+  --newsletter-background: var(--cl-tint);
+  --newsletter-foreground: var(--cl-charcoal);
+  --newsletter-accent: var(--cl-olive);
+  --newsletter-border: var(--cl-charcoal);
   box-sizing: border-box;
   width: min(640px, calc(100% - 48px));
   margin: 56px auto;
   padding: clamp(28px, 5vw, 44px);
   border: 1px solid color-mix(in srgb, var(--newsletter-border) 12%, transparent);
-  border-radius: 16px;
+  border-radius: 0;
   background: var(--newsletter-background);
   color: var(--newsletter-foreground);
   font-family: "Outfit", system-ui, sans-serif;
@@ -196,9 +158,9 @@
   min-width: 0;
   height: 48px;
   padding: 0 16px;
-  border: 1px solid #e8e2d0;
-  border-radius: 6px;
-  background: #fff;
+  border: 1px solid #837E75;
+  border-radius: 0;
+  background: var(--cl-white);
   color: var(--newsletter-foreground);
   font: 16px "Outfit", system-ui, sans-serif;
 }
@@ -207,23 +169,23 @@
   height: 48px;
   padding: 0 20px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 0;
   background: var(--newsletter-accent);
-  color: #fff;
+  color: var(--cl-white);
   font: 600 16px "Outfit", system-ui, sans-serif;
   white-space: nowrap;
   cursor: pointer;
 }
-.newsletter-signup__form button:hover { background: #8a4614; }
+.newsletter-signup__form button:hover { background: var(--cl-olive-deep); }
 .newsletter-signup__form button:disabled { opacity: 0.65; cursor: wait; }
 .newsletter-signup__form input:focus-visible,
 .newsletter-signup__form button:focus-visible {
-  outline: 3px solid var(--newsletter-foreground);
+  outline: 2px solid var(--cl-olive);
   outline-offset: 3px;
 }
 .newsletter-signup__consent {
   margin: 12px 0 0;
-  color: #66645f;
+  color: var(--cl-taupe-strong);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -246,7 +208,7 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
-.newsletter-signup__retry button:focus-visible { outline: 3px solid var(--newsletter-foreground); outline-offset: 3px; }
+.newsletter-signup__retry button:focus-visible { outline: 2px solid var(--cl-olive); outline-offset: 3px; }
 .newsletter-signup__form--has-error { flex-wrap: wrap; }
 .newsletter-signup__error { flex-basis: 100%; margin: 0; color: #8a1f11; font-size: 14px; font-weight: 600; line-height: 1.5; }
 @media (max-width: 599px) {
@@ -261,24 +223,22 @@
 }
 
 .va-faq-item > summary::-webkit-details-marker { display: none; }
-.va-faq-item > summary:focus-visible { outline: 2px solid #b5621e; outline-offset: 2px; }
+.va-faq-item > summary:focus-visible { outline: 2px solid var(--cl-olive); outline-offset: 3px; }
 
 /* Moving abroad planner landing */
-.moving-abroad { --map-navy: 217 41% 18%; --map-ivory: 40 47% 93%; --map-copper: 30 46% 45%; }
-.map-hero { background: hsl(var(--map-navy)); color: hsl(var(--map-ivory)); padding: 56px 0; }
-.map-hero h1 { color: hsl(var(--map-ivory)); }
+.map-hero { background: var(--cl-ivory); color: var(--cl-charcoal); padding: 56px 0; }
+.map-hero h1 { color: var(--cl-charcoal); }
 .map-hero-grid { display: grid; gap: 40px; align-items: center; }
-.map-eyebrow { color: hsl(var(--map-copper)); font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 16px; }
-.map-start { background: hsl(var(--map-copper)); color: hsl(0 0% 100%); min-height: 52px; padding: 14px 28px; border-radius: 6px; font-weight: 600; font-size: 16px; transition: filter .15s; }
-.map-start:hover { filter: brightness(.9); }
-.map-start:focus-visible, .map-guide-link:focus-visible { outline: 2px solid hsl(var(--map-ivory)); outline-offset: 3px; }
-.map-guide-link { color: hsl(var(--map-ivory)); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-.map-card { background: hsl(0 0% 100%); color: hsl(var(--map-navy)); border-radius: 14px; padding: 32px; box-shadow: 0 20px 40px -16px hsl(0 0% 0% / .35); }
-.map-card h2 { color: hsl(var(--map-navy)); }
-.map-num { flex-shrink: 0; width: 32px; height: 32px; border-radius: 999px; background: hsl(var(--map-copper)); color: hsl(0 0% 100%); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
-.map-muted { opacity: .78; }
-.map-steps { background: hsl(var(--map-ivory)); color: hsl(var(--map-navy)); padding: 64px 0; }
-.map-steps h2 { color: hsl(var(--map-navy)); }
+.map-eyebrow { color: var(--cl-cognac-ink); font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 16px; }
+.map-start { background: var(--cl-olive); color: var(--cl-white); min-height: 52px; padding: 14px 28px; font-weight: 600; font-size: 15px; transition: background .16s ease; }
+.map-start:hover { background: var(--cl-olive-deep); }
+.map-guide-link { color: var(--cl-cognac-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.map-card { background: var(--cl-white); color: var(--cl-charcoal); border: 1px solid var(--cl-line); padding: 32px; }
+.map-card h2 { color: var(--cl-charcoal); }
+.map-num { flex-shrink: 0; width: 32px; height: 32px; border-radius: 999px; background: var(--cl-olive); color: var(--cl-white); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.map-muted { color: var(--cl-taupe-strong); }
+.map-steps { background: var(--cl-stone); color: var(--cl-charcoal); padding: 64px 0; }
+.map-steps h2 { color: var(--cl-charcoal); }
 @media (min-width: 768px) { .map-hero { padding: 80px 0; } .map-hero-grid { grid-template-columns: 1.15fr 1fr; gap: 56px; } }
 
 /* Accessibility: skip link, visually hidden until focused. */
@@ -288,8 +248,7 @@
   left: 8px;
   z-index: 10000;
   padding: 12px 18px;
-  border-radius: 6px;
-  background: #1a3a5c;
+  background: var(--cl-olive);
   color: #ffffff;
   font: 600 15px "Outfit", system-ui, sans-serif;
   text-decoration: none;
@@ -305,39 +264,12 @@
 
 /* Accessibility: visible keyboard focus inside the inline-styled calculators and checklist. */
 .calc-a11y :is(input, select, textarea, button, a):focus-visible {
-  outline: 2px solid #1a3a5c;
-  outline-offset: 2px;
+  outline: 2px solid var(--cl-olive);
+  outline-offset: 3px;
 }
 .calc-a11y-dark :is(button, a):focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 2px;
-}
-
-/* Site chrome (header, footer, mobile bar): legacy navy/copper defaults. */
-:root {
-  --site-surface: #f7f1e9;
-  --site-ink: #1a3a5c;
-  --site-ink-soft: #4a5568;
-  --site-ink-muted: #66798b;
-  --site-hover-surface: #f2efe9;
-  --site-menu-surface: #ffffff;
-  --site-accent: #b5621e;
-  --site-accent-text: #9f5118;
-  --site-cta: #9f5118;
-  --site-cta-hover: #8a4614;
-  --site-line: rgba(26, 58, 92, 0.12);
-  --site-footer-surface: #f5efe7;
-  --site-footer-body: #526172;
-  --site-footer-link: #35485d;
-  --site-footer-line: #ded2c4;
-  --site-footer-outline-hover: #f0e2d5;
-  --site-footer-button: #1a3a5c;
-  --site-footer-button-hover: #122a43;
-  --site-footer-dark: #1a3a5c;
-  --site-footer-dark-link: #e1a06d;
-  --site-sticky-surface: #1a3a5c;
-  --site-sticky-icon: #b5621e;
-  --site-sticky-line: rgba(181, 98, 30, 0.3);
+  outline: 2px solid var(--cl-olive);
+  outline-offset: 3px;
 }
 
 /* Dedicated static Medium face: the shared statement does not depend on Google Fonts or page font tokens. */
@@ -375,9 +307,9 @@ footer p.site-footer-statement {
   src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
   size-adjust: 99%;
 }
-/* Comfortable Luxury (Phase 2): reusable scoped tokens. Add .cl-theme to a
-   wrapper to opt a page in; pages without it keep the legacy palette. */
-.cl-theme {
+/* Comfortable Luxury (Phase 2): the one sitewide theme. Every page, the header, footer and
+   mobile bar read these tokens; change a value here to change it everywhere. */
+:root, .cl-theme {
   --cl-ivory: #F8F6F1;
   --cl-olive: #3E4938;
   --cl-olive-soft: #858D78;
@@ -392,6 +324,10 @@ footer p.site-footer-statement {
   --cl-olive-deep: #333C2E;
   --cl-taupe-strong: #55514A;
   --cl-line: rgba(41, 43, 39, 0.14);
+  --cl-line-strong: rgba(41, 43, 39, 0.3);
+  /* Companions used by the interior pages: soft panel tint and a mid olive for small accents. */
+  --cl-tint: #F1ECE3;
+  --cl-olive-mid: #5E6A52;
   --cl-serif: "Lora", "Lora Fallback", Georgia, serif;
   --cl-sans: "Outfit", "Outfit Fallback", system-ui, sans-serif;
 
@@ -700,10 +636,7 @@ footer p.site-footer-statement {
   .cl-home *, .site-nav * { transition: none !important; }
 }
 
-/* About (Phase 2): the homepage layout classes with ivory, navy and copper scoped to this page. */
-.cl-about { --cl-charcoal: #1a3a5c; --cl-olive: #1a3a5c; --cl-olive-deep: #142d48; --cl-cognac: #b5621e; --cl-cognac-ink: #9f4f14; --cl-taupe: #52606e; --cl-taupe-strong: #46525f; --cl-line: rgba(26, 58, 92, 0.16); }
-.cl-about :is(.clh-final, .cab-beyond, .cla-stone) { --cl-cognac-ink: #8a4310; }
-.cl-about .clh-btn--ghost:hover { background: rgba(26, 58, 92, 0.07); }
+/* About (Phase 2): the homepage layout classes and palette. */
 .cl-about .clh-lede + .clh-lede { margin-top: 16px; }
 :is(.cl-about, .clp-page) :is(.clh-h1, .clh-h2) { text-wrap: balance; }
 .cab-prose > p { max-width: 64ch; color: var(--cl-taupe-strong); font-size: 17px; line-height: 1.8; }
@@ -731,10 +664,10 @@ footer p.site-footer-statement {
 
 /* About: approved Meet My Support Team section (unchanged). */
 .about-page .ab-team {
-  background: #f8f6f1;
+  background: var(--cl-ivory);
   padding: 80px 24px;
-  font-family: 'Outfit', sans-serif;
-  color: #1a3a5c;
+  font-family: var(--cl-sans);
+  color: var(--cl-charcoal);
 }
 .about-page .ab-team-inner { max-width: 960px; margin: 0 auto; }
 .about-page .ab-team h2, .about-page .ab-team h3 {
@@ -750,11 +683,11 @@ footer p.site-footer-statement {
   gap: 48px; margin-top: 40px;
 }
 .about-page .ab-team-member {
-  min-width: 0; border-top: 1px solid #b5621e; padding-top: 24px;
+  min-width: 0; border-top: 1px solid var(--cl-cognac); padding-top: 24px;
 }
 .about-page .ab-team h3 { font-size: 26px; }
 .about-page .ab-team-title {
-  color: #9f4f14; font-size: 16px; font-weight: 500; margin-top: 8px;
+  color: var(--cl-cognac-ink); font-size: 16px; font-weight: 500; margin-top: 8px;
 }
 .about-page .ab-team-bio { font-size: 17px; line-height: 1.75; margin-top: 18px; }
 .about-page .ab-team-note {
@@ -810,3 +743,6 @@ footer p.site-footer-statement {
   .clp-index li { grid-template-columns: 1fr; }
   .clp-timeline li { padding-left: 40px; }
 }
+
+/* Sitewide: one keyboard focus treatment for page content, matching the homepage. */
+main :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--cl-olive); outline-offset: 3px; }

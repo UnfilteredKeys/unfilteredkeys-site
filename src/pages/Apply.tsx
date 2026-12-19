@@ -22,7 +22,7 @@ const Apply = () => {
       <div className="apply-page">
         <section className="min-h-[80vh] flex items-center py-24 md:py-32 px-6 md:px-12">
           <div className="max-w-3xl mx-auto">
-            <p className="font-mono text-xs text-primary tracking-widest uppercase mb-4">Confirmed</p>
+            <p className="font-sans text-xs text-primary tracking-widest uppercase mb-4">Confirmed</p>
             <h1 className="font-serif text-4xl md:text-5xl text-foreground leading-tight">
               Application Received.
             </h1>
@@ -41,7 +41,7 @@ const Apply = () => {
     <SEO {...seoMeta.apply} />
       <section className="py-24 md:py-32 px-6 md:px-12">
         <div className="max-w-3xl mx-auto">
-          <p className="font-mono text-xs text-primary tracking-widest uppercase mb-4">Apply</p>
+          <p className="font-sans text-xs text-primary tracking-widest uppercase mb-4">Apply</p>
           <h1 className="font-serif text-4xl md:text-6xl text-foreground leading-tight">
             Begin Structured Review.
           </h1>

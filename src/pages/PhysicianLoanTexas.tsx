@@ -68,16 +68,8 @@ export default function PhysicianLoanTexas() {
       <SEO {...seoMeta.physicianLoanTexas} />
       <style dangerouslySetInnerHTML={{ __html: `
         .physician-page {
-          --navy: #1a3a5c;
-          --copper: #b5621e;
-          --ivory: #faf8f4;
-          --cream: #f5efe5;
-          --white: #ffffff;
-          --ink: #1c2630;
-          --muted: #526171;
-          --line: rgba(26, 58, 92, .14);
-          background: var(--ivory);
-          color: var(--ink);
+          background: var(--cl-ivory);
+          color: var(--cl-charcoal);
           font-family: 'Outfit', sans-serif;
           line-height: 1.65;
         }
@@ -87,15 +79,15 @@ export default function PhysicianLoanTexas() {
           letter-spacing: -.025em;
           line-height: 1.12;
         }
-        .physician-wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+        .physician-wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
         .physician-kicker {
           margin: 0 0 16px;
-          color: var(--copper);
-          font: 600 11px/1.4 'Fira Mono', monospace;
+          color: var(--cl-cognac-ink);
+          font: 600 11px/1.4 'Outfit', sans-serif;
           letter-spacing: .15em;
           text-transform: uppercase;
         }
-        .physician-hero { padding: 92px 0 86px; background: var(--cream); }
+        .physician-hero { padding: 92px 0 86px; background: var(--cl-tint); }
         .physician-hero-grid {
           display: grid;
           grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
@@ -105,14 +97,14 @@ export default function PhysicianLoanTexas() {
         .physician-hero h1 {
           max-width: 760px;
           margin: 0 0 24px;
-          color: var(--navy);
+          color: var(--cl-charcoal);
           font-size: clamp(42px, 5.8vw, 68px);
           font-weight: 600;
         }
         .physician-lead {
           max-width: 680px;
           margin: 0 0 32px;
-          color: var(--muted);
+          color: var(--cl-taupe-strong);
           font-size: clamp(17px, 2vw, 20px);
         }
         .physician-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
@@ -122,86 +114,86 @@ export default function PhysicianLoanTexas() {
           justify-content: center;
           min-height: 48px;
           padding: 0 24px;
-          border-radius: 5px;
-          background: var(--copper);
-          color: white;
+          border-radius: 0;
+          background: var(--cl-olive);
+          color: var(--cl-white);
           font-weight: 700;
           text-decoration: none;
         }
-        .physician-text-link { color: var(--navy); font-weight: 700; text-underline-offset: 5px; }
+        .physician-text-link { color: var(--cl-charcoal); font-weight: 700; text-underline-offset: 5px; }
         .physician-summary {
           padding: 36px;
-          border-radius: 12px;
-          background: var(--navy);
-          color: white;
-          box-shadow: 0 18px 50px rgba(26, 58, 92, .13);
+          border-radius: 0;
+          background: var(--cl-stone);
+          color: var(--cl-charcoal);
+          box-shadow: 0 18px 50px rgba(41, 43, 39, 0.13);
         }
-        .physician-summary h2 { margin: 0 0 22px; color: white; font-size: 27px; }
+        .physician-summary h2 { margin: 0 0 22px; color: var(--cl-charcoal); font-size: 27px; }
         .physician-summary ul { display: grid; gap: 15px; margin: 0; padding: 0; list-style: none; }
-        .physician-summary li { padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,.14); color: rgba(255,255,255,.78); }
+        .physician-summary li { padding-bottom: 15px; border-bottom: 1px solid var(--cl-line); color: var(--cl-taupe-strong); }
         .physician-summary li:last-child { padding-bottom: 0; border-bottom: 0; }
         .physician-section { padding: 86px 0; }
-        .physician-section.white { background: var(--white); }
+        .physician-section.white { background: var(--cl-white); }
         .physician-heading { max-width: 740px; margin-bottom: 44px; }
         .physician-heading h2 {
           margin: 0 0 17px;
-          color: var(--navy);
+          color: var(--cl-charcoal);
           font-size: clamp(32px, 4vw, 46px);
           font-weight: 600;
         }
-        .physician-heading > p:last-child { margin: 0; color: var(--muted); font-size: 17px; }
+        .physician-heading > p:last-child { margin: 0; color: var(--cl-taupe-strong); font-size: 17px; }
         .physician-advantages {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          border-top: 1px solid var(--line);
+          border-top: 1px solid rgba(41, 43, 39, 0.14);
         }
-        .physician-advantage { padding: 30px 34px 30px 0; border-bottom: 1px solid var(--line); }
-        .physician-advantage:nth-child(even) { padding-right: 0; padding-left: 34px; border-left: 1px solid var(--line); }
+        .physician-advantage { padding: 30px 34px 30px 0; border-bottom: 1px solid rgba(41, 43, 39, 0.14); }
+        .physician-advantage:nth-child(even) { padding-right: 0; padding-left: 34px; border-left: 1px solid rgba(41, 43, 39, 0.14); }
         .physician-advantage h3, .physician-decision h3, .physician-choice h3 {
           margin: 0 0 10px;
-          color: var(--navy);
+          color: var(--cl-charcoal);
           font-size: 21px;
         }
-        .physician-advantage p, .physician-decision p, .physician-choice p { margin: 0; color: var(--muted); }
+        .physician-advantage p, .physician-decision p, .physician-choice p { margin: 0; color: var(--cl-taupe-strong); }
         .physician-split {
           display: grid;
           grid-template-columns: .85fr 1.15fr;
           gap: 82px;
           align-items: start;
         }
-        .physician-split h2 { margin: 0; color: var(--navy); font-size: clamp(32px, 4vw, 48px); font-weight: 600; }
-        .physician-decisions { border-top: 1px solid var(--line); }
-        .physician-decision { padding: 26px 0; border-bottom: 1px solid var(--line); }
+        .physician-split h2 { margin: 0; color: var(--cl-charcoal); font-size: clamp(32px, 4vw, 48px); font-weight: 600; }
+        .physician-decisions { border-top: 1px solid rgba(41, 43, 39, 0.14); }
+        .physician-decision { padding: 26px 0; border-bottom: 1px solid rgba(41, 43, 39, 0.14); }
         .physician-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-        .physician-choice { padding: 28px; border-top: 3px solid var(--copper); background: var(--white); }
+        .physician-choice { padding: 28px; border-top: 3px solid var(--cl-cognac); background: var(--cl-white); }
         .physician-note {
           margin-top: 32px;
           padding: 26px 30px;
-          border-left: 4px solid var(--copper);
-          background: var(--cream);
-          color: var(--muted);
+          border-left: 4px solid var(--cl-cognac);
+          background: var(--cl-tint);
+          color: var(--cl-taupe-strong);
         }
-        .physician-note strong { color: var(--navy); }
+        .physician-note strong { color: var(--cl-charcoal); }
         .physician-guides { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
         .physician-guide {
           display: flex;
           min-height: 120px;
           align-items: flex-end;
           padding: 24px;
-          border: 1px solid var(--line);
-          background: white;
-          color: var(--navy);
+          border: 1px solid rgba(41, 43, 39, 0.14);
+          background: var(--cl-white);
+          color: var(--cl-charcoal);
           font-family: 'Lora', serif;
           font-size: 20px;
           font-weight: 700;
           text-decoration: none;
         }
-        .physician-guide:hover { border-color: var(--copper); color: var(--copper); }
-        .physician-cta { padding: 82px 0; background: var(--navy); color: white; text-align: center; }
+        .physician-guide:hover { border-color: var(--cl-cognac); color: var(--cl-cognac-ink); }
+        .physician-cta { padding: 82px 0; background: var(--cl-stone); color: var(--cl-charcoal); text-align: center; }
         .physician-cta .physician-wrap { max-width: 760px; }
-        .physician-cta h2 { margin: 0 0 18px; color: white; font-size: clamp(32px, 5vw, 50px); }
-        .physician-cta p { margin: 0 auto 30px; color: rgba(255,255,255,.76); font-size: 17px; }
-        .physician-cta .physician-primary { background: #d08045; }
+        .physician-cta h2 { margin: 0 0 18px; color: var(--cl-charcoal); font-size: clamp(32px, 5vw, 50px); }
+        .physician-cta p { margin: 0 auto 30px; color: var(--cl-taupe-strong); font-size: 17px; }
+        .physician-cta .physician-primary { background: var(--cl-olive); }
         @media (max-width: 800px) {
           .physician-wrap { width: min(100% - 32px, 1120px); }
           .physician-hero, .physician-section, .physician-cta { padding: 62px 0; }
@@ -234,7 +226,7 @@ export default function PhysicianLoanTexas() {
               </div>
             </div>
             <aside className="physician-summary">
-              <p className="physician-kicker" style={{ color: "#e8b47d" }}>What we review</p>
+              <p className="physician-kicker" style={{ color: "var(--cl-cognac-ink)" }}>What we review</p>
               <h2>The complete file, not one headline.</h2>
               <ul>
                 <li>Professional designation and career stage</li>

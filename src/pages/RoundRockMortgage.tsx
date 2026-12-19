@@ -6,28 +6,28 @@ import { BOOKING_LINKS } from "@/lib/bookingLinks";
 /* ── SEO ─────────────────────────────────────────────────────────────────── */
 
 /* ── TOKENS ──────────────────────────────────────────────────────────────── */
-const hero = "#1a2535";
-const navy = "#1a3a5c";
-const copper = "#b5621e";
-const copperLight = "#fef0e6";
-const ivory = "#faf8f4";
-const parchment = "#fdf9f3";
-const cream = "#f6f1e7";
-const white = "#ffffff";
-const soft = "#f2efe9";
-const textPrimary = "#1c2630";
-const textSecondary = "#4a5568";
-const textOnPale = "#3a2a14";
-const radius = 8;
-const border = "rgba(26,58,92,0.1)";
+const hero = "var(--cl-charcoal)";
+const navy = "var(--cl-charcoal)";
+const copper = "var(--cl-cognac-ink)";
+const copperLight = "var(--cl-charcoal)";
+const ivory = "var(--cl-charcoal)";
+const parchment = "var(--cl-charcoal)";
+const cream = "var(--cl-charcoal)";
+const white = "var(--cl-charcoal)";
+const soft = "var(--cl-charcoal)";
+const textPrimary = "var(--cl-charcoal)";
+const textSecondary = "var(--cl-taupe-strong)";
+const textOnPale = "var(--cl-charcoal)";
+const radius = 0;
+const border = "rgba(41, 43, 39, 0.1)";
 const sectionPad = { padding: "72px 0" } as const;
-const container = { maxWidth: 1120, margin: "0 auto", padding: "0 24px" } as const;
+const container = { maxWidth: 1180, margin: "0 auto", padding: "0 24px" } as const;
 const tag = (c = copper) => ({
   fontSize: 11,
   letterSpacing: "1.5px",
   textTransform: "uppercase" as const,
   color: c,
-  fontFamily: "'Fira Mono', monospace",
+  fontFamily: "'Outfit', sans-serif",
   marginBottom: 12,
   fontWeight: 600,
 });
@@ -75,11 +75,11 @@ const neighborhoods = [
 
 const programs = [
   { title: "Conventional", badgeColor: navy, items: ["Low down payment options for qualified buyers", "PMI removable at 20% equity — no lifetime premium like FHA", "620 minimum credit score, best pricing at 740+", "HomeReady and Home Possible: Low down payment options for buyers who meet income limits"], note: "Strong fit for move-up buyers with equity from a prior home and for tech workers with stable W-2 income.", link: { to: "/conventional-loan-texas", text: "Conventional Loan Details →" } },
-  { title: "FHA + Down Payment Assistance", badgeColor: "#2a7a7a", items: ["Low down payment option with flexible credit guidelines", "TDHCA My First Texas Home (620 min) and TSAHC Homes for Texas Heroes (620 min — nurses, teachers, first responders)", "SETH 5 Star (640 min) and SETH GoldStar (620 min) — both available in Williamson County", "Chenoa Fund (600 min) for buyers with thinner credit profiles"], note: "DPA programs set the interest rate — the program rate applies to all borrowers that day. The broker controls program selection and structure, not the rate itself.", link: { to: "/down-payment-assistance-texas", text: "All DPA Programs →" } },
+  { title: "FHA + Down Payment Assistance", badgeColor: "var(--cl-olive-mid)", items: ["Low down payment option with flexible credit guidelines", "TDHCA My First Texas Home (620 min) and TSAHC Homes for Texas Heroes (620 min — nurses, teachers, first responders)", "SETH 5 Star (640 min) and SETH GoldStar (620 min) — both available in Williamson County", "Chenoa Fund (600 min) for buyers with thinner credit profiles"], note: "DPA programs set the interest rate — the program rate applies to all borrowers that day. The broker controls program selection and structure, not the rate itself.", link: { to: "/down-payment-assistance-texas", text: "All DPA Programs →" } },
   { title: "VA Loans", badgeColor: copper, items: ["Down payment may not be required (eligible borrowers)", "No PMI — ever", "$855,400: the 2027 conforming loan limit for a one-unit home in most Texas counties (effective January 1, 2027)", "With full entitlement, VA doesn't cap how much you can borrow. Lenders still set their own limits. If part of your entitlement is tied up in another VA loan, the county limit is used to work out whether a down payment may be needed."], note: null, link: { to: "/va-loan-texas", text: "VA Loan Details →" } },
   { title: "Physician Loans", badgeColor: copper, items: ["Low or no down payment options, depending on the loan amount, the lender and your profile", "No PMI regardless of down payment amount", "Student loan debt excluded or IBR payment used for DTI", "Available to MDs, DOs, DMDs, DVMs — and in some programs NPs and PAs"], note: "BSW Round Rock Medical Center and Ascension Seton Williamson are both major employers. 1-day-out-of-residency programs available.", link: { to: "/physician-loan-texas", text: "Physician Loan Details →" } },
-  { title: "Renovation Loans (FHA 203k & Conventional)", badgeColor: "#3B6D11", items: ["Finance the purchase price AND renovation costs in a single loan", "FHA 203k: limited (cosmetic) and standard (structural) options", "Conventional HomeStyle: more flexibility on finishes and scope", "Ideal for Old Town bungalows and historic district homes near downtown Round Rock"], note: "The renovation budget is built into your loan at origination — you don't need cash reserves to fund the work. Contractor approval is required and draws are managed through escrow.", link: null },
-  { title: "One-Time Close Construction", badgeColor: "#534AB7", items: ["Available as VA, FHA, USDA, and conventional", "One loan, one closing, one set of closing costs", "Lock your rate at construction start — no re-qualification at completion", "Build on a lot you already own or purchase lot and construction together"], note: "When Round Rock's existing inventory doesn't have what you want, build it. One-time close lets you design the floor plan, choose the finishes, and lock your terms before the first nail goes in.", link: { to: "/construction-renovation-loans-texas", text: "Construction Loan Details →" } },
+  { title: "Renovation Loans (FHA 203k & Conventional)", badgeColor: "var(--cl-olive-mid)", items: ["Finance the purchase price AND renovation costs in a single loan", "FHA 203k: limited (cosmetic) and standard (structural) options", "Conventional HomeStyle: more flexibility on finishes and scope", "Ideal for Old Town bungalows and historic district homes near downtown Round Rock"], note: "The renovation budget is built into your loan at origination — you don't need cash reserves to fund the work. Contractor approval is required and draws are managed through escrow.", link: null },
+  { title: "One-Time Close Construction", badgeColor: "var(--cl-taupe-strong)", items: ["Available as VA, FHA, USDA, and conventional", "One loan, one closing, one set of closing costs", "Lock your rate at construction start — no re-qualification at completion", "Build on a lot you already own or purchase lot and construction together"], note: "When Round Rock's existing inventory doesn't have what you want, build it. One-time close lets you design the floor plan, choose the finishes, and lock your terms before the first nail goes in.", link: { to: "/construction-renovation-loans-texas", text: "Construction Loan Details →" } },
 ];
 
 const comparisonRows = [
@@ -113,9 +113,9 @@ const faqs = [
 
 const whyCards = [
   { icon: copper, label: "Old Town & Downtown", body: "Walkable to Round Rock Donuts (open since 1926), Dell Diamond baseball, Bluebonnet Beer Co., and a Main Street National Historic District. The kind of neighborhood Austin buyers pay a premium for — at a Round Rock price." },
-  { icon: "#185FA5", label: "Employment anchor", body: "Dell alone employs 16,000 people locally. Apple, Amazon, Emerson, Kalahari, BSW, and Ascension Seton Williamson give this market diversified demand that smaller tech markets can't claim. When Dell has a down cycle, the others hold." },
-  { icon: "#3B6D11", label: "Brushy Creek & outdoors", body: "37 parks, 20+ miles of developed trails, and Brushy Creek Regional Trail running through the heart of the city. Old Settlers Park hosts major sports tournaments year-round. Lake access at Lake Georgetown and Stillhouse Hollow 30 to 45 minutes out." },
-  { icon: "#534AB7", label: "Austin without the Austin price", body: "20 minutes to downtown Austin on I-35. 15 minutes to the Apple campus on 183. Same Williamson County tax base as Georgetown. $150K to $200K less than a comparable Austin home. The math works." },
+  { icon: "var(--cl-charcoal)", label: "Employment anchor", body: "Dell alone employs 16,000 people locally. Apple, Amazon, Emerson, Kalahari, BSW, and Ascension Seton Williamson give this market diversified demand that smaller tech markets can't claim. When Dell has a down cycle, the others hold." },
+  { icon: "var(--cl-olive-mid)", label: "Brushy Creek & outdoors", body: "37 parks, 20+ miles of developed trails, and Brushy Creek Regional Trail running through the heart of the city. Old Settlers Park hosts major sports tournaments year-round. Lake access at Lake Georgetown and Stillhouse Hollow 30 to 45 minutes out." },
+  { icon: "var(--cl-taupe-strong)", label: "Austin without the Austin price", body: "20 minutes to downtown Austin on I-35. 15 minutes to the Apple campus on 183. Same Williamson County tax base as Georgetown. $150K to $200K less than a comparable Austin home. The math works." },
 ];
 
 const nationalBuilders = ["D.R. Horton", "Lennar", "Meritage Homes", "Taylor Morrison"];
@@ -126,13 +126,13 @@ const heroBadges = ["Williamson County Specialist", "VA · FHA · Conventional �
 const RoundRockMortgage = () => {
 
   const ctaPrimary: React.CSSProperties = {
-    background: copper, color: white, padding: "14px 28px", borderRadius: radius,
+    background: "var(--cl-olive)", color: "var(--cl-white)", padding: "14px 28px", borderRadius: radius,
     fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 15, textDecoration: "none", display: "inline-block",
   };
   const ctaSecondary: React.CSSProperties = {
-    background: "transparent", color: ivory, padding: "14px 28px", borderRadius: radius,
+    background: "transparent", color: "var(--cl-olive)", padding: "14px 28px", borderRadius: radius,
     fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 15, textDecoration: "none", display: "inline-block",
-    border: `1px solid ${ivory}`,
+    border: `1px solid var(--cl-olive)`,
   };
 
   return (
@@ -143,13 +143,13 @@ const RoundRockMortgage = () => {
         .rrm-faq summary {
           cursor: pointer; list-style: none; padding: 18px 0;
           font-family: 'Lora', serif; font-size: 18px; font-weight: 600;
-          color: ${navy}; display: flex; justify-content: space-between;
+          color: var(--cl-charcoal); display: flex; justify-content: space-between;
           align-items: center; gap: 16px;
         }
-        .rrm-faq summary::after { content: "+"; color: ${copper}; font-size: 24px; font-weight: 300; }
+        .rrm-faq summary::after { content: "+"; color: var(--cl-cognac-ink); font-size: 24px; font-weight: 300; }
         .rrm-faq[open] summary::after { content: "−"; }
-        .rrm-faq p { padding: 0 0 18px; color: ${textSecondary}; line-height: 1.7; margin: 0; font-size: 15px; }
-        .rrm-faq { border-bottom: 1px solid ${border}; }
+        .rrm-faq p { padding: 0 0 18px; color: var(--cl-taupe-strong); line-height: 1.7; margin: 0; font-size: 15px; }
+        .rrm-faq { border-bottom: 1px solid rgba(41, 43, 39, 0.1); }
         @media (max-width: 900px) {
           .rrm-hero h1 { font-size: 30px !important; }
           .rrm-hero-btns { flex-direction: column; }
@@ -161,14 +161,14 @@ const RoundRockMortgage = () => {
       ` }} />
 
       {/* HERO */}
-      <section className="rrm-hero" style={{ background: hero, color: ivory, padding: "96px 0 80px" }}>
+      <section className="rrm-hero" style={{ background: "var(--cl-ivory)", color: "var(--cl-charcoal)", padding: "96px 0 80px" }}>
         <div style={container}>
           <div style={tag(copper)}>Round Rock, TX · Williamson County · Chisholm Trail Country</div>
           <h1 style={{ fontFamily: "'Lora', serif", fontSize: 44, fontWeight: 700, lineHeight: 1.15, marginBottom: 20, maxWidth: 900 }}>
             Buying a Home in Round Rock, TX.{" "}
-            <span style={{ color: copper }}>More Character Than a Subdivision. More Affordable Than Austin.</span>
+            <span style={{ color: "var(--cl-cognac-ink)" }}>More Character Than a Subdivision. More Affordable Than Austin.</span>
           </h1>
-          <p style={{ fontSize: 17, lineHeight: 1.7, color: "rgba(250,248,244,0.85)", maxWidth: 760, marginBottom: 32 }}>
+          <p style={{ fontSize: 17, lineHeight: 1.7, color: "var(--cl-taupe-strong)", maxWidth: 760, marginBottom: 32 }}>
             Old Town limestone bungalows. New subdivisions near Dell. A historic Main Street, Round Rock Donuts, and a 20-minute drive to downtown Austin. This city has a real identity — and a price point that makes sense. We close here regularly.
           </p>
           <div className="rrm-hero-btns" style={{ display: "flex", gap: 14, marginBottom: 32, flexWrap: "wrap" }}>
@@ -177,20 +177,20 @@ const RoundRockMortgage = () => {
           </div>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             {heroBadges.map((t) => (
-              <span key={t} style={{ fontSize: 11, fontFamily: "'Fira Mono', monospace", color: "rgba(250,248,244,0.75)", border: "1px solid rgba(250,248,244,0.2)", padding: "6px 10px", borderRadius: 4 }}>{t}</span>
+              <span key={t} style={{ fontSize: 11, fontFamily: "'Outfit', sans-serif", color: "var(--cl-taupe-strong)", border: "1px solid var(--cl-line)", padding: "6px 10px", borderRadius: 0 }}>{t}</span>
             ))}
           </div>
         </div>
       </section>
 
       {/* COPPER STATS BAR */}
-      <section style={{ background: copper, padding: "32px 0" }}>
+      <section style={{ background: "var(--cl-white)", borderTop: "1px solid var(--cl-line)", borderBottom: "1px solid var(--cl-line)", padding: "32px 0" }}>
         <div style={container}>
           <div className="rrm-4col" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 24 }}>
             {stats.map((s) => (
-              <div key={s.l} style={{ textAlign: "center", color: white }}>
+              <div key={s.l} style={{ textAlign: "center", color: "var(--cl-charcoal)" }}>
                 <div style={{ fontFamily: "'Lora', serif", fontSize: 26, fontWeight: 700, marginBottom: 4 }}>{s.v}</div>
-                <div style={{ fontSize: 11, fontFamily: "'Fira Mono', monospace", letterSpacing: "1px", textTransform: "uppercase", opacity: 0.9 }}>{s.l}</div>
+                <div style={{ fontSize: 11, fontFamily: "'Outfit', sans-serif", letterSpacing: "1px", textTransform: "uppercase", opacity: 0.9 }}>{s.l}</div>
               </div>
             ))}
           </div>
@@ -198,7 +198,7 @@ const RoundRockMortgage = () => {
       </section>
 
       {/* HISTORY */}
-      <section style={{ ...sectionPad, background: parchment }}>
+      <section style={{ ...sectionPad, background: "var(--cl-ivory)" }}>
         <div style={container}>
           <div style={tag()}>What Makes Round Rock, Round Rock</div>
           <h2 style={h2Style(textOnPale)}>This City Has 170 Years of History Behind It</h2>
@@ -210,12 +210,12 @@ const RoundRockMortgage = () => {
           </p>
           <div className="rrm-2col" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 20, marginTop: 32 }}>
             {whyCards.map((c) => (
-              <div key={c.label} style={{ background: white, padding: 24, borderRadius: radius, border: `1px solid ${border}` }}>
+              <div key={c.label} style={{ background: "var(--cl-white)", padding: 24, borderRadius: radius, border: `1px solid rgba(41, 43, 39, 0.1)` }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 10 }}>
-                  <span style={{ width: 10, height: 10, background: c.icon, borderRadius: 2, display: "inline-block" }} />
-                  <span style={{ fontFamily: "'Lora', serif", fontSize: 17, fontWeight: 700, color: textPrimary }}>{c.label}</span>
+                  <span style={{ width: 10, height: 10, background: c.icon, borderRadius: 0, display: "inline-block" }} />
+                  <span style={{ fontFamily: "'Lora', serif", fontSize: 17, fontWeight: 700, color: "var(--cl-charcoal)" }}>{c.label}</span>
                 </div>
-                <p style={{ fontSize: 14, lineHeight: 1.65, color: textSecondary, margin: 0 }}>{c.body}</p>
+                <p style={{ fontSize: 14, lineHeight: 1.65, color: "var(--cl-taupe-strong)", margin: 0 }}>{c.body}</p>
               </div>
             ))}
           </div>
@@ -223,61 +223,61 @@ const RoundRockMortgage = () => {
       </section>
 
       {/* MARKET + BUILD OPTIONS */}
-      <section style={{ ...sectionPad, background: navy, color: ivory }}>
+      <section style={{ ...sectionPad, background: "var(--cl-stone)", color: "var(--cl-charcoal)" }}>
         <div style={container}>
           <div style={tag(copper)}>2026 Market & New Construction</div>
           <h2 style={h2Style(ivory)}>The Round Rock Market Right Now — and Your Build Options</h2>
-          <p style={{ ...subStyle("rgba(250,248,244,0.8)"), marginBottom: 32 }}>Buyers have leverage. And when the existing inventory doesn't have what you want — there's a loan for that.</p>
+          <p style={{ ...subStyle("var(--cl-taupe-strong)"), marginBottom: 32 }}>Buyers have leverage. And when the existing inventory doesn't have what you want — there's a loan for that.</p>
 
           <div className="rrm-3col" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20, marginBottom: 40 }}>
             {marketStats.map((s) => (
-              <div key={s.label} style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", padding: 24, borderRadius: radius }}>
-                <div style={{ fontSize: 11, fontFamily: "'Fira Mono', monospace", letterSpacing: "1.5px", textTransform: "uppercase", color: "rgba(250,248,244,0.65)", marginBottom: 8 }}>{s.label}</div>
+              <div key={s.label} style={{ background: "rgba(255, 255, 255, 0.6)", border: "1px solid var(--cl-line)", padding: 24, borderRadius: radius }}>
+                <div style={{ fontSize: 11, fontFamily: "'Outfit', sans-serif", letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--cl-taupe-strong)", marginBottom: 8 }}>{s.label}</div>
                 <div style={{ fontFamily: "'Lora', serif", fontSize: 30, fontWeight: 700, color: s.valueColor, marginBottom: 6 }}>{s.value}</div>
-                <div style={{ fontSize: 13, color: "rgba(250,248,244,0.7)" }}>{s.note}</div>
+                <div style={{ fontSize: 13, color: "var(--cl-taupe-strong)" }}>{s.note}</div>
               </div>
             ))}
           </div>
 
-          <p style={{ fontSize: 16, lineHeight: 1.7, color: "rgba(250,248,244,0.85)", maxWidth: 900, marginBottom: 32 }}>
+          <p style={{ fontSize: 16, lineHeight: 1.7, color: "var(--cl-taupe-strong)", maxWidth: 900, marginBottom: 32 }}>
             New construction within Round Rock proper is limited — most lots have been built out over 30 years of development. The active builder market is in Hutto, Georgetown, and Leander. If you want to stay in Round Rock, your two best options when existing inventory falls short are a renovation loan on an older home or a one-time close construction loan on a lot.
           </p>
 
           <div className="rrm-2col" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 20, marginBottom: 40 }}>
-            <div style={{ background: "rgba(181,98,30,0.15)", border: `1px solid ${copper}`, padding: 28, borderRadius: radius }}>
-              <h3 style={{ fontFamily: "'Lora', serif", fontSize: 22, fontWeight: 700, color: copper, marginBottom: 12 }}>Option A — Renovation Loan</h3>
-              <p style={{ fontSize: 14.5, lineHeight: 1.7, color: "rgba(250,248,244,0.9)", marginBottom: 16 }}>
+            <div style={{ background: "rgba(166, 107, 70, 0.07)", border: `1px solid var(--cl-cognac)`, padding: 28, borderRadius: radius }}>
+              <h3 style={{ fontFamily: "'Lora', serif", fontSize: 22, fontWeight: 700, color: "var(--cl-cognac-ink)", marginBottom: 12 }}>Option A — Renovation Loan</h3>
+              <p style={{ fontSize: 14.5, lineHeight: 1.7, color: "var(--cl-charcoal)", marginBottom: 16 }}>
                 Old Town bungalows and historic district homes near downtown are some of the most charming real estate in Central Texas — and many need updating. An FHA 203k or conventional HomeStyle renovation loan bundles your purchase price and renovation budget into a single mortgage. One closing. No cash reserves needed to fund the work. Ideal for Craftsman cottages that need kitchens, bathrooms, and electrical brought up to date.
               </p>
-              <Link to="/construction-renovation-loans-texas" style={{ color: copper, fontFamily: "'Outfit', sans-serif", fontWeight: 600, textDecoration: "none", fontSize: 14 }}>Renovation Loan Details →</Link>
+              <Link to="/construction-renovation-loans-texas" style={{ color: "var(--cl-cognac-ink)", fontFamily: "'Outfit', sans-serif", fontWeight: 600, textDecoration: "none", fontSize: 14 }}>Renovation Loan Details →</Link>
             </div>
-            <div style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.15)", padding: 28, borderRadius: radius }}>
-              <h3 style={{ fontFamily: "'Lora', serif", fontSize: 22, fontWeight: 700, color: ivory, marginBottom: 12 }}>Option B — One-Time Close Construction</h3>
-              <p style={{ fontSize: 14.5, lineHeight: 1.7, color: "rgba(250,248,244,0.9)", marginBottom: 16 }}>
+            <div style={{ background: "rgba(255, 255, 255, 0.6)", border: "1px solid var(--cl-line)", padding: 28, borderRadius: radius }}>
+              <h3 style={{ fontFamily: "'Lora', serif", fontSize: 22, fontWeight: 700, color: "var(--cl-charcoal)", marginBottom: 12 }}>Option B — One-Time Close Construction</h3>
+              <p style={{ fontSize: 14.5, lineHeight: 1.7, color: "var(--cl-charcoal)", marginBottom: 16 }}>
                 If you own a lot or find the right location, a one-time close construction loan lets you build exactly what you want — your floor plan, your finishes. One loan, one closing, one set of closing costs. Rate is locked at construction start. Available as VA, FHA, USDA, and conventional. You're not re-qualifying when the market moves.
               </p>
-              <Link to="/construction-renovation-loans-texas" style={{ color: copper, fontFamily: "'Outfit', sans-serif", fontWeight: 600, textDecoration: "none", fontSize: 14 }}>Construction Loan Details →</Link>
+              <Link to="/construction-renovation-loans-texas" style={{ color: "var(--cl-cognac-ink)", fontFamily: "'Outfit', sans-serif", fontWeight: 600, textDecoration: "none", fontSize: 14 }}>Construction Loan Details →</Link>
             </div>
           </div>
 
           <div style={{ marginBottom: 24 }}>
-            <div style={{ fontSize: 12, fontFamily: "'Fira Mono', monospace", letterSpacing: "1.2px", textTransform: "uppercase", color: copper, marginBottom: 12 }}>National builders active in Hutto, Georgetown & Leander — captive lenders, incentive pressure highest here</div>
+            <div style={{ fontSize: 12, fontFamily: "'Outfit', sans-serif", letterSpacing: "1.2px", textTransform: "uppercase", color: "var(--cl-cognac-ink)", marginBottom: 12 }}>National builders active in Hutto, Georgetown & Leander — captive lenders, incentive pressure highest here</div>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 24 }}>
               {nationalBuilders.map((b) => (
-                <span key={b} style={{ fontSize: 13, fontFamily: "'Outfit', sans-serif", color: ivory, background: "rgba(255,255,255,0.08)", padding: "8px 14px", borderRadius: 4 }}>{b}</span>
+                <span key={b} style={{ fontSize: 13, fontFamily: "'Outfit', sans-serif", color: "var(--cl-charcoal)", background: "rgba(255, 255, 255, 0.6)", padding: "8px 14px", borderRadius: 0 }}>{b}</span>
               ))}
             </div>
-            <div style={{ fontSize: 12, fontFamily: "'Fira Mono', monospace", letterSpacing: "1.2px", textTransform: "uppercase", color: copper, marginBottom: 12 }}>Local and regional builders — often more flexible on outside financing</div>
+            <div style={{ fontSize: 12, fontFamily: "'Outfit', sans-serif", letterSpacing: "1.2px", textTransform: "uppercase", color: "var(--cl-cognac-ink)", marginBottom: 12 }}>Local and regional builders — often more flexible on outside financing</div>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               {localBuilders.map((b) => (
-                <span key={b} style={{ fontSize: 13, fontFamily: "'Outfit', sans-serif", color: ivory, background: "rgba(255,255,255,0.08)", padding: "8px 14px", borderRadius: 4 }}>{b}</span>
+                <span key={b} style={{ fontSize: 13, fontFamily: "'Outfit', sans-serif", color: "var(--cl-charcoal)", background: "rgba(255, 255, 255, 0.6)", padding: "8px 14px", borderRadius: 0 }}>{b}</span>
               ))}
             </div>
           </div>
 
-          <div style={{ background: "rgba(181,98,30,0.12)", borderLeft: `3px solid ${copper}`, padding: "20px 24px", borderRadius: 4 }}>
-            <p style={{ fontSize: 14.5, lineHeight: 1.7, color: ivory, margin: 0 }}>
-              <strong style={{ color: copper }}>Walk into a model home before you call us and you may lose the ability to add your own agent.</strong>{" "}
+          <div style={{ background: "rgba(166, 107, 70, 0.07)", borderLeft: `3px solid var(--cl-cognac)`, padding: "20px 24px", borderRadius: 0 }}>
+            <p style={{ fontSize: 14.5, lineHeight: 1.7, color: "var(--cl-charcoal)", margin: 0 }}>
+              <strong style={{ color: "var(--cl-cognac-ink)" }}>Walk into a model home before you call us and you may lose the ability to add your own agent.</strong>{" "}
               Most national builders require agent registration before or on your first visit — not after. And their in-house lender incentives are frequently portable to outside financing if you know to ask before you sign anything. Call us first.
             </p>
           </div>
@@ -285,15 +285,15 @@ const RoundRockMortgage = () => {
       </section>
 
       {/* COMPARISON TABLE */}
-      <section style={{ ...sectionPad, background: white }}>
+      <section style={{ ...sectionPad, background: "var(--cl-white)" }}>
         <div style={container}>
           <div style={tag()}>By the Numbers</div>
           <h2 style={h2Style()}>Round Rock vs. Austin vs. Georgetown</h2>
           <p style={subStyle()}>Same Williamson County tax base. Same commute to North Austin employers. Very different price points.</p>
-          <div style={{ overflowX: "auto", border: `1px solid ${border}`, borderRadius: radius }}>
+          <div style={{ overflowX: "auto", border: `1px solid rgba(41, 43, 39, 0.1)`, borderRadius: radius }}>
             <table className="rrm-compare" style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
               <thead>
-                <tr style={{ background: navy, color: ivory }}>
+                <tr style={{ background: "var(--cl-stone)", color: "var(--cl-charcoal)" }}>
                   <th style={{ padding: "14px 18px", textAlign: "left", fontFamily: "'Outfit', sans-serif", fontWeight: 600 }}></th>
                   <th style={{ padding: "14px 18px", textAlign: "left", fontFamily: "'Outfit', sans-serif", fontWeight: 600 }}>Round Rock</th>
                   <th style={{ padding: "14px 18px", textAlign: "left", fontFamily: "'Outfit', sans-serif", fontWeight: 600 }}>Austin</th>
@@ -302,22 +302,22 @@ const RoundRockMortgage = () => {
               </thead>
               <tbody>
                 {comparisonRows.map((r, i) => (
-                  <tr key={r.label} style={{ background: i % 2 === 0 ? white : parchment, borderTop: `1px solid ${border}` }}>
-                    <td style={{ padding: "14px 18px", fontWeight: 600, color: textPrimary }}>{r.label}</td>
-                    <td style={{ padding: "14px 18px", color: copper, fontWeight: 600 }}>{r.rr}</td>
-                    <td style={{ padding: "14px 18px", color: textSecondary }}>{r.austin}</td>
-                    <td style={{ padding: "14px 18px", color: textSecondary }}>{r.gtown}</td>
+                  <tr key={r.label} style={{ background: i % 2 === 0 ? "var(--cl-white)" : "var(--cl-ivory)", borderTop: `1px solid rgba(41, 43, 39, 0.1)` }}>
+                    <td style={{ padding: "14px 18px", fontWeight: 600, color: "var(--cl-charcoal)" }}>{r.label}</td>
+                    <td style={{ padding: "14px 18px", color: "var(--cl-cognac-ink)", fontWeight: 600 }}>{r.rr}</td>
+                    <td style={{ padding: "14px 18px", color: "var(--cl-taupe-strong)" }}>{r.austin}</td>
+                    <td style={{ padding: "14px 18px", color: "var(--cl-taupe-strong)" }}>{r.gtown}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 12, color: textSecondary, marginTop: 12, fontStyle: "italic" }}>Approximate figures based on 2026 market data. Commute times reflect normal traffic conditions on I-35 and 183.</p>
+          <p style={{ fontSize: 12, color: "var(--cl-taupe-strong)", marginTop: 12, fontStyle: "italic" }}>Approximate figures based on 2026 market data. Commute times reflect normal traffic conditions on I-35 and 183.</p>
         </div>
       </section>
 
       {/* NEIGHBORHOODS */}
-      <section style={{ ...sectionPad, background: cream }}>
+      <section style={{ ...sectionPad, background: "var(--cl-tint)" }}>
         <div style={container}>
           <div style={tag()}>Know the Area</div>
           <h2 style={h2Style(textOnPale)}>Neighborhoods in the Round Rock Corridor</h2>
@@ -326,13 +326,13 @@ const RoundRockMortgage = () => {
           </p>
           <div className="rrm-2col" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 20 }}>
             {neighborhoods.map((n) => (
-              <div key={n.name} style={{ background: white, padding: 26, borderRadius: radius, border: `1px solid ${border}` }}>
+              <div key={n.name} style={{ background: "var(--cl-white)", padding: 26, borderRadius: radius, border: `1px solid rgba(41, 43, 39, 0.1)` }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 6, gap: 12 }}>
-                  <h3 style={{ fontFamily: "'Lora', serif", fontSize: 20, fontWeight: 700, color: textPrimary, margin: 0 }}>{n.name}</h3>
-                  <span style={{ fontSize: 13, color: copper, fontWeight: 600, fontFamily: "'Fira Mono', monospace" }}>{n.price}</span>
+                  <h3 style={{ fontFamily: "'Lora', serif", fontSize: 20, fontWeight: 700, color: "var(--cl-charcoal)", margin: 0 }}>{n.name}</h3>
+                  <span style={{ fontSize: 13, color: "var(--cl-cognac-ink)", fontWeight: 600, fontFamily: "'Outfit', sans-serif" }}>{n.price}</span>
                 </div>
-                <div style={{ fontSize: 11, fontFamily: "'Fira Mono', monospace", letterSpacing: "1px", textTransform: "uppercase", color: textSecondary, marginBottom: 12 }}>{n.tag}</div>
-                <p style={{ fontSize: 14, lineHeight: 1.65, color: textSecondary, margin: 0 }}>{n.desc}</p>
+                <div style={{ fontSize: 11, fontFamily: "'Outfit', sans-serif", letterSpacing: "1px", textTransform: "uppercase", color: "var(--cl-taupe-strong)", marginBottom: 12 }}>{n.tag}</div>
+                <p style={{ fontSize: 14, lineHeight: 1.65, color: "var(--cl-taupe-strong)", margin: 0 }}>{n.desc}</p>
               </div>
             ))}
           </div>
@@ -340,24 +340,24 @@ const RoundRockMortgage = () => {
       </section>
 
       {/* PROGRAMS */}
-      <section style={{ ...sectionPad, background: white }}>
+      <section style={{ ...sectionPad, background: "var(--cl-white)" }}>
         <div style={container}>
           <div style={tag()}>Find Your Fit</div>
           <h2 style={h2Style()}>Loan Programs for Round Rock Buyers</h2>
           <p style={subStyle()}>First-time buyer, tech relocation, healthcare professional, move-up, renovation project, or custom build — the right program depends on your file and your goals.</p>
           <div className="rrm-2col" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 20 }}>
             {programs.map((p) => (
-              <div key={p.title} style={{ background: parchment, padding: 26, borderRadius: radius, border: `1px solid ${border}` }}>
-                <span style={{ display: "inline-block", background: p.badgeColor, color: white, padding: "6px 12px", borderRadius: 4, fontSize: 11, fontFamily: "'Fira Mono', monospace", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, marginBottom: 14 }}>{p.title}</span>
+              <div key={p.title} style={{ background: "var(--cl-ivory)", padding: 26, borderRadius: radius, border: `1px solid rgba(41, 43, 39, 0.1)` }}>
+                <span style={{ display: "inline-block", background: p.badgeColor, color: "var(--cl-white)", padding: "6px 12px", borderRadius: 0, fontSize: 11, fontFamily: "'Outfit', sans-serif", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, marginBottom: 14 }}>{p.title}</span>
                 <ul style={{ listStyle: "none", padding: 0, margin: "0 0 14px" }}>
                   {p.items.map((item, idx) => (
-                    <li key={idx} style={{ fontSize: 14, lineHeight: 1.6, color: textOnPale, marginBottom: 8, paddingLeft: 16, position: "relative" }}>
-                      <span style={{ position: "absolute", left: 0, color: copper, fontWeight: 700 }}>›</span>{item}
+                    <li key={idx} style={{ fontSize: 14, lineHeight: 1.6, color: "var(--cl-charcoal)", marginBottom: 8, paddingLeft: 16, position: "relative" }}>
+                      <span style={{ position: "absolute", left: 0, color: "var(--cl-cognac-ink)", fontWeight: 700 }}>›</span>{item}
                     </li>
                   ))}
                 </ul>
-                {p.note && <p style={{ fontSize: 13, fontStyle: "italic", color: textSecondary, lineHeight: 1.6, marginBottom: 12, marginTop: 0 }}>{p.note}</p>}
-                {p.link && <Link to={p.link.to} style={{ color: copper, fontFamily: "'Outfit', sans-serif", fontWeight: 600, textDecoration: "none", fontSize: 14 }}>{p.link.text}</Link>}
+                {p.note && <p style={{ fontSize: 13, fontStyle: "italic", color: "var(--cl-taupe-strong)", lineHeight: 1.6, marginBottom: 12, marginTop: 0 }}>{p.note}</p>}
+                {p.link && <Link to={p.link.to} style={{ color: "var(--cl-cognac-ink)", fontFamily: "'Outfit', sans-serif", fontWeight: 600, textDecoration: "none", fontSize: 14 }}>{p.link.text}</Link>}
               </div>
             ))}
           </div>
@@ -365,12 +365,12 @@ const RoundRockMortgage = () => {
       </section>
 
       {/* CALCULATOR CTA */}
-      <section style={{ ...sectionPad, background: hero, color: ivory }}>
+      <section style={{ ...sectionPad, background: "var(--cl-ivory)", color: "var(--cl-charcoal)" }}>
         <div style={container}>
           <div style={{ maxWidth: 820 }}>
             <div style={tag(copper)}>Run Your Numbers</div>
             <h2 style={h2Style(ivory)}>What Does a Round Rock Mortgage Actually Cost?</h2>
-            <p style={{ fontSize: 16, lineHeight: 1.7, color: "rgba(250,248,244,0.85)", marginBottom: 28 }}>
+            <p style={{ fontSize: 16, lineHeight: 1.7, color: "var(--cl-taupe-strong)", marginBottom: 28 }}>
               The Texas Payment Calculator models your full PITI at any Round Rock price point — including Williamson County property taxes and homeowners insurance. The VA Loan Calculator estimates your monthly payment with the funding fee built in. No email required, no sales pitch.
             </p>
             <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
@@ -382,16 +382,16 @@ const RoundRockMortgage = () => {
       </section>
 
       {/* TEXAS-SPECIFIC */}
-      <section style={{ ...sectionPad, background: parchment }}>
+      <section style={{ ...sectionPad, background: "var(--cl-ivory)" }}>
         <div style={container}>
           <div style={tag()}>Texas-Specific</div>
           <h2 style={h2Style(textOnPale)}>Williamson County Details That Affect Your Payment</h2>
           <p style={subStyle(textOnPale)}>These apply to every buyer in Round Rock and the surrounding corridor. Know them before you close.</p>
           <div className="rrm-2col" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 20 }}>
             {texasItems.map((t, i) => (
-              <div key={i} style={{ background: white, padding: 24, borderRadius: radius, border: `1px solid ${border}` }}>
-                <span style={{ display: "inline-block", background: copperLight, color: textOnPale, padding: "5px 10px", borderRadius: 4, fontSize: 11, fontFamily: "'Fira Mono', monospace", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, marginBottom: 10 }}>{t.badge}</span>
-                <p style={{ fontSize: 14, lineHeight: 1.65, color: textOnPale, margin: 0 }}>{t.body}</p>
+              <div key={i} style={{ background: "var(--cl-white)", padding: 24, borderRadius: radius, border: `1px solid rgba(41, 43, 39, 0.1)` }}>
+                <span style={{ display: "inline-block", background: "var(--cl-tint)", color: "var(--cl-charcoal)", padding: "5px 10px", borderRadius: 0, fontSize: 11, fontFamily: "'Outfit', sans-serif", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, marginBottom: 10 }}>{t.badge}</span>
+                <p style={{ fontSize: 14, lineHeight: 1.65, color: "var(--cl-charcoal)", margin: 0 }}>{t.body}</p>
               </div>
             ))}
           </div>
@@ -399,11 +399,11 @@ const RoundRockMortgage = () => {
       </section>
 
       {/* FAQ */}
-      <section style={{ ...sectionPad, background: white }}>
+      <section style={{ ...sectionPad, background: "var(--cl-white)" }}>
         <div style={container}>
           <div style={tag()}>Frequently Asked</div>
           <h2 style={h2Style()}>What Round Rock Buyers Ask Us Most</h2>
-          <div style={{ marginTop: 24, borderTop: `1px solid ${border}` }}>
+          <div style={{ marginTop: 24, borderTop: `1px solid rgba(41, 43, 39, 0.1)` }}>
             {faqs.map((f, i) => (
               <details key={i} className="rrm-faq">
                 <summary>{f.q}</summary>
@@ -415,35 +415,35 @@ const RoundRockMortgage = () => {
       </section>
 
       {/* FINAL CTA */}
-      <section style={{ ...sectionPad, background: navy, color: ivory, textAlign: "center" }}>
+      <section style={{ ...sectionPad, background: "var(--cl-stone)", color: "var(--cl-charcoal)", textAlign: "center" }}>
         <div style={container}>
-          <div style={{ width: 64, height: 64, borderRadius: "50%", background: copper, color: white, display: "inline-flex", alignItems: "center", justifyContent: "center", fontFamily: "'Lora', serif", fontSize: 24, fontWeight: 700, marginBottom: 16 }}>SS</div>
+          <div style={{ width: 64, height: 64, borderRadius: "50%", background: "var(--cl-olive)", color: "var(--cl-white)", display: "inline-flex", alignItems: "center", justifyContent: "center", fontFamily: "'Lora', serif", fontSize: 24, fontWeight: 700, marginBottom: 16 }}>SS</div>
           <h2 style={{ ...h2Style(ivory), textAlign: "center" }}>Shalanda Smith</h2>
-          <p style={{ fontSize: 13, fontFamily: "'Fira Mono', monospace", color: copper, letterSpacing: "1px", marginBottom: 20 }}>NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · Licensed in Texas</p>
-          <p style={{ fontSize: 16, lineHeight: 1.7, color: "rgba(250,248,244,0.85)", maxWidth: 720, margin: "0 auto 28px" }}>
+          <p style={{ fontSize: 13, fontFamily: "'Outfit', sans-serif", color: "var(--cl-cognac-ink)", letterSpacing: "1px", marginBottom: 20 }}>NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · Licensed in Texas</p>
+          <p style={{ fontSize: 16, lineHeight: 1.7, color: "var(--cl-taupe-strong)", maxWidth: 720, margin: "0 auto 28px" }}>
             Found an Old Town bungalow that needs love? Want to build on a lot? Relocating for Dell or BSW? Tell me your situation and your timeline. We'll match the right program to your file before you fall in love with a house — or a floor plan.
           </p>
           <div className="rrm-hero-btns" style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap", marginBottom: 16 }}>
             <a href={apply} target="_blank" rel="noopener noreferrer" className="rrm-btn" style={ctaPrimary}>Apply Now</a>
             <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="rrm-btn" style={ctaSecondary}>Book a Free Call</a>
           </div>
-          <p style={{ fontSize: 13, color: "rgba(250,248,244,0.65)", fontFamily: "'Fira Mono', monospace" }}>Or call/text: 254-935-9331</p>
+          <p style={{ fontSize: 13, color: "var(--cl-taupe-strong)", fontFamily: "'Outfit', sans-serif" }}>Or call/text: 254-935-9331</p>
         </div>
       </section>
 
       {/* COMPLIANCE */}
-      <section style={{ background: soft, padding: "32px 0", borderTop: `1px solid ${border}` }}>
+      <section style={{ background: "var(--cl-tint)", padding: "32px 0", borderTop: `1px solid rgba(41, 43, 39, 0.1)` }}>
         <div style={container}>
-          <p style={{ fontSize: 11.5, lineHeight: 1.7, color: textSecondary, marginBottom: 16 }}>
+          <p style={{ fontSize: 11.5, lineHeight: 1.7, color: "var(--cl-taupe-strong)", marginBottom: 16 }}>
             Shalanda Smith · NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · NMLS #1689518 · Licensed in Texas · Equal Housing Opportunity · This page is for educational purposes only and does not constitute a loan commitment or rate guarantee. Market data approximate and subject to change. Renovation and construction loan programs subject to lender guidelines, property eligibility, and contractor approval requirements. Down payment assistance program availability and credit score minimums subject to program rules in effect at time of application.
           </p>
-          <div style={{ display: "flex", gap: 14, flexWrap: "wrap", fontSize: 12, fontFamily: "'Fira Mono', monospace" }}>
-            <Link to="/va-loan-texas" style={{ color: copper, textDecoration: "none" }}>VA Loans Texas</Link>
-            <Link to="/down-payment-assistance-texas" style={{ color: copper, textDecoration: "none" }}>Down Payment Assistance</Link>
-            <Link to="/construction-renovation-loans-texas" style={{ color: copper, textDecoration: "none" }}>Renovation & Construction</Link>
-            <Link to="/physician-loan-texas" style={{ color: copper, textDecoration: "none" }}>Physician Loans</Link>
-            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ color: copper, textDecoration: "none" }}>Book a Free Call</a>
-            <a href={apply} target="_blank" rel="noopener noreferrer" style={{ color: copper, textDecoration: "none" }}>Apply Now</a>
+          <div style={{ display: "flex", gap: 14, flexWrap: "wrap", fontSize: 12, fontFamily: "'Outfit', sans-serif" }}>
+            <Link to="/va-loan-texas" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>VA Loans Texas</Link>
+            <Link to="/down-payment-assistance-texas" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>Down Payment Assistance</Link>
+            <Link to="/construction-renovation-loans-texas" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>Renovation & Construction</Link>
+            <Link to="/physician-loan-texas" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>Physician Loans</Link>
+            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>Book a Free Call</a>
+            <a href={apply} target="_blank" rel="noopener noreferrer" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>Apply Now</a>
           </div>
         </div>
       </section>

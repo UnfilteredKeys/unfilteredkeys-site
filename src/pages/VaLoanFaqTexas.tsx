@@ -4,13 +4,13 @@ import NewsletterSignup from "@/components/NewsletterSignup";
 import { seoMeta } from "@/lib/seoData";
 import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
-const navy = "#1a3a5c";
-const copper = "#b5621e";
-const ivory = "#faf8f4";
-const white = "#ffffff";
-const textPrimary = "#1c2630";
-const textSecondary = "#4a5568";
-const border = "#ddd8cf";
+const navy = "var(--cl-charcoal)";
+const copper = "var(--cl-cognac-ink)";
+const ivory = "var(--cl-charcoal)";
+const white = "var(--cl-charcoal)";
+const textPrimary = "var(--cl-charcoal)";
+const textSecondary = "var(--cl-taupe-strong)";
+const border = "var(--cl-charcoal)";
 
 const BOOKING_URL = BOOKING_LINKS.homebuyer;
 const APPLY = "https://scl.my1003app.com/554554/register";
@@ -20,7 +20,7 @@ const h2Style: React.CSSProperties = {
   fontFamily: "'Lora', serif",
   fontSize: "clamp(22px,2.6vw,30px)",
   fontWeight: 700,
-  color: navy,
+  color: "var(--cl-charcoal)",
   marginBottom: 24,
 };
 
@@ -118,7 +118,7 @@ function FAQItem({ qa }: { qa: QA }) {
     <details
       className="va-faq-item"
       onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}
-      style={{ borderBottom: `1px solid ${border}` }}
+      style={{ borderBottom: `1px solid var(--cl-line)` }}
     >
       <summary
         style={{
@@ -128,7 +128,7 @@ function FAQItem({ qa }: { qa: QA }) {
           fontFamily: "'Outfit', sans-serif",
           fontSize: 17,
           fontWeight: 600,
-          color: navy,
+          color: "var(--cl-charcoal)",
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
@@ -136,7 +136,7 @@ function FAQItem({ qa }: { qa: QA }) {
         }}
       >
         <span>{qa.q}</span>
-        <span aria-hidden="true" style={{ color: copper, fontSize: 22, lineHeight: 1, flexShrink: 0 }}>
+        <span aria-hidden="true" style={{ color: "var(--cl-cognac-ink)", fontSize: 22, lineHeight: 1, flexShrink: 0 }}>
           {open ? "−" : "+"}
         </span>
       </summary>
@@ -145,7 +145,7 @@ function FAQItem({ qa }: { qa: QA }) {
           padding: "0 0 20px",
           fontSize: 16,
           lineHeight: 1.7,
-          color: textSecondary,
+          color: "var(--cl-taupe-strong)",
           fontFamily: "'Outfit', sans-serif",
           maxWidth: 760,
         }}
@@ -153,7 +153,7 @@ function FAQItem({ qa }: { qa: QA }) {
         {qa.link && qa.a.includes(qa.link.text) ? (
           <>
             {qa.a.split(qa.link.text)[0]}
-            <a href={qa.link.href} target="_blank" rel="noopener noreferrer" style={{ color: copper, textDecoration: "underline" }}>
+            <a href={qa.link.href} target="_blank" rel="noopener noreferrer" style={{ color: "var(--cl-cognac-ink)", textDecoration: "underline" }}>
               {qa.link.text}
             </a>
             {qa.a.split(qa.link.text).slice(1).join(qa.link.text)}
@@ -168,21 +168,21 @@ function FAQItem({ qa }: { qa: QA }) {
 
 export default function VaLoanFaqTexas() {
   return (
-    <div style={{ fontFamily: "'Outfit', sans-serif", color: textPrimary }}>
+    <div style={{ fontFamily: "'Outfit', sans-serif", color: "var(--cl-charcoal)" }}>
       <SEO {...seoMeta.vaLoanFaqTexas} faqs={categories.flatMap((c) => c.items)} />
 
       {/* HERO */}
-      <section style={{ background: navy, color: ivory, padding: "96px 0 80px" }}>
+      <section style={{ background: "var(--cl-stone)", color: "var(--cl-charcoal)", padding: "96px 0 80px" }}>
         <div style={container}>
           <div
             style={{
               fontSize: 11,
               letterSpacing: "0.18em",
               textTransform: "uppercase",
-              color: copper,
+              color: "var(--cl-cognac-ink)",
               fontWeight: 600,
               marginBottom: 16,
-              fontFamily: "'Fira Mono', monospace",
+              fontFamily: "'Outfit', sans-serif",
             }}
           >
             VA Loan FAQ · Texas
@@ -194,7 +194,7 @@ export default function VaLoanFaqTexas() {
               fontWeight: 700,
               lineHeight: 1.1,
               margin: 0,
-              color: ivory,
+              color: "var(--cl-charcoal)",
             }}
           >
             VA Loan Questions. Straight Answers.
@@ -205,7 +205,7 @@ export default function VaLoanFaqTexas() {
               lineHeight: 1.6,
               marginTop: 20,
               maxWidth: 680,
-              color: "rgba(250,248,244,0.82)",
+              color: "var(--cl-taupe-strong)",
             }}
           >
             The questions Fort Hood and Texas veterans actually ask — before, during, and after the process.
@@ -218,7 +218,7 @@ export default function VaLoanFaqTexas() {
         <section
           key={cat.title}
           style={{
-            background: i % 2 === 0 ? ivory : white,
+            background: i % 2 === 0 ? "var(--cl-ivory)" : "var(--cl-white)",
             padding: "72px 0",
           }}
         >
@@ -228,10 +228,10 @@ export default function VaLoanFaqTexas() {
                 fontSize: 11,
                 letterSpacing: "0.15em",
                 textTransform: "uppercase",
-                color: copper,
+                color: "var(--cl-cognac-ink)",
                 fontWeight: 600,
                 marginBottom: 12,
-                fontFamily: "'Fira Mono', monospace",
+                fontFamily: "'Outfit', sans-serif",
               }}
             >
               Category {i + 1}
@@ -249,7 +249,7 @@ export default function VaLoanFaqTexas() {
       <NewsletterSignup />
 
       {/* COPPER CTA */}
-      <section style={{ background: copper, color: white, padding: "72px 0" }}>
+      <section style={{ background: "var(--cl-stone)", color: "var(--cl-charcoal)", padding: "72px 0" }}>
         <div style={{ ...container, textAlign: "center" }}>
           <h2
             style={{
@@ -257,7 +257,7 @@ export default function VaLoanFaqTexas() {
               fontSize: "clamp(26px,3vw,36px)",
               fontWeight: 700,
               margin: 0,
-              color: white,
+              color: "var(--cl-charcoal)",
             }}
           >
             Ready to run your numbers?
@@ -270,7 +270,7 @@ export default function VaLoanFaqTexas() {
               maxWidth: 600,
               marginLeft: "auto",
               marginRight: "auto",
-              color: "rgba(255,255,255,0.92)",
+              color: "var(--cl-charcoal)",
             }}
           >
             Book a free call — no pressure, no pitch. Just your file and a clear answer.
@@ -290,10 +290,10 @@ export default function VaLoanFaqTexas() {
               rel="noopener noreferrer"
               style={{
                 display: "inline-block",
-                background: navy,
-                color: white,
+                background: "var(--cl-olive)",
+                color: "var(--cl-white)",
                 padding: "14px 28px",
-                borderRadius: 6,
+                borderRadius: 0,
                 fontWeight: 700,
                 fontSize: 15,
                 textDecoration: "none",
@@ -308,13 +308,13 @@ export default function VaLoanFaqTexas() {
               style={{
                 display: "inline-block",
                 background: "transparent",
-                color: white,
+                color: "var(--cl-olive)",
                 padding: "14px 28px",
-                borderRadius: 6,
+                borderRadius: 0,
                 fontWeight: 600,
                 fontSize: 15,
                 textDecoration: "none",
-                border: "1px solid rgba(255,255,255,0.6)",
+                border: "1px solid var(--cl-olive)",
               }}
             >
               Apply Now
@@ -324,13 +324,13 @@ export default function VaLoanFaqTexas() {
       </section>
 
       {/* DISCLAIMER */}
-      <section style={{ background: ivory, padding: "40px 0" }}>
+      <section style={{ background: "var(--cl-ivory)", padding: "40px 0" }}>
         <div style={container}>
           <p
             style={{
               fontSize: 12,
               lineHeight: 1.6,
-              color: textSecondary,
+              color: "var(--cl-taupe-strong)",
               maxWidth: 820,
               margin: 0,
               fontFamily: "'Outfit', sans-serif",

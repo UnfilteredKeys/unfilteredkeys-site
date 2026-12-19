@@ -3,13 +3,13 @@ import SEO from "@/components/SEO";
 import { seoMeta } from "@/lib/seoData";
 import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
-const NAVY = "#1a3a5c";
-const COPPER = "#b5621e";
-const IVORY = "#faf8f4";
-const PARCHMENT = "#f5efe2";
-const INK = "#1c2630";
-const MUTED = "#536170";
-const GOLD = "#e8b47d";
+const NAVY = "var(--cl-charcoal)";
+const COPPER = "var(--cl-cognac-ink)";
+const IVORY = "var(--cl-charcoal)";
+const PARCHMENT = "var(--cl-charcoal)";
+const INK = "var(--cl-charcoal)";
+const MUTED = "var(--cl-taupe-strong)";
+const GOLD = "var(--cl-cognac-ink)";
 const CALL_URL = BOOKING_LINKS.homebuyer;
 
 const strengths = [
@@ -49,56 +49,56 @@ const FhaLoanTexasPage = () => (
   <>
     <SEO {...seoMeta.fhaLoanTexas} />
     <style dangerouslySetInnerHTML={{ __html: `
-      .fha-new { font-family: 'Outfit', sans-serif; background: ${IVORY}; color: ${INK}; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+      .fha-new { font-family: 'Outfit', sans-serif; background: var(--cl-ivory); color: var(--cl-charcoal); line-height: 1.65; -webkit-font-smoothing: antialiased; }
       .fha-new *, .fha-new *::before, .fha-new *::after { box-sizing: border-box; }
       .fha-new h1, .fha-new h2, .fha-new h3 { font-family: 'Lora', Georgia, serif; letter-spacing: -.02em; line-height: 1.12; }
-      .fha-new .wrap { width: min(1080px, calc(100% - 48px)); margin: 0 auto; }
+      .fha-new .wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
       .fha-new .section { padding: 86px 0; }
-      .fha-new .eyebrow { margin: 0 0 18px; color: ${COPPER}; font-family: 'Fira Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
-      .fha-new .section-title { max-width: 760px; margin: 0 0 20px; color: ${NAVY}; font-size: clamp(30px, 4vw, 45px); font-weight: 600; }
-      .fha-new .section-intro { max-width: 750px; margin: 0 0 42px; color: ${MUTED}; font-size: 17px; }
-      .fha-new .primary { display: inline-flex; align-items: center; justify-content: center; padding: 13px 24px; border-radius: 5px; background: ${COPPER}; color: #fff; font-weight: 600; text-decoration: none; }
-      .fha-new .text-link { color: ${NAVY}; font-weight: 600; text-underline-offset: 4px; }
-      .fha-new-hero { padding: 90px 0 94px; background: ${PARCHMENT}; }
+      .fha-new .eyebrow { margin: 0 0 18px; color: var(--cl-cognac-ink); font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+      .fha-new .section-title { max-width: 760px; margin: 0 0 20px; color: var(--cl-charcoal); font-size: clamp(30px, 4vw, 45px); font-weight: 600; }
+      .fha-new .section-intro { max-width: 750px; margin: 0 0 42px; color: var(--cl-taupe-strong); font-size: 17px; }
+      .fha-new .primary { display: inline-flex; align-items: center; justify-content: center; padding: 13px 24px; border-radius: 0; background: var(--cl-olive); color: var(--cl-white); font-weight: 600; text-decoration: none; }
+      .fha-new .text-link { color: var(--cl-charcoal); font-weight: 600; text-underline-offset: 4px; }
+      .fha-new-hero { padding: 90px 0 94px; background: var(--cl-tint); }
       .fha-new-hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); gap: 74px; align-items: end; }
-      .fha-new h1 { max-width: 760px; margin: 0 0 24px; color: ${NAVY}; font-size: clamp(40px, 6vw, 66px); font-weight: 600; }
-      .fha-new-hero-copy { max-width: 660px; margin: 0; color: ${MUTED}; font-size: 19px; }
-      .fha-new-hero-note { padding: 30px; border-top: 3px solid ${COPPER}; background: rgba(255,255,255,.62); color: ${NAVY}; font-family: 'Lora', Georgia, serif; font-size: 21px; line-height: 1.45; }
-      .fha-new-strengths { background: #fff; }
+      .fha-new h1 { max-width: 760px; margin: 0 0 24px; color: var(--cl-charcoal); font-size: clamp(40px, 6vw, 66px); font-weight: 600; }
+      .fha-new-hero-copy { max-width: 660px; margin: 0; color: var(--cl-taupe-strong); font-size: 19px; }
+      .fha-new-hero-note { padding: 30px; border-top: 3px solid var(--cl-cognac); background: rgba(255, 255, 255, 0.62); color: var(--cl-charcoal); font-family: 'Lora', Georgia, serif; font-size: 21px; line-height: 1.45; }
+      .fha-new-strengths { background: var(--cl-white); }
       .fha-new-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-      .fha-new-card { padding: 30px 28px; border: 1px solid rgba(26,58,92,.12); background: ${IVORY}; }
-      .fha-new-card h3 { margin: 0 0 13px; color: ${NAVY}; font-size: 22px; font-weight: 600; }
-      .fha-new-card p { margin: 0; color: ${MUTED}; font-size: 15.5px; }
-      .fha-new-compare { background: ${NAVY}; color: ${IVORY}; }
-      .fha-new-compare .section-title { color: ${IVORY}; }
-      .fha-new-compare .section-intro { color: rgba(250,248,244,.78); }
+      .fha-new-card { padding: 30px 28px; border: 1px solid rgba(41, 43, 39, 0.12); background: var(--cl-ivory); }
+      .fha-new-card h3 { margin: 0 0 13px; color: var(--cl-charcoal); font-size: 22px; font-weight: 600; }
+      .fha-new-card p { margin: 0; color: var(--cl-taupe-strong); font-size: 15.5px; }
+      .fha-new-compare { background: var(--cl-stone); color: var(--cl-charcoal); }
+      .fha-new-compare .section-title { color: var(--cl-charcoal); }
+      .fha-new-compare .section-intro { color: var(--cl-taupe-strong); }
       .fha-new-compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-      .fha-new-compare-card { padding: 30px; border-top: 2px solid ${GOLD}; background: rgba(255,255,255,.04); }
-      .fha-new-compare-card h3 { margin: 0 0 18px; color: ${GOLD}; font-size: 24px; }
+      .fha-new-compare-card { padding: 30px; border-top: 2px solid var(--cl-cognac); background: rgba(255, 255, 255, 0.6); }
+      .fha-new-compare-card h3 { margin: 0 0 18px; color: var(--cl-cognac-ink); font-size: 24px; }
       .fha-new-list { margin: 0; padding: 0; list-style: none; }
-      .fha-new-list li { position: relative; padding: 0 0 14px 23px; color: rgba(250,248,244,.8); }
-      .fha-new-list li::before { content: ''; position: absolute; top: .65em; left: 0; width: 7px; height: 7px; border-radius: 50%; background: ${COPPER}; }
-      .fha-new-note { margin: 30px 0 0; color: rgba(250,248,244,.62); font-size: 13px; }
-      .fha-new-insurance { background: ${PARCHMENT}; }
+      .fha-new-list li { position: relative; padding: 0 0 14px 23px; color: var(--cl-taupe-strong); }
+      .fha-new-list li::before { content: ''; position: absolute; top: .65em; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--cl-olive); }
+      .fha-new-note { margin: 30px 0 0; color: var(--cl-taupe-strong); font-size: 13px; }
+      .fha-new-insurance { background: var(--cl-tint); }
       .fha-new-split { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
-      .fha-new-detail { padding: 26px 0; border-top: 1px solid rgba(26,58,92,.2); }
+      .fha-new-detail { padding: 26px 0; border-top: 1px solid rgba(41, 43, 39, 0.2); }
       .fha-new-detail:first-child { padding-top: 0; border-top: 0; }
-      .fha-new-detail h3 { margin: 0 0 10px; color: ${NAVY}; font-size: 22px; }
-      .fha-new-detail p { margin: 0; color: ${MUTED}; }
-      .fha-new-property { background: #fff; }
+      .fha-new-detail h3 { margin: 0 0 10px; color: var(--cl-charcoal); font-size: 22px; }
+      .fha-new-detail p { margin: 0; color: var(--cl-taupe-strong); }
+      .fha-new-property { background: var(--cl-white); }
       .fha-new-step-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-      .fha-new-step { padding: 30px 0 0; border-top: 2px solid ${COPPER}; }
-      .fha-new-step-number { color: ${COPPER}; font-family: 'Fira Mono', monospace; font-size: 12px; letter-spacing: 2px; }
-      .fha-new-step h3 { margin: 12px 0; color: ${NAVY}; font-size: 25px; }
-      .fha-new-step p { margin: 0; color: ${MUTED}; }
-      .fha-new-options { background: ${IVORY}; }
+      .fha-new-step { padding: 30px 0 0; border-top: 2px solid var(--cl-cognac); }
+      .fha-new-step-number { color: var(--cl-cognac-ink); font-family: 'Outfit', sans-serif; font-size: 12px; letter-spacing: 2px; }
+      .fha-new-step h3 { margin: 12px 0; color: var(--cl-charcoal); font-size: 25px; }
+      .fha-new-step p { margin: 0; color: var(--cl-taupe-strong); }
+      .fha-new-options { background: var(--cl-ivory); }
       .fha-new-options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
-      .fha-new-options p { color: ${MUTED}; }
+      .fha-new-options p { color: var(--cl-taupe-strong); }
       .fha-new-links { display: grid; gap: 16px; align-content: start; }
-      .fha-new-link-card { display: block; padding: 22px 24px; border: 1px solid rgba(26,58,92,.14); background: #fff; color: ${NAVY}; font-family: 'Lora', Georgia, serif; font-size: 19px; font-weight: 600; text-decoration: none; }
-      .fha-new-final { padding: 86px 0; background: ${NAVY}; color: ${IVORY}; text-align: center; }
+      .fha-new-link-card { display: block; padding: 22px 24px; border: 1px solid rgba(41, 43, 39, 0.14); background: var(--cl-white); color: var(--cl-charcoal); font-family: 'Lora', Georgia, serif; font-size: 19px; font-weight: 600; text-decoration: none; }
+      .fha-new-final { padding: 86px 0; background: var(--cl-stone); color: var(--cl-charcoal); text-align: center; }
       .fha-new-final h2 { max-width: 720px; margin: 0 auto 18px; font-size: clamp(31px, 4.5vw, 48px); font-weight: 600; }
-      .fha-new-final p { max-width: 650px; margin: 0 auto 30px; color: rgba(250,248,244,.78); font-size: 17px; }
+      .fha-new-final p { max-width: 650px; margin: 0 auto 30px; color: var(--cl-taupe-strong); font-size: 17px; }
       @media (max-width: 820px) {
         .fha-new .wrap { width: min(100% - 36px, 1080px); }
         .fha-new .section { padding: 68px 0; }

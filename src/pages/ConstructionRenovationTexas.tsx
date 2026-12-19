@@ -2,26 +2,26 @@ import SEO from "@/components/SEO";
 import { seoMeta } from "@/lib/seoData";
 import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
-const navy = "#1a3a5c";
-const copper = "#b5621e";
-const ivory = "#f7f3ed";
-const white = "#ffffff";
-const ink = "#243447";
-const muted = "#66717d";
+const navy = "var(--cl-charcoal)";
+const copper = "var(--cl-cognac-ink)";
+const ivory = "var(--cl-charcoal)";
+const white = "var(--cl-charcoal)";
+const ink = "var(--cl-charcoal)";
+const muted = "var(--cl-taupe-strong)";
 
 const section: React.CSSProperties = {
   padding: "clamp(64px, 8vw, 96px) 24px",
 };
 
 const inner: React.CSSProperties = {
-  maxWidth: "1080px",
+  maxWidth: "1180px",
   margin: "0 auto",
 };
 
 const eyebrow: React.CSSProperties = {
   margin: "0 0 14px",
-  color: copper,
-  fontFamily: "'Fira Mono', monospace",
+  color: "var(--cl-cognac-ink)",
+  fontFamily: "'Outfit', sans-serif",
   fontSize: "11px",
   fontWeight: 700,
   letterSpacing: "0.16em",
@@ -30,22 +30,22 @@ const eyebrow: React.CSSProperties = {
 
 const heading: React.CSSProperties = {
   margin: 0,
-  color: navy,
+  color: "var(--cl-charcoal)",
   fontFamily: "'Lora', Georgia, serif",
   fontSize: "clamp(30px, 4vw, 48px)",
   lineHeight: 1.12,
 };
 
 const body: React.CSSProperties = {
-  color: muted,
+  color: "var(--cl-taupe-strong)",
   fontSize: "16px",
   lineHeight: 1.75,
 };
 
 const card: React.CSSProperties = {
   padding: "28px",
-  background: white,
-  borderTop: `2px solid ${copper}`,
+  background: "var(--cl-white)",
+  borderTop: `2px solid var(--cl-cognac)`,
 };
 
 const strategyUrl = BOOKING_LINKS.homebuyer;
@@ -104,7 +104,7 @@ export default function ConstructionRenovationTexas() {
   return (
     <>
       <SEO {...seoMeta.constructionRenovation} />
-      <main style={{ background: ivory, color: ink, fontFamily: "'Outfit', sans-serif" }}>
+      <main style={{ background: "var(--cl-tint)", color: "var(--cl-charcoal)", fontFamily: "'Outfit', sans-serif" }}>
         <section style={{ ...section, paddingTop: "clamp(72px, 10vw, 118px)", paddingBottom: "clamp(68px, 9vw, 104px)" }}>
           <div style={{ ...inner, maxWidth: "900px" }}>
             <p style={eyebrow}>Construction and renovation loans in Texas</p>
@@ -121,9 +121,9 @@ export default function ConstructionRenovationTexas() {
               style={{
                 display: "inline-block",
                 padding: "14px 24px",
-                borderRadius: "5px",
-                background: copper,
-                color: white,
+                borderRadius: 0,
+                background: "var(--cl-olive)",
+                color: "var(--cl-white)",
                 fontWeight: 700,
                 textDecoration: "none",
               }}
@@ -133,18 +133,18 @@ export default function ConstructionRenovationTexas() {
           </div>
         </section>
 
-        <section style={{ ...section, background: white }}>
+        <section style={{ ...section, background: "var(--cl-white)" }}>
           <div style={inner}>
             <p style={eyebrow}>Choose the right path</p>
             <h2 style={{ ...heading, maxWidth: "720px" }}>Construction and renovation are different financing decisions.</h2>
             <p style={{ ...body, maxWidth: "700px", margin: "20px 0 44px" }}>
               The first question is not which loan name sounds best. It is what you are trying to accomplish and how the property, work, and financing must fit together.
             </p>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "1px", background: "#ddd6cc" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "1px", background: "var(--cl-tint)" }}>
               {projectPaths.map((path) => (
                 <article key={path.title} style={card}>
-                  <span style={{ color: copper, fontFamily: "'Fira Mono', monospace", fontSize: "12px", fontWeight: 700 }}>{path.number}</span>
-                  <h3 style={{ margin: "16px 0 10px", color: navy, fontFamily: "'Lora', Georgia, serif", fontSize: "22px" }}>{path.title}</h3>
+                  <span style={{ color: "var(--cl-cognac-ink)", fontFamily: "'Outfit', sans-serif", fontSize: "12px", fontWeight: 700 }}>{path.number}</span>
+                  <h3 style={{ margin: "16px 0 10px", color: "var(--cl-charcoal)", fontFamily: "'Lora', Georgia, serif", fontSize: "22px" }}>{path.title}</h3>
                   <p style={{ ...body, margin: 0, fontSize: "15px" }}>{path.text}</p>
                 </article>
               ))}
@@ -171,22 +171,22 @@ export default function ConstructionRenovationTexas() {
           </div>
         </section>
 
-        <section style={{ ...section, background: navy }}>
+        <section style={{ ...section, background: "var(--cl-stone)" }}>
           <div style={inner}>
-            <p style={{ ...eyebrow, color: "#d7945d" }}>Before the contract</p>
-            <h2 style={{ ...heading, color: white, maxWidth: "720px" }}>Six things need real answers before the project moves forward.</h2>
+            <p style={{ ...eyebrow, color: "var(--cl-cognac-ink)" }}>Before the contract</p>
+            <h2 style={{ ...heading, color: "var(--cl-charcoal)", maxWidth: "720px" }}>Six things need real answers before the project moves forward.</h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "0 44px", marginTop: "42px" }}>
               {readiness.map(([title, text]) => (
-                <div key={title} style={{ padding: "22px 0", borderTop: "1px solid rgba(255,255,255,0.18)" }}>
-                  <h3 style={{ margin: "0 0 8px", color: white, fontFamily: "'Lora', Georgia, serif", fontSize: "20px" }}>{title}</h3>
-                  <p style={{ margin: 0, color: "rgba(255,255,255,0.68)", fontSize: "15px", lineHeight: 1.65 }}>{text}</p>
+                <div key={title} style={{ padding: "22px 0", borderTop: "1px solid var(--cl-line)" }}>
+                  <h3 style={{ margin: "0 0 8px", color: "var(--cl-charcoal)", fontFamily: "'Lora', Georgia, serif", fontSize: "20px" }}>{title}</h3>
+                  <p style={{ margin: 0, color: "var(--cl-taupe-strong)", fontSize: "15px", lineHeight: 1.65 }}>{text}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section style={{ ...section, background: white }}>
+        <section style={{ ...section, background: "var(--cl-white)" }}>
           <div style={inner}>
             <p style={eyebrow}>How the financing moves</p>
             <h2 style={{ ...heading, maxWidth: "720px" }}>A project loan is approved in layers.</h2>
@@ -200,14 +200,14 @@ export default function ConstructionRenovationTexas() {
                     gap: "18px",
                     padding: "0 0 30px",
                     marginBottom: "30px",
-                    borderBottom: index === process.length - 1 ? "none" : "1px solid #e4ded5",
+                    borderBottom: index === process.length - 1 ? "none" : "1px solid var(--cl-line)",
                   }}
                 >
-                  <div style={{ color: copper, fontFamily: "'Fira Mono', monospace", fontSize: "12px", fontWeight: 700 }}>
+                  <div style={{ color: "var(--cl-cognac-ink)", fontFamily: "'Outfit', sans-serif", fontSize: "12px", fontWeight: 700 }}>
                     {String(index + 1).padStart(2, "0")}
                   </div>
                   <div>
-                    <h3 style={{ margin: "0 0 8px", color: navy, fontFamily: "'Lora', Georgia, serif", fontSize: "22px" }}>{item.title}</h3>
+                    <h3 style={{ margin: "0 0 8px", color: "var(--cl-charcoal)", fontFamily: "'Lora', Georgia, serif", fontSize: "22px" }}>{item.title}</h3>
                     <p style={{ ...body, margin: 0, fontSize: "15px" }}>{item.text}</p>
                   </div>
                 </div>
@@ -233,11 +233,11 @@ export default function ConstructionRenovationTexas() {
           </div>
         </section>
 
-        <section style={{ ...section, background: copper, textAlign: "center" }}>
+        <section style={{ ...section, background: "var(--cl-stone)", textAlign: "center" }}>
           <div style={{ ...inner, maxWidth: "760px" }}>
-            <p style={{ ...eyebrow, color: "rgba(255,255,255,0.75)" }}>Plan before you commit</p>
-            <h2 style={{ ...heading, color: white }}>Bring the project, budget, and timeline into one conversation.</h2>
-            <p style={{ margin: "20px auto 30px", color: "rgba(255,255,255,0.82)", fontSize: "17px", lineHeight: 1.7 }}>
+            <p style={{ ...eyebrow, color: "var(--cl-taupe-strong)" }}>Plan before you commit</p>
+            <h2 style={{ ...heading, color: "var(--cl-charcoal)" }}>Bring the project, budget, and timeline into one conversation.</h2>
+            <p style={{ margin: "20px auto 30px", color: "var(--cl-taupe-strong)", fontSize: "17px", lineHeight: 1.7 }}>
               We can identify the questions that must be answered before you rely on a construction or renovation financing plan.
             </p>
             <a
@@ -247,9 +247,9 @@ export default function ConstructionRenovationTexas() {
               style={{
                 display: "inline-block",
                 padding: "15px 28px",
-                borderRadius: "5px",
-                background: white,
-                color: copper,
+                borderRadius: 0,
+                background: "var(--cl-white)",
+                color: "var(--cl-cognac-ink)",
                 fontWeight: 700,
                 textDecoration: "none",
               }}
