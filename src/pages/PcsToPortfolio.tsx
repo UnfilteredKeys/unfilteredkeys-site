@@ -85,7 +85,7 @@ export default function PcsToPortfolio() {
 const toolCards: { title: string; desc: string }[] = [];
 
   return (
-    <div>
+    <div className="pcs-portfolio">
       <SEO {...seoMeta.pcsToPortfolio} />
       {/* ── 1. HERO ─────────────────────────────────────────────────────────── */}
       <section style={{ backgroundColor: hero, padding: "96px 0 72px" }}>
@@ -119,7 +119,7 @@ const toolCards: { title: string; desc: string }[] = [];
           <p style={tag()}>The fear vs. the reality</p>
           <h2 style={h2Style()}>The advice that costs military families the most wealth</h2>
           <p style={subStyle()}>Don't buy — you're just going to PCS in 3 years. Here's why that's wrong.</p>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 24, marginBottom: 32 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 24, marginBottom: 32 }}>
             <div style={{ backgroundColor: "rgba(226,75,74,0.08)", border: "1px solid rgba(226,75,74,0.25)", borderRadius: radius, padding: 28 }}>
               <p style={{ fontSize: 13, fontWeight: 600, color: "#991b1b", marginBottom: 12, fontFamily: "'Fira Mono', monospace", letterSpacing: "0.04em" }}>What people say</p>
               <p style={{ fontSize: 15, color: "#7f1d1d", lineHeight: 1.65, margin: 0, fontStyle: "italic" }}>"Don't buy near a base. You'll PCS and be stuck. What if the market shifts and you can't sell?"</p>
@@ -141,7 +141,7 @@ const toolCards: { title: string; desc: string }[] = [];
           <p style={tag()}>Owner-occupied to landlord</p>
           <h2 style={h2Style()}>How the transition from homeowner to landlord works</h2>
           <p style={subStyle()}>VA requires you to occupy at origination — not forever. Here's the three-step path.</p>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 0 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: 0 }}>
             {[
               { step: "01", title: "Purchase & occupy", body: "You certify intent to occupy as primary residence. You move in. VA occupancy requirement fully satisfied from day one." },
               { step: "02", title: "Orders arrive", body: "PCS orders serve as documented proof of involuntary departure. You are not violating loan terms. Convert to rental." },
@@ -163,7 +163,7 @@ const toolCards: { title: string; desc: string }[] = [];
           <p style={tag()}>Landlord responsibilities</p>
           <h2 style={h2Style()}>Owning a rental — the good, the bad, and what location actually means</h2>
           <p style={subStyle()}>Rental income is real. So are the obligations. Here's what nobody tells you at closing.</p>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 20 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: 20 }}>
             {landlordCards.map((c) => (
               <div key={c.title} style={{ backgroundColor: white, border: `1px solid ${border}`, borderRadius: radius, padding: 24 }}>
                 <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: c.color, marginBottom: 14 }} />
@@ -246,7 +246,7 @@ const toolCards: { title: string; desc: string }[] = [];
           <p style={tag()}>Interactive tools</p>
           <h2 style={h2Style()}>Run your own numbers</h2>
           <p style={subStyle()}>Three tools that make the strategy real and personal — coming soon.</p>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 24 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 24 }}>
 <RentalROICalculator />
 <DutyStationMap />
             {toolCards.map((c) => (
@@ -269,7 +269,7 @@ const toolCards: { title: string; desc: string }[] = [];
           <p style={tag("#7a3d0a")}>Your exit options</p>
           <h2 style={h2Style("#3b1f08")}>When you need to sell — loan assumption explained</h2>
           <p style={{ ...subStyle("#5c3214"), maxWidth: 700 }}>VA and FHA loans are assumable. In a high-rate environment, that's a competitive advantage conventional borrowers don't have.</p>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 24, marginBottom: 24 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 24, marginBottom: 24 }}>
             <div style={{ backgroundColor: "rgba(181,98,30,0.08)", border: `1px solid ${copper}`, borderRadius: radius, padding: 28 }}>
               <p style={{ fontSize: 13, fontWeight: 600, color: copper, marginBottom: 12, fontFamily: "'Fira Mono', monospace", letterSpacing: "0.04em" }}>VA assumption</p>
               <p style={{ fontSize: 15, color: "#3b1f08", lineHeight: 1.65, margin: 0 }}>Buyer takes over your loan at your original rate, balance, and term. Buyer does not have to be a veteran — but entitlement stays tied until paid off unless it's a veteran-to-veteran assumption, which releases it immediately.</p>
@@ -291,7 +291,7 @@ const toolCards: { title: string; desc: string }[] = [];
           <p style={tag()}>Before you buy</p>
           <h2 style={h2Style()}>Questions to ask yourself honestly</h2>
           <p style={subStyle()}>Not every duty station is the right place to buy. Not every buyer is ready to be a landlord. Think this through before you commit.</p>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 20 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: 20 }}>
             {readinessQs.map((q) => (
               <div key={q} style={{ backgroundColor: white, border: `1px solid ${border}`, borderRadius: radius, padding: 24 }}>
                 <p style={{ fontSize: 15, color: textPrimary, lineHeight: 1.65, margin: 0 }}>{q}</p>

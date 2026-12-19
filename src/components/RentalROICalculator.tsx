@@ -198,7 +198,7 @@ export default function RentalROICalculator() {
 
   return (
     <section
-      className="calc-a11y"
+      className="calc-a11y rental-roi"
       style={{
         background: "#fff",
         border: "1px solid #dce3ea",
@@ -240,7 +240,7 @@ export default function RentalROICalculator() {
       <div style={{ fontSize: 11, fontWeight: 500, letterSpacing: "0.07em", textTransform: "uppercase", color: "#8898aa", marginBottom: "0.85rem" }}>
         Your current home
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))", gap: 12, marginBottom: "1.5rem" }}>
+      <div className="rental-roi-inputs" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))", gap: 12, marginBottom: "1.5rem" }}>
         <NumberInput label="Current home value" value={homeVal} onChange={setHomeVal} prefix="$" step={5000} />
         <NumberInput label="Remaining loan balance" value={loanBal} onChange={setLoanBal} prefix="$" step={5000} />
         <NumberInput label="Monthly P&I payment" value={pi} onChange={setPi} prefix="$" />
@@ -251,7 +251,7 @@ export default function RentalROICalculator() {
       <div style={{ fontSize: 11, fontWeight: 500, letterSpacing: "0.07em", textTransform: "uppercase", color: "#8898aa", marginBottom: "0.85rem" }}>
         Rental assumptions &amp; retirement timeline
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))", gap: 12, marginBottom: "1.75rem" }}>
+      <div className="rental-roi-inputs" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))", gap: 12, marginBottom: "1.75rem" }}>
         <NumberInput label="Expected monthly rent" value={rent} onChange={setRent} prefix="$" />
         <NumberInput label="Property management fee" value={mgmt} onChange={setMgmt} suffix="%" step={1} />
         <NumberInput label="Vacancy / maintenance reserve" value={vacancy} onChange={setVacancy} suffix="%" step={1} />
@@ -268,7 +268,7 @@ export default function RentalROICalculator() {
       </div>
 
       {/* Metric cards — today */}
-      <div aria-live="polite" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 10, marginBottom: "1.5rem" }}>
+      <div className="rental-roi-metrics" aria-live="polite" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 10, marginBottom: "1.5rem" }}>
         <MetricCard label="Monthly cash flow" value={fmt(res.monthlyCF) + "/mo"} color={cfPositive ? "#1a7a3a" : "#c0392b"} />
         <MetricCard label="Break-even rent" value={fmt(res.breakEven) + "/mo"} color={NAVY} />
         <MetricCard label="Current equity" value={fmt(res.equity)} color={NAVY} />
@@ -307,6 +307,7 @@ export default function RentalROICalculator() {
 
       {/* Retirement summary — navy band */}
       <div
+        className="rental-roi-retirement"
         aria-live="polite"
         style={{
           background: NAVY,
@@ -352,6 +353,7 @@ export default function RentalROICalculator() {
             Equity growth milestones
           </div>
           <div
+            className="rental-roi-milestones"
             style={{
               display: "grid",
               gridTemplateColumns: `repeat(${Math.min(res.displayYears.length, 6)}, 1fr)`,

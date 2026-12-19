@@ -140,7 +140,7 @@ export default function ConstructionRenovationTexas() {
             <p style={{ ...body, maxWidth: "700px", margin: "20px 0 44px" }}>
               The first question is not which loan name sounds best. It is what you are trying to accomplish and how the property, work, and financing must fit together.
             </p>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1px", background: "#ddd6cc" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "1px", background: "#ddd6cc" }}>
               {projectPaths.map((path) => (
                 <article key={path.title} style={card}>
                   <span style={{ color: copper, fontFamily: "'Fira Mono', monospace", fontSize: "12px", fontWeight: 700 }}>{path.number}</span>
@@ -154,7 +154,7 @@ export default function ConstructionRenovationTexas() {
 
         <section style={section}>
           <div style={inner}>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "56px", alignItems: "start" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "56px", alignItems: "start" }}>
               <div>
                 <p style={eyebrow}>One close or two</p>
                 <h2 style={heading}>The number of closings is only part of the comparison.</h2>
@@ -175,7 +175,7 @@ export default function ConstructionRenovationTexas() {
           <div style={inner}>
             <p style={{ ...eyebrow, color: "#d7945d" }}>Before the contract</p>
             <h2 style={{ ...heading, color: white, maxWidth: "720px" }}>Six things need real answers before the project moves forward.</h2>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "0 44px", marginTop: "42px" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "0 44px", marginTop: "42px" }}>
               {readiness.map(([title, text]) => (
                 <div key={title} style={{ padding: "22px 0", borderTop: "1px solid rgba(255,255,255,0.18)" }}>
                   <h3 style={{ margin: "0 0 8px", color: white, fontFamily: "'Lora', Georgia, serif", fontSize: "20px" }}>{title}</h3>
@@ -196,7 +196,7 @@ export default function ConstructionRenovationTexas() {
                   key={item.title}
                   style={{
                     display: "grid",
-                    gridTemplateColumns: "44px 1fr",
+                    gridTemplateColumns: "44px minmax(0, 1fr)",
                     gap: "18px",
                     padding: "0 0 30px",
                     marginBottom: "30px",
@@ -217,7 +217,7 @@ export default function ConstructionRenovationTexas() {
         </section>
 
         <section style={section}>
-          <div style={{ ...inner, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "56px", alignItems: "start" }}>
+          <div style={{ ...inner, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "56px", alignItems: "start" }}>
             <div>
               <p style={eyebrow}>Texas planning</p>
               <h2 style={heading}>The permanent payment needs a realistic foundation.</h2>

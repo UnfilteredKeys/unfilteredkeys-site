@@ -764,3 +764,10 @@ footer p.site-footer-statement {
   .about-page .ab-team { padding: 60px 20px; }
   .about-page .ab-team-grid { grid-template-columns: 1fr; gap: 32px; }
 }
+
+/* Keep the PCS calculator inside its responsive page column, without clipping content. */
+.pcs-portfolio .rental-roi { min-width: 0; width: 100%; }
+.pcs-portfolio .rental-roi .rental-roi-inputs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)) !important; }
+.pcs-portfolio .rental-roi .rental-roi-metrics { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)) !important; }
+.pcs-portfolio .rental-roi .rental-roi-retirement { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)) !important; }
+.pcs-portfolio .rental-roi .rental-roi-milestones { grid-template-columns: repeat(auto-fit, minmax(min(100%, 90px), 1fr)) !important; }

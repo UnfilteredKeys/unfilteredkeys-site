@@ -41,3 +41,8 @@
 - [x] Apply the approved full-entitlement explanation wherever VA limits are explained.
 - [x] Verify calculations, metadata, FAQs, desktop/mobile rendering, and legacy redirects without publishing.
 - [x] Deliver the page | before | after report in `.lovable/reviews/2027-fhfa-loan-limit-update.md`.
+
+# Phase 2 narrow-screen overflow fixes
+- [x] Trace and fix Construction & Renovation and PCS grids without clipping.
+- [x] Verify both pages at seven widths, calculator states, and sitewide 320px overflow.
+- [x] Run production build and all tests; keep all work unpublished in this draft.
