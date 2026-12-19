@@ -340,6 +340,29 @@
   --site-sticky-line: rgba(181, 98, 30, 0.3);
 }
 
+/* Dedicated static Medium face: the shared statement does not depend on Google Fonts or page font tokens. */
+@font-face {
+  font-family: "KBS Footer Lora";
+  src: url("/__l5e/assets-v1/8f42ac36-a65d-470b-98aa-c9e7d8d6d4ff/lora-medium-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+footer p.site-footer-statement {
+  margin-top: 28px;
+  max-width: 36rem;
+  font-family: "KBS Footer Lora", Georgia, serif;
+  font-weight: 500;
+  font-style: normal;
+  font-synthesis: none;
+  font-size: 22px;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+@media (min-width: 768px) {
+  footer p.site-footer-statement { font-size: 28px; }
+}
+
 /* Width-matched stand-ins shown until Lora and Outfit download, so text keeps its line breaks and the page does not jump. */
 @font-face {
   font-family: "Lora Fallback";
