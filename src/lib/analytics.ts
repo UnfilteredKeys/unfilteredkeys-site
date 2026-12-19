@@ -37,6 +37,27 @@ const CAMPAIGN_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"
 const CAMPAIGN_LABEL = /^[A-Za-z0-9 _.~+-]{1,100}$/;
 const TITLE_SETTLE_MS = 1000;
 
+// Clarity reads the document address itself. Decide once, before any campaign
+// cleanup, using the same allowlist and label criteria as the GA4 sanitizer.
+const hasSafeDocumentDetails = (search: string, hash: string) => {
+  if (hash) return false;
+  return Array.from(new URLSearchParams(search)).every(
+    ([key, value]) => CAMPAIGN_KEYS.includes(key) && CAMPAIGN_LABEL.test(value),
+  );
+};
+
+const claritySafeDocumentLoad = (() => {
+  if (typeof window === "undefined" || typeof document === "undefined") return false;
+  try {
+    if (!hasSafeDocumentDetails(window.location.search, window.location.hash)) return false;
+    if (!document.referrer) return true;
+    const referrer = new URL(document.referrer);
+    return /^https?:$/.test(referrer.protocol) && hasSafeDocumentDetails(referrer.search, referrer.hash);
+  } catch {
+    return false;
+  }
+})();
+
 const pagePath = () => window.location.pathname;
 
 export const safePageLocation = () => {
@@ -234,7 +255,7 @@ const initializeGoogleAnalytics = () => {
 };
 
 const initializeClarity = () => {
-  if (!CLARITY_ID) return;
+  if (!CLARITY_ID || !claritySafeDocumentLoad) return;
 
   window.clarity =
     window.clarity ||
