@@ -323,6 +323,11 @@ export default function VALoanTexas() {
         .va-cta .va-primary {
           background: #d08045;
         }
+        /* Scoped contrast corrections: foreground colors only */
+        body:has(.va-page) .site-nav__wordmark-tag { color: #4a5568; }
+        .va-page .va-kicker, .va-page .va-resource a { color: #9f4f14; }
+        .va-page .va-primary { color: #080503; }
+
         @media (max-width: 800px) {
           .va-wrap {
             width: min(100% - 32px, 1120px);

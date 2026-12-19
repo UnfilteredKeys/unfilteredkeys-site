@@ -339,6 +339,15 @@ return (
         .ab-footer a { color: rgba(240,237,230,0.45); text-decoration: none; }
         .ab-footer a:hover { color: #e8b47d; }
 
+        /* Scoped contrast corrections: foreground colors only */
+        body:has(.about-page) .site-nav__wordmark-tag { color: #4a5568; }
+        .about-page .ab-section-tag:not(.light),
+        .about-page .ab-sig span,
+        .about-page .ab-market-label { color: #9f4f14; }
+        .about-page .ab-awards-caption { color: #59616c; }
+        .about-page .ab-market-card p { color: #5c6b7a; }
+        .about-page .ab-btn { color: #080503; }
+
         /* RESPONSIVE */
         @media (max-width: 860px) {
           .ab-hero-inner { grid-template-columns: 1fr; gap: 48px; }

@@ -2,9 +2,11 @@ import React from "react";
 
 const navy = "#1a3a5c";
 const copper = "#b5621e";
+const copperText = "#9f4f14";
+const onCopper = "#080503";
 const bg = "#f7f5f2";
 const white = "#ffffff";
-const muted = "rgba(26,58,92,0.55)";
+const muted = "#52657a";
 
 const specializations = [
   { label: "VA Loans", detail: "Active duty, veterans & surviving spouses. Fort Hood to Houston." },
@@ -20,7 +22,7 @@ const specializations = [
 export function AboutSpecializations() {
   return (
     <div style={{ backgroundColor: white, borderRadius: "12px", padding: "28px", boxShadow: "0 2px 16px rgba(26,58,92,0.08)" }}>
-      <div style={{ fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase" as const, color: copper, fontWeight: 600, marginBottom: "6px", fontFamily: "'Outfit', sans-serif" }}>
+      <div style={{ fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase" as const, color: copperText, fontWeight: 600, marginBottom: "6px", fontFamily: "'Outfit', sans-serif" }}>
         Where I Go Deepest
       </div>
       <div style={{ fontFamily: "'Lora', serif", fontSize: "17px", fontWeight: 700, color: navy, marginBottom: "6px", lineHeight: 1.3 }}>
@@ -29,7 +31,7 @@ export function AboutSpecializations() {
       <div style={{ fontSize: "13px", color: muted, lineHeight: 1.6, marginBottom: "18px", fontFamily: "'Outfit', sans-serif" }}>
         Active duty, veterans, and surviving spouses, from Fort Hood to Houston. Entitlement, BAH, and PCS timing are what I work through every day.
       </div>
-      <div style={{ fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase" as const, color: copper, fontWeight: 600, marginBottom: "4px", fontFamily: "'Outfit', sans-serif" }}>
+      <div style={{ fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase" as const, color: copperText, fontWeight: 600, marginBottom: "4px", fontFamily: "'Outfit', sans-serif" }}>
         Also Available
       </div>
       <div style={{ display: "flex", flexDirection: "column" as const, gap: "0" }}>
@@ -64,14 +66,14 @@ const milestones = [
 export function AboutTimeline() {
   return (
     <div style={{ fontFamily: "'Outfit', sans-serif", marginTop: "48px" }}>
-      <div style={{ fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase" as const, color: copper, fontWeight: 600, marginBottom: "20px" }}>
+      <div style={{ fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase" as const, color: copperText, fontWeight: 600, marginBottom: "20px" }}>
         Career Path
       </div>
       <div style={{ position: "relative" as const, display: "flex", flexDirection: "column" as const, gap: "0" }}>
         {milestones.map((m, i) => (
           <div key={m.era} style={{ display: "flex", gap: "20px", paddingBottom: i < milestones.length - 1 ? "32px" : "0", position: "relative" as const }}>
             <div style={{ display: "flex", flexDirection: "column" as const, alignItems: "center", flexShrink: 0, width: "48px" }}>
-              <div style={{ width: "48px", height: "48px", borderRadius: "50%", backgroundColor: m.current ? copper : navy, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Lora', serif", fontWeight: 700, fontSize: "11px", color: white, letterSpacing: "0.04em", textAlign: "center" as const, flexShrink: 0 }}>
+              <div style={{ width: "48px", height: "48px", borderRadius: "50%", backgroundColor: m.current ? copper : navy, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Lora', serif", fontWeight: 700, fontSize: "11px", color: m.current ? onCopper : white, letterSpacing: "0.04em", textAlign: "center" as const, flexShrink: 0 }}>
                 {m.era}
               </div>
               {i < milestones.length - 1 && (
@@ -79,11 +81,11 @@ export function AboutTimeline() {
               )}
             </div>
             <div style={{ paddingTop: "10px" }}>
-              <div style={{ fontSize: "11px", letterSpacing: "0.08em", textTransform: "uppercase" as const, color: m.current ? copper : muted, fontWeight: 600, marginBottom: "4px" }}>{m.years}</div>
+              <div style={{ fontSize: "11px", letterSpacing: "0.08em", textTransform: "uppercase" as const, color: m.current ? copperText : muted, fontWeight: 600, marginBottom: "4px" }}>{m.years}</div>
               <div style={{ fontFamily: "'Lora', serif", fontSize: "16px", fontWeight: 700, color: navy, marginBottom: "8px" }}>{m.title}</div>
               <div style={{ fontSize: "14px", color: muted, lineHeight: 1.65, maxWidth: "420px" }}>{m.body}</div>
               {m.current && (
-                <div style={{ display: "inline-block", marginTop: "10px", backgroundColor: copper, color: white, fontSize: "11px", fontWeight: 700, padding: "4px 12px", borderRadius: "20px", letterSpacing: "0.04em" }}>
+                <div style={{ display: "inline-block", marginTop: "10px", backgroundColor: copper, color: onCopper, fontSize: "11px", fontWeight: 700, padding: "4px 12px", borderRadius: "20px", letterSpacing: "0.04em" }}>
                   Where I am now
                 </div>
               )}

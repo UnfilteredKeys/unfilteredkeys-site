@@ -17,8 +17,8 @@ Keys by Shalanda is the personal marketing brand and website of Shalanda Smith (
 - [Copperas Cove VA Loan](/copperas-cove-va-loan): VA loan guidance for Copperas Cove homebuyers.
 - [El Paso VA Loan](/el-paso-va-loan): VA loan resources for El Paso military families.
 - [VA Appraisal Checklist](/va-appraisal-checklist): Interactive checklist for VA inspection readiness.
-- [VA Funding Fee Calculator](/va-funding-fee-calculator): Calculate your VA funding fee.
-- [VA Loan Calculator Texas](/va-loan-calculator-texas): Estimate VA loan payments in Texas.
+- [VA Funding Fee Calculator](/calculators/va-funding-fee): Calculate your VA funding fee.
+- [VA Loan Calculator Texas](/calculators/texas-mortgage-payment): Estimate VA loan payments in Texas.
 
 ## Physician Loans
 

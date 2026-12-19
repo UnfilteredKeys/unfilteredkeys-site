@@ -139,6 +139,12 @@ const BuyAHomePage = () => (
       .buy-final h2 { max-width: 720px; margin: 0 auto 18px; font-size: clamp(31px, 4.5vw, 48px); font-weight: 600; }
       .buy-final p { max-width: 650px; margin: 0 auto 30px; color: rgba(250,248,244,.78); font-size: 17px; }
 
+      /* Scoped contrast corrections: foreground colors only */
+      body:has(.buy) .site-nav__wordmark-tag { color: #4a5568; }
+      .buy .eyebrow, .buy .buy-step-number { color: #9f4f14; }
+      .buy .buy-paths .eyebrow { color: #e8b47d; }
+      .buy .primary { color: #080503; }
+
       @media (max-width: 820px) {
         .buy .wrap { width: min(100% - 36px, 1080px); }
         .buy .section { padding: 68px 0; }
