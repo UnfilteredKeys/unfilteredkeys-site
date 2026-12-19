@@ -255,6 +255,7 @@ const AboutPage = () => (
           </div>
           <div className="cab-prose">
             <p>My commitment to homeownership extends beyond the closing table.</p>
+            <p>I’ve served on the board of Frameworks CDC for seven years and was recently elected Vice Chairperson.</p>
             <p>
               In 2020 and 2021, I served as Vice President of the Austin chapter of the National Association of Hispanic Real Estate Professionals (NAHREP), supporting its mission of advancing sustainable Hispanic homeownership.
             </p>
