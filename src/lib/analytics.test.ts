@@ -63,7 +63,12 @@ describe("analytics on the production hostname", () => {
     expect(document.querySelectorAll("#google-analytics, #microsoft-clarity")).toHaveLength(2);
 
     const calls = (window.dataLayer as unknown[][]).map((entry) => Array.from(entry));
-    expect(calls).toContainEqual(["config", "G-CHVF1GYN2K", { send_page_view: false, allow_google_signals: false }]);
+    expect(calls).toContainEqual(["config", "G-CHVF1GYN2K", {
+      send_page_view: false,
+      allow_google_signals: false,
+      page_location: "https://shalandasmith.com/",
+      page_referrer: "",
+    }]);
     expect(calls.filter((entry) => entry[0] === "event" && entry[1] === "page_view")).toHaveLength(1);
   });
 
