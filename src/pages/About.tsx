@@ -156,11 +156,6 @@ const AboutPage = () => (
               </figcaption>
             </figure>
 
-            <aside className="my-8 border-t pt-5" style={{ borderColor: "var(--cl-line)" }} aria-label="Industry leadership credential">
-              <p className="clh-kicker">Vice President | NAHREP Austin</p>
-              <p className="clh-fineprint" style={{ marginTop: 8 }}>2020–2021</p>
-            </aside>
-
             <p>
               A mentor told me that if I really wanted to learn this business, I should go work for a builder. So I
               did. At a builder’s in-house lender I learned down payment assistance and how to manage a pipeline
@@ -254,14 +249,8 @@ const AboutPage = () => (
             <h2 className="clh-h2" id="about-beyond-heading">Beyond the Mortgage</h2>
           </div>
           <div className="cab-prose">
-            <p>My commitment to homeownership extends beyond the closing table.</p>
-            <p>I first got involved with Frameworks CDC in 2017 as a volunteer teaching their homebuyer class. I’ve served on the board for seven years and was recently elected Vice Chairperson.</p>
-            <p>
-              In 2020 and 2021, I served as Vice President of the Austin chapter of the National Association of Hispanic Real Estate Professionals (NAHREP), supporting its mission of advancing sustainable Hispanic homeownership.
-            </p>
-            <p>
-              My experience in industry leadership has reinforced the importance of financial education, access to resources and meaningful partnerships in creating opportunities for homeownership.
-            </p>
+            <p>In 2017, I volunteered to teach a homebuyer class at Frameworks CDC. That volunteer work grew into seven years of service on the board, where I was recently elected Vice Chairperson.</p>
+            <p>I also served as Vice President of the Austin chapter of the National Association of Hispanic Real Estate Professionals (NAHREP) in 2020 and 2021, supporting its mission of advancing sustainable Hispanic homeownership.</p>
           </div>
         </div>
       </section>
