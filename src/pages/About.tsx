@@ -295,6 +295,42 @@ return (
           margin-top: 4px; line-height: 1.5;
         }
 
+        /* SUPPORT TEAM */
+        .about-page .ab-team {
+          background: #f8f6f1;
+          padding: 80px 24px;
+          font-family: 'Outfit', sans-serif;
+          color: #1a3a5c;
+        }
+        .about-page .ab-team-inner { max-width: 960px; margin: 0 auto; }
+        .about-page .ab-team h2, .about-page .ab-team h3 {
+          font-family: 'Lora', 'Lora Fallback', Georgia, serif;
+          font-weight: 600; line-height: 1.3; text-wrap: balance;
+        }
+        .about-page .ab-team h2 { font-size: clamp(28px, 3.5vw, 38px); }
+        .about-page .ab-team-intro {
+          font-size: 18px; line-height: 1.7; max-width: 700px; margin-top: 18px;
+        }
+        .about-page .ab-team-grid {
+          display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 48px; margin-top: 40px;
+        }
+        .about-page .ab-team-member {
+          min-width: 0; border-top: 1px solid #b5621e; padding-top: 24px;
+        }
+        .about-page .ab-team h3 { font-size: 26px; }
+        .about-page .ab-team-title {
+          color: #9f4f14; font-size: 16px; font-weight: 500; margin-top: 8px;
+        }
+        .about-page .ab-team-bio { font-size: 17px; line-height: 1.75; margin-top: 18px; }
+        .about-page .ab-team-note {
+          font-size: 17px; line-height: 1.75; max-width: 760px; margin-top: 40px;
+        }
+        @media (max-width: 700px) {
+          .about-page .ab-team { padding: 60px 20px; }
+          .about-page .ab-team-grid { grid-template-columns: 1fr; gap: 32px; }
+        }
+
         /* CTA */
         .ab-cta {
           background: linear-gradient(135deg, #1a2535 0%, #1a3a5c 100%);
@@ -514,6 +550,26 @@ return (
         </section>
 
         <div className="ab-rule" />
+
+        <section className="ab-team" aria-labelledby="about-team-heading">
+          <div className="ab-team-inner">
+            <h2 id="about-team-heading">Meet My Support Team</h2>
+            <p className="ab-team-intro"><em>Behind every successful mortgage broker is a team that keeps her grounded. Mine happens to have four paws each.</em></p>
+            <div className="ab-team-grid">
+              <div className="ab-team-member">
+                <h3>Kaya</h3>
+                <p className="ab-team-title">Production Manager</p>
+                <p className="ab-team-bio">Kaya is the boss, and she makes no apologies for it. She's a little reserved when meeting new people and prefers to conduct her own due diligence before extending her trust. Once you're in, you're in. She's loving, affectionate and fiercely devoted to her inner circle.</p>
+              </div>
+              <div className="ab-team-member">
+                <h3>Marley</h3>
+                <p className="ab-team-title">Loan Assistant</p>
+                <p className="ab-team-bio">Small in stature and generous with affection, Marley has never met a stranger. He's particularly fond of Zoom meetings, where he somehow manages to secure a spot on my lap regardless of what's on the agenda. If you've been on a video call with me, there's a good chance you've already met him.</p>
+              </div>
+            </div>
+            <p className="ab-team-note"><em>Mortgage lending is a big part of my life, but these two remind me to slow down, enjoy the little things and occasionally step away from my desk.</em></p>
+          </div>
+        </section>
 
         {/* CTA */}
         <section className="ab-cta">
