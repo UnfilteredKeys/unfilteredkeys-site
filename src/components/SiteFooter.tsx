@@ -29,7 +29,7 @@ const SiteFooter = () => (
             </svg>
           </Link>
 
-          <p className="mt-5 max-w-xl font-serif text-2xl leading-snug md:text-[1.9rem]">
+          <p className="mt-7 max-w-xl text-[22px] font-medium leading-[1.45] [text-wrap:balance] md:text-[28px]" style={{ fontFamily: '"Lora", Georgia, serif' }}>
             Clear guidance. Thoughtful strategy. Financing built around you.
           </p>
           <p className="mt-4 text-[15px] leading-7 text-[color:var(--site-footer-body)]">
