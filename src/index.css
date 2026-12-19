@@ -224,6 +224,22 @@
   font-weight: 600;
   line-height: 1.6;
 }
+.newsletter-signup__success p { margin: 0; }
+.newsletter-signup__success .newsletter-signup__retry { margin-top: 10px; font-size: 14px; font-weight: 400; }
+.newsletter-signup__retry button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.newsletter-signup__retry button:focus-visible { outline: 3px solid var(--newsletter-foreground); outline-offset: 3px; }
+.newsletter-signup__form--has-error { flex-wrap: wrap; }
+.newsletter-signup__error { flex-basis: 100%; margin: 0; color: #8a1f11; font-size: 14px; font-weight: 600; line-height: 1.5; }
 @media (max-width: 599px) {
   .newsletter-signup__form { flex-direction: column; }
   .newsletter-signup__form input,
