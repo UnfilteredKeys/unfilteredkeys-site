@@ -4,7 +4,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import headshot from "@/assets/headshot.png";
+import headshot from "@/assets/headshot-avatar.jpg";
 import SEO from "@/components/SEO";
 import { measurementOptOut, submissionAttribution } from "@/lib/ad-attribution";
 

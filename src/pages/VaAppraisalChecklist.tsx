@@ -522,9 +522,9 @@ export default function VaAppraisalChecklist() {
           <div style={{ fontFamily: body, color: NAVY, fontSize: 12 }}>{today}</div>
         </div>
 
-        <h1 style={{ fontFamily: heading, color: NAVY, fontSize: 24, fontWeight: 700, margin: "20px 0 8px" }}>
+        <div style={{ fontFamily: heading, color: NAVY, fontSize: 24, fontWeight: 700, lineHeight: 1.2, margin: "20px 0 8px" }}>
           VA APPRAISAL CHECKLIST REPORT
-        </h1>
+        </div>
         <div style={{ fontFamily: body, color: NAVY, fontSize: 14, marginBottom: 24 }}>
           Buyer: {buyerName} | Agent: {agentName} ({agentEmail})
         </div>

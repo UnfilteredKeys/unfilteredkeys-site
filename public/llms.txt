@@ -40,7 +40,6 @@ Keys by Shalanda is the personal marketing brand and website of Shalanda Smith (
 
 ## Loan Programs
 
-- [Loan Programs](/loan-programs): Full directory of available mortgage products.
 - [Conventional Loan Texas](/conventional-loan-texas): Conventional mortgage requirements in Texas.
 - [FHA Loan Texas](/fha-loan-texas): FHA loan guidelines and down payment options.
 - [Construction & Renovation Loans](/construction-renovation-loans-texas): Build or renovate financing.

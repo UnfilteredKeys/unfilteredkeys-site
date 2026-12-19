@@ -12,8 +12,8 @@ const SiteFooter = () => (
     <section className="bg-[var(--site-footer-surface)] text-[color:var(--site-ink)]">
       <div className="mx-auto max-w-[1180px] px-6 py-12 md:py-14">
         <div>
-          <Link to="/" aria-label="Keys by Shalanda home" className="inline-block">
-            <svg viewBox="0 0 248 72" xmlns="http://www.w3.org/2000/svg" height={50} aria-hidden="true">
+          <Link to="/" className="inline-block">
+            <svg viewBox="0 0 248 72" xmlns="http://www.w3.org/2000/svg" height={50} role="img" aria-label="Keys by Shalanda, home">
               <circle cx="18" cy="14" r="12" fill="none" style={{ stroke: "var(--site-accent)" }} strokeWidth="2.5" />
               <circle cx="18" cy="14" r="6" fill="none" style={{ stroke: "var(--site-accent)" }} strokeWidth="1.5" />
               <rect x="14.5" y="25" width="7" height="28" rx="2" style={{ fill: "var(--site-accent)" }} />
@@ -140,7 +140,7 @@ const SiteFooter = () => (
         </div>
 
         <div className="mt-6 flex flex-col gap-4 border-t border-white/12 pt-5 text-[11px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
-          <div className="inline-flex items-center gap-2" aria-label="Equal Housing Opportunity">
+          <div className="inline-flex items-center gap-2">
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width={18} height={18} aria-hidden="true" fill="currentColor">
               <path d="M12 2L2 10h2v10h6v-6h4v6h6V10h2L12 2z" />
               <rect x="7" y="11.5" width="10" height="1.5" rx="0.75" style={{ fill: "var(--site-footer-dark)" }} />

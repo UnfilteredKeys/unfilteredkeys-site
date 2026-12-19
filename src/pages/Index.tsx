@@ -276,7 +276,7 @@ export default function Index() {
                     <Link to={`/blog/${post.slug}`}>{post.title}</Link>
                   </h3>
                   <p>{post.excerpt}</p>
-                  <Link className="clh-link" to={`/blog/${post.slug}`} aria-label={`Read: ${post.title}`}>
+                  <Link className="clh-link" to={`/blog/${post.slug}`} aria-label={`Read the article: ${post.title}`}>
                     Read the article →
                   </Link>
                 </article>

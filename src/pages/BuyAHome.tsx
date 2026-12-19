@@ -30,7 +30,7 @@ const pathways = [
   {
     title: "First-Time Buyers",
     copy: "Build your readiness plan, compare low-down-payment options, and understand the real cash needed to buy.",
-    to: "/first-time-home-buyer-texas",
+    to: "/first-time-buyers",
   },
   {
     title: "VA Loans",
@@ -40,7 +40,7 @@ const pathways = [
   {
     title: "Conventional and FHA",
     copy: "Compare flexibility, mortgage insurance, upfront costs, and long-term payment instead of choosing by headline alone.",
-    to: "/loan-programs",
+    to: "/calculators/fha-vs-conventional",
   },
   {
     title: "Down Payment Assistance",

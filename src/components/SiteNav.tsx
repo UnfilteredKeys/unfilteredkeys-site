@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import KeyIcon from "./KeyIcon";
 import { BOOKING_LINKS } from "@/lib/bookingLinks";
@@ -10,22 +10,36 @@ const SiteNav = () => {
   const [openIdx, setOpenIdx] = useState<number | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { pathname } = useLocation();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setOpenIdx(null);
     setMobileOpen(false);
   }, [pathname]);
 
+  // Escape closes the phone menu and returns focus to its button.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMobileOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
+
   return (
     <nav className="site-nav" aria-label="Main">
       <div className="site-nav__bar">
-        <Link to="/" className="site-nav__logo" aria-label="Keys by Shalanda, powered by Secure Choice Lending — home">
+        <Link to="/" className="site-nav__logo">
           <KeyIcon size={40} />
           <span className="site-nav__wordmark">
             <span className="site-nav__wordmark-top">Keys by</span>
             <span className="site-nav__wordmark-name">Shalanda</span>
             <span className="site-nav__powered">Powered by Secure Choice Lending</span>
             <span className="site-nav__wordmark-tag">Structured Mortgage Strategy</span>
+            <span className="sr-only">, home</span>
           </span>
         </Link>
 
@@ -91,6 +105,7 @@ const SiteNav = () => {
 
         <button
           type="button"
+          ref={menuButtonRef}
           className="site-nav__hamburger"
           aria-label="Toggle menu"
           aria-expanded={mobileOpen}

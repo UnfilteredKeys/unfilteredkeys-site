@@ -69,7 +69,7 @@ export default function DownPaymentSection() {
           {/* Single CTA button */}
           <div>
             <a
-              href="/loan-programs#dpa"
+              href="/down-payment-assistance-texas"
               style={{
                 display: "inline-block",
                 backgroundColor: "transparent",

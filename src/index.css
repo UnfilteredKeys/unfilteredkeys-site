@@ -244,6 +244,8 @@
   .newsletter-signup__form { flex-direction: column; }
   .newsletter-signup__form input,
   .newsletter-signup__form button { width: 100%; }
+  /* Stacked layout: stop the field collapsing below its 48px height. */
+  .newsletter-signup__form input { flex: none; }
 }
 @media (max-width: 520px) {
   .newsletter-signup { width: min(640px, calc(100% - 32px)); margin: 40px auto; }
@@ -329,6 +331,18 @@
   --site-sticky-line: rgba(181, 98, 30, 0.3);
 }
 
+/* Width-matched stand-ins shown until Lora and Outfit download, so text keeps its line breaks and the page does not jump. */
+@font-face {
+  font-family: "Lora Fallback";
+  font-weight: 600 700;
+  src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), local("Liberation Serif Bold"), local("LiberationSerif-Bold");
+  size-adjust: 110%;
+}
+@font-face {
+  font-family: "Outfit Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  size-adjust: 99%;
+}
 /* Comfortable Luxury (Phase 2): reusable scoped tokens. Add .cl-theme to a
    wrapper to opt a page in; pages without it keep the legacy palette. */
 .cl-theme {
@@ -346,8 +360,8 @@
   --cl-olive-deep: #333C2E;
   --cl-taupe-strong: #55514A;
   --cl-line: rgba(41, 43, 39, 0.14);
-  --cl-serif: "Lora", Georgia, serif;
-  --cl-sans: "Outfit", system-ui, sans-serif;
+  --cl-serif: "Lora", "Lora Fallback", Georgia, serif;
+  --cl-sans: "Outfit", "Outfit Fallback", system-ui, sans-serif;
 
   --site-surface: var(--cl-ivory);
   --site-ink: var(--cl-charcoal);
@@ -379,13 +393,14 @@
 }
 
 /* Header */
-.site-nav { position: sticky; top: 0; z-index: 100; background: var(--site-surface); border-bottom: 1px solid var(--site-line); box-shadow: 0 1px 3px rgba(28, 38, 48, 0.06); font-family: "Outfit", system-ui, sans-serif; }
+.site-nav { position: sticky; top: 0; z-index: 100; background: var(--site-surface); border-bottom: 1px solid var(--site-line); box-shadow: 0 1px 3px rgba(28, 38, 48, 0.06); font-family: "Outfit", "Outfit Fallback", system-ui, sans-serif; }
 .site-nav__bar { max-width: 1320px; margin: 0 auto; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 16px; }
 .site-nav__logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--site-accent); flex-shrink: 0; }
 .site-nav__wordmark { display: flex; flex-direction: column; line-height: 1.1; }
 .site-nav__wordmark-top { font-family: "Lora", Georgia, serif; font-style: italic; font-size: 16px; color: var(--site-accent); }
 .site-nav__wordmark-name { font-family: "Lora", Georgia, serif; font-weight: 700; font-size: 18px; color: var(--site-ink); letter-spacing: -0.3px; }
-.site-nav__powered { margin-top: 2px; color: var(--site-ink-muted); font-family: "Outfit", system-ui, sans-serif; font-size: 10px; font-weight: 500; line-height: 1.2; letter-spacing: 0.01em; white-space: nowrap; }
+.site-nav__powered { margin-top: 2px; color: var(--site-ink-soft); font-family: "Outfit", system-ui, sans-serif; font-size: 10px; font-weight: 500; line-height: 1.2; letter-spacing: 0.01em; white-space: nowrap; }
+.cl-theme .site-nav__powered { color: var(--site-ink-muted); }
 .site-nav__wordmark-tag { font-family: "Fira Mono", monospace; font-size: 7px; color: var(--site-ink-muted); letter-spacing: 1.35px; text-transform: uppercase; }
 .site-nav__list { display: flex; gap: 2px; align-items: center; list-style: none; margin: 0; padding: 0; }
 .site-nav__item { position: relative; }
@@ -437,7 +452,7 @@
 .clh-btn--light:hover { background: var(--cl-white); }
 .clh-btn--outline-light { border-color: rgba(248, 246, 241, 0.6); background: transparent; color: var(--cl-ivory); }
 .clh-btn--outline-light:hover { background: rgba(248, 246, 241, 0.1); }
-.clh-link { display: inline-block; color: var(--cl-cognac-ink); font-size: 14px; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(135, 81, 47, 0.4); text-underline-offset: 5px; }
+.clh-link { display: inline-block; padding: 4px 0; color: var(--cl-cognac-ink); font-size: 14px; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(135, 81, 47, 0.4); text-underline-offset: 5px; }
 .clh-link:hover { text-decoration-color: currentColor; }
 .clh-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 52px; }
 .clh-head-links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
