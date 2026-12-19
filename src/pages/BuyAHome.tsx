@@ -2,14 +2,8 @@ import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
-const NAVY = "#1a3a5c";
-const COPPER = "#b5621e";
-const IVORY = "#faf8f4";
-const PARCHMENT = "#f5efe2";
-const INK = "#1c2630";
-const MUTED = "#536170";
-
 const CALL_URL = BOOKING_LINKS.homebuyer;
+const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 const foundations = [
   {
@@ -23,6 +17,29 @@ const foundations = [
   {
     title: "A file ready for the right program",
     copy: "Income, credit, assets, military service, property type, and future plans determine which financing path deserves a closer look.",
+  },
+];
+
+const process = [
+  {
+    number: "01",
+    title: "Learn",
+    copy: "We review your goals and financial picture, then identify the decisions that matter now.",
+  },
+  {
+    number: "02",
+    title: "Plan",
+    copy: "We compare realistic payment and cash-to-close scenarios and build the right timeline.",
+  },
+  {
+    number: "03",
+    title: "Prepare",
+    copy: "We complete the pre-approval and make sure you understand the numbers before the house search gets serious.",
+  },
+  {
+    number: "04",
+    title: "Purchase",
+    copy: "Once under contract, we coordinate the financing milestones through underwriting and closing.",
   },
 ];
 
@@ -59,27 +76,11 @@ const pathways = [
   },
 ];
 
-const process = [
-  {
-    number: "01",
-    title: "Learn",
-    copy: "We review your goals and financial picture, then identify the decisions that matter now.",
-  },
-  {
-    number: "02",
-    title: "Plan",
-    copy: "We compare realistic payment and cash-to-close scenarios and build the right timeline.",
-  },
-  {
-    number: "03",
-    title: "Prepare",
-    copy: "We complete the pre-approval and make sure you understand the numbers before the house search gets serious.",
-  },
-  {
-    number: "04",
-    title: "Purchase",
-    copy: "Once under contract, we coordinate the financing milestones through underwriting and closing.",
-  },
+const texasChecks = [
+  "Review the full estimated payment before deciding what to offer.",
+  "Understand earnest money, option fees, inspections, and appraisal costs.",
+  "Coordinate seller credits and rate options with the actual contract.",
+  "Keep financing decisions connected to your timeline and future plans.",
 ];
 
 const BuyAHomePage = () => (
@@ -89,163 +90,143 @@ const BuyAHomePage = () => (
       description="Plan your Texas home purchase with clear guidance on affordability, cash to close, loan options, pre-approval, and the contract-to-closing process."
       canonical="/buy"
     />
-    <style dangerouslySetInnerHTML={{ __html: `
-      .buy { font-family: 'Outfit', sans-serif; background: ${IVORY}; color: ${INK}; line-height: 1.65; -webkit-font-smoothing: antialiased; }
-      .buy *, .buy *::before, .buy *::after { box-sizing: border-box; }
-      .buy h1, .buy h2, .buy h3 { font-family: 'Lora', Georgia, serif; letter-spacing: -.02em; line-height: 1.12; }
-      .buy .wrap { width: min(1080px, calc(100% - 48px)); margin: 0 auto; }
-      .buy .section { padding: 86px 0; }
-      .buy .eyebrow { margin: 0 0 18px; color: ${COPPER}; font-family: 'Fira Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
-      .buy .section-title { max-width: 750px; margin: 0 0 20px; color: ${NAVY}; font-size: clamp(30px, 4vw, 45px); font-weight: 600; }
-      .buy .section-intro { max-width: 720px; margin: 0 0 42px; color: ${MUTED}; font-size: 17px; }
-      .buy .primary { display: inline-flex; align-items: center; justify-content: center; padding: 13px 24px; border-radius: 5px; background: ${COPPER}; color: #fff; font-weight: 600; text-decoration: none; }
-      .buy .text-link { color: ${NAVY}; font-weight: 600; text-underline-offset: 4px; }
 
-      .buy-hero { padding: 90px 0 94px; background: ${PARCHMENT}; }
-      .buy-hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); gap: 74px; align-items: end; }
-      .buy h1 { max-width: 780px; margin: 0 0 24px; color: ${NAVY}; font-size: clamp(40px, 6vw, 66px); font-weight: 600; }
-      .buy-hero-copy { max-width: 670px; margin: 0; color: ${MUTED}; font-size: 19px; }
-      .buy-hero-note { padding: 30px; border-top: 3px solid ${COPPER}; background: rgba(255,255,255,.62); color: ${NAVY}; font-family: 'Lora', Georgia, serif; font-size: 21px; line-height: 1.45; }
-
-      .buy-foundations { background: #fff; }
-      .buy-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-      .buy-card { padding: 30px 28px; border: 1px solid rgba(26,58,92,.12); background: ${IVORY}; }
-      .buy-card h3 { margin: 0 0 13px; color: ${NAVY}; font-size: 22px; font-weight: 600; }
-      .buy-card p { margin: 0; color: ${MUTED}; font-size: 15.5px; }
-
-      .buy-paths { background: ${NAVY}; color: ${IVORY}; }
-      .buy-paths .section-title { color: ${IVORY}; }
-      .buy-paths .section-intro { color: rgba(250,248,244,.78); }
-      .buy-path-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 38px 44px; }
-      .buy-path { padding-top: 22px; border-top: 1px solid rgba(232,180,125,.45); }
-      .buy-path h3 { margin: 0 0 11px; color: #e8b47d; font-size: 23px; }
-      .buy-path p { margin: 0 0 15px; color: rgba(250,248,244,.78); }
-      .buy-path a { color: ${IVORY}; font-weight: 600; text-underline-offset: 4px; }
-
-      .buy-process { background: ${PARCHMENT}; }
-      .buy-step-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
-      .buy-step { padding-top: 25px; border-top: 2px solid ${COPPER}; }
-      .buy-step-number { color: ${COPPER}; font-family: 'Fira Mono', monospace; font-size: 12px; letter-spacing: 2px; }
-      .buy-step h3 { margin: 11px 0; color: ${NAVY}; font-size: 24px; }
-      .buy-step p { margin: 0; color: ${MUTED}; }
-
-      .buy-texas { background: #fff; }
-      .buy-texas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
-      .buy-list { margin: 5px 0 0; padding: 0; list-style: none; }
-      .buy-list li { position: relative; padding: 0 0 18px 24px; color: ${MUTED}; }
-      .buy-list li::before { content: ''; position: absolute; top: .65em; left: 0; width: 8px; height: 8px; border-radius: 50%; background: ${COPPER}; }
-
-      .buy-final { padding: 86px 0; background: ${NAVY}; color: ${IVORY}; text-align: center; }
-      .buy-final h2 { max-width: 720px; margin: 0 auto 18px; font-size: clamp(31px, 4.5vw, 48px); font-weight: 600; }
-      .buy-final p { max-width: 650px; margin: 0 auto 30px; color: rgba(250,248,244,.78); font-size: 17px; }
-
-      /* Scoped contrast corrections: foreground colors only */
-      body:has(.buy) .site-nav__wordmark-tag { color: #4a5568; }
-      .buy .eyebrow, .buy .buy-step-number { color: #9f4f14; }
-      .buy .buy-paths .eyebrow { color: #e8b47d; }
-      .buy .primary { color: #080503; }
-
-      @media (max-width: 820px) {
-        .buy .wrap { width: min(100% - 36px, 1080px); }
-        .buy .section { padding: 68px 0; }
-        .buy-hero { padding: 70px 0; }
-        .buy-hero-grid, .buy-card-grid, .buy-path-grid, .buy-step-grid, .buy-texas-grid { grid-template-columns: 1fr; gap: 28px; }
-        .buy-hero-note { max-width: 560px; }
-      }
-    ` }} />
-
-    <main className="buy">
-      <section className="buy-hero">
-        <div className="wrap buy-hero-grid">
+    <div className="cl-home cla-page cl-navy buy-page">
+      <section className="clh-hero" aria-labelledby="buy-heading">
+        <div className="clh-wrap clh-hero-grid">
           <div>
-            <p className="eyebrow">Buy a Home in Texas</p>
-            <h1>A good home purchase starts before the offer.</h1>
-            <p className="buy-hero-copy">
+            <p className="clh-kicker">Buy a Home in Texas</p>
+            <h1 className="clh-h1" id="buy-heading">
+              A good home purchase starts before the offer.
+            </h1>
+            <p className="clh-lede">
               The goal is not simply to get approved. It is to understand the payment, protect your cash, choose the right financing, and enter the market prepared to make a sound decision.
             </p>
+            <div className="clh-actions">
+              <a className="clh-btn clh-btn--primary" href={CALL_URL} {...external}>
+                Book a Free Call
+              </a>
+              <a className="clh-btn clh-btn--ghost" href="#purchase-timeline">
+                See the purchase timeline
+              </a>
+            </div>
           </div>
-          <aside className="buy-hero-note">
+          <p className="clp-note">
             The right price range is the one that still lets the rest of your life work.
-          </aside>
+          </p>
         </div>
       </section>
 
-      <section className="section buy-foundations">
-        <div className="wrap">
-          <p className="eyebrow">Before pre-approval</p>
-          <h2 className="section-title">Three numbers should make sense together.</h2>
-          <p className="section-intro">Your monthly payment, total cash needed, and remaining reserves are more useful than a maximum approval amount by itself.</p>
-          <div className="buy-card-grid">
-            {foundations.map((item) => (
-              <article className="buy-card" key={item.title}>
+      <section className="clh-section cla-white" aria-labelledby="buy-numbers-heading">
+        <div className="clh-wrap">
+          <div className="clp-head">
+            <p className="clh-kicker">Before pre-approval</p>
+            <h2 className="clh-h2" id="buy-numbers-heading">
+              Three numbers should make sense together.
+            </h2>
+            <p className="clh-lede">
+              Your monthly payment, total cash needed, and remaining reserves are more useful than a maximum approval amount by itself.
+            </p>
+          </div>
+          <ol className="clp-trio">
+            {foundations.map((item, index) => (
+              <li key={item.title}>
+                <span className="clp-figure" aria-hidden="true">{index + 1}</span>
                 <h3>{item.title}</h3>
                 <p>{item.copy}</p>
-              </article>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      <section className="section buy-paths">
-        <div className="wrap">
-          <p className="eyebrow">Find your financing path</p>
-          <h2 className="section-title">Different borrowers need different strategies.</h2>
-          <p className="section-intro">Start with the path closest to your situation. Final eligibility, pricing, and program terms are confirmed after reviewing the complete file.</p>
-          <div className="buy-path-grid">
-            {pathways.map((path) => (
-              <article className="buy-path" key={path.title}>
-                <h3>{path.title}</h3>
-                <p>{path.copy}</p>
-                <Link to={path.to}>Explore this path</Link>
-              </article>
-            ))}
+      <section className="clh-section cla-anchor" id="purchase-timeline" aria-labelledby="buy-timeline-heading">
+        <div className="clh-wrap cla-two">
+          <div>
+            <p className="clh-kicker">The purchase process</p>
+            <h2 className="clh-h2" id="buy-timeline-heading">
+              Learn. Plan. Prepare. Purchase.
+            </h2>
           </div>
-        </div>
-      </section>
-
-      <section className="section buy-process">
-        <div className="wrap">
-          <p className="eyebrow">The purchase process</p>
-          <h2 className="section-title">Learn. Plan. Prepare. Purchase.</h2>
-          <div className="buy-step-grid">
+          <ol className="clp-timeline">
             {process.map((step) => (
-              <article className="buy-step" key={step.number}>
-                <span className="buy-step-number">{step.number}</span>
+              <li key={step.number}>
+                <span className="clp-step">{step.number}</span>
                 <h3>{step.title}</h3>
                 <p>{step.copy}</p>
-              </article>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      <section className="section buy-texas">
-        <div className="wrap buy-texas-grid">
-          <div>
-            <p className="eyebrow">Texas details matter</p>
-            <h2 className="section-title">The contract and the financing have to work together.</h2>
-            <p className="section-intro">
-              Property taxes, insurance, option and financing deadlines, seller credits, appraisal timing, and new-construction tax estimates can all change the numbers. We update the strategy as the property becomes specific.
+      <section className="clh-section cla-stone" aria-labelledby="buy-paths-heading">
+        <div className="clh-wrap">
+          <div className="clp-head">
+            <p className="clh-kicker">Find your financing path</p>
+            <h2 className="clh-h2" id="buy-paths-heading">
+              Different borrowers need different strategies.
+            </h2>
+            <p className="clh-lede">
+              Start with the path closest to your situation. Final eligibility, pricing, and program terms are confirmed after reviewing the complete file.
             </p>
-            <Link className="text-link" to="/calculators">Explore the mortgage calculators</Link>
           </div>
-          <ul className="buy-list">
-            <li>Review the full estimated payment before deciding what to offer.</li>
-            <li>Understand earnest money, option fees, inspections, and appraisal costs.</li>
-            <li>Coordinate seller credits and rate options with the actual contract.</li>
-            <li>Keep financing decisions connected to your timeline and future plans.</li>
+          <ul className="clp-index">
+            {pathways.map((path) => (
+              <li key={path.title}>
+                <h3>{path.title}</h3>
+                <div>
+                  <p>{path.copy}</p>
+                  <Link className="clh-link" to={path.to}>
+                    Explore this path<span className="sr-only">: {path.title}</span>
+                  </Link>
+                </div>
+              </li>
+            ))}
           </ul>
         </div>
       </section>
 
-      <section className="buy-final">
-        <div className="wrap">
-          <h2>Let’s build the plan before the house makes the decision for you.</h2>
-          <p>A strategy call gives you a clear starting point, whether you are ready to buy now or preparing for later.</p>
-          <a className="primary" href={CALL_URL} target="_blank" rel="noopener noreferrer">Book a Free Call</a>
+      <section className="clh-section cla-white" aria-labelledby="buy-texas-heading">
+        <div className="clh-wrap cla-two">
+          <div>
+            <p className="clh-kicker">Texas details matter</p>
+            <h2 className="clh-h2" id="buy-texas-heading">
+              The contract and the financing have to work together.
+            </h2>
+            <p className="clh-lede">
+              Property taxes, insurance, option and financing deadlines, seller credits, appraisal timing, and new-construction tax estimates can all change the numbers. We update the strategy as the property becomes specific.
+            </p>
+            <div className="cla-links">
+              <Link className="clh-link" to="/calculators">
+                Explore the mortgage calculators
+              </Link>
+            </div>
+          </div>
+          <ul className="cla-checks">
+            {texasChecks.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </div>
       </section>
-    </main>
+
+      <section className="clh-section clh-final" aria-labelledby="buy-talk-heading">
+        <div className="clh-wrap">
+          <h2 className="clh-h2" id="buy-talk-heading">
+            Let’s build the plan before the house makes the decision for you.
+          </h2>
+          <p className="clh-lede">
+            A strategy call gives you a clear starting point, whether you are ready to buy now or preparing for later.
+          </p>
+          <div className="clh-actions">
+            <a className="clh-btn clh-btn--primary" href={CALL_URL} {...external}>
+              Book a Free Call
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
   </>
 );
 

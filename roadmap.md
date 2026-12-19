@@ -46,3 +46,7 @@
 - [x] Trace and fix Construction & Renovation and PCS grids without clipping.
 - [x] Verify both pages at seven widths, calculator states, and sitewide 320px overflow.
 - [x] Run production build and all tests; keep all work unpublished in this draft.
+
+# Phase 2 Buy and Refinance redesign
+- [x] Rebuild both pages in the approved look with existing copy, links and call destinations.
+- [x] Verify link parity, phone menu, contrast, scrolling and layout at five widths; run build and tests.
