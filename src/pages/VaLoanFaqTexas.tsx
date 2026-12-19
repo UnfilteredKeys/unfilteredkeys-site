@@ -273,7 +273,7 @@ export default function VaLoanFaqTexas() {
               color: "rgba(255,255,255,0.92)",
             }}
           >
-            Book a free 30-minute call — no pressure, no pitch. Just your file and a clear answer.
+            Book a free call — no pressure, no pitch. Just your file and a clear answer.
           </p>
           <div
             style={{

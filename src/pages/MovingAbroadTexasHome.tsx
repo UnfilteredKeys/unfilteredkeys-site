@@ -131,7 +131,7 @@ export default function MovingAbroadTexasHome() {
       <section className={`${section} bg-secondary text-secondary-foreground`}>
         <div className={container}>
           <h2 className={`${heading} max-w-[850px]`}>Let's Map Your Plan Before You Board the Plane</h2>
-          <p className={`${paragraph} mb-8`}>Fifteen minutes now can save you a lot of headaches from overseas.</p>
+          <p className={`${paragraph} mb-8`}>A short call now can save you a lot of headaches from overseas.</p>
           <div className="flex flex-col gap-3 sm:flex-row">
             <PlannerLink />
             <Button asChild variant="outline" size="lg" className="h-auto min-h-12 border-secondary-foreground/50 bg-transparent px-6 py-3 text-base font-semibold text-secondary-foreground hover:bg-secondary-foreground hover:text-secondary">

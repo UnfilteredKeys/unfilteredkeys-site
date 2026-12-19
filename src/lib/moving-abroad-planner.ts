@@ -40,10 +40,10 @@ export function plannerResults(a: PlannerAnswers): PlannerCard[] {
   if (a.plan === "Sell it") cards.push({ id: "selling", title: "Selling smart", text: "Talk to a CPA about taxes on the sale before you list, and give yourself enough runway so you're not closing from another time zone." });
   if (["Within 6 months", "6 to 12 months"].includes(a.timing) && ["A foreign employer", "Not sure yet"].includes(a.income)) cards.push({ id: "refinance-window", title: "Your refinance window", text: "Many lenders won't count income from a foreign employer. If refinancing or pulling cash out is part of your plan, doing it while you still have U.S. income is usually easier." });
   if (a.timing === "I've already moved") cards.push({ id: "already-moved", title: "Already gone? Still options.", text: "Keep a U.S. bank account and credit card active, set up autopay, and ask about refinance options that don't require you to live there now." });
-  if (a.plan === "Not sure yet" || a.loan === "Not sure") cards.push({ id: "uncertain", title: "Let's sort it out together", text: "Not knowing is normal. A 15-minute call gets you a clear plan." });
+  if (a.plan === "Not sure yet" || a.loan === "Not sure") cards.push({ id: "uncertain", title: "Let's sort it out together", text: "Not knowing is normal. A free call gets you a clear plan." });
   // Some complete combinations have no specified rule; use the supplied call advice
   // rather than inventing additional mortgage claims or showing only a warning.
-  if (!cards.length) cards.push({ id: "discuss-plan", title: "Want Shalanda to Map This Out With You?", text: "A 15-minute call gets you a clear plan." });
+  if (!cards.length) cards.push({ id: "discuss-plan", title: "Want Shalanda to Map This Out With You?", text: "A free call gets you a clear plan." });
   return cards.slice(0, 3);
 }
 

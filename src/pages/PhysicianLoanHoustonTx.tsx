@@ -193,7 +193,7 @@ export default function PhysicianLoanHoustonTx() {
           <div style={{ maxWidth: 760, margin: "0 auto" }}>
             <h2 style={{ ...headingFont, fontSize: "2rem", marginBottom: 14 }}>Ready to run your numbers?</h2>
             <p style={{ fontSize: "1.05rem", lineHeight: 1.6, marginBottom: 30, opacity: 0.95 }}>
-              We'll cover student loan treatment, down payment options, flood zone awareness, and max purchase price — in one 30-minute call.
+              We'll cover student loan treatment, down payment options, flood zone awareness, and max purchase price — in one free call.
             </p>
             <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" style={{ ...primaryBtn, background: NAVY }}>Book a Free Call →</a>

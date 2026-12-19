@@ -54,7 +54,7 @@ export const seoMeta = {
   },
   killeenVaLoan: {
     title: "VA Loans Killeen TX | Fort Hood Home Buying Guide | Keys by Shalanda",
-    description: "Buying near Fort Hood? VA loan guide built for Killeen, TX service members. BAH vs. mortgage by pay grade, neighborhood prices, and PCS exit strategy. Free 30-min call.",
+    description: "Buying near Fort Hood? VA loan guide built for Killeen, TX service members. BAH vs. mortgage by pay grade, neighborhood prices, and PCS exit strategy. Book a free call.",
     canonical: "/killeen-va-loan",
   },
   copperasCoveVaLoan: {

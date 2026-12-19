@@ -1,4 +1,4 @@
-// Single source of truth for booking links. Calls are free and 30 minutes.
+// Single source of truth for booking links. Calls are free; the calendar shows the length.
 // Change a link here and it updates everywhere on the site.
 const BASE = "https://connect.securechoicelending.com/book";
 

@@ -71,7 +71,7 @@ export const posts: Post[] = [
       h2("If You're an Agent Reading This"),
       p("Your buyer trusts you to see around corners. Walk them through the tax jump and the exit plan before they fall for the model home. If they'd be happier in an established neighborhood, bring me in early and we'll look at a renovation loan together. You keep the client, and they get a home that fits."),
       h2("Let's Talk It Through"),
-      p(`Weighing new construction against a home you can make your own? [Book a free 30-minute call](${BOOKING_LINKS.homebuyer}) and we'll look at both paths with your real numbers.`),
+      p(`Weighing new construction against a home you can make your own? [Book a free call](${BOOKING_LINKS.homebuyer}) and we'll look at both paths with your real numbers.`),
     ],
     faqs: [
       { q: "Can I use a VA loan to buy new construction?", a: "Yes. The builder and the home have to meet VA's requirements, so ask about that early." },

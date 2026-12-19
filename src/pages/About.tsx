@@ -510,7 +510,7 @@ return (
         <section className="ab-cta">
           <div className="ab-cta-inner">
             <h2>Ready to work with someone<em>who actually has options?</em></h2>
-            <p>Thirty minutes. We look at your file, your goals, and what programs are actually available — and you leave with a clear picture of your path forward.</p>
+            <p>One free call. We look at your file, your goals, and what programs are actually available — and you leave with a clear picture of your path forward.</p>
             <a href={BOOKING_LINKS.discovery} className="ab-btn" target="_blank" rel="noopener noreferrer">Book a Free Call →</a>
           </div>
         </section>

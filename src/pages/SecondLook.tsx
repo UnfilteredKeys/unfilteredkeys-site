@@ -46,7 +46,7 @@ const comparisons = [
 ];
 
 const steps = [
-  { title: "Start with a conversation", body: "Book a free 30-minute call. Tell me what you have been offered or what you were told." },
+  { title: "Start with a conversation", body: "Book a free call. Tell me what you have been offered or what you were told." },
   { title: "Look at the whole picture", body: "We talk through the structure, the cost and the trade-offs of what is in front of you, in plain language." },
   { title: "Decide what comes next", body: "You may find the offer you have is the right one. If another path is worth exploring, I will tell you what it would involve." },
 ];

@@ -1109,14 +1109,14 @@ function BudgetCalc() {
                   Numbers make sense? <em style={{ color: copperOnNavy }}>Let's make them real.</em>
                 </div>
                 <div style={{ fontSize: "13px", color: "rgba(255,255,255,0.65)", marginBottom: "20px" }}>
-                  A 30-minute strategy call turns this estimate into an actual pre-approval — with your real credit file, income structure, and the right loan product for your situation.
+                  A free strategy call turns this estimate into an actual pre-approval — with your real credit file, income structure, and the right loan product for your situation.
                 </div>
                 <a href={BOOKING_LINKS.preapproval} target="_blank" rel="noopener noreferrer"
                   style={{ display: "inline-block", backgroundColor: copper, color: white, padding: "14px 32px", borderRadius: "6px", fontWeight: 700, fontSize: "15px", textDecoration: "none" }}>
                   Book a Free Call →
                 </a>
                 <div style={{ marginTop: "12px", fontSize: "12px", color: "rgba(255,255,255,0.45)" }}>
-                  30 minutes · No obligation · shalandasmith.com
+                  No obligation · shalandasmith.com
                 </div>
               </div>
             </div>
@@ -2028,7 +2028,7 @@ export default function Calculators() {
       <div style={S.body}>
         <div style={{ textAlign: "center" as const, marginTop: "48px" }}>
           <p style={{ fontFamily: "'Lora', serif", fontSize: "20px", color: navy, marginBottom: "8px" }}>Numbers look right? <em>Let's make them official.</em></p>
-          <p style={{ color: muted, fontSize: "14px", marginBottom: "20px" }}>A 30-minute strategy call turns estimates into a real pre-approval.</p>
+          <p style={{ color: muted, fontSize: "14px", marginBottom: "20px" }}>A free strategy call turns estimates into a real pre-approval.</p>
           <a href={BOOKING_LINKS.preapproval} target="_blank" rel="noopener noreferrer"
             style={{ ...S.cta, fontSize: "16px", padding: "16px 36px" }}>Book a Free Call →</a>
         </div>
