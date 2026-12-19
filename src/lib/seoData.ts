@@ -29,7 +29,7 @@ export const seoMeta = {
   },
   about: {
     title: "About Shalanda Smith | Texas Mortgage Broker | Keys by Shalanda",
-    description: "Meet Shalanda Smith — licensed Texas mortgage broker (NMLS #554554) specializing in VA loans and Central Texas military buyers. Real advice, no fluff.",
+    description: "Meet Shalanda Smith, licensed Texas mortgage broker (NMLS #554554) specializing in VA loans and Central Texas military buyers. Real advice, no fluff.",
     canonical: "/about",
   },
   guide: {
