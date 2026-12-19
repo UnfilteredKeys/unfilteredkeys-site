@@ -238,15 +238,6 @@ const AboutPage = () => (
         </div>
       </section>
 
-      <section className="cab-beyond" aria-labelledby="about-beyond-heading">
-        <div className="clh-wrap">
-          <h2 className="clh-kicker" id="about-beyond-heading">
-            Beyond the Mortgage
-          </h2>
-          <p>I have served on the Frameworks CDC board since 2017.</p>
-        </div>
-      </section>
-
       <section className="ab-team" aria-labelledby="about-team-heading">
         <div className="ab-team-inner">
           <h2 id="about-team-heading">Meet My Support Team</h2>
