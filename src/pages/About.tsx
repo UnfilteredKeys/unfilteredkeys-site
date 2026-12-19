@@ -156,6 +156,11 @@ const AboutPage = () => (
               </figcaption>
             </figure>
 
+            <aside className="my-8 border-t pt-5" style={{ borderColor: "var(--cl-line)" }} aria-label="Industry leadership credential">
+              <p className="clh-kicker">Vice President | NAHREP Austin</p>
+              <p className="clh-fineprint" style={{ marginTop: 8 }}>2020–2021</p>
+            </aside>
+
             <p>
               A mentor told me that if I really wanted to learn this business, I should go work for a builder. So I
               did. At a builder’s in-house lender I learned down payment assistance and how to manage a pipeline
@@ -234,6 +239,28 @@ const AboutPage = () => (
                 </Link>
               ))}
             </nav>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="clh-section"
+        id="beyond-the-mortgage"
+        aria-labelledby="about-beyond-heading"
+        style={{ paddingBlock: "clamp(40px, 5vw, 64px)" }}
+      >
+        <div className="clh-wrap cla-two">
+          <div>
+            <h2 className="clh-h2" id="about-beyond-heading">Beyond the Mortgage</h2>
+          </div>
+          <div className="cab-prose">
+            <p>My commitment to homeownership extends beyond the closing table.</p>
+            <p>
+              In 2020 and 2021, I served as Vice President of the Austin chapter of the National Association of Hispanic Real Estate Professionals (NAHREP), supporting its mission of advancing sustainable Hispanic homeownership.
+            </p>
+            <p>
+              My experience in industry leadership has reinforced the importance of financial education, access to resources and meaningful partnerships in creating opportunities for homeownership.
+            </p>
           </div>
         </div>
       </section>
