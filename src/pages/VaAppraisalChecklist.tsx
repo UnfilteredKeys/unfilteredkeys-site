@@ -127,7 +127,7 @@ const PRINT_CSS = `
     left: 0; top: 0;
     width: 100% !important;
     background: #ffffff !important;
-    color: #1a3a5c !important;
+    color: #292B27 !important;
     display: block !important;
     padding: 0 !important;
     margin: 0 !important;
@@ -409,7 +409,7 @@ export default function VaAppraisalChecklist() {
                               color: "var(--cl-charcoal)",
                               fontSize: "1rem",
                               textDecoration: checked[it.id] ? "line-through" : "none",
-                              opacity: checked[it.id] ? 0.6 : 1,
+                              opacity: checked[it.id] ? 0.78 : 1,
                             }}
                           >
                             {it.label}

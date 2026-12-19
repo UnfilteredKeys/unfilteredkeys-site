@@ -83,12 +83,12 @@ export default function DownPaymentSection() {
                 transition: "background-color 0.2s, border-color 0.2s",
               }}
               onMouseEnter={(e) => {
-                (e.target as HTMLElement).style.backgroundColor = "var(--cl-taupe-strong)";
-                (e.target as HTMLElement).style.borderColor = "var(--cl-line-strong)";
+                (e.target as HTMLElement).style.backgroundColor = "rgba(62, 73, 56, 0.07)";
+                (e.target as HTMLElement).style.borderColor = "var(--cl-olive)";
               }}
               onMouseLeave={(e) => {
                 (e.target as HTMLElement).style.backgroundColor = "transparent";
-                (e.target as HTMLElement).style.borderColor = "var(--cl-line-strong)";
+                (e.target as HTMLElement).style.borderColor = "var(--cl-olive)";
               }}
             >
               See All Texas DPA Programs →
@@ -148,10 +148,10 @@ export default function DownPaymentSection() {
                 transition: "background-color 0.2s",
               }}
               onMouseEnter={(e) => {
-                (e.target as HTMLElement).style.backgroundColor = "var(--cl-cognac)";
+                (e.target as HTMLElement).style.backgroundColor = "var(--cl-olive-deep)";
               }}
               onMouseLeave={(e) => {
-                (e.target as HTMLElement).style.backgroundColor = "var(--cl-cognac)";
+                (e.target as HTMLElement).style.backgroundColor = "var(--cl-olive)";
               }}
             >
               Apply Now

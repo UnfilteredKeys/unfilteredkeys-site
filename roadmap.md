@@ -54,3 +54,8 @@
 # Buy and Refinance homepage palette
 - [x] Remove navy color overrides while retaining all layout and copy.
 - [x] Verify computed color parity, contrast and overflow at 320, 820 and 1280; run build and tests.
+
+# Sitewide homepage look (all pages)
+- [x] Make the homepage palette, fonts, buttons and focus ring the single shared theme for every page, header, footer and mobile bar.
+- [x] Convert legacy navy, blue and lime panels and inline colours on loan, city, partner, blog, guide and calculator pages.
+- [x] Verify every route at phone, tablet and desktop widths plus menus and interactive states; run build and tests.

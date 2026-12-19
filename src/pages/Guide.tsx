@@ -499,7 +499,8 @@ const GuideePage = () => {
         }
         .formkit-form .formkit-input:focus {
           border-color: var(--cl-cognac) !important;
-          outline: none !important;
+          outline: 2px solid var(--cl-olive) !important;
+          outline-offset: 3px !important;
         }
         .formkit-form .formkit-input::placeholder {
           color: var(--cl-taupe-strong) !important;
