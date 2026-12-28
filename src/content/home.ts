@@ -13,7 +13,7 @@ export const paths: HomeLink[] = [
   { title: "Buy", body: "Find financing that aligns with your budget, lifestyle and long-term homeownership goals.", to: "/buy", cta: "Explore buying" },
   { title: "Refinance", body: "Explore whether refinancing or accessing your home equity makes financial sense.", to: "/refinance", cta: "Explore refinancing" },
   { title: "Build", body: "Plan your construction or renovation financing before breaking ground.", to: "/construction-renovation-loans-texas", cta: "Explore building" },
-  { title: "Invest", body: "Acquire, refinance and grow your real estate investment portfolio with strategic financing.", to: "/investors", cta: "Explore investing" },
+  { title: "Invest", body: "From your first rental to a growing portfolio, explore financing around the property and your next goal.", to: "/investors", cta: "Explore investing" },
 ];
 
 // Only offerings already described on an existing page. Self-employed, investor and
@@ -22,7 +22,7 @@ export const specialties: HomeLink[] = [
   { label: "Service-earned benefit", title: "VA & Military", body: "Guidance built around entitlement, military income, PCS timing and the full value of your benefit.", to: "/va-loan-texas", cta: "Explore VA loans" },
   { label: "Flexible income paths", title: "Self-Employed & Business Owners", body: "Bank statement and other documentation paths for income that does not fit neatly in a box.", to: "/investors", cta: "Explore self-employed options" },
   { label: "Build or improve", title: "Construction & Renovation", body: "A renovation loan can combine the purchase and eligible improvements into one financing plan.", to: "/construction-renovation-loans-texas", cta: "Explore construction and renovation" },
-  { label: "Rental property", title: "Real Estate Investors", body: "DSCR financing looks at the property. Bank statements look at the borrower. Know which one fits.", to: "/investors", cta: "Explore investor financing" },
+  { label: "Rental property", title: "Real Estate Investors", body: "Buying your first rental or growing a portfolio? Start with the property's income, your plans and the financing that needs review.", to: "/investors", cta: "Explore investor financing" },
   { label: "Professional programs", title: "Physician Loans", body: "Financing that accounts for contracts, student debt and the realities of a medical career.", to: "/physician-loan-texas", cta: "Explore physician loans" },
   { label: "Asset-rich borrowers", title: "Asset-Based Financing", body: "Eligible liquid assets may be used to document qualifying income when employment income is not the best measure.", to: "/investors", cta: "Explore asset-based options" },
 ];

@@ -1,4 +1,5 @@
 import SEO from "@/components/SEO";
+import { Link } from "react-router-dom";
 import { seoMeta } from "@/lib/seoData";
 import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
@@ -167,6 +168,33 @@ export default function ConstructionRenovationTexas() {
                   One close may reduce duplicate costs and future qualification risk. Two closes may provide different product or rate choices. Rate locks, modification terms, appraisals, qualification, and closing costs vary by lender and program, so the better structure must be verified for the specific project.
                 </p>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section style={{ ...section, background: "var(--cl-white)" }} aria-labelledby="builder-projects-heading">
+          <div style={{ ...inner, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "56px", alignItems: "start" }}>
+            <div>
+              <p style={eyebrow}>For builders and investors</p>
+              <h2 id="builder-projects-heading" style={heading}>Plan the build and the next owner together.</h2>
+            </div>
+            <div>
+              <p style={{ ...body, marginTop: 0 }}>
+                A primary custom home is an owner-occupied financing decision. A spec home or vertical construction
+                project intended for sale or rental needs a separate business-purpose review. I start with the land,
+                plans, builder, budget and intended exit before discussing a financing structure.
+              </p>
+              <p style={body}>
+                A short-term bridge may be considered for acquisition or a transition to sale or rental after rehab.
+                It is not the same as construction or rehab funding. Any funding for the work must be reviewed separately.
+                Project review and the end buyer's mortgage are also separate decisions: the buyer must qualify for
+                their own financing, with the completed home's condition and timing in view.
+              </p>
+              <p style={body}>
+                Eligibility varies by property, program and state. Beyond Texas, only select business-purpose
+                opportunities may be considered for review. This is not a statement of program availability.
+              </p>
+              <Link className="clh-link" to="/investors">Explore investor financing goals</Link>
             </div>
           </div>
         </section>

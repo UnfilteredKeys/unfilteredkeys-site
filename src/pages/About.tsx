@@ -183,7 +183,8 @@ const AboutPage = () => (
               Start with the goal. Then compare the options.
             </h2>
             <p className="clh-lede">
-              Here is what that looks like for the situations I see most often.
+              My 20+ years in banking and lending shape how I evaluate financing goals: how income is earned,
+              what the property needs to do and what comes next. Here is what that looks like in practice.
             </p>
           </div>
           <div>

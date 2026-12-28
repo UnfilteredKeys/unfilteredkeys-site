@@ -132,7 +132,7 @@ describe("NewsletterSignup", () => {
     render(<NewsletterSignup variant="post" />);
 
     expect(screen.getByRole("heading", { name: "Want the full breakdown of this one?" })).toBeInTheDocument();
-    expect(screen.getByText("Subscribers get the deep cut: the guideline, the fix, and what I'd tell your agent.")).toBeInTheDocument();
+    expect(screen.getByText("I share practical real estate financing insights for owners, investors, builders and referral partners, including how a rental property's income and expenses shape a financing conversation.")).toBeInTheDocument();
   });
 
   it("labels the homepage brief button without changing the other variants", () => {

@@ -19,19 +19,19 @@ const copy: Record<string, { kicker?: string; heading: string; subtext: string; 
   default: {
     heading: "Go deeper than the blog.",
     subtext:
-      "The blog tells the story. The newsletter breaks down the file: the guideline behind it, what I'd do step by step, and what agents should watch for in the contract. For VA buyers, veterans and the agents who serve them. No spam. Unsubscribe anytime.",
+      "I share practical real estate financing insights for owners, investors, builders and referral partners. For example, how a rental property's income and expenses shape a financing conversation. No spam. Unsubscribe anytime.",
   },
   brief: {
     kicker: "The Mortgage Brief",
     button: "Subscribe to The Mortgage Brief",
     heading: "Stay informed. Stay prepared.",
     subtext:
-      "Thoughtful insights on mortgage financing, real estate investment, homeownership and the changing housing landscape.",
+      "Practical real estate financing insights for owners, investors, builders and referral partners. For example, how a rental property's income and expenses shape a financing conversation.",
   },
   post: {
     heading: "Want the full breakdown of this one?",
     subtext:
-      "Subscribers get the deep cut: the guideline, the fix, and what I'd tell your agent.",
+      "I share practical real estate financing insights for owners, investors, builders and referral partners, including how a rental property's income and expenses shape a financing conversation.",
   },
 };
 

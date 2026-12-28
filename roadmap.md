@@ -69,3 +69,8 @@
 - [x] Group footer links into accessible mobile disclosures while preserving desktop destinations and disclosures.
 - [x] Add the floating text and contrast controls with keyboard-safe dialog behavior.
 - [x] Run tests, production build and phone/tablet/desktop browser checks without submissions or tracking.
+
+# Investor financing copy expansion
+- [x] Update existing homepage investor copy, investor goals, construction connections, newsletter and About copy.
+- [x] Verify changed routes and every newsletter placement at 320, 430, 820 and 1280; confirm links, metadata, navigation and no overflow with external requests blocked.
+- [x] Pass 100 tests and production build (52 pages plus 404); keep this draft unpublished.

@@ -11,22 +11,45 @@ const options = [
   {
     title: "Bank statement",
     label: "Self-employed",
-    body: "Uses eligible business or personal deposits to document income when tax returns do not show the full strength of the business.",
+    body: "May use eligible business or personal deposits to document income when tax returns do not show the full strength of the business, subject to program review.",
   },
   {
-    title: "Profit and loss",
+    title: "Profit and loss (P&L)",
     label: "Business owners",
     body: "May use a prepared profit-and-loss statement instead of traditional tax-return income, depending on the program and file.",
   },
   {
-    title: "DSCR",
-    label: "Rental investors",
-    body: "Qualifies primarily from the subject property's rental income and payment, rather than the borrower's personal debt-to-income ratio.",
+    title: "Asset-based qualification",
+    label: "Asset-rich borrowers",
+    body: "Eligible liquid assets may be used to document qualifying income when employment income is limited or no longer the best measure, subject to program review.",
+  },
+];
+
+const goals = [
+  {
+    title: "Buy or refinance a rental",
+    label: "First rental or next acquisition",
+    body: "For a long-term rental or short-term rental, I start with the property's income, expenses and your plan for it. DSCR means debt service coverage ratio: a comparison of rental income with the property's loan payment and housing costs. It focuses on the property rather than your personal income; rent documentation and eligibility still need review.",
+    cta: "Discuss a rental",
   },
   {
-    title: "Asset depletion",
-    label: "Asset-rich borrowers",
-    body: "Converts eligible liquid assets into a qualifying monthly income stream when employment income is limited or no longer the best measure.",
+    title: "Coordinate a growing portfolio",
+    label: "Several properties, one strategy",
+    body: "If you are buying or refinancing several properties, portfolio or blanket financing may be worth reviewing. A blanket structure can cover more than one property. I look at the properties together, including cash flow, ownership and how a future sale or refinance would affect the others.",
+    cta: "Discuss your portfolio",
+  },
+  {
+    title: "Acquire, improve and choose the exit",
+    label: "Bridge and fix-and-flip review",
+    body: "Short-term bridge financing may be considered for acquisition or a transition to sale or rental after rehab. That is separate from financing the rehab itself. For a fix-and-flip, I review the purchase, work budget and planned sale together; any rehab funding must be confirmed separately. Spec and ground-up projects need a construction review.",
+    to: "/construction-renovation-loans-texas",
+    cta: "Explore builder and construction planning",
+  },
+  {
+    title: "Evaluate a different property type",
+    label: "Beyond a single rental home",
+    body: "Select multifamily, mixed-use and small commercial scenarios may warrant a business-purpose financing review. I start with the property's use, income, condition and your exit plan rather than assuming it fits a residential rental program.",
+    cta: "Discuss the property",
   },
 ];
 
@@ -134,9 +157,8 @@ const InvestorsPage = () => {
         .investor-heading > p:last-child { margin: 0; color: var(--cl-taupe-strong); font-size: 17px; }
         .investor-options {
           display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-template-columns: minmax(0, 1fr);
           gap: 1px;
-          overflow: hidden;
           border: 1px solid rgba(41, 43, 39, 0.12);
           border-radius: 0;
           background: rgba(41, 43, 39, 0.12);
@@ -207,18 +229,15 @@ const InvestorsPage = () => {
       <main className="investor-page">
         <section className="investor-hero">
           <div className="investor-wrap">
-            <p className="investor-kicker">Self-employed and investor lending</p>
-            <h1>Your financial picture may need a different lens.</h1>
+            <p className="investor-kicker">Real estate investor financing</p>
+            <h1>Real Estate Investor Financing</h1>
             <p className="investor-hero-copy">
-              Tax returns are not the only way to document strength. The right mortgage strategy depends on how you earn,
-              what you are buying, and what the property needs to accomplish.
+              From your first rental to a growing portfolio, I start with what you want the property to do.
+              DSCR, portfolio and project financing each need a different review, not just a different rate quote.
             </p>
             <div className="investor-actions">
               <a className="investor-primary" href={CALL_URL} target="_blank" rel="noopener noreferrer">
                 Book a Free Call
-              </a>
-              <a className="investor-text-link" href={APPLY_URL} target="_blank" rel="noopener noreferrer">
-                Ready now? Apply now
               </a>
             </div>
           </div>
@@ -227,19 +246,27 @@ const InvestorsPage = () => {
         <section className="investor-section white">
           <div className="investor-wrap">
             <div className="investor-heading">
-              <p className="investor-kicker">Four ways to qualify</p>
-              <h2>The loan should fit the way the money actually works.</h2>
+              <p className="investor-kicker">Start with your goal</p>
+              <h2>What is the next move for your property?</h2>
               <p>
-                These programs solve different problems. The goal is not to choose the most exotic option. It is to use
-                the cleanest documentation that accurately supports the file.
+                I use the scenario to frame the review. Eligibility varies by property, program and state.
+                Beyond Texas, only select business-purpose opportunities may be considered for review.
+                These examples are not a statement of program availability or a commitment to lend.
               </p>
             </div>
             <div className="investor-options">
-              {options.map((option) => (
-                <article className="investor-option" key={option.title}>
-                  <span>{option.label}</span>
-                  <h3>{option.title}</h3>
-                  <p>{option.body}</p>
+              {goals.map((goal) => (
+                <article className="investor-option" key={goal.title}>
+                  <span>{goal.label}</span>
+                  <h3>{goal.title}</h3>
+                  <p>{goal.body}</p>
+                  <div className="investor-actions" style={{ marginTop: "20px" }}>
+                    {goal.to ? (
+                      <Link className="investor-text-link" to={goal.to}>{goal.cta}</Link>
+                    ) : (
+                      <a className="investor-text-link" href={CALL_URL} target="_blank" rel="noopener noreferrer">{goal.cta}</a>
+                    )}
+                  </div>
                 </article>
               ))}
             </div>
@@ -267,11 +294,24 @@ const InvestorsPage = () => {
           <div className="investor-wrap">
             <div className="investor-note">
               <p className="investor-kicker" style={{ color: "var(--cl-cognac-ink)" }}>A useful distinction</p>
-              <h2>DSCR is about the property. Bank statements are about the borrower.</h2>
+              <h2>DSCR is about the property. Alternative documentation is about you.</h2>
               <p>
-                A rental may support its own financing through DSCR. A self-employed borrower buying a primary home may
-                need deposits, a profit-and-loss statement, or assets to document income. Similar audience, very
-                different underwriting.
+                Bank statements, a profit-and-loss statement and asset-based qualification are separate paths for
+                documenting a self-employed client's financial picture. They are not DSCR. For a primary home or
+                another eligible scenario, I review the borrower and intended occupancy as well as the property.
+              </p>
+              <div className="investor-decisions" style={{ marginTop: "28px" }}>
+                {options.map((option) => (
+                  <article className="investor-decision" key={option.title}>
+                    <h3>{option.title}</h3>
+                    <p>{option.body}</p>
+                  </article>
+                ))}
+              </div>
+              <p style={{ marginTop: "24px" }}>
+                <a className="investor-text-link" href={APPLY_URL} target="_blank" rel="noopener noreferrer">
+                  Ready now? Apply now
+                </a>
               </p>
             </div>
           </div>
@@ -299,8 +339,8 @@ const InvestorsPage = () => {
           <div className="investor-wrap">
             <h2>Bring me the real financial picture.</h2>
             <p>
-              We will review how income is earned, what the property needs to do, and which documentation gives the file
-              the strongest path forward.
+              Tell me what you own or hope to acquire, how it will be used and what comes next.
+              I will help frame the financing questions that need review.
             </p>
             <a className="investor-primary" href={CALL_URL} target="_blank" rel="noopener noreferrer">
               Book a Free Call

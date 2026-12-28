@@ -113,8 +113,8 @@ export const seoMeta = {
     canonical: "/first-time-buyers",
   },
   investors: {
-    title: "Texas Real Estate Investor Loans | DSCR, Bank Statement & Non-QM",
-    description: "DSCR, bank statement, and asset-based loans for Texas real estate investors. Build a rental portfolio without W-2 limits. Free strategy call with Shalanda Smith.",
+    title: "Real Estate Investor Financing & DSCR | Keys by Shalanda",
+    description: "Explore Texas rental and portfolio goals, DSCR, bridge and project financing considerations with Shalanda. Eligibility varies by property, program and state.",
     canonical: "/investors",
   },
   fhaLoanTexas: {
