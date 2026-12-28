@@ -64,3 +64,8 @@
 - [x] Lora 600 for every page H1, H2 and H3; verify all 53 pages at 320, 820 and 1280.
 - [x] Move the footer font into the site's own files; audit built pages for licence numbers and disclosure links.
 - [x] Validate forms, consent, attribution and analytics with mocks only.
+
+# Footer navigation and universal access
+- [x] Group footer links into accessible mobile disclosures while preserving desktop destinations and disclosures.
+- [x] Add the floating text and contrast controls with keyboard-safe dialog behavior.
+- [x] Run tests, production build and phone/tablet/desktop browser checks without submissions or tracking.

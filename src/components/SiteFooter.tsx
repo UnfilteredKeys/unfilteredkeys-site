@@ -1,11 +1,34 @@
+import type { MouseEvent } from "react";
 import { Link } from "react-router-dom";
-import { FOOTER_AREAS, FOOTER_COLUMNS } from "@/lib/siteNav";
+import { FOOTER_AREAS, FOOTER_COLUMNS, type FooterLink } from "@/lib/siteNav";
 
 const footerLinkClass =
   "text-sm leading-6 text-[color:var(--site-footer-link)] underline-offset-4 transition-colors hover:text-[color:var(--site-accent-text)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--site-accent)]";
 
 const footerHeadingClass = "mb-5 font-mono text-[11px] uppercase tracking-[0.18em] text-[color:var(--site-accent-text)]";
 const darkLinkClass = "text-[color:var(--site-footer-dark-link)] underline underline-offset-2 hover:text-white";
+
+const FooterLinks = ({ links }: { links: FooterLink[] }) => (
+  <ul className="grid gap-y-3">
+    {links.map((link) => (
+      <li key={link.label}>
+        {link.to ? (
+          <Link to={link.to} className={footerLinkClass}>
+            {link.label}
+          </Link>
+        ) : (
+          <a href={link.href} target="_blank" rel="noopener noreferrer" className={footerLinkClass}>
+            {link.label}
+          </a>
+        )}
+      </li>
+    ))}
+  </ul>
+);
+
+const keepDesktopGroupOpen = (event: MouseEvent<HTMLElement>) => {
+  if (window.matchMedia("(min-width: 768px)").matches) event.preventDefault();
+};
 
 const SiteFooter = () => (
   <footer>
@@ -40,26 +63,23 @@ const SiteFooter = () => (
           </p>
         </div>
 
-        <nav aria-label="Footer" className="mt-10 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-[color:var(--site-footer-line)] pt-10 md:grid-cols-3 lg:grid-cols-5">
+        <nav aria-label="Footer" className="mt-10 grid grid-cols-1 gap-x-8 gap-y-0 border-t border-[color:var(--site-footer-line)] pt-6 md:grid-cols-3 md:gap-y-10 md:pt-10 lg:grid-cols-5">
           {FOOTER_COLUMNS.map((column) => (
-            <div key={column.title}>
-              <p className={footerHeadingClass}>{column.title}</p>
-              <ul className="grid gap-y-3">
-                {column.links.map((link) => (
-                  <li key={link.label}>
-                    {link.to ? (
-                      <Link to={link.to} className={footerLinkClass}>
-                        {link.label}
-                      </Link>
-                    ) : (
-                      <a href={link.href} target="_blank" rel="noopener noreferrer" className={footerLinkClass}>
-                        {link.label}
-                      </a>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <details key={column.title} className="site-footer-group" open>
+              <summary className={`${footerHeadingClass} site-footer-group__summary`} onClick={keepDesktopGroupOpen}>
+                <span>{column.title}</span>
+              </summary>
+              <div className="site-footer-group__content">
+                <FooterLinks links={column.links} />
+                {column.corporateNote && (
+                  <div className="site-footer-corporate-note">
+                    <p className="site-footer-corporate-note__title">{column.corporateNote.title}</p>
+                    <p className="site-footer-corporate-note__description">{column.corporateNote.description}</p>
+                  </div>
+                )}
+                {column.secondaryLinks && <FooterLinks links={column.secondaryLinks} />}
+              </div>
+            </details>
           ))}
         </nav>
 
@@ -88,24 +108,13 @@ const SiteFooter = () => (
               Keys by Shalanda is the personal brand of Shalanda Smith, operating under Secure Choice Lending, NMLS #1689518. Licensed in Texas by the Texas Department of Savings and Mortgage Lending.
             </p>
             <p className="mt-2">Company office: 1650 Spruce St., Suite 500, Riverside, CA 92507 · Serving homebuyers across all of Texas</p>
-            <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
-              <a className="text-[color:var(--site-footer-dark-link)] underline underline-offset-2 hover:text-white" href="https://www.sml.texas.gov" target="_blank" rel="noopener noreferrer">
-                Texas SML
-              </a>
-              <a className="text-[color:var(--site-footer-dark-link)] underline underline-offset-2 hover:text-white" href="https://www.nmlsconsumeraccess.org" target="_blank" rel="noopener noreferrer">
-                NMLS Consumer Access
-              </a>
-              <Link className="text-[color:var(--site-footer-dark-link)] underline underline-offset-2 hover:text-white" to="/accessibility">
-                Accessibility
-              </Link>
-            </p>
           </div>
 
           <div>
             <p className="font-semibold uppercase tracking-[0.04em] text-white/85">Texas Consumer Complaint Notice</p>
             <p className="mt-2">
               Consumers wishing to file a complaint against a mortgage banker or licensed mortgage loan originator should contact the Texas Department of Savings and Mortgage Lending, 2601 North Lamar, Suite 201, Austin, Texas 78705. Toll-free: 1-877-276-5550.{" "}
-              <a className="text-[color:var(--site-footer-dark-link)] underline underline-offset-2 hover:text-white" href="https://www.sml.texas.gov" target="_blank" rel="noopener noreferrer">
+              <a className={darkLinkClass} href="https://www.sml.texas.gov" target="_blank" rel="noopener noreferrer">
                 sml.texas.gov
               </a>
             </p>
@@ -113,30 +122,6 @@ const SiteFooter = () => (
               All loans are subject to credit approval. Rates and terms are subject to change without notice. This is not a commitment to lend.
             </p>
           </div>
-        </div>
-
-        <div className="mt-7 border-t border-white/12 pt-5 text-xs leading-5 text-white/80">
-          <p className="font-semibold uppercase tracking-[0.04em] text-white/85">Secure Choice Lending corporate references</p>
-          <p className="mt-2">
-            These links open the corporate website of Secure Choice Lending, the brokerage Shalanda Smith is licensed under.
-          </p>
-          <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-            <a className={darkLinkClass} href="https://securechoicelending.com/privacy" target="_blank" rel="noopener noreferrer">
-              Secure Choice Lending Privacy Policy
-            </a>
-            <a className={darkLinkClass} href="https://securechoicelending.com/terms" target="_blank" rel="noopener noreferrer">
-              Secure Choice Lending Terms
-            </a>
-            <a className={darkLinkClass} href="https://securechoicelending.com/cookies" target="_blank" rel="noopener noreferrer">
-              Secure Choice Lending Cookie Policy
-            </a>
-          </p>
-          <p className="mt-2">
-            Consumer resource:{" "}
-            <a className={darkLinkClass} href="https://securechoicelending.com/stop-trigger-leads" target="_blank" rel="noopener noreferrer">
-              How to stop trigger leads (Secure Choice Lending)
-            </a>
-          </p>
         </div>
 
         <div className="mt-6 flex flex-col gap-4 border-t border-white/12 pt-5 text-[11px] text-white/60 sm:flex-row sm:items-center sm:justify-between">

@@ -11,7 +11,7 @@ describe("site links", () => {
   it("header, footer and homepage links all point at real pages", () => {
     const links = [
       ...SITE_NAV.flatMap((item) => (item.to ? [item.to] : []).concat((item.children ?? []).map((c) => c.to))),
-      ...FOOTER_COLUMNS.flatMap((c) => c.links.flatMap((l) => (l.to ? [l.to] : []))),
+      ...FOOTER_COLUMNS.flatMap((c) => [...c.links, ...(c.secondaryLinks ?? [])].flatMap((l) => (l.to ? [l.to] : []))),
       ...FOOTER_AREAS.map((l) => l.to),
       ...[...paths, ...specialties, ...advisory, ...calculators].map((l) => l.to),
     ];

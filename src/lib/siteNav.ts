@@ -59,11 +59,26 @@ export const SITE_NAV: NavItem[] = [
 
 // Footer columns. `to` is an in-site route; `href` is an existing external booking link.
 export type FooterLink = { label: string; to?: string; href?: string };
-export type FooterColumn = { title: string; links: FooterLink[] };
+export type FooterColumn = {
+  title: string;
+  links: FooterLink[];
+  secondaryLinks?: FooterLink[];
+  corporateNote?: { title: string; description: string };
+};
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
   {
-    title: "Financing Solutions",
+    title: "Explore",
+    links: [
+      { label: "About Shalanda", to: "/about" },
+      { label: "For Agents", to: "/agents" },
+      { label: "Schedule a Partner Conversation", href: BOOKING_LINKS.partner },
+      { label: "Mortgage Review", to: "/mortgage-review" },
+      { label: "Second-Look Experience", to: "/second-look" },
+    ],
+  },
+  {
+    title: "Loan Programs",
     links: [
       { label: "Buy a Home", to: "/buy" },
       { label: "VA & Military", to: "/va-loan-texas" },
@@ -74,17 +89,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     ],
   },
   {
-    title: "Advisory Services",
-    links: [
-      { label: "Mortgage Review", to: "/mortgage-review" },
-      { label: "Second-Look Experience", to: "/second-look" },
-      { label: "Free Guide", to: "/guide" },
-      { label: "90-Day Playbook", to: "/playbook" },
-      { label: "Military Wealth Strategy", to: "/pcs-to-portfolio" },
-    ],
-  },
-  {
-    title: "Intelligence Center",
+    title: "Tools & Calculators",
     links: [
       { label: "All Calculators", to: "/calculators" },
       { label: "Texas Mortgage Payment", to: "/calculators/texas-mortgage-payment" },
@@ -95,18 +100,31 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     ],
   },
   {
-    title: "Partnerships",
+    title: "Learning Center",
     links: [
-      { label: "For Agents", to: "/agents" },
-      { label: "Schedule a Partner Conversation", href: BOOKING_LINKS.partner },
+      { label: "Free Guide", to: "/guide" },
+      { label: "90-Day Playbook", to: "/playbook" },
+      { label: "Military Wealth Strategy", to: "/pcs-to-portfolio" },
+      { label: "Blog", to: "/blog" },
     ],
   },
   {
-    title: "About",
+    title: "Legal & Disclosures",
     links: [
-      { label: "About Shalanda", to: "/about" },
-      { label: "Blog", to: "/blog" },
-      { label: "Accessibility", to: "/accessibility" },
+      { label: "NMLS Consumer Access", href: "https://www.nmlsconsumeraccess.org/" },
+      { label: "Accessibility Statement", to: "/accessibility" },
+    ],
+    corporateNote: {
+      title: "Secure Choice Lending corporate references",
+      description: "These links open the corporate website of Secure Choice Lending, the brokerage Shalanda Smith is licensed under.",
+    },
+    secondaryLinks: [
+      { label: "State Licensing", href: "https://securechoicelending.com/state-licensing" },
+      { label: "Privacy Policy", href: "https://securechoicelending.com/privacy" },
+      { label: "Terms & Conditions", href: "https://securechoicelending.com/terms" },
+      { label: "Cookie Policy", href: "https://securechoicelending.com/cookies" },
+      { label: "Stop Trigger Leads", href: "https://securechoicelending.com/stop-trigger-leads" },
+      { label: "Texas Complaint Notice", href: "https://securechoicelending.com/texas-complaint-notice" },
     ],
   },
 ];

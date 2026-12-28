@@ -748,3 +748,81 @@ footer p.site-footer-statement {
 
 /* Sitewide: one keyboard focus treatment for page content, matching the homepage. */
 main :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--cl-olive); outline-offset: 3px; }
+
+/* Shared footer groups: native details provide keyboard and screen-reader disclosure on phones. */
+.site-footer-group { border-bottom: 1px solid var(--site-footer-line); }
+.site-footer-group__summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 0; padding: 14px 0; cursor: pointer; list-style: none; }
+.site-footer-group__summary::-webkit-details-marker { display: none; }
+.site-footer-group__summary::after { content: "+"; flex-shrink: 0; color: var(--site-accent-text); font-family: var(--font-sans); font-size: 20px; font-weight: 400; line-height: 1; }
+.site-footer-group[open] > .site-footer-group__summary::after { content: "−"; }
+.site-footer-group__content { padding: 0 0 20px; }
+.site-footer-group__content > ul + ul { margin-top: 14px; }
+.site-footer-corporate-note { margin: 20px 0 14px; padding-top: 16px; border-top: 1px solid var(--site-footer-line); }
+.site-footer-corporate-note__title { color: var(--site-accent-text); font-family: var(--font-sans); font-size: 10px; font-weight: 600; letter-spacing: 0.12em; line-height: 1.5; text-transform: uppercase; }
+.site-footer-corporate-note__description { margin-top: 6px; color: var(--site-footer-body); font-size: 12px; line-height: 1.6; }
+@media (min-width: 768px) {
+  .site-footer-group { border-bottom: 0; }
+  .site-footer-group__summary { margin-bottom: 20px; padding: 0; cursor: default; }
+  .site-footer-group__summary::after { display: none; }
+  .site-footer-group__content { display: block; padding: 0; }
+}
+
+/* Universal access: a quiet, keyboard-operable control that stays above the phone CTA. */
+.ua-trigger { position: fixed; bottom: 24px; left: 16px; z-index: 45; display: inline-flex; width: 48px; height: 48px; align-items: center; justify-content: center; border: 1px solid var(--cl-olive); border-radius: 50%; background: var(--cl-ivory); color: var(--cl-olive); box-shadow: 0 4px 16px rgba(41, 43, 39, 0.16); cursor: pointer; }
+.ua-trigger:hover { background: var(--cl-olive); color: var(--cl-ivory); }
+.ua-trigger:focus-visible { outline: 3px solid var(--cl-cognac-ink); outline-offset: 3px; }
+@media (max-width: 767px) { .ua-trigger { bottom: calc(72px + env(safe-area-inset-bottom)); } }
+.ua-overlay { z-index: 10000; background: rgba(41, 43, 39, 0.62); animation: none; }
+.ua-dialog { position: fixed; top: 50%; left: 50%; z-index: 10001; width: calc(100vw - 32px); max-width: 440px; max-height: calc(100dvh - 32px); overflow-y: auto; transform: translate(-50%, -50%); border: 1px solid var(--cl-olive); background: var(--cl-ivory); color: var(--cl-charcoal); padding: 28px; box-shadow: 0 20px 60px rgba(41, 43, 39, 0.24); font-family: var(--cl-sans); }
+.ua-dialog__title { color: var(--cl-charcoal); font-family: var(--cl-serif); font-size: 26px; font-weight: 600; line-height: 1.2; }
+.ua-dialog__description { margin-top: 8px; color: var(--cl-taupe-strong); font-size: 14px; line-height: 1.6; }
+.ua-options { margin-top: 22px; border-bottom: 1px solid var(--cl-line); }
+.ua-option { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid var(--cl-line); }
+.ua-option__label { display: block; color: var(--cl-charcoal); font-size: 16px; font-weight: 600; }
+.ua-option__copy p { margin-top: 4px; color: var(--cl-taupe-strong); font-size: 14px; line-height: 1.5; }
+.ua-switch { width: 52px; height: 32px; flex-shrink: 0; border: 0; background: var(--cl-taupe); }
+.ua-switch[data-state="checked"] { background: var(--cl-olive); }
+.ua-switch[data-state="unchecked"] { background: var(--cl-taupe); }
+.ua-switch > span { width: 24px; height: 24px; background: #ffffff; }
+.ua-switch[data-state="checked"] > span { transform: translateX(24px); }
+.ua-switch:focus-visible { outline: 2px solid var(--cl-olive); outline-offset: 4px; }
+.ua-dialog__footer { display: flex; justify-content: flex-end; margin-top: 20px; }
+.ua-reset { min-height: 44px; padding: 10px 16px; border: 1px solid var(--cl-olive); background: transparent; color: var(--cl-olive); font: 600 14px var(--cl-sans); cursor: pointer; }
+.ua-reset:hover:not(:disabled) { background: var(--cl-olive); color: var(--cl-ivory); }
+.ua-reset:disabled { cursor: not-allowed; opacity: 0.45; }
+.ua-dialog-close { position: absolute; top: 8px; right: 8px; display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border: 0; background: transparent; color: var(--cl-olive); cursor: pointer; }
+.ua-dialog-close:focus-visible { outline: 2px solid var(--cl-olive); outline-offset: 2px; }
+
+/* Per-visit reading preferences. The approved footer statement keeps its fixed Lora Medium sizing. */
+html.ua-large-text .cl-theme main :where(p, li, a, button, input, select, textarea, label, summary, td, th),
+html.ua-large-text .cl-theme footer :where(p:not(.site-footer-statement), li, a, button, input, select, textarea, label, summary, td, th),
+html.ua-large-text .ua-dialog :where(p, button, span) { font-size: max(1em, 1.125rem) !important; }
+html.ua-high-contrast, html.ua-high-contrast .cl-theme {
+  --cl-ivory: #FFFFFF;
+  --cl-stone: #F1EEE7;
+  --cl-charcoal: #171915;
+  --cl-taupe: #403C35;
+  --cl-taupe-strong: #292B27;
+  --cl-cognac: #87512F;
+  --cl-cognac-ink: #6B3B1D;
+  --cl-cognac-tint: #F3D5B8;
+  --cl-olive: #26321F;
+  --cl-olive-deep: #172011;
+  --cl-line: rgba(23, 25, 21, 0.35);
+  --cl-line-strong: rgba(23, 25, 21, 0.55);
+  --background: 0 0% 100%;
+  --foreground: 90 8% 10%;
+  --muted-foreground: 38 8% 25%;
+  --border: 38 10% 45%;
+  --input: 38 10% 35%;
+}
+html.ua-high-contrast footer [class*="text-white/60"] { color: rgba(255, 255, 255, 0.9); }
+html.ua-high-contrast .cl-theme main :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline-color: var(--cl-olive); }
+
+/* Larger text must not let the newsletter's no-wrap button set a wider mobile grid track. */
+html.ua-large-text .newsletter-signup--brief > *,
+html.ua-large-text .newsletter-signup__form { min-width: 0; max-width: 100%; }
+html.ua-large-text .newsletter-signup__form button { height: auto; min-height: 48px; white-space: normal; }
+@media (max-width: 720px) {
+  html.ua-large-text .cl-home .newsletter-signup--brief { grid-template-columns: minmax(0, 1fr); }
+}

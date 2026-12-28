@@ -2,6 +2,7 @@ import { Outlet } from "react-router-dom";
 import SiteNav from "./SiteNav";
 import SiteFooter from "./SiteFooter";
 import StickyMobileCTA from "./StickyMobileCTA";
+import UniversalAccess from "./UniversalAccess";
 import SiteSchema from "./SiteSchema";
 
 const SiteLayout = () => {
@@ -15,6 +16,7 @@ const SiteLayout = () => {
     </main>
     <SiteFooter />
     <StickyMobileCTA />
+    <UniversalAccess />
   </div>
   );
 };
