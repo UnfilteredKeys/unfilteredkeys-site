@@ -526,7 +526,7 @@ const PlaybookPage = () => {
         <section className="g-hero">
           <div className="g-hero-inner">
             <div className="g-hero-content">
-              <div className="g-hero-tag">Free Playbook · Keys by Shalanda</div>
+              <div className="g-hero-tag">90-Day Playbook · Keys by Shalanda</div>
               <h1>Most buyers apply hoping for the best.<em>This playbook changes that.</em></h1>
               <p className="g-hero-sub">A week-by-week action plan for the 90 days before you apply — credit, cash, timelines, and exactly what to do.</p>
               <ul className="g-hero-bullets">
@@ -542,7 +542,7 @@ const PlaybookPage = () => {
 
             <div className="g-form-card">
               <div className="g-form-card-tag">Download Paused</div>
-              <h2>Your 90-day plan starts here.</h2>
+              <h2>Start with the articles for now.</h2>
               <p className="g-form-card-sub">The playbook download is paused for now, so there is nothing to sign up for here. The mortgage articles are open to read in the meantime.</p>
               <Link className="g-download" to="/blog">Read the mortgage articles</Link>
             </div>
