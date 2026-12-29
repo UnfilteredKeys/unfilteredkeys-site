@@ -154,6 +154,7 @@ export default function Index() {
                 <article className="clh-partner" key={partner.title}>
                   <h3>{partner.title}</h3>
                   <p>{partner.body}</p>
+                  {partner.to && <Link className="clh-link" to={partner.to}>{partner.cta}</Link>}
                 </article>
               ))}
             </div>

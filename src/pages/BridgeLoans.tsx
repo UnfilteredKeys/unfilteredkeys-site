@@ -26,7 +26,6 @@ const topic: InvestorTopic = {
         label: "A separate review",
         title: "Funding the rehab itself",
         body: "A bridge loan is not rehab funding. If the project needs money for the work, I review that request separately, with the scope, budget and contractor in view.",
-        link: { to: "/construction-renovation-loans-texas", label: "Construction and renovation planning" },
       },
     ],
   },
@@ -49,6 +48,7 @@ const topic: InvestorTopic = {
   },
   related: [
     { to: "/investors", label: "Investor financing: DSCR and portfolio" },
+    { to: "/builders-developers", label: "Builders and developers: spec and ground-up projects" },
     { to: "/commercial-real-estate-financing", label: "Commercial real estate financing" },
   ],
   close: {

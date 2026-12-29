@@ -94,7 +94,7 @@ export const seoMeta = {
   },
   constructionRenovation: {
     title: "Texas Construction & Renovation Loans | Keys by Shalanda",
-    description: "Texas construction and renovation loan guidance: ground-up builds, purchase renovations, one-close and two-close structures, builder approval, draws, and reserves.",
+    description: "Texas construction and renovation loans for the home you plan to live in: one-close and two-close structures, builder approval, draws, reserves and renovations.",
     canonical: "/construction-renovation-loans-texas",
   },
   pcsToPortfolio: {
@@ -116,6 +116,11 @@ export const seoMeta = {
     title: "Real Estate Investor Financing & DSCR | Keys by Shalanda",
     description: "Explore Texas rental and portfolio goals, DSCR, bridge and project financing considerations with Shalanda. Eligibility varies by property, program and state.",
     canonical: "/investors",
+  },
+  buildersDevelopers: {
+    title: "Financing for Builders & Developers | Keys by Shalanda",
+    description: "Spec and vertical construction review, bridge timing, phase and exit planning, and end-buyer financing for builders and small developers. Eligibility varies.",
+    canonical: "/builders-developers",
   },
   bridgeLoans: {
     title: "Bridge Loans for Investment Property | Keys by Shalanda",

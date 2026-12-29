@@ -44,9 +44,9 @@ export const advisory: HomeLink[] = [
   },
 ];
 
-export const partners = [
+export const partners: { title: string; body: string; to?: string; cta?: string }[] = [
   { title: "Real Estate Professionals", body: "Strategic financing guidance, proactive communication and client education for the people you represent." },
-  { title: "Builders & Developers", body: "Let’s explore construction, buyer qualification and end-buyer financing opportunities for your projects." },
+  { title: "Builders & Developers", body: "Let’s explore construction, buyer qualification and end-buyer financing opportunities for your projects.", to: "/builders-developers", cta: "Explore builder and developer financing" },
   { title: "Housing & Community Organizations", body: "Collaboration on mortgage readiness and sustainable homeownership for the households you serve." },
 ];
 

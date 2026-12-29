@@ -216,43 +216,14 @@ export default function ConstructionRenovationTexas() {
                 ))}
               </ol>
               <p style={{ ...body, margin: "24px 0 0", fontSize: "15px" }}>
-                This section is about a home you plan to live in. Spec homes and investor projects are a separate review, covered in the next section.
+                This page is about a home you plan to live in. Building to sell or rent is a separate review:{" "}
+                <Link className="clh-link" to="/builders-developers">see Builders &amp; Developers</Link>.
               </p>
             </div>
           </div>
         </section>
 
-        <section style={{ ...section, background: "var(--cl-white)" }} aria-labelledby="builder-projects-heading">
-          <div style={{ ...inner, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "56px", alignItems: "start" }}>
-            <div>
-              <p style={eyebrow}>For builders and investors</p>
-              <h2 id="builder-projects-heading" style={heading}>Plan the build and the next owner together.</h2>
-            </div>
-            <div>
-              <p style={{ ...body, marginTop: 0 }}>
-                A primary custom home is an owner-occupied financing decision. A spec home or vertical construction
-                project intended for sale or rental needs a separate business-purpose review. I start with the land,
-                plans, builder, budget and intended exit before discussing a financing structure.
-              </p>
-              <p style={body}>
-                A short-term bridge may be considered for acquisition or a transition to sale or rental after rehab.
-                It is not the same as construction or rehab funding. Any funding for the work must be reviewed separately.
-                Project review and the end buyer's mortgage are also separate decisions: the buyer must qualify for
-                their own financing, with the completed home's condition and timing in view.
-              </p>
-              <p style={body}>
-                Eligibility varies by property, program and state. Beyond Texas, only select business-purpose
-                opportunities may be considered for review. This is not a statement of program availability.
-              </p>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 28px" }}>
-                <Link className="clh-link" to="/investors">Explore investor financing goals</Link>
-                <Link className="clh-link" to="/bridge-loans">How a bridge loan review works</Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section style={{ ...section, background: "var(--cl-stone)" }}>
+        <section style={{ ...section, background: "var(--cl-white)" }}>
           <div style={inner}>
             <p style={{ ...eyebrow, color: "var(--cl-cognac-ink)" }}>Before the contract</p>
             <h2 style={{ ...heading, color: "var(--cl-charcoal)", maxWidth: "720px" }}>Six things need real answers before the project moves forward.</h2>
@@ -267,7 +238,7 @@ export default function ConstructionRenovationTexas() {
           </div>
         </section>
 
-        <section style={{ ...section, background: "var(--cl-white)" }}>
+        <section style={section}>
           <div style={inner}>
             <p style={eyebrow}>How the financing moves</p>
             <h2 style={{ ...heading, maxWidth: "720px" }}>A project loan is approved in layers.</h2>
@@ -297,7 +268,7 @@ export default function ConstructionRenovationTexas() {
           </div>
         </section>
 
-        <section style={section}>
+        <section style={{ ...section, background: "var(--cl-white)" }}>
           <div style={{ ...inner, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "56px", alignItems: "start" }}>
             <div>
               <p style={eyebrow}>Texas planning</p>

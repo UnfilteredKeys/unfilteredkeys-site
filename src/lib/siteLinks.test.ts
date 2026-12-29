@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { FOOTER_AREAS, FOOTER_COLUMNS, SITE_NAV } from "./siteNav";
-import { advisory, calculators, paths, specialties } from "@/content/home";
+import { advisory, calculators, partners, paths, specialties } from "@/content/home";
 
 const routes = new Set(
   [...readFileSync("src/App.tsx", "utf8").matchAll(/<Route path="([^"]+)" element={<(?!Navigate)/g)].map((m) => m[1]),
@@ -14,6 +14,7 @@ describe("site links", () => {
       ...FOOTER_COLUMNS.flatMap((c) => [...c.links, ...(c.secondaryLinks ?? [])].flatMap((l) => (l.to ? [l.to] : []))),
       ...FOOTER_AREAS.map((l) => l.to),
       ...[...paths, ...specialties, ...advisory, ...calculators].map((l) => l.to),
+      ...partners.flatMap((l) => (l.to ? [l.to] : [])),
     ];
     expect(routes.size).toBeGreaterThan(30);
     expect(links.filter((to) => !routes.has(to))).toEqual([]);
@@ -21,7 +22,7 @@ describe("site links", () => {
 
   it("the header has the approved menu, in order", () => {
     expect(SITE_NAV.map((item) => item.label)).toEqual([
-      "Buy a Home", "VA & Military", "Refinance", "Investors & Commercial", "Specialty Financing", "For Partners", "Resources", "About",
+      "Buy a Home", "VA & Military", "Refinance", "Investors & Commercial", "Specialty Financing", "Builders & Developers", "For Partners", "Resources", "About",
     ]);
   });
 
@@ -33,5 +34,28 @@ describe("site links", () => {
       "/investors", "/bridge-loans", "/commercial-real-estate-financing", "/assisted-living-financing",
     ]);
     expect(under("Specialty Financing")).toContain("/assisted-living-financing");
+  });
+
+  it("gives Builders & Developers its own first-level page, never under Construction & Renovation", () => {
+    const top = SITE_NAV.find((item) => item.label === "Builders & Developers");
+    expect(top).toEqual({ label: "Builders & Developers", to: "/builders-developers" });
+    expect(SITE_NAV.flatMap((item) => item.children ?? []).map((c) => c.to)).not.toContain("/builders-developers");
+    expect(FOOTER_COLUMNS.flatMap((c) => c.links).map((l) => l.to)).toContain("/builders-developers");
+    expect(partners.find((p) => p.title === "Builders & Developers")?.to).toBe("/builders-developers");
+
+    // The consumer page is for a home the reader will live in: it may point to the builder page, nothing more.
+    const consumer = readFileSync("src/pages/ConstructionRenovationTexas.tsx", "utf8");
+    expect(consumer).not.toMatch(/For builders and investors|builder-projects-heading|business-purpose|bridge/i);
+    expect(consumer.match(/\/builders-developers/g)).toHaveLength(1);
+
+    // Business-purpose pages send builders to the builder page, not the consumer page.
+    for (const file of ["Investors", "BridgeLoans", "BuildersDevelopers"]) {
+      const source = readFileSync(`src/pages/${file}.tsx`, "utf8");
+      if (file !== "BuildersDevelopers") expect(source).not.toContain("/construction-renovation-loans-texas");
+      expect(source).toContain(file === "BuildersDevelopers" ? "BOOKING_LINKS.partner" : "/builders-developers");
+    }
+    const page = readFileSync("src/pages/BuildersDevelopers.tsx", "utf8");
+    expect(page).not.toMatch(/\u2014|BOOKING_LINKS\.(discovery|homebuyer|preapproval)/);
+    expect(page.match(/Schedule a Builder Conversation/g)?.length).toBeGreaterThan(0);
   });
 });

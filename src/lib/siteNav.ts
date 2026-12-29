@@ -53,6 +53,7 @@ export const SITE_NAV: NavItem[] = [
       { to: "/assisted-living-financing", label: "Assisted Living Facilities" },
     ],
   },
+  { label: "Builders & Developers", to: "/builders-developers" },
   { label: "For Partners", to: "/agents" },
   {
     label: "Resources",
@@ -81,6 +82,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: "About Shalanda", to: "/about" },
       { label: "For Agents", to: "/agents" },
+      { label: "Builders & Developers", to: "/builders-developers" },
       { label: "Schedule a Partner Conversation", href: BOOKING_LINKS.partner },
       { label: "Mortgage Review", to: "/mortgage-review" },
       { label: "Second-Look Experience", to: "/second-look" },

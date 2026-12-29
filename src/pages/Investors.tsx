@@ -50,9 +50,9 @@ const goals: Goal[] = [
   {
     title: "Acquire, improve and choose the exit",
     label: "Bridge and fix-and-flip review",
-    body: "Short-term bridge financing may be considered for acquisition or a transition to sale or rental after rehab. That is separate from financing the rehab itself. For a fix-and-flip, I review the purchase, work budget and planned sale together; any rehab funding must be confirmed separately. Spec and ground-up projects need a construction review.",
-    to: "/construction-renovation-loans-texas",
-    cta: "Explore builder and construction planning",
+    body: "Short-term bridge financing may be considered for acquisition or a transition to sale or rental after rehab. That is separate from financing the rehab itself. For a fix-and-flip, I review the purchase, work budget and planned sale together; any rehab funding must be confirmed separately. Spec and ground-up projects are a separate project review.",
+    to: "/builders-developers",
+    cta: "Explore builder and developer financing",
     related: [{ to: "/bridge-loans", label: "How a bridge loan review works" }],
   },
   {
