@@ -3,6 +3,7 @@ import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import MortgageBriefInvite from "./MortgageBriefInvite";
 import { sortedPosts } from "@/content/posts";
+import { SCL_CONNECT_NEWSLETTER_URL } from "@/lib/newsletter";
 
 const variants = ["default", "post", "brief", "buyer"] as const;
 const show = (props: Parameters<typeof MortgageBriefInvite>[0] = {}) =>
@@ -14,7 +15,7 @@ const show = (props: Parameters<typeof MortgageBriefInvite>[0] = {}) =>
 
 describe("MortgageBriefInvite", () => {
   it.each(variants)("invites visitors to the articles and collects nothing (%s)", (variant) => {
-    const { container } = show({ variant });
+    const { container } = show({ variant, signupUrl: "" });
 
     expect(screen.getByText("The Mortgage Brief")).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(1);
@@ -37,11 +38,11 @@ describe("MortgageBriefInvite", () => {
     expect(screen.getByRole("link")).toHaveAttribute("href", "/blog");
   });
 
-  it("links out transparently once a verified SCL Connect page is configured", () => {
-    const signupUrl = "https://connect.securechoicelending.com/newsletter/shalanda-smith";
-    const { container } = show({ variant: "brief", signupUrl });
+  it.each(variants)("links out transparently using the verified configuration (%s)", (variant) => {
+    const signupUrl = SCL_CONNECT_NEWSLETTER_URL;
+    const { container } = show({ variant });
 
-    const link = screen.getByRole("link", { name: "Sign up on Secure Choice Connect" });
+    const link = screen.getByRole("link", { name: "Subscribe to The Mortgage Brief" });
     expect(link).toHaveAttribute("href", signupUrl);
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");

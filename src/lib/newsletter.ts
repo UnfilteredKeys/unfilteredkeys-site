@@ -8,7 +8,7 @@ export const NEWSLETTER_NAME = "The Mortgage Brief";
  * empty, or holds anything `verifiedNewsletterUrl` rejects, the site shows the article invitation
  * instead: no email field, no signup promise.
  */
-export const SCL_CONNECT_NEWSLETTER_URL = "";
+export const SCL_CONNECT_NEWSLETTER_URL = "https://connect.securechoicelending.com/f/the-mortgage-brief";
 
 const SCL_CONNECT_HOST = "connect.securechoicelending.com";
 
@@ -31,6 +31,7 @@ export function verifiedNewsletterUrl(value: string | null | undefined = SCL_CON
 
   if (url.protocol !== "https:" || url.hostname !== SCL_CONNECT_HOST) return null;
   if (url.port || url.username || url.password) return null;
+  if (url.search || url.hash) return null;
 
   const path = url.pathname.replace(/\/+$/, "");
   if (!path || NOT_A_NEWSLETTER.test(`${path}/`)) return null;

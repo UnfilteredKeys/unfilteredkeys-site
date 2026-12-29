@@ -4,9 +4,9 @@ import { describe, expect, it } from "vitest";
 import { SCL_CONNECT_NEWSLETTER_URL, verifiedNewsletterUrl } from "./newsletter";
 
 describe("newsletter signup address", () => {
-  it("is switched off by default", () => {
-    expect(SCL_CONNECT_NEWSLETTER_URL).toBe("");
-    expect(verifiedNewsletterUrl()).toBeNull();
+  it("uses Shalanda’s verified public newsletter opt-in without visitor parameters", () => {
+    expect(SCL_CONNECT_NEWSLETTER_URL).toBe("https://connect.securechoicelending.com/f/the-mortgage-brief");
+    expect(verifiedNewsletterUrl()).toBe(SCL_CONNECT_NEWSLETTER_URL);
   });
 
   it("accepts a specific https page on SCL Connect", () => {
@@ -17,6 +17,9 @@ describe("newsletter signup address", () => {
 
   it.each([
     ["empty", ""],
+    ["email parameter", "https://connect.securechoicelending.com/f/the-mortgage-brief?email=test@example.com"],
+    ["tracking parameter", "https://connect.securechoicelending.com/f/the-mortgage-brief?utm_source=site"],
+    ["fragment", "https://connect.securechoicelending.com/f/the-mortgage-brief#email=test@example.com"],
     ["not https", "http://connect.securechoicelending.com/newsletter/shalanda-smith"],
     ["no scheme", "connect.securechoicelending.com/newsletter/shalanda-smith"],
     ["corporate site", "https://securechoicelending.com/newsletter"],

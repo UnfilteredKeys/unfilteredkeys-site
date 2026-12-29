@@ -84,7 +84,7 @@ export default function MortgageBriefInvite({ variant = "default", signupUrl = S
       <div className="newsletter-signup__actions">
         {verifiedUrl ? (
           <a className="newsletter-signup__cta" href={verifiedUrl} target="_blank" rel="noopener noreferrer">
-            Sign up on Secure Choice Connect
+            Subscribe to The Mortgage Brief
           </a>
         ) : (
           <Link className="newsletter-signup__cta" to={articlesTo}>
