@@ -50,7 +50,7 @@ export default function MovingAbroadTexasHome() {
     <div className="moving-abroad bg-background text-foreground">
       <SEO
         title="Moving Abroad? Your Texas Home Options | Keys by Shalanda"
-        description="Leaving the U.S. and own a home in Texas? Keep it, rent it, sell it, or refinance first. Plain-language options from a Texas loan officer who lives abroad."
+        description="Leaving the U.S. and own a Texas home? Keep it, rent it, sell it, or refinance first. Plain-language options from a Senior Loan Originator who lives abroad."
         canonical="/moving-abroad-texas-home"
         faqs={faqs}
       />
@@ -61,7 +61,7 @@ export default function MovingAbroadTexasHome() {
             Moving Out of the Country? Here's What to Do With Your Texas Home.
           </h1>
           <p className={`${paragraph} mb-8`}>
-            You're planning a life somewhere else. Your mortgage didn't get the memo. Before you pack, you've got real decisions to make about the house, and some of them get harder once you're gone. I'm a Texas loan officer who lives abroad, so I've had to work through this myself. Here are your options, in plain English.
+            You're planning a life somewhere else. Your mortgage didn't get the memo. Before you pack, you've got real decisions to make about the house, and some of them get harder once you're gone. I'm a Senior Loan Originator who lives abroad, so I've had to work through this myself. Here are your Texas home options, in plain English.
           </p>
           <PlannerLink arrow />
         </div>
