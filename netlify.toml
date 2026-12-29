@@ -1,4 +1,4 @@
-# Old brand domain: unfilteredkeys.com -> shalandasmith.com
+# Keep legacy Unfiltered Keys links working on shalandasmith.com.
 [[redirects]]
 from = "https://unfilteredkeys.com/"
 to = "https://shalandasmith.com/blog"
