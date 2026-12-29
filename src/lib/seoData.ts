@@ -39,7 +39,7 @@ export const seoMeta = {
   },
   playbook: {
     title: "90-Day Homebuyer Playbook | Texas | Keys by Shalanda",
-    description: "The 90-Day Homebuyer Playbook walks Texas buyers through every step from pre-approval to closing table. Free download from Keys by Shalanda.",
+    description: "The 90-Day Homebuyer Playbook outlines the weeks before you apply for a Texas mortgage. The download is paused for now; the mortgage articles are open to read.",
     canonical: "/playbook",
   },
   vaLoanFaqTexas: {
