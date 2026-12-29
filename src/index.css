@@ -355,7 +355,7 @@ footer p.site-footer-statement {
 .site-nav__mobile-links a, .site-nav__mobile-top { display: block; padding: 11px 8px; border-bottom: 1px solid var(--site-line); color: var(--site-ink); font-size: 15px; font-weight: 500; text-decoration: none; }
 .site-nav__mobile-top { padding-left: 0; font-weight: 600; }
 .site-nav__mobile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 20px; }
-/* Nine top-level items: the full header (with the phone number) needs about 1600px; the compact one tightens spacing, never the 13px text; below NAV_SWITCH it folds into the menu button. */
+/* Nine top-level items: the full header (with the phone number) needs about 1600px; the compact one tightens spacing, never the 13px text; through 1290px it folds into the menu button, so wider fallback fonts cannot crowd the full menu. */
 @media (max-width: 1639px) {
   .site-nav__phone { display: none; }
   .site-nav__bar { padding: 0 16px; gap: 10px; }
@@ -364,13 +364,13 @@ footer p.site-footer-statement {
   .site-nav__caret { width: 5px; height: 5px; }
   .site-nav__cta { padding: 0 14px; }
 }
-@media (max-width: 1240px) {
+@media (max-width: 1290px) {
   .site-nav__list, .site-nav__actions { display: none; }
   .site-nav__hamburger { display: inline-flex; }
   .site-nav__mobile .site-nav__phone { display: inline; }
   .site-nav__bar { padding: 0 28px; gap: 16px; }
 }
-@media (min-width: 1241px) { .site-nav__mobile { display: none; } }
+@media (min-width: 1291px) { .site-nav__mobile { display: none; } }
 
 /* Homepage (Comfortable Luxury) */
 .cl-home { background: var(--cl-ivory); color: var(--cl-charcoal); font-family: var(--cl-sans); -webkit-font-smoothing: antialiased; }
