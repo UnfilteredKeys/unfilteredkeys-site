@@ -20,7 +20,7 @@ export default function Index() {
         <section className="clh-hero" aria-labelledby="clh-hero-heading">
           <div className="clh-wrap clh-hero-grid">
             <div>
-              <p className="clh-kicker">Shalanda Smith · Senior Loan Originator · VA Loan Specialist</p>
+              <p className="clh-kicker">Shalanda Smith | Senior Loan Originator</p>
               <h1 className="clh-h1" id="clh-hero-heading">
                 Mortgage financing with a bigger picture in mind.
               </h1>
