@@ -1,5 +1,5 @@
 // Single source for header and footer navigation. Every `to` must be a real
-// route in src/App.tsx; siteLinks.test.ts fails on a dead link.
+// route in src/App.tsx (a `#section` after it is allowed); siteLinks.test.ts fails on a dead link.
 import { BOOKING_LINKS } from "./bookingLinks";
 
 export type NavChild = { to: string; label: string };
@@ -46,10 +46,10 @@ export const SITE_NAV: NavItem[] = [
   {
     label: "Specialty Financing",
     children: [
-      { to: "/investors", label: "Self-Employed and Business Owners" },
+      { to: "/self-employed-mortgages-texas#business-income", label: "Self-Employed and Business Owners" },
       { to: "/construction-renovation-loans-texas", label: "Construction and Renovation" },
       { to: "/physician-loan-texas", label: "Physician Loans" },
-      { to: "/investors", label: "Asset-Based Financing" },
+      { to: "/self-employed-mortgages-texas#asset-based", label: "Asset-Based Financing" },
       { to: "/assisted-living-financing", label: "Assisted Living Facilities" },
     ],
   },
@@ -94,6 +94,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "Buy a Home", to: "/buy" },
       { label: "VA & Military", to: "/va-loan-texas" },
       { label: "Refinance", to: "/refinance" },
+      { label: "Self-Employed & Asset-Based", to: "/self-employed-mortgages-texas" },
       { label: "Real Estate Investors", to: "/investors" },
       { label: "Construction & Renovation", to: "/construction-renovation-loans-texas" },
       { label: "Physician Loans", to: "/physician-loan-texas" },

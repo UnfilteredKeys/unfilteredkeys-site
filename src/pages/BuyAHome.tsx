@@ -65,9 +65,9 @@ const pathways = [
     to: "/down-payment-assistance-texas",
   },
   {
-    title: "Self-Employed and Investors",
-    copy: "Explore bank-statement, P&L, asset-based, and property-based qualification when traditional income documentation does not tell the full story.",
-    to: "/investors",
+    title: "Self-Employed and Business Owners",
+    copy: "Explore tax return, bank-statement, P&L, and asset-based qualification when traditional income documentation does not tell the full story.",
+    to: "/self-employed-mortgages-texas",
   },
   {
     title: "Physicians and Professionals",

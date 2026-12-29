@@ -38,6 +38,7 @@ const ElPasoVALoanPage = lazy(() => import("@/pages/ElPasoVALoan"));
 const FirstTimeBuyersPage = lazy(() => import("@/pages/FirstTimeBuyers"));
 const InvestorsPage = lazy(() => import("@/pages/Investors"));
 const BuildersDevelopersPage = lazy(() => import("@/pages/BuildersDevelopers"));
+const SelfEmployedMortgagesTexasPage = lazy(() => import("@/pages/SelfEmployedMortgagesTexas"));
 const BridgeLoansPage = lazy(() => import("@/pages/BridgeLoans"));
 const CommercialRealEstateFinancingPage = lazy(() => import("@/pages/CommercialRealEstateFinancing"));
 const AssistedLivingFinancingPage = lazy(() => import("@/pages/AssistedLivingFinancing"));
@@ -123,6 +124,7 @@ export const AppRoutes = () => (
             <Route path="/first-time-buyers" element={<FirstTimeBuyersPage />} />
             <Route path="/investors" element={<InvestorsPage />} />
             <Route path="/builders-developers" element={<BuildersDevelopersPage />} />
+            <Route path="/self-employed-mortgages-texas" element={<SelfEmployedMortgagesTexasPage />} />
             <Route path="/bridge-loans" element={<BridgeLoansPage />} />
             <Route path="/commercial-real-estate-financing" element={<CommercialRealEstateFinancingPage />} />
             <Route path="/assisted-living-financing" element={<AssistedLivingFinancingPage />} />

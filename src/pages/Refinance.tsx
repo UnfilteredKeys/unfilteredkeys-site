@@ -78,6 +78,7 @@ const texasRules = [
 const programLinks = [
   { to: "/va-loan-texas", label: "Review VA loan guidance" },
   { to: "/conventional-loan-texas", label: "Review conventional financing" },
+  { to: "/self-employed-mortgages-texas", label: "Review self-employed and asset-based options" },
   { to: "/investors", label: "Explore investor and DSCR options" },
 ];
 

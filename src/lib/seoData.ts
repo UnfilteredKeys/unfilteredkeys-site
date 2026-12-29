@@ -117,6 +117,11 @@ export const seoMeta = {
     description: "Explore Texas rental and portfolio goals, DSCR, bridge and project financing considerations with Shalanda. Eligibility varies by property, program and state.",
     canonical: "/investors",
   },
+  selfEmployed: {
+    title: "Self-Employed & Asset-Based Mortgages in Texas | Keys by Shalanda",
+    description: "Self-employed or drawing on savings? How tax returns, bank statements, profit and loss and eligible assets are reviewed for a Texas home loan. Eligibility varies.",
+    canonical: "/self-employed-mortgages-texas",
+  },
   buildersDevelopers: {
     title: "Financing for Builders & Developers | Keys by Shalanda",
     description: "Spec and vertical construction review, bridge timing, phase and exit planning, and end-buyer financing for builders and small developers. Eligibility varies.",

@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 import { seoMeta } from "@/lib/seoData";
@@ -6,24 +5,6 @@ import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
 const APPLY_URL = "https://scl.my1003app.com/554554/register";
 const CALL_URL = BOOKING_LINKS.discovery;
-
-const options = [
-  {
-    title: "Bank statement",
-    label: "Self-employed",
-    body: "May use eligible business or personal deposits to document income when tax returns do not show the full strength of the business, subject to program review.",
-  },
-  {
-    title: "Profit and loss (P&L)",
-    label: "Business owners",
-    body: "May use a prepared profit-and-loss statement instead of traditional tax-return income, depending on the program and file.",
-  },
-  {
-    title: "Asset-based qualification",
-    label: "Asset-rich borrowers",
-    body: "Eligible liquid assets may be used to document qualifying income when employment income is limited or no longer the best measure, subject to program review.",
-  },
-];
 
 type Goal = {
   title: string;
@@ -70,7 +51,7 @@ const goals: Goal[] = [
 const decisions = [
   {
     title: "How is income documented?",
-    body: "Deposits, a profit-and-loss statement, tax returns, assets, or the property's rent can each tell a different financial story.",
+    body: "For a rental, the property's rent is often the starting point. Your own income may be documented differently, depending on the program.",
   },
   {
     title: "What are you financing?",
@@ -104,10 +85,6 @@ const resources = [
 ];
 
 const InvestorsPage = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   return (
     <>
       <SEO {...seoMeta.investors} />
@@ -311,20 +288,16 @@ const InvestorsPage = () => {
           <div className="investor-wrap">
             <div className="investor-note">
               <p className="investor-kicker" style={{ color: "var(--cl-cognac-ink)" }}>A useful distinction</p>
-              <h2>DSCR is about the property. Alternative documentation is about you.</h2>
+              <h2>DSCR is about the property. Qualifying for your own home is about you.</h2>
               <p>
-                Bank statements, a profit-and-loss statement and asset-based qualification are separate paths for
-                documenting a self-employed client's financial picture. They are not DSCR. For a primary home or
-                another eligible scenario, I review the borrower and intended occupancy as well as the property.
+                A DSCR review looks at a rental property's income. If you are self-employed or drawing on savings
+                and want to buy or refinance a home of your own, that is a separate, personal review.
               </p>
-              <div className="investor-decisions" style={{ marginTop: "28px" }}>
-                {options.map((option) => (
-                  <article className="investor-decision" key={option.title}>
-                    <h3>{option.title}</h3>
-                    <p>{option.body}</p>
-                  </article>
-                ))}
-              </div>
+              <p style={{ marginTop: "20px" }}>
+                <Link className="investor-text-link" to="/self-employed-mortgages-texas">
+                  Self-employed and asset-based home financing
+                </Link>
+              </p>
               <p style={{ marginTop: "24px" }}>
                 <a className="investor-text-link" href={APPLY_URL} target="_blank" rel="noopener noreferrer">
                   Ready now? Apply now

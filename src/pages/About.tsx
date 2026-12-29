@@ -34,8 +34,9 @@ const howIWork = [
     title: "Complex income",
     body:
       "Self-employed, 1099 and contract income are documented differently from a salary. For physicians, a signed contract and student debt are part of the picture.",
-    to: "/physician-loan-texas",
-    link: "Physician loans in Texas",
+    to: "/self-employed-mortgages-texas",
+    link: "Self-employed and asset-based home financing",
+    also: { to: "/physician-loan-texas", link: "Physician loans in Texas" },
   },
   {
     title: "Investors",
@@ -189,7 +190,7 @@ const AboutPage = () => (
           </div>
           <div>
             <ul className="cla-rows">
-              {howIWork.map(({ title, body, to, link }) => (
+              {howIWork.map(({ title, body, to, link, also }: { title: string; body: string; to: string; link: string; also?: { to: string; link: string } }) => (
                 <li key={title}>
                   <h3>{title}</h3>
                   <p>{body}</p>
@@ -198,6 +199,13 @@ const AboutPage = () => (
                       {link}
                     </Link>
                   </p>
+                  {also && (
+                    <p>
+                      <Link className="clh-link" to={also.to}>
+                        {also.link}
+                      </Link>
+                    </p>
+                  )}
                 </li>
               ))}
             </ul>

@@ -17,7 +17,7 @@ describe("site links", () => {
       ...partners.flatMap((l) => (l.to ? [l.to] : [])),
     ];
     expect(routes.size).toBeGreaterThan(30);
-    expect(links.filter((to) => !routes.has(to))).toEqual([]);
+    expect(links.filter((to) => !routes.has(to.split("#")[0]))).toEqual([]);
   });
 
   it("the header has the approved menu, in order", () => {
@@ -34,6 +34,31 @@ describe("site links", () => {
       "/investors", "/bridge-loans", "/commercial-real-estate-financing", "/assisted-living-financing",
     ]);
     expect(under("Specialty Financing")).toContain("/assisted-living-financing");
+  });
+
+  it("sends self-employed and asset-based readers to their own page and sections, not the investor page", () => {
+    const page = "/self-employed-mortgages-texas";
+    const specialty = SITE_NAV.find((item) => item.label === "Specialty Financing")?.children ?? [];
+    expect(specialty.find((c) => c.label === "Self-Employed and Business Owners")?.to).toBe(`${page}#business-income`);
+    expect(specialty.find((c) => c.label === "Asset-Based Financing")?.to).toBe(`${page}#asset-based`);
+    expect(specialty.map((c) => c.to)).not.toContain("/investors");
+    expect(SITE_NAV.filter((item) => item.to).map((item) => item.to)).not.toContain(page);
+    expect(specialties.find((s) => s.title === "Self-Employed & Business Owners")?.to).toBe(`${page}#business-income`);
+    expect(specialties.find((s) => s.title === "Asset-Based Financing")?.to).toBe(`${page}#asset-based`);
+    expect(specialties.find((s) => s.title === "Real Estate Investors")?.to).toBe("/investors");
+    expect(FOOTER_COLUMNS.flatMap((c) => c.links).map((l) => l.to)).toContain(page);
+
+    const source = readFileSync("src/pages/SelfEmployedMortgagesTexas.tsx", "utf8");
+    expect(source).toMatch(/id="business-income"/);
+    expect(source).toMatch(/id="asset-based"/);
+    expect(source).toContain("BOOKING_LINKS.discovery");
+    expect(source).not.toMatch(/\u2014|\d\s?%|no tax returns|guarantee/i);
+
+    // The investor page keeps DSCR and points owner-occupied readers to the dedicated page.
+    const investors = readFileSync("src/pages/Investors.tsx", "utf8");
+    expect(investors).toContain("DSCR");
+    expect(investors).toContain(page);
+    expect(investors).not.toMatch(/Asset-based qualification|Profit and loss \(P&L\)/);
   });
 
   it("gives Builders & Developers its own first-level page, never under Construction & Renovation", () => {
