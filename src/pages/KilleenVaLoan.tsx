@@ -438,7 +438,7 @@ const KilleenVaLoan = () => {
         </div>
       </section>
 
-      <NewsletterSignup />
+      <NewsletterSignup variant="buyer" />
 
       {/* ── 9. CLOSING CTA ──────────────────────────────────────────────────── */}
       <section style={{ backgroundColor: "var(--cl-stone)", ...sectionPad }}>

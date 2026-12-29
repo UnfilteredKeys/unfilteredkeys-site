@@ -79,3 +79,8 @@
 - [x] Add the One-Time Close experience section and lender questions to the primary-home area of Construction & Renovation.
 - [x] Add the Investors & Commercial menu and the bridge, commercial and assisted living pages with crosslinks, metadata and sitemap entries.
 - [x] Run tests, the full build and browser checks of menus, routes, overflow and booking targets with outside requests blocked.
+
+# Prelaunch newsletter, button and site audit
+- [x] Rewrite The Mortgage Brief signups per placement; soften the One-Time Close sentence; clarify calendar and Connect buttons.
+- [x] Audit built pages for links, metadata, sitemap, structured answers and footer disclosures; show the company website in the footer.
+- [x] Run tests, build and browser checks with the newsletter request mocked.

@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 
 type NewsletterSignupProps = {
-  variant?: "default" | "post" | "brief";
+  variant?: "default" | "post" | "brief" | "buyer";
   postSlug?: string;
 };
 
@@ -15,23 +15,35 @@ type SignupStatus = "idle" | "sending" | "pending" | "timeout";
 
 export const NEWSLETTER_RESPONSE_TIMEOUT_MS = 15000;
 
-const copy: Record<string, { kicker?: string; heading: string; subtext: string; button?: string }> = {
-  default: {
-    heading: "Go deeper than the blog.",
-    subtext:
-      "I share practical real estate financing insights for owners, investors, builders and referral partners. For example, how a rental property's income and expenses shape a financing conversation. No spam. Unsubscribe anytime.",
-  },
+export const NEWSLETTER_NAME = "The Mortgage Brief";
+const BUTTON = `Subscribe to ${NEWSLETTER_NAME}`;
+
+// Each placement leads with a real question and says what the newsletter covers. No cadence,
+// downloads or other promises: only what Shalanda actually writes about.
+const copy: Record<NonNullable<NewsletterSignupProps["variant"]>, { heading: string; subtext: string }> = {
+  // Homepage: owners, investors and builders.
   brief: {
-    kicker: "The Mortgage Brief",
-    button: "Subscribe to The Mortgage Brief",
-    heading: "Stay informed. Stay prepared.",
+    heading: "Will the rent cover more than the mortgage?",
     subtext:
-      "Practical real estate financing insights for owners, investors, builders and referral partners. For example, how a rental property's income and expenses shape a financing conversation.",
+      "In The Mortgage Brief, I walk through the numbers and questions I’d bring to a financing decision, from a rental’s monthly expenses to what to ask before signing a builder contract.",
   },
-  post: {
-    heading: "Want the full breakdown of this one?",
+  // Buyer and owner guides.
+  buyer: {
+    heading: "Is the monthly payment the whole cost of the home?",
     subtext:
-      "I share practical real estate financing insights for owners, investors, builders and referral partners, including how a rental property's income and expenses shape a financing conversation.",
+      "In The Mortgage Brief, I walk through the numbers I’d check before buying or refinancing, from property taxes and insurance to the cash you need at closing.",
+  },
+  // Blog index.
+  default: {
+    heading: "What would I ask before choosing this loan?",
+    subtext:
+      "In The Mortgage Brief, I work through real financing decisions: the numbers I’d check, the trade-offs I’d weigh and the questions I’d put to a lender.",
+  },
+  // End of an article.
+  post: {
+    heading: "Still weighing a decision like this one?",
+    subtext:
+      "In The Mortgage Brief, I walk through the numbers and questions I’d bring to decisions like the one in this article, whether you’re buying, refinancing or investing.",
   },
 };
 
@@ -41,7 +53,7 @@ export default function NewsletterSignup({ variant = "default", postSlug }: News
   const [email, setEmail] = useState("");
   const statusRef = useRef<SignupStatus>("idle");
   const timer = useRef<number | undefined>(undefined);
-  const { kicker, heading, subtext, button = "Send me the deep cut" } = copy[variant];
+  const { heading, subtext } = copy[variant];
 
   const update = (next: SignupStatus) => {
     statusRef.current = next;
@@ -79,7 +91,7 @@ export default function NewsletterSignup({ variant = "default", postSlug }: News
 
   return (
     <section className={`newsletter-signup${variant === "brief" ? " newsletter-signup--brief" : ""}`} aria-labelledby={headingId}>
-      {kicker && <p className="newsletter-signup__kicker">{kicker}</p>}
+      <p className="newsletter-signup__kicker">{NEWSLETTER_NAME}</p>
       <h2 id={headingId}>{heading}</h2>
       <p>{subtext}</p>
 
@@ -118,7 +130,7 @@ export default function NewsletterSignup({ variant = "default", postSlug }: News
             onChange={(event) => setEmail(event.target.value)}
           />
           <button type="submit" disabled={status === "sending"}>
-            {status === "timeout" ? "Try again" : button}
+            {status === "timeout" ? "Try again" : BUTTON}
           </button>
           {status === "timeout" && (
             <p className="newsletter-signup__error" role="alert">

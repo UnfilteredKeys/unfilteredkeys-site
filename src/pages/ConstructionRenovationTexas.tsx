@@ -196,7 +196,7 @@ export default function ConstructionRenovationTexas() {
                   Our team has successfully closed One-Time Close loans, so builder paperwork and financing coordination are familiar work. I help you prepare, line up your builder's documents with the loan file and explain each step in plain terms.
                 </p>
                 <p style={{ ...body, margin: "16px 0 0" }}>
-                  Some decisions are not mine to make. Depending on the program, the lender or its designated administrator decides builder approval and handles construction draws and inspections. I will tell you who holds each role for your loan before you commit. Experience helps with preparation. It is not a guarantee of approval, timing or outcome.
+                  Some decisions are not mine to make. Depending on the program, the lender or its designated administrator decides builder approval and handles construction draws and inspections. Ask me who holds each of those responsibilities for the loan you are considering. Experience helps with preparation. It is not a guarantee of approval, timing or outcome.
                 </p>
               </div>
             </div>

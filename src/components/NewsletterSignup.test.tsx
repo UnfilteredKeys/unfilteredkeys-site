@@ -49,7 +49,7 @@ describe("NewsletterSignup", () => {
 
   it("asks the visitor to check their inbox instead of claiming success when the frame loads", () => {
     render(<NewsletterSignup />);
-    const button = screen.getByRole("button", { name: "Send me the deep cut" });
+    const button = screen.getByRole("button", { name: "Subscribe to The Mortgage Brief" });
 
     fireEvent.submit(screen.getByRole("form"));
     expect(button).toBeDisabled();
@@ -78,7 +78,7 @@ describe("NewsletterSignup", () => {
     const form = screen.getByRole("form");
     expect(form).toHaveAttribute("action", KIT_ACTION);
     expect(screen.getByRole("textbox", { name: "Email address" })).toHaveValue("reader@example.com");
-    expect(screen.getByRole("button", { name: "Send me the deep cut" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Subscribe to The Mortgage Brief" })).toBeEnabled();
     expect(form.querySelector('input[name="fields[signup_post]"]')).toHaveValue("va-loan-military-allotment");
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
@@ -91,7 +91,7 @@ describe("NewsletterSignup", () => {
       vi.advanceTimersByTime(NEWSLETTER_RESPONSE_TIMEOUT_MS - 1);
     });
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Send me the deep cut" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Subscribe to The Mortgage Brief" })).toBeDisabled();
 
     act(() => {
       vi.advanceTimersByTime(1);
@@ -128,19 +128,33 @@ describe("NewsletterSignup", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
-  it("uses the post-specific heading and subtext for the post variant", () => {
-    render(<NewsletterSignup variant="post" />);
+  it("leads every placement with its own question and one Mortgage Brief signup action", () => {
+    const headings = {
+      brief: "Will the rent cover more than the mortgage?",
+      buyer: "Is the monthly payment the whole cost of the home?",
+      default: "What would I ask before choosing this loan?",
+      post: "Still weighing a decision like this one?",
+    } as const;
 
-    expect(screen.getByRole("heading", { name: "Want the full breakdown of this one?" })).toBeInTheDocument();
-    expect(screen.getByText("I share practical real estate financing insights for owners, investors, builders and referral partners, including how a rental property's income and expenses shape a financing conversation.")).toBeInTheDocument();
+    for (const [variant, heading] of Object.entries(headings)) {
+      const { unmount, container } = render(<NewsletterSignup variant={variant as keyof typeof headings} />);
+      expect(screen.getAllByRole("heading")).toHaveLength(1);
+      expect(screen.getByRole("heading", { name: heading })).toBeInTheDocument();
+      expect(screen.getAllByRole("button")).toHaveLength(1);
+      expect(screen.getByRole("button", { name: "Subscribe to The Mortgage Brief" })).toBeInTheDocument();
+      expect(screen.getByText(/^In The Mortgage Brief, I /)).toBeInTheDocument();
+      expect(screen.getByText(/Unsubscribe anytime\.$/)).toBeInTheDocument();
+      expect(container.textContent).not.toMatch(/—|weekly|monthly newsletter|every week|download/i);
+      unmount();
+    }
   });
 
-  it("labels the homepage brief button without changing the other variants", () => {
-    const { unmount } = render(<NewsletterSignup variant="brief" />);
-    expect(screen.getByRole("button", { name: "Subscribe to The Mortgage Brief" })).toBeInTheDocument();
-    unmount();
-
-    render(<NewsletterSignup variant="post" />);
-    expect(screen.getByRole("button", { name: "Send me the deep cut" })).toBeInTheDocument();
+  it("uses the approved homepage wording", () => {
+    render(<NewsletterSignup variant="brief" />);
+    expect(
+      screen.getByText(
+        "In The Mortgage Brief, I walk through the numbers and questions I’d bring to a financing decision, from a rental’s monthly expenses to what to ask before signing a builder contract.",
+      ),
+    ).toBeInTheDocument();
   });
 });

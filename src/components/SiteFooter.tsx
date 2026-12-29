@@ -108,6 +108,12 @@ const SiteFooter = () => (
               Keys by Shalanda is the personal brand of Shalanda Smith, operating under Secure Choice Lending, NMLS #1689518. Licensed in Texas by the Texas Department of Savings and Mortgage Lending.
             </p>
             <p className="mt-2">Company office: 1650 Spruce St., Suite 500, Riverside, CA 92507 · Serving homebuyers across all of Texas</p>
+            <p className="mt-2">
+              Company website:{" "}
+              <a className={darkLinkClass} href="https://securechoicelending.com" target="_blank" rel="noopener noreferrer">
+                securechoicelending.com
+              </a>
+            </p>
           </div>
 
           <div>

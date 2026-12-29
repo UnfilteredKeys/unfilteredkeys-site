@@ -33,7 +33,7 @@ export default function Index() {
                   Explore Your Options
                 </a>
                 <a className="clh-btn clh-btn--ghost" href={BOOKING_LINKS.discovery} {...external}>
-                  Let’s Talk
+                  Book a Free Call
                 </a>
               </div>
               <p className="clh-hero-note">NMLS #554554 · Secure Choice Lending · NMLS #1689518</p>
@@ -301,7 +301,7 @@ export default function Index() {
             </p>
             <div className="clh-actions">
               <a className="clh-btn clh-btn--primary" href={BOOKING_LINKS.discovery} {...external}>
-                Let’s Talk
+                Book a Free Call
               </a>
               <a className="clh-btn clh-btn--ghost" href={application} {...external}>
                 Apply Now

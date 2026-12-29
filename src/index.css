@@ -215,6 +215,8 @@
   .newsletter-signup__form { flex-direction: column; }
   .newsletter-signup__form input,
   .newsletter-signup__form button { width: 100%; }
+  /* The full newsletter name may need two lines on the narrowest phones. */
+  .newsletter-signup__form button { height: auto; min-height: 48px; padding: 10px 16px; white-space: normal; }
   /* Stacked layout: stop the field collapsing below its 48px height. */
   .newsletter-signup__form input { flex: none; }
 }

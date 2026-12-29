@@ -476,7 +476,7 @@ export default function VALoanTexas() {
         </div>
       </section>
 
-      <NewsletterSignup />
+      <NewsletterSignup variant="buyer" />
 
       <section className="va-cta">
         <div className="va-wrap">

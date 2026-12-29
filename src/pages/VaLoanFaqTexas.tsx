@@ -246,7 +246,7 @@ export default function VaLoanFaqTexas() {
         </section>
       ))}
 
-      <NewsletterSignup />
+      <NewsletterSignup variant="buyer" />
 
       {/* COPPER CTA */}
       <section style={{ background: "var(--cl-stone)", color: "var(--cl-charcoal)", padding: "72px 0" }}>

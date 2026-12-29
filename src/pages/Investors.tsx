@@ -39,13 +39,13 @@ const goals: Goal[] = [
     title: "Buy or refinance a rental",
     label: "First rental or next acquisition",
     body: "For a long-term rental or short-term rental, I start with the property's income, expenses and your plan for it. DSCR means debt service coverage ratio: a comparison of rental income with the property's loan payment and housing costs. It focuses on the property rather than your personal income; rent documentation and eligibility still need review.",
-    cta: "Discuss a rental",
+    cta: "Book a call about a rental",
   },
   {
     title: "Coordinate a growing portfolio",
     label: "Several properties, one strategy",
     body: "If you are buying or refinancing several properties, portfolio or blanket financing may be worth reviewing. A blanket structure can cover more than one property. I look at the properties together, including cash flow, ownership and how a future sale or refinance would affect the others.",
-    cta: "Discuss your portfolio",
+    cta: "Book a call about your portfolio",
   },
   {
     title: "Acquire, improve and choose the exit",
@@ -59,7 +59,7 @@ const goals: Goal[] = [
     title: "Evaluate a different property type",
     label: "Beyond a single rental home",
     body: "Select multifamily, mixed-use and small commercial scenarios may warrant a business-purpose financing review. I start with the property's use, income, condition and your exit plan rather than assuming it fits a residential rental program.",
-    cta: "Discuss the property",
+    cta: "Book a call about the property",
     related: [
       { to: "/commercial-real-estate-financing", label: "Commercial real estate financing" },
       { to: "/assisted-living-financing", label: "Assisted living facilities" },
