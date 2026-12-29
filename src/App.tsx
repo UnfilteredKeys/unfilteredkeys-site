@@ -37,6 +37,9 @@ const CopperasCoveVALoanPage = lazy(() => import("@/pages/CopperasCoveVALoan"));
 const ElPasoVALoanPage = lazy(() => import("@/pages/ElPasoVALoan"));
 const FirstTimeBuyersPage = lazy(() => import("@/pages/FirstTimeBuyers"));
 const InvestorsPage = lazy(() => import("@/pages/Investors"));
+const BridgeLoansPage = lazy(() => import("@/pages/BridgeLoans"));
+const CommercialRealEstateFinancingPage = lazy(() => import("@/pages/CommercialRealEstateFinancing"));
+const AssistedLivingFinancingPage = lazy(() => import("@/pages/AssistedLivingFinancing"));
 const FhaLoanTexasPage = lazy(() => import("@/pages/FhaLoanTexas"));
 const ConventionalLoanTexasPage = lazy(() => import("@/pages/ConventionalLoanTexas"));
 const DownPaymentAssistanceTexasPage = lazy(() => import("@/pages/DownPaymentAssistanceTexas"));
@@ -118,6 +121,9 @@ export const AppRoutes = () => (
               <Route path="/el-paso-va-loan" element={<ElPasoVALoanPage />} />
             <Route path="/first-time-buyers" element={<FirstTimeBuyersPage />} />
             <Route path="/investors" element={<InvestorsPage />} />
+            <Route path="/bridge-loans" element={<BridgeLoansPage />} />
+            <Route path="/commercial-real-estate-financing" element={<CommercialRealEstateFinancingPage />} />
+            <Route path="/assisted-living-financing" element={<AssistedLivingFinancingPage />} />
             <Route path="/fha-loan-texas" element={<FhaLoanTexasPage />} />
             <Route path="/conventional-loan-texas" element={<ConventionalLoanTexasPage />} />
             <Route path="/down-payment-assistance-texas" element={<DownPaymentAssistanceTexasPage />} />

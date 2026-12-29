@@ -79,6 +79,15 @@ export default function ConstructionRenovationTexas() {
     ["Exit", "How and when does construction financing convert to or get replaced by the permanent mortgage?"],
   ];
 
+  const otcQuestions = [
+    "Have you successfully closed One-Time Close loans before?",
+    "Is there a dedicated construction lending team, and who will I work with?",
+    "Who decides builder approval, and what will my builder need to provide?",
+    "Who manages construction draws and inspections, and how is each one requested?",
+    "What happens to the loan if construction is delayed?",
+    "Who is my contact after closing, while the home is being built?",
+  ];
+
   const process = [
     {
       title: "Start with the project, not the product",
@@ -172,6 +181,47 @@ export default function ConstructionRenovationTexas() {
           </div>
         </section>
 
+        <section id="one-time-close-experience" style={{ ...section, background: "var(--cl-stone)" }} aria-labelledby="otc-experience-heading">
+          <div style={inner}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "56px", alignItems: "start" }}>
+              <div>
+                <p style={eyebrow}>One-Time Close for your primary home</p>
+                <h2 id="otc-experience-heading" style={heading}>Experience matters when you're building a home</h2>
+              </div>
+              <div>
+                <p style={{ ...body, marginTop: 0, fontSize: "17px", color: "var(--cl-charcoal)" }}>
+                  Building a home asks more of a loan than buying one. I’m certified in One-Time Close financing and work alongside our dedicated internal construction lending team at Secure Choice Lending.
+                </p>
+                <p style={{ ...body, margin: "16px 0 0" }}>
+                  Our team has successfully closed One-Time Close loans, so builder paperwork and financing coordination are familiar work. I help you prepare, line up your builder's documents with the loan file and explain each step in plain terms.
+                </p>
+                <p style={{ ...body, margin: "16px 0 0" }}>
+                  Some decisions are not mine to make. Depending on the program, the lender or its designated administrator decides builder approval and handles construction draws and inspections. I will tell you who holds each role for your loan before you commit. Experience helps with preparation. It is not a guarantee of approval, timing or outcome.
+                </p>
+              </div>
+            </div>
+            <div style={{ marginTop: "48px", paddingTop: "32px", borderTop: "1px solid var(--cl-line)" }}>
+              <h3 id="otc-questions-heading" style={{ margin: "0 0 20px", color: "var(--cl-charcoal)", fontFamily: "'Lora', Georgia, serif", fontSize: "24px", lineHeight: 1.25 }}>
+                Questions to ask before choosing a construction lender
+              </h3>
+              <ol
+                aria-labelledby="otc-questions-heading"
+                style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "0 44px", margin: 0, padding: 0, listStyle: "none" }}
+              >
+                {otcQuestions.map((question, index) => (
+                  <li key={question} style={{ display: "grid", gridTemplateColumns: "32px minmax(0, 1fr)", gap: "10px", padding: "14px 0", borderBottom: "1px solid var(--cl-line)", color: "var(--cl-taupe-strong)", fontSize: "15px", lineHeight: 1.6 }}>
+                    <span aria-hidden="true" style={{ color: "var(--cl-cognac-ink)", fontSize: "12px", fontWeight: 700, lineHeight: "24px" }}>{String(index + 1).padStart(2, "0")}</span>
+                    <span>{question}</span>
+                  </li>
+                ))}
+              </ol>
+              <p style={{ ...body, margin: "24px 0 0", fontSize: "15px" }}>
+                This section is about a home you plan to live in. Spec homes and investor projects are a separate review, covered in the next section.
+              </p>
+            </div>
+          </div>
+        </section>
+
         <section style={{ ...section, background: "var(--cl-white)" }} aria-labelledby="builder-projects-heading">
           <div style={{ ...inner, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "56px", alignItems: "start" }}>
             <div>
@@ -194,7 +244,10 @@ export default function ConstructionRenovationTexas() {
                 Eligibility varies by property, program and state. Beyond Texas, only select business-purpose
                 opportunities may be considered for review. This is not a statement of program availability.
               </p>
-              <Link className="clh-link" to="/investors">Explore investor financing goals</Link>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 28px" }}>
+                <Link className="clh-link" to="/investors">Explore investor financing goals</Link>
+                <Link className="clh-link" to="/bridge-loans">How a bridge loan review works</Link>
+              </div>
             </div>
           </div>
         </section>

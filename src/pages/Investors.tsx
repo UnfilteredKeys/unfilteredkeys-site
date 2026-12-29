@@ -25,7 +25,16 @@ const options = [
   },
 ];
 
-const goals = [
+type Goal = {
+  title: string;
+  label: string;
+  body: string;
+  cta: string;
+  to?: string;
+  related?: { to: string; label: string }[];
+};
+
+const goals: Goal[] = [
   {
     title: "Buy or refinance a rental",
     label: "First rental or next acquisition",
@@ -44,12 +53,17 @@ const goals = [
     body: "Short-term bridge financing may be considered for acquisition or a transition to sale or rental after rehab. That is separate from financing the rehab itself. For a fix-and-flip, I review the purchase, work budget and planned sale together; any rehab funding must be confirmed separately. Spec and ground-up projects need a construction review.",
     to: "/construction-renovation-loans-texas",
     cta: "Explore builder and construction planning",
+    related: [{ to: "/bridge-loans", label: "How a bridge loan review works" }],
   },
   {
     title: "Evaluate a different property type",
     label: "Beyond a single rental home",
     body: "Select multifamily, mixed-use and small commercial scenarios may warrant a business-purpose financing review. I start with the property's use, income, condition and your exit plan rather than assuming it fits a residential rental program.",
     cta: "Discuss the property",
+    related: [
+      { to: "/commercial-real-estate-financing", label: "Commercial real estate financing" },
+      { to: "/assisted-living-financing", label: "Assisted living facilities" },
+    ],
   },
 ];
 
@@ -266,6 +280,9 @@ const InvestorsPage = () => {
                     ) : (
                       <a className="investor-text-link" href={CALL_URL} target="_blank" rel="noopener noreferrer">{goal.cta}</a>
                     )}
+                    {goal.related?.map((link) => (
+                      <Link className="investor-text-link" to={link.to} key={link.to}>{link.label}</Link>
+                    ))}
                   </div>
                 </article>
               ))}

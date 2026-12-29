@@ -117,6 +117,21 @@ export const seoMeta = {
     description: "Explore Texas rental and portfolio goals, DSCR, bridge and project financing considerations with Shalanda. Eligibility varies by property, program and state.",
     canonical: "/investors",
   },
+  bridgeLoans: {
+    title: "Bridge Loans for Investment Property | Keys by Shalanda",
+    description: "Short-term bridge financing review for an investment purchase or a transition after rehab, built around the exit plan. Eligibility varies by program and state.",
+    canonical: "/bridge-loans",
+  },
+  commercialRealEstate: {
+    title: "Commercial Real Estate Financing | Keys by Shalanda",
+    description: "Financing review for select multifamily, mixed-use, office, retail, warehouse and self-storage properties. Eligibility varies by property, program and state.",
+    canonical: "/commercial-real-estate-financing",
+  },
+  assistedLiving: {
+    title: "Assisted Living Facility Financing | Keys by Shalanda",
+    description: "Purchase or refinance review for select residential assisted living homes of 1 to 4 units that keep their residential character. Eligibility varies by state.",
+    canonical: "/assisted-living-financing",
+  },
   fhaLoanTexas: {
     title: "FHA Loans in Texas | Compare Costs and Options | Keys by Shalanda",
     description: "Compare Texas FHA financing with conventional and VA options based on total cost, mortgage insurance, property standards, cash to close, and long-term plans.",

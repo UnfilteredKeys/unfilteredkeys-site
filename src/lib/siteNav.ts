@@ -34,7 +34,15 @@ export const SITE_NAV: NavItem[] = [
       { to: "/mortgage-review", label: "Mortgage Review" },
     ],
   },
-  { label: "Investors", to: "/investors" },
+  {
+    label: "Investors & Commercial",
+    children: [
+      { to: "/investors", label: "DSCR and Portfolio Financing" },
+      { to: "/bridge-loans", label: "Bridge Loans" },
+      { to: "/commercial-real-estate-financing", label: "Commercial Real Estate" },
+      { to: "/assisted-living-financing", label: "Assisted Living Facilities" },
+    ],
+  },
   {
     label: "Specialty Financing",
     children: [
@@ -42,6 +50,7 @@ export const SITE_NAV: NavItem[] = [
       { to: "/construction-renovation-loans-texas", label: "Construction and Renovation" },
       { to: "/physician-loan-texas", label: "Physician Loans" },
       { to: "/investors", label: "Asset-Based Financing" },
+      { to: "/assisted-living-financing", label: "Assisted Living Facilities" },
     ],
   },
   { label: "For Partners", to: "/agents" },

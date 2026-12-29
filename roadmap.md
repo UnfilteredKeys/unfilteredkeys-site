@@ -74,3 +74,8 @@
 - [x] Update existing homepage investor copy, investor goals, construction connections, newsletter and About copy.
 - [x] Verify changed routes and every newsletter placement at 320, 430, 820 and 1280; confirm links, metadata, navigation and no overflow with external requests blocked.
 - [x] Pass 100 tests and production build (52 pages plus 404); keep this draft unpublished.
+
+# One-Time Close experience and Investors & Commercial pages
+- [x] Add the One-Time Close experience section and lender questions to the primary-home area of Construction & Renovation.
+- [x] Add the Investors & Commercial menu and the bridge, commercial and assisted living pages with crosslinks, metadata and sitemap entries.
+- [x] Run tests, the full build and browser checks of menus, routes, overflow and booking targets with outside requests blocked.

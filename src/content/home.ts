@@ -17,7 +17,7 @@ export const paths: HomeLink[] = [
 ];
 
 // Only offerings already described on an existing page. Self-employed, investor and
-// asset-based financing all live on /investors until they have pages of their own.
+// asset-based financing all live on /investors; bridge, commercial and assisted living have their own pages.
 export const specialties: HomeLink[] = [
   { label: "Service-earned benefit", title: "VA & Military", body: "Guidance built around entitlement, military income, PCS timing and the full value of your benefit.", to: "/va-loan-texas", cta: "Explore VA loans" },
   { label: "Flexible income paths", title: "Self-Employed & Business Owners", body: "Bank statement and other documentation paths for income that does not fit neatly in a box.", to: "/investors", cta: "Explore self-employed options" },

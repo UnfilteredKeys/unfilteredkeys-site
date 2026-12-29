@@ -21,7 +21,7 @@ describe("site links", () => {
 
   it("the header has the approved menu, in order", () => {
     expect(SITE_NAV.map((item) => item.label)).toEqual([
-      "Buy a Home", "VA & Military", "Refinance", "Investors", "Specialty Financing", "For Partners", "Resources", "About",
+      "Buy a Home", "VA & Military", "Refinance", "Investors & Commercial", "Specialty Financing", "For Partners", "Resources", "About",
     ]);
   });
 
@@ -29,5 +29,9 @@ describe("site links", () => {
     const under = (label: string) => (SITE_NAV.find((item) => item.label === label)?.children ?? []).map((c) => c.to);
     expect(under("Refinance")).toEqual(["/refinance", "/mortgage-review"]);
     expect(under("Buy a Home")).toContain("/second-look");
+    expect(under("Investors & Commercial")).toEqual([
+      "/investors", "/bridge-loans", "/commercial-real-estate-financing", "/assisted-living-financing",
+    ]);
+    expect(under("Specialty Financing")).toContain("/assisted-living-financing");
   });
 });
