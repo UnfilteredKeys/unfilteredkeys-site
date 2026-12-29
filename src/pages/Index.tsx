@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
-import NewsletterSignup from "@/components/NewsletterSignup";
+import MortgageBriefInvite from "@/components/MortgageBriefInvite";
 import { seoMeta } from "@/lib/seoData";
 import { BOOKING_LINKS } from "@/lib/bookingLinks";
 import { formatPostDate, sortedPosts } from "@/content/posts";
@@ -286,7 +286,7 @@ export default function Index() {
         </section>
 
         <div className="clh-newsletter">
-          <NewsletterSignup variant="brief" />
+          <MortgageBriefInvite variant="brief" />
         </div>
 
         <section className="clh-section clh-final" aria-labelledby="clh-final-heading">

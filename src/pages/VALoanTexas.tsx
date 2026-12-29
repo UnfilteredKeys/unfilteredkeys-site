@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
-import NewsletterSignup from "@/components/NewsletterSignup";
+import MortgageBriefInvite from "@/components/MortgageBriefInvite";
 import { seoMeta } from "@/lib/seoData";
 import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
@@ -476,7 +476,7 @@ export default function VALoanTexas() {
         </div>
       </section>
 
-      <NewsletterSignup variant="buyer" />
+      <MortgageBriefInvite variant="buyer" />
 
       <section className="va-cta">
         <div className="va-wrap">

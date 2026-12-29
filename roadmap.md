@@ -84,3 +84,9 @@
 - [x] Rewrite The Mortgage Brief signups per placement; soften the One-Time Close sentence; clarify calendar and Connect buttons.
 - [x] Audit built pages for links, metadata, sitemap, structured answers and footer disclosures; show the company website in the footer.
 - [x] Run tests, build and browser checks with the newsletter request mocked.
+
+# Newsletter off Kit, toward SCL Connect
+- [x] Remove every Kit signup form and script (newsletter block, Guide, Playbook) and show The Mortgage Brief article invitation instead.
+- [x] Add the single off-by-default setting for a verified SCL Connect newsletter page, with strict address checks and tests.
+- [ ] Waiting on Secure Choice Lending: a public SCL Connect newsletter opt-in page for Shalanda (none exists on her Connect page as of 2026-12-29).
+- [ ] Waiting on Shalanda: a rebranded 90-Day Playbook PDF (the current file still says Unfiltered Keys and omits the company NMLS) before the playbook download returns.

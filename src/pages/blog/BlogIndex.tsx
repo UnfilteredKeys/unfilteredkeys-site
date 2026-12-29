@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
-import NewsletterSignup from "@/components/NewsletterSignup";
+import MortgageBriefInvite from "@/components/MortgageBriefInvite";
 import { formatPostDate, sortedPosts } from "@/content/posts";
 
 export default function BlogIndex() {
@@ -19,7 +19,7 @@ export default function BlogIndex() {
           <p className="mt-4 text-lg leading-relaxed text-[color:var(--cl-taupe-strong)]">Real talk on VA loans and buying a home in Texas. The stuff lenders don't say out loud.</p>
         </div>
       </section>
-      <NewsletterSignup />
+      <MortgageBriefInvite />
       <section className="mx-auto max-w-[760px] px-6 py-12 md:py-16">
         <ul className="space-y-6">
           {list.map((post) => (

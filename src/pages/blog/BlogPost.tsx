@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import SEO from "@/components/SEO";
-import NewsletterSignup from "@/components/NewsletterSignup";
+import MortgageBriefInvite from "@/components/MortgageBriefInvite";
 import PostRichText from "@/components/PostRichText";
 import NotFound from "@/pages/NotFound";
 import { formatPostDate, getPost } from "@/content/posts";
@@ -82,7 +82,7 @@ export default function BlogPost() {
           {post.disclaimer && <p className="pt-4 text-sm italic leading-relaxed text-[color:var(--cl-taupe-strong)]">{post.disclaimer}</p>}
         </div>
 
-        <NewsletterSignup variant="post" postSlug={post.slug} />
+        <MortgageBriefInvite variant="post" />
 
         <aside className="mt-12 border-t-2 border-[color:var(--cl-cognac)] bg-[var(--cl-stone)] p-7 text-[color:var(--cl-charcoal)] md:p-9">
           <h2 className="font-['Lora',serif] text-2xl font-bold">Let's Look at Your File Together</h2>

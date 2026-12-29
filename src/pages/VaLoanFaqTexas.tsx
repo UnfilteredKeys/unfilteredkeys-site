@@ -1,6 +1,6 @@
 import { useState } from "react";
 import SEO from "@/components/SEO";
-import NewsletterSignup from "@/components/NewsletterSignup";
+import MortgageBriefInvite from "@/components/MortgageBriefInvite";
 import { seoMeta } from "@/lib/seoData";
 import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
@@ -246,7 +246,7 @@ export default function VaLoanFaqTexas() {
         </section>
       ))}
 
-      <NewsletterSignup variant="buyer" />
+      <MortgageBriefInvite variant="buyer" />
 
       {/* COPPER CTA */}
       <section style={{ background: "var(--cl-stone)", color: "var(--cl-charcoal)", padding: "72px 0" }}>

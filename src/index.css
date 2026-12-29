@@ -114,7 +114,7 @@
   .hva-actions { flex-direction: row; flex-wrap: wrap; }
 }
 
-/* Reusable Kit newsletter signup: scoped editorial palette and typography. */
+/* The Mortgage Brief block: scoped editorial palette and typography. */
 .newsletter-signup {
   --newsletter-background: var(--cl-tint);
   --newsletter-foreground: var(--cl-charcoal);
@@ -146,79 +146,37 @@
   font-size: 16px;
   line-height: 1.7;
 }
-.newsletter-signup__form {
+.newsletter-signup__actions {
   display: flex;
-  align-items: stretch;
-  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
   margin-top: 24px;
 }
-.newsletter-signup__form input {
+.newsletter-signup a.newsletter-signup__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   box-sizing: border-box;
-  flex: 1;
-  min-width: 0;
-  height: 48px;
-  padding: 0 16px;
-  border: 1px solid #837E75;
-  border-radius: 0;
-  background: var(--cl-white);
-  color: var(--newsletter-foreground);
-  font: 16px "Outfit", system-ui, sans-serif;
-}
-.newsletter-signup__form button {
-  flex-shrink: 0;
-  height: 48px;
-  padding: 0 20px;
-  border: 0;
-  border-radius: 0;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 10px 20px;
   background: var(--newsletter-accent);
   color: var(--cl-white);
-  font: 600 16px "Outfit", system-ui, sans-serif;
-  white-space: nowrap;
-  cursor: pointer;
+  font: 600 16px/1.3 "Outfit", system-ui, sans-serif;
+  text-align: center;
+  text-decoration: none;
 }
-.newsletter-signup__form button:hover { background: var(--cl-olive-deep); }
-.newsletter-signup__form button:disabled { opacity: 0.65; cursor: wait; }
-.newsletter-signup__form input:focus-visible,
-.newsletter-signup__form button:focus-visible {
-  outline: 2px solid var(--cl-olive);
-  outline-offset: 3px;
-}
-.newsletter-signup__consent {
+.newsletter-signup a.newsletter-signup__cta:hover { background: var(--cl-olive-deep); color: var(--cl-white); }
+.newsletter-signup a.newsletter-signup__cta:focus-visible { outline: 2px solid var(--cl-olive); outline-offset: 3px; }
+.newsletter-signup > p.newsletter-signup__note {
   margin: 12px 0 0;
   color: var(--cl-taupe-strong);
   font-size: 13px;
   line-height: 1.5;
 }
-.newsletter-signup__success {
-  margin: 24px 0 0;
-  color: var(--newsletter-foreground);
-  font-weight: 600;
-  line-height: 1.6;
-}
-.newsletter-signup__success p { margin: 0; }
-.newsletter-signup__success .newsletter-signup__retry { margin-top: 10px; font-size: 14px; font-weight: 400; }
-.newsletter-signup__retry button {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-.newsletter-signup__retry button:focus-visible { outline: 2px solid var(--cl-olive); outline-offset: 3px; }
-.newsletter-signup__form--has-error { flex-wrap: wrap; }
-.newsletter-signup__error { flex-basis: 100%; margin: 0; color: #8a1f11; font-size: 14px; font-weight: 600; line-height: 1.5; }
 @media (max-width: 599px) {
-  .newsletter-signup__form { flex-direction: column; }
-  .newsletter-signup__form input,
-  .newsletter-signup__form button { width: 100%; }
-  /* The full newsletter name may need two lines on the narrowest phones. */
-  .newsletter-signup__form button { height: auto; min-height: 48px; padding: 10px 16px; white-space: normal; }
-  /* Stacked layout: stop the field collapsing below its 48px height. */
-  .newsletter-signup__form input { flex: none; }
+  .newsletter-signup a.newsletter-signup__cta { width: 100%; }
 }
 @media (max-width: 520px) {
   .newsletter-signup { width: min(640px, calc(100% - 32px)); margin: 40px auto; }
@@ -526,11 +484,9 @@ footer p.site-footer-statement {
 .newsletter-signup--brief > * { grid-column: 1; }
 .newsletter-signup > p.newsletter-signup__kicker { margin: 0 0 16px; color: var(--cl-cognac-ink); font-size: 12px; font-weight: 600; letter-spacing: 0.18em; line-height: 1.4; text-transform: uppercase; }
 .newsletter-signup--brief > p:not([class]) { color: var(--cl-taupe); }
-.newsletter-signup--brief .newsletter-signup__form, .newsletter-signup--brief .newsletter-signup__success { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin-top: 0; }
-.newsletter-signup--brief .newsletter-signup__consent { grid-column: 2; grid-row: 3; align-self: start; }
-.newsletter-signup--brief .newsletter-signup__form :is(input, button) { border-radius: 0; }
+.newsletter-signup--brief .newsletter-signup__actions { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin-top: 0; }
+.newsletter-signup--brief > p.newsletter-signup__note { grid-column: 2; grid-row: 3; align-self: start; }
 .cl-home .newsletter-signup { --newsletter-background: var(--cl-ivory); --newsletter-foreground: var(--cl-charcoal); --newsletter-accent: var(--cl-olive); --newsletter-border: var(--cl-charcoal); border-radius: 0; }
-.cl-home .newsletter-signup__form button:hover { background: var(--cl-olive-deep); }
 
 .clh-final { background: var(--cl-stone); text-align: center; }
 .clh-final .clh-h2, .clh-final .clh-lede { margin-left: auto; margin-right: auto; }
@@ -618,8 +574,8 @@ footer p.site-footer-statement {
   .clh-path:nth-child(-n + 2) { border-bottom: 1px solid var(--cl-line); }
   .clh-partner-grid, .clh-post-grid, .clh-advisory-grid { grid-template-columns: 1fr; }
   .cl-home .newsletter-signup--brief { grid-template-columns: 1fr; }
-  .newsletter-signup--brief .newsletter-signup__form, .newsletter-signup--brief .newsletter-signup__success, .newsletter-signup--brief .newsletter-signup__consent { grid-column: 1; grid-row: auto; }
-  .newsletter-signup--brief .newsletter-signup__form, .newsletter-signup--brief .newsletter-signup__success { margin-top: 24px; }
+  .newsletter-signup--brief .newsletter-signup__actions, .newsletter-signup--brief > p.newsletter-signup__note { grid-column: 1; grid-row: auto; }
+  .newsletter-signup--brief .newsletter-signup__actions { margin-top: 24px; }
 }
 @media (max-width: 600px) {
   .clh-wrap { width: calc(100% - 36px); }
@@ -825,10 +781,9 @@ html.ua-high-contrast, html.ua-high-contrast .cl-theme {
 html.ua-high-contrast footer [class*="text-white/60"] { color: rgba(255, 255, 255, 0.9); }
 html.ua-high-contrast .cl-theme main :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline-color: var(--cl-olive); }
 
-/* Larger text must not let the newsletter's no-wrap button set a wider mobile grid track. */
+/* Larger text must not let The Mortgage Brief link set a wider mobile grid track. */
 html.ua-large-text .newsletter-signup--brief > *,
-html.ua-large-text .newsletter-signup__form { min-width: 0; max-width: 100%; }
-html.ua-large-text .newsletter-signup__form button { height: auto; min-height: 48px; white-space: normal; }
+html.ua-large-text .newsletter-signup__actions { min-width: 0; max-width: 100%; }
 @media (max-width: 720px) {
   html.ua-large-text .cl-home .newsletter-signup--brief { grid-template-columns: minmax(0, 1fr); }
 }

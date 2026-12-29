@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
-import NewsletterSignup from "@/components/NewsletterSignup";
+import MortgageBriefInvite from "@/components/MortgageBriefInvite";
 import { seoMeta } from "@/lib/seoData";
 import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
@@ -438,7 +438,7 @@ const KilleenVaLoan = () => {
         </div>
       </section>
 
-      <NewsletterSignup variant="buyer" />
+      <MortgageBriefInvite variant="buyer" />
 
       {/* ── 9. CLOSING CTA ──────────────────────────────────────────────────── */}
       <section style={{ backgroundColor: "var(--cl-stone)", ...sectionPad }}>
