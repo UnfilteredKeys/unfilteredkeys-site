@@ -50,7 +50,6 @@ export const SITE_NAV: NavItem[] = [
       { to: "/construction-renovation-loans-texas", label: "Construction and Renovation" },
       { to: "/physician-loan-texas", label: "Physician Loans" },
       { to: "/self-employed-mortgages-texas#asset-based", label: "Asset-Based Financing" },
-      { to: "/assisted-living-financing", label: "Assisted Living Facilities" },
     ],
   },
   { label: "Builders & Developers", to: "/builders-developers" },

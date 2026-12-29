@@ -33,7 +33,7 @@ describe("site links", () => {
     expect(under("Investors & Commercial")).toEqual([
       "/investors", "/bridge-loans", "/commercial-real-estate-financing", "/assisted-living-financing",
     ]);
-    expect(under("Specialty Financing")).toContain("/assisted-living-financing");
+    expect(under("Specialty Financing")).not.toContain("/assisted-living-financing");
   });
 
   it("sends self-employed and asset-based readers to their own page and sections, not the investor page", () => {
