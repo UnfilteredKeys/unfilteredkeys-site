@@ -60,7 +60,7 @@ export default function Agents() {
       <ConnectButton label="Get access to Connect" />
     </Section>
     <section className="hva-section hva-dark"><div className="hva-container">
-      <h2 className="hva-heading">Let's talk about your next VA buyer.</h2>
+      <h2 className="hva-heading">Let's talk about your next buyer.</h2>
       <ConnectButton label="Open my Secure Choice Connect page" />
       <p className="mt-5">Call or text: <a className="hva-contact" href="tel:2549359331">254-935-9331</a></p>
     </div></section>
