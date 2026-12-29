@@ -22,11 +22,11 @@ const CATEGORIES: Category[] = [
     title: "Roof & Structure",
     Icon: Home,
     items: [
-      { id: "r1", label: "Roof has at least 2 years of remaining life", flag: "Common VA call-out — missing/curled shingles often flagged." },
+      { id: "r1", label: "Roof protects the home from moisture and remains serviceable", flag: "VA does not specify a fixed two-year remaining-life minimum. Note visible deterioration or missing shingles." },
       { id: "r2", label: "No active leaks, sagging, or water staining" },
       { id: "r3", label: "Foundation is free of major cracks or shifting" },
       { id: "r4", label: "Soffits, fascia, and eaves are intact" },
-      { id: "r5", label: "Exterior siding has no exposed wood or rot", flag: "VA frequently calls out chipped/peeling paint on pre-1978 homes (lead paint)." },
+      { id: "r5", label: "Exterior siding has no exposed wood or rot", flag: "Report deteriorated paint and suspected lead hazards. Applicable repair requirements depend on the property age and observed condition." },
     ],
   },
   {
@@ -35,9 +35,9 @@ const CATEGORIES: Category[] = [
     Icon: Zap,
     items: [
       { id: "e1", label: "Electrical panel is functional and properly labeled" },
-      { id: "e2", label: "No exposed or frayed wiring", flag: "Knob-and-tube or aluminum wiring is a common deal-breaker." },
+      { id: "e2", label: "No exposed or frayed wiring", flag: "Older wiring is a reason to seek qualified advice; visible safety defects matter, not the wiring type alone." },
       { id: "e3", label: "All outlets and switches operate normally" },
-      { id: "e4", label: "GFCI outlets present in kitchen, baths, garage, and exterior" },
+      { id: "e4", label: "Check GFCI protection where applicable; confirm local requirements" },
     ],
   },
   {
@@ -57,9 +57,9 @@ const CATEGORIES: Category[] = [
     title: "Heating & Cooling",
     Icon: Wind,
     items: [
-      { id: "h1", label: "Permanent heat source in every living area", flag: "Space heaters do NOT satisfy VA heat requirements." },
-      { id: "h2", label: "Heating system reaches at least 50°F in all rooms" },
-      { id: "h3", label: "AC system functional (required in most Texas markets)" },
+      { id: "h1", label: "Heating is permanently installed where required", flag: "Heating may not be required in mild climates. Confirm local VA requirements." },
+      { id: "h2", label: "Required heating can maintain 50°F in areas with plumbing" },
+      { id: "h3", label: "If air conditioning is installed, it works" },
       { id: "h4", label: "No visible rust, leaks, or carbon-monoxide hazards" },
     ],
   },
@@ -69,9 +69,9 @@ const CATEGORIES: Category[] = [
     Icon: ShieldCheck,
     items: [
       { id: "s1", label: "Safe, all-weather access road to the property" },
-      { id: "s2", label: "Handrails present on stairs with 3+ steps", flag: "Missing handrails are one of the most common VA repair items." },
+      { id: "s2", label: "Check stairs and handrails for safety", flag: "Confirm any applicable local requirements and appraisal conditions." },
       { id: "s3", label: "Smoke detectors installed in required locations" },
-      { id: "s4", label: "No wood-destroying insect (termite) damage", flag: "Termite inspection (Form NPMA-33) required in most Texas counties." },
+      { id: "s4", label: "No wood-destroying insect (termite) damage", flag: "VA lists all of Texas for wood-destroying insect information. Ask your lender which inspection documentation and exceptions apply." },
       { id: "s5", label: "Property free of environmental hazards" },
     ],
   },
@@ -179,7 +179,7 @@ export default function VaAppraisalChecklist() {
     <>
       <SEO
         title="VA Appraisal Checklist — MPR Guide for Texas | Keys by Shalanda"
-        description="The complete VA Minimum Property Requirements checklist for Texas veterans and agents. Share it before the inspection to know what the VA appraiser will flag."
+        description="A VA appraisal readiness checklist for Texas veterans and agents. Use it alongside a home inspection; actual appraisal and lender requirements may differ."
         canonical="/va-appraisal-checklist"
       />
 
@@ -212,7 +212,7 @@ export default function VaAppraisalChecklist() {
             Know What the Appraiser Is Looking For Before Closing Day
           </p>
           <p style={{ color: "var(--cl-charcoal)", opacity: 0.75, fontSize: "1.05rem", lineHeight: 1.6, maxWidth: 680, margin: "0 auto" }}>
-            VA appraisers check Minimum Property Requirements on every home. Use this list alongside your inspection report so nothing catches you off guard.
+            VA appraisers consider Minimum Property Requirements (MPRs). Use this list alongside your home inspection to identify questions and possible concerns before closing.
           </p>
         </div>
       </section>
@@ -224,14 +224,14 @@ export default function VaAppraisalChecklist() {
             How Veterans and Agents Use This Checklist
           </h2>
           <p style={{ color: "var(--cl-taupe-strong)", fontSize: "1.02rem", lineHeight: 1.7, margin: 0 }}>
-            This checklist is built around the VA's Minimum Property Requirements — the standards every home must meet before a VA loan can close. It is designed to be shared: send it to your agent before you make an offer, walk through it during your inspection period, and use it as a reference when requesting seller repairs. Agents who receive it know exactly what the VA appraiser will flag — which means repair requests land with documentation behind them, not just buyer preferences.
+            This preparation checklist combines VA Minimum Property Requirements with practical home inspection questions. Share it with your agent before making an offer and use it during your inspection period. It is not a complete list of VA rules, and checking an item does not establish VA approval. Local requirements, lender policies and the specific property may affect the review.
           </p>
 
           <h3 style={{ fontFamily: heading, color: "var(--cl-charcoal)", fontSize: "1.4rem", fontWeight: 700, lineHeight: 1.3, marginTop: 36, marginBottom: 12 }}>
             After Your Inspection
           </h3>
           <p style={{ color: "var(--cl-taupe-strong)", fontSize: "1.02rem", lineHeight: 1.7, margin: 0 }}>
-            Once you have your inspection report, match each flagged item to the checklist. Any item that appears on both your inspection report and this checklist is a VA requirement — not a negotiating point. Sellers and their agents understand the distinction. Present it that way.
+            Use your inspection report to identify concerns and discuss them with your agent and lender. Not every inspection finding is a VA-required repair. The VA appraisal and Notice of Value identify applicable appraisal conditions. Separate those conditions from repairs you choose to negotiate.
           </p>
         </div>
       </section>
@@ -536,11 +536,11 @@ export default function VaAppraisalChecklist() {
         >
           <div>
             <h2 style={{ fontFamily: heading, color: "var(--cl-charcoal)", fontSize: 16, fontWeight: 700, margin: "0 0 10px", borderBottom: `1px solid var(--cl-charcoal)`, paddingBottom: 4 }}>
-              Items Confirmed ✓
+              Items Marked Reviewed ✓
             </h2>
             <ul style={{ listStyle: "none", padding: 0, margin: 0, fontFamily: body, fontSize: 12, color: "var(--cl-charcoal)" }}>
               {confirmedItems.length === 0 ? (
-                <li style={{ padding: "4px 0", opacity: 0.7 }}>None confirmed.</li>
+                <li style={{ padding: "4px 0", opacity: 0.7 }}>None marked reviewed.</li>
               ) : (
                 confirmedItems.map((i) => (
                   <li key={i.id} style={{ padding: "4px 0" }}>
@@ -552,11 +552,11 @@ export default function VaAppraisalChecklist() {
           </div>
           <div>
             <h2 style={{ fontFamily: heading, color: "var(--cl-cognac-ink)", fontSize: 16, fontWeight: 700, margin: "0 0 10px", borderBottom: `1px solid var(--cl-cognac)`, paddingBottom: 4 }}>
-              Items Requiring Seller Attention
+              Items Still to Review
             </h2>
             <ul style={{ listStyle: "none", padding: 0, margin: 0, fontFamily: body, fontSize: 12, color: "var(--cl-cognac-ink)" }}>
               {pendingItems.length === 0 ? (
-                <li style={{ padding: "4px 0", opacity: 0.7 }}>None — all items confirmed.</li>
+                <li style={{ padding: "4px 0", opacity: 0.7 }}>All items marked reviewed.</li>
               ) : (
                 pendingItems.map((i) => (
                   <li key={i.id} style={{ padding: "4px 0" }}>
@@ -569,7 +569,7 @@ export default function VaAppraisalChecklist() {
         </div>
 
         <div style={{ borderTop: `1px solid var(--cl-charcoal)`, paddingTop: 12, fontFamily: body, fontSize: 10, color: "var(--cl-charcoal)", lineHeight: 1.5 }}>
-          Generated by Keys by Shalanda — shalandasmith.com | Shalanda Smith NMLS #554554 | Secure Choice Lending NMLS #1689518 | This report is based on buyer's visual review and does not constitute a professional inspection or appraisal.
+          Generated by Keys by Shalanda — shalandasmith.com | Shalanda Smith NMLS #554554 | Secure Choice Lending NMLS #1689518 | This report reflects the buyer's own review, not a professional inspection, VA appraisal, Notice of Value or determination of required repairs.
         </div>
       </div>
     </>

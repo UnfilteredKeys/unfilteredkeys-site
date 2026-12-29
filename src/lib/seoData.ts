@@ -3,8 +3,8 @@
 
 export const seoMeta = {
   home: {
-    title: "Texas Mortgage Loans | VA, FHA & Conventional | Keys by Shalanda",
-    description: "Clear Texas mortgage guidance for VA, FHA, conventional, physician, construction, and investor loans. Compare the structure, cost, and trade-offs before you commit.",
+    title: "Texas Mortgage Guidance for Buyers, Builders & Investors | Keys by Shalanda",
+    description: "Explore Texas homebuying, construction and real estate investment financing with Shalanda Smith, Senior Loan Originator at Secure Choice Lending.",
     canonical: "/",
   },
   secondLook: {
@@ -29,7 +29,7 @@ export const seoMeta = {
   },
   about: {
     title: "About Shalanda Smith | Senior Loan Originator | Keys by Shalanda",
-    description: "Meet Shalanda Smith, Senior Loan Originator at Secure Choice Lending (NMLS #554554), serving Texas VA and Central Texas military buyers. Real advice, no fluff.",
+    description: "Meet Shalanda Smith (NMLS #554554), Senior Loan Originator at Secure Choice Lending, providing financing guidance for homebuyers, builders and real estate investors.",
     canonical: "/about",
   },
   guide: {

@@ -1,12 +1,12 @@
 # Keys by Shalanda
 
-> Texas home financing with Shalanda Smith, Senior Loan Originator at Secure Choice Lending, specializing in VA loans, physician loans, and home purchase financing for military families and first-time buyers across Texas.
+> Mortgage guidance for homebuyers, builders and investors with Shalanda Smith, Senior Loan Originator at Secure Choice Lending.
 
-Keys by Shalanda is the personal marketing brand and website of Shalanda Smith (NMLS #554554), who works for Secure Choice Lending (NMLS #1689518). The site provides loan program information, mortgage calculators, educational guides, and application tools for homebuyers and refinancers in Texas — with deep expertise in VA loans for military families stationed at Fort Hood and across Central Texas.
+Keys by Shalanda is the personal marketing brand and website of Shalanda Smith (NMLS #554554), who works for Secure Choice Lending (NMLS #1689518). The site offers financing guidance, calculators and educational resources for Texas homebuyers, homeowners, builders and investors, including VA resources for eligible military families and veterans. Beyond Texas, select business-purpose scenarios may be considered for review, subject to program and state eligibility.
 
 ## Pages
 
-- [Home](/): Texas mortgage guidance for VA, physician, and conventional loans.
+- [Home](/): Mortgage guidance for buying, refinancing, construction and real estate investment.
 - [About](/about): Meet Shalanda Smith, NMLS #554554, and learn her approach to mortgage guidance.
 
 ## VA Loans
@@ -61,7 +61,7 @@ Keys by Shalanda is the personal marketing brand and website of Shalanda Smith (
 ## Resources
 
 - [Consumer Guide](/guide): Free downloadable home buying guide.
-- [90-Day Playbook](/playbook): Step-by-step PCS home buying strategy.
+- [90-Day Playbook](/playbook): 90-day homebuying preparation guide; download currently paused.
 - [Buy a Home](/buy): Home purchase process overview.
 - [Refinance](/refinance): Mortgage refinance options and guidance.
 - [Mortgage Review](/mortgage-review): Free review of an existing mortgage for current homeowners.

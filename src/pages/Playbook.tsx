@@ -562,7 +562,7 @@ const PlaybookPage = () => {
               <div className="g-chapter">
                 <div className="g-chapter-num">01</div>
                 <h3>Phase 1 — Days 1–30</h3>
-                <p>Credit audit, income and debt calculation, bank statements, and assembling your full document package. Do this right and pre-approval is a formality.</p>
+                <p>Credit audit, income and debt calculation, bank statements, and assembling your full document package. Gathering these documents helps your lender assess your application; pre-approval is not guaranteed.</p>
               </div>
               <div className="g-chapter">
                 <div className="g-chapter-num">02</div>
