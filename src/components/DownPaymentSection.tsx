@@ -105,7 +105,7 @@ export default function DownPaymentSection() {
             }}
           >
             <a
-              href={BOOKING_LINKS.homebuyer}
+              href={BOOKING_LINKS.discovery}
               target="_blank"
               rel="noopener noreferrer"
               style={{

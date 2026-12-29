@@ -7,7 +7,7 @@ const COPPER = "var(--cl-cognac-ink)";
 const IVORY = "var(--cl-charcoal)";
 const WHITE = "var(--cl-charcoal)";
 
-const BOOKING_URL = BOOKING_LINKS.homebuyer;
+const BOOKING_URL = BOOKING_LINKS.discovery;
 const APPLY = "https://scl.my1003app.com/554554/register";
 
 const headingFont = { fontFamily: "'Lora', serif" };

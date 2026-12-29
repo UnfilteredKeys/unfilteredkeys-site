@@ -10,7 +10,7 @@ const PARCHMENT = "var(--cl-charcoal)";
 const INK = "var(--cl-charcoal)";
 const MUTED = "var(--cl-taupe-strong)";
 const GOLD = "var(--cl-cognac-ink)";
-const CALL_URL = BOOKING_LINKS.homebuyer;
+const CALL_URL = BOOKING_LINKS.discovery;
 
 const strengths = [
   { title: "Flexible underwriting", copy: "FHA can be more accommodating when credit history, debt-to-income, or limited savings make conventional financing less comfortable. Approval still depends on the complete file." },

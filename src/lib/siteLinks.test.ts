@@ -77,10 +77,39 @@ describe("site links", () => {
     for (const file of ["Investors", "BridgeLoans", "BuildersDevelopers"]) {
       const source = readFileSync(`src/pages/${file}.tsx`, "utf8");
       if (file !== "BuildersDevelopers") expect(source).not.toContain("/construction-renovation-loans-texas");
-      expect(source).toContain(file === "BuildersDevelopers" ? "BOOKING_LINKS.partner" : "/builders-developers");
+      expect(source).toContain(file === "BuildersDevelopers" ? "BOOKING_LINKS.discovery" : "/builders-developers");
     }
     const page = readFileSync("src/pages/BuildersDevelopers.tsx", "utf8");
-    expect(page).not.toMatch(/\u2014|BOOKING_LINKS\.(discovery|homebuyer|preapproval)/);
-    expect(page.match(/Schedule a Builder Conversation/g)?.length).toBeGreaterThan(0);
+    expect(page).toContain("BOOKING_LINKS.discovery");
+    expect(page).not.toMatch(/\u2014|BOOKING_LINKS\.(homebuyer|preapproval|partner)/);
+    expect(page.match(/Book a 15-Minute Builder Conversation/g)?.length).toBeGreaterThan(0);
   });
+
+  it("routes general and introductory strategy CTAs to discovery without losing dedicated calendars", () => {
+    const generalPages = [
+      "AustinMortgage", "BuyAHome", "ConventionalLoanTexas", "CopperasCoveVALoan", "DallasMortgage",
+      "DownPaymentAssistanceTexas", "ElPasoVALoan", "FhaLoanTexas", "GeorgetownMortgage", "HoustonMortgage",
+      "HoustonVaLoan", "KilleenVaLoan", "PhysicianLoanAustinTx", "PhysicianLoanDallasTx", "PhysicianLoanHoustonTx",
+      "PhysicianLoanSanAntonioTx", "PhysicianLoanTexas", "Playbook", "RoundRockMortgage", "SanAntonioMortgage",
+      "TempleTexasMortgage", "VALoanTexas", "VaAppraisalChecklist", "VaLoanFaqTexas", "ConstructionRenovationTexas",
+    ];
+    for (const file of generalPages) {
+      const source = readFileSync(`src/pages/${file}.tsx`, "utf8");
+      expect(source, file).toContain("BOOKING_LINKS.discovery");
+      expect(source, file).not.toContain("BOOKING_LINKS.homebuyer");
+    }
+    expect(readFileSync("src/components/DownPaymentSection.tsx", "utf8")).toContain("BOOKING_LINKS.discovery");
+    expect(readFileSync("src/components/calculators/VaEntitlementCalc.tsx", "utf8")).toContain("BOOKING_LINKS.discovery");
+
+    const calculators = readFileSync("src/pages/calculators.tsx", "utf8");
+    expect(calculators).toContain("Book a 15-Minute Portfolio Strategy Call");
+    expect(calculators).toContain("A free strategy call turns this estimate into an actual pre-approval");
+    expect(calculators).toContain("A free strategy call turns estimates into a real pre-approval.");
+    expect(calculators.match(/BOOKING_LINKS\.preapproval/g)).toHaveLength(2);
+
+    expect(readFileSync("src/pages/FirstTimeBuyers.tsx", "utf8")).toContain("BOOKING_LINKS.homebuyer");
+    expect(readFileSync("src/pages/Index.tsx", "utf8")).toContain("href={BOOKING_LINKS.partner}");
+    expect(readFileSync("src/lib/siteNav.ts", "utf8")).toContain("href: BOOKING_LINKS.partner");
+  });
+
 });

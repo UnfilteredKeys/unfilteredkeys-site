@@ -12,7 +12,7 @@ const PARCHMENT = "var(--cl-charcoal)";
 const CREAM = "var(--cl-charcoal)";
 const INK = "var(--cl-charcoal)";
 
-const CALL_URL = BOOKING_LINKS.homebuyer;
+const CALL_URL = BOOKING_LINKS.discovery;
 
 const structures = [
   {

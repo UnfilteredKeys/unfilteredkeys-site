@@ -645,7 +645,7 @@ const PlaybookPage = () => {
           <div className="g-cta-band-inner">
             <h2>The download is paused.<em>You can still show up prepared.</em></h2>
             <p>When you want to go through your own numbers before you apply, that is what a free call is for.</p>
-            <a className="g-download" href={BOOKING_LINKS.homebuyer} target="_blank" rel="noopener noreferrer">Book a Free Call</a>
+            <a className="g-download" href={BOOKING_LINKS.discovery} target="_blank" rel="noopener noreferrer">Book a Free Call</a>
           </div>
         </section>
 

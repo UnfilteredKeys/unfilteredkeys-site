@@ -12,7 +12,7 @@ const textPrimary = "var(--cl-charcoal)";
 const textSecondary = "var(--cl-taupe-strong)";
 const border = "var(--cl-charcoal)";
 
-const BOOKING_URL = BOOKING_LINKS.homebuyer;
+const BOOKING_URL = BOOKING_LINKS.discovery;
 const APPLY = "https://scl.my1003app.com/554554/register";
 
 const container: React.CSSProperties = { maxWidth: 960, margin: "0 auto", padding: "0 24px" };

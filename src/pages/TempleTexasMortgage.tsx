@@ -23,7 +23,7 @@ const container  = { maxWidth: 1180, margin: "0 auto", padding: "0 24px" } as co
 const tag = (c = copper) => ({ fontSize: 11, letterSpacing: "1.5px", textTransform: "uppercase" as const, color: c, fontFamily: "'Outfit', sans-serif", marginBottom: 12, fontWeight: 600 });
 const h2Style = (c = textPrimary) => ({ fontFamily: "'Lora', serif", fontSize: 32, fontWeight: 700 as const, color: c, lineHeight: 1.25, marginBottom: 14 });
 const subStyle = (c = textSecondary) => ({ fontSize: 16, color: c, lineHeight: 1.7, maxWidth: 760, marginBottom: 32 });
-const bookingUrl = BOOKING_LINKS.homebuyer;
+const bookingUrl = BOOKING_LINKS.discovery;
 const apply    = "https://scl.my1003app.com/554554/register";
 
 const stats = [

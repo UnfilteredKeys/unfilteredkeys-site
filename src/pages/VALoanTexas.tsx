@@ -4,7 +4,7 @@ import MortgageBriefInvite from "@/components/MortgageBriefInvite";
 import { seoMeta } from "@/lib/seoData";
 import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
-const BOOKING_URL = BOOKING_LINKS.homebuyer;
+const BOOKING_URL = BOOKING_LINKS.discovery;
 const APPLY = "https://scl.my1003app.com/554554/register";
 
 const benefits = [

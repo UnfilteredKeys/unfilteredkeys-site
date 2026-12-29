@@ -11,7 +11,7 @@ const INK = "var(--cl-charcoal)";
 const MUTED = "var(--cl-taupe-strong)";
 const GOLD = "var(--cl-cognac-ink)";
 
-const CALL_URL = BOOKING_LINKS.homebuyer;
+const CALL_URL = BOOKING_LINKS.discovery;
 
 const strengths = [
   {

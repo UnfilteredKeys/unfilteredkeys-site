@@ -49,7 +49,7 @@ const card: React.CSSProperties = {
   borderTop: `2px solid var(--cl-cognac)`,
 };
 
-const strategyUrl = BOOKING_LINKS.homebuyer;
+const strategyUrl = BOOKING_LINKS.discovery;
 
 export default function ConstructionRenovationTexas() {
   const projectPaths = [

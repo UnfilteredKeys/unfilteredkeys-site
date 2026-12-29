@@ -4,7 +4,7 @@ import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
-const bookingUrl = BOOKING_LINKS.homebuyer;
+const bookingUrl = BOOKING_LINKS.discovery;
 const apply = "https://scl.my1003app.com/554554/register";
 const faqs = [
   {

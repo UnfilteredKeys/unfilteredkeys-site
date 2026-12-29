@@ -1,13 +1,13 @@
-// Single source of truth for booking links. Calls are free; the calendar shows the length.
+// Single source of truth for booking links. Calls are free; the calendar confirms the appointment type and length.
 // Change a link here and it updates everywhere on the site.
 const BASE = "https://connect.securechoicelending.com/book";
 
 export const BOOKING_LINKS = {
-  /** General "not sure where to start" call: nav, footer, home, about, blog. */
+  /** General initial conversations: nav, footer, home, about, blog and strategy pages. */
   discovery: `${BASE}/discovery-call`,
-  /** Buying a home: VA, FHA, conventional, DPA, city and physician pages. */
+  /** Specifically first-time buyer conversations. */
   homebuyer: `${BASE}/homebuyer-consultation-2`,
-  /** "Check my numbers / my file": calculators. */
+  /** Explicit preapproval review requests. */
   preapproval: `${BASE}/preapproval-review`,
   /** Real estate agents and referral partners. */
   partner: `${BASE}/partner-strategy`,

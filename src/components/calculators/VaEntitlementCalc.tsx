@@ -379,7 +379,7 @@ export default function VaEntitlementCalc() {
         </div>
 
         <a
-          href={BOOKING_LINKS.preapproval}
+          href={BOOKING_LINKS.discovery}
           target="_blank"
           rel="noopener noreferrer"
           style={{

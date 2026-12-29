@@ -61,8 +61,8 @@ const faqs = [
 ];
 
 const cta = (
-  <a className="ivt-button" href={BOOKING_LINKS.partner} target="_blank" rel="noopener noreferrer">
-    Schedule a Builder Conversation
+  <a className="ivt-button" href={BOOKING_LINKS.discovery} target="_blank" rel="noopener noreferrer">
+    Book a 15-Minute Builder Conversation
   </a>
 );
 

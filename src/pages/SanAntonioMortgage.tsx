@@ -33,7 +33,7 @@ const h2Style = (c = textPrimary) => ({
 const subStyle = (c = textSecondary) => ({
   fontSize: 16, color: c, lineHeight: 1.7, maxWidth: 760, marginBottom: 32,
 });
-const bookingUrl = BOOKING_LINKS.homebuyer;
+const bookingUrl = BOOKING_LINKS.discovery;
 const apply    = "https://scl.my1003app.com/554554/register";
 
 /* ── DATA ────────────────────────────────────────────────────────────────── */

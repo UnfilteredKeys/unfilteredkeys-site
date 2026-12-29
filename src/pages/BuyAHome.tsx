@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
-const CALL_URL = BOOKING_LINKS.homebuyer;
+const CALL_URL = BOOKING_LINKS.discovery;
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 const foundations = [

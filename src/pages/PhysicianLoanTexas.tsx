@@ -3,7 +3,7 @@ import SEO from "@/components/SEO";
 import { seoMeta } from "@/lib/seoData";
 import { BOOKING_LINKS } from "@/lib/bookingLinks";
 
-const CALL_URL = BOOKING_LINKS.homebuyer;
+const CALL_URL = BOOKING_LINKS.discovery;
 const APPLY_URL = "https://scl.my1003app.com/554554/register";
 
 const advantages = [

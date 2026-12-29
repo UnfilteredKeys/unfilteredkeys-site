@@ -11,7 +11,7 @@ const AMBER_BG = "#fef3c7";
 const AMBER_TEXT = "#87512F";
 const heading = "'Lora', serif";
 const body = "'Outfit', sans-serif";
-const bookingUrl = BOOKING_LINKS.homebuyer;
+const bookingUrl = BOOKING_LINKS.discovery;
 
 type Item = { id: string; label: string; flag?: string };
 type Category = { id: string; title: string; Icon: LucideIcon; items: Item[] };

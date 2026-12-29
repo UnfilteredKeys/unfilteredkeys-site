@@ -21,7 +21,7 @@ const tag = (c = copper) => ({ fontSize: 11, letterSpacing: "1.5px", textTransfo
 const h2Style = (c = textPrimary) => ({ fontFamily: "'Lora', serif", fontSize: 30, fontWeight: 700 as const, color: c, lineHeight: 1.25, marginBottom: 12 });
 const subStyle = (c = textSecondary) => ({ fontSize: 16, color: c, lineHeight: 1.65, maxWidth: 600, marginBottom: 40 });
 
-const bookingUrl = BOOKING_LINKS.homebuyer;
+const bookingUrl = BOOKING_LINKS.discovery;
 const apply = "https://scl.my1003app.com/554554/register";
 
 /* ── BAH DATA ──────────────────────────────────────────────────────────────── */
