@@ -1,12 +1,12 @@
 # Keys by Shalanda
 
-> Texas mortgage broker specializing in VA loans, physician loans, and home purchase financing for military families and first-time buyers across Texas.
+> Texas home financing with Shalanda Smith, Senior Loan Originator at Secure Choice Lending, specializing in VA loans, physician loans, and home purchase financing for military families and first-time buyers across Texas.
 
 Keys by Shalanda is the personal marketing brand and website of Shalanda Smith (NMLS #554554), who works for Secure Choice Lending (NMLS #1689518). The site provides loan program information, mortgage calculators, educational guides, and application tools for homebuyers and refinancers in Texas — with deep expertise in VA loans for military families stationed at Fort Hood and across Central Texas.
 
 ## Pages
 
-- [Home](/): Texas mortgage broker for VA, physician, and conventional loans.
+- [Home](/): Texas mortgage guidance for VA, physician, and conventional loans.
 - [About](/about): Meet Shalanda Smith, NMLS #554554, and learn her approach to mortgage guidance.
 
 ## VA Loans

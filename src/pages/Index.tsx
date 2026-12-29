@@ -20,7 +20,7 @@ export default function Index() {
         <section className="clh-hero" aria-labelledby="clh-hero-heading">
           <div className="clh-wrap clh-hero-grid">
             <div>
-              <p className="clh-kicker">Shalanda Smith · Texas Mortgage Broker · VA Loan Specialist</p>
+              <p className="clh-kicker">Shalanda Smith · Senior Loan Originator · VA Loan Specialist</p>
               <h1 className="clh-h1" id="clh-hero-heading">
                 Mortgage financing with a bigger picture in mind.
               </h1>
@@ -42,7 +42,7 @@ export default function Index() {
             <div className="clh-portrait">
               <img
                 src="/headshot.jpg"
-                alt="Shalanda Smith, Texas mortgage broker"
+                alt="Shalanda Smith, Senior Loan Originator at Secure Choice Lending"
                 width="440"
                 height="550"
                 {...{ fetchpriority: "high" }}

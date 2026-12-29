@@ -4,7 +4,7 @@ export type HomeLink = { title: string; body: string; to: string; cta: string; l
 
 export const credibility = [
   "20+ years banking experience",
-  "Texas mortgage broker",
+  "Senior Loan Originator",
   "Personalized financing",
   "Strategic lending solutions",
 ];

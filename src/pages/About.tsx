@@ -96,7 +96,7 @@ const AboutPage = () => (
           <div className="clh-portrait">
             <img
               src="/about-headshot.jpg"
-              alt="Shalanda Smith, Texas mortgage broker"
+              alt="Shalanda Smith, Senior Loan Originator at Secure Choice Lending"
               width="440"
               height="550"
               {...{ fetchpriority: "high" }}
@@ -164,8 +164,8 @@ const AboutPage = () => (
               picture one of my own clients. I knew I wanted to work differently.
             </p>
             <p>
-              The years that followed took me to retail lenders and back into banking. Today I am a mortgage broker
-              with Secure Choice Lending, where I can look across lenders and programs for the loan that fits the
+              The years that followed took me to retail lenders and back into banking. Today I am a Senior Loan
+              Originator at Secure Choice Lending, a mortgage brokerage, where I can look across lenders and programs for the loan that fits the
               person in front of me.
             </p>
             <p className="cab-sig">
@@ -223,7 +223,7 @@ const AboutPage = () => (
             </h2>
             <p className="clh-lede">
               I serve all of Texas, and my roots are in the Central Texas markets where military families, medical
-              professionals and first-time buyers need a broker who knows the area.
+              professionals and first-time buyers need someone who knows the area.
             </p>
           </div>
           <div>
@@ -267,7 +267,7 @@ const AboutPage = () => (
       <section className="ab-team" aria-labelledby="about-team-heading">
         <div className="ab-team-inner">
           <h2 id="about-team-heading">Meet My Support Team</h2>
-          <p className="ab-team-intro"><em>Behind every successful mortgage broker is a team that keeps her grounded. Mine happens to have four paws each.</em></p>
+          <p className="ab-team-intro"><em>Behind every successful loan originator is a team that keeps her grounded. Mine happens to have four paws each.</em></p>
           <div className="ab-team-grid">
             <div className="ab-team-member">
               <h3>Kaya</h3>

@@ -619,8 +619,8 @@ const GuideePage = () => {
         <section className="g-about">
           <div className="g-about-inner">
             <div className="g-about-photo-wrap">
-              <img src={headshot} alt="Shalanda Smith — Mortgage Broker, Keys by Shalanda" className="g-about-photo" />
-              <div className="g-about-badge">Shalanda Smith<br />NMLS #554554<br />Mortgage Broker</div>
+              <img src={headshot} alt="Shalanda Smith, Senior Loan Originator, Keys by Shalanda" className="g-about-photo" />
+              <div className="g-about-badge">Shalanda Smith<br />NMLS #554554<br />Senior Loan Originator</div>
             </div>
             <div className="g-about-content">
               <div className="g-section-tag">About Shalanda</div>
@@ -630,7 +630,7 @@ const GuideePage = () => {
               <p><strong>It is not a loan decision, an approval, or a substitute for advice based on your actual income, assets, credit, goals, and timeline.</strong> That is where a personalized mortgage strategy begins.</p>
               <div className="g-about-sig">
                 — Shalanda Smith
-                <span>Founder, Keys by Shalanda · NMLS #554554</span>
+                <span>Senior Loan Originator · NMLS #554554</span>
               </div>
             </div>
           </div>

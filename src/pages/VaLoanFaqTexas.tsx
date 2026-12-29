@@ -84,7 +84,7 @@ const categories: Category[] = [
       },
       {
         q: "How long does a VA loan take to close?",
-        a: "Every file is built upfront so your timeline stays predictable, including hard PCS report dates. VA loans are not slower than conventional when handled by a broker who works VA files daily. Where deals stall is usually the appraisal queue or seller-side title issues, not the VA itself.",
+        a: "Every file is built upfront so your timeline stays predictable, including hard PCS report dates. VA loans are not slower than conventional when handled by a loan originator who works VA files daily. Where deals stall is usually the appraisal queue or seller-side title issues, not the VA itself.",
       },
       {
         q: "Can I buy a multi-family property with a VA loan?",

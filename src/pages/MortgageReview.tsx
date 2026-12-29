@@ -138,7 +138,7 @@ const FAQS = [
   },
   {
     q: "My loan came through my builder's preferred lender. Can you still help?",
-    a: "Yes. I can review your mortgage no matter who originally financed your home or who services your loan today. I'm an independent mortgage broker and am not affiliated with any homebuilder.",
+    a: "Yes. I can review your mortgage no matter who originally financed your home or who services your loan today. I work for Secure Choice Lending, a mortgage brokerage, and am not affiliated with any homebuilder.",
   },
   {
     q: "I moved and rent the house out now. Is this still for me?",
@@ -466,11 +466,11 @@ export default function MortgageReview() {
               Only your first name and email are required. I’ll personally reach out within one business day.
             </p>
             <div className="cla-intro">
-              <img src={headshot} alt="Shalanda Smith, Texas mortgage broker" width={96} height={96} />
+              <img src={headshot} alt="Shalanda Smith, Senior Loan Originator at Secure Choice Lending" width={96} height={96} />
               <div>
                 <h3>Hi, I’m Shalanda Smith.</h3>
                 <p>
-                  I’m a Texas mortgage broker with more than 20 years of experience. I’ve always believed
+                  I’m a Senior Loan Originator at Secure Choice Lending, serving Texas, with more than 20 years of experience. I’ve always believed
                   homeowners deserve guidance long after they’ve received their keys.
                 </p>
                 <p>
@@ -713,7 +713,7 @@ export default function MortgageReview() {
       <section className="cla-legal" aria-label="Mortgage Review disclosures">
         <div className="clh-wrap">
           <p>
-            <strong>Shalanda Smith, Mortgage Broker | NMLS #554554 · Secure Choice Lending | NMLS #1689518</strong>
+            <strong>Shalanda Smith, Senior Loan Originator | NMLS #554554 · Secure Choice Lending | NMLS #1689518</strong>
           </p>
           <p>
             Equal Housing Opportunity.{" "}

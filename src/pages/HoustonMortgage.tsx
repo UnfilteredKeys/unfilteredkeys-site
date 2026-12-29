@@ -280,7 +280,7 @@ const HoustonMortgage = () => {
         <div style={container}>
           <div style={{ ...tag(copper), display: "inline-block", border: `1px solid var(--cl-cognac)`, padding: "4px 10px", borderRadius: 0, marginBottom: 14 }}>Important · Houston-Specific</div>
           <h2 style={h2Style(ivory)}>Flood Risk. Every Houston Buyer Needs to Understand This.</h2>
-          <p style={subStyle("var(--cl-taupe-strong)")}>This is not a scare section. It's the conversation every honest Houston mortgage broker should have before you go under contract.</p>
+          <p style={subStyle("var(--cl-taupe-strong)")}>This is not a scare section. It's the conversation every honest Houston mortgage professional should have before you go under contract.</p>
           <div className="hou-2col" style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 20 }}>
             {floodItems.map((t, i) => (
               <div key={i} style={{ background: "rgba(255, 255, 255, 0.6)", border: "1px solid var(--cl-line)", borderRadius: radius, padding: 22 }}>

@@ -69,6 +69,11 @@
     overflow-wrap: anywhere;
   }
   h1 span { color: var(--cognac-ink); font-weight: 500; }
+  h1 .role { color: inherit; font-weight: 600; white-space: nowrap; }
+  @media (max-width: 599px) {
+    h1 .sep { display: none; }
+    h1 .role { display: block; font-size: 0.78em; }
+  }
   .title {
     margin: 10px 0 0;
     font-size: 13px;
@@ -173,7 +178,7 @@
 
   <img class="photo" src="/links-headshot.jpg" width="128" height="128" alt="Shalanda Smith">
 
-  <h1>Shalanda Smith <span aria-hidden="true">|</span> Broker</h1>
+  <h1>Shalanda Smith <span class="sep" aria-hidden="true">|</span> <span class="role">Senior Loan Originator</span></h1>
   <p class="title">NMLS #554554 · Structured Mortgage Strategy</p>
   <p class="tagline">Where every file is structured with intention — before it is ever submitted.</p>
 

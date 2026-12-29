@@ -38,7 +38,7 @@ export default function SEO({
     ? title.includes("|")
       ? title
       : `${title} | ${SITE_NAME}`
-    : `${SITE_NAME} | Texas Mortgage Broker`;
+    : `${SITE_NAME} | Texas Mortgage Guidance`;
 
   const canonicalUrl = canonical ? `${BASE_URL}${canonical}` : BASE_URL;
 

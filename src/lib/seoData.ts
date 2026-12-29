@@ -3,7 +3,7 @@
 
 export const seoMeta = {
   home: {
-    title: "Texas Mortgage Broker | VA, FHA & Conventional | Keys by Shalanda",
+    title: "Texas Mortgage Loans | VA, FHA & Conventional | Keys by Shalanda",
     description: "Clear Texas mortgage guidance for VA, FHA, conventional, physician, construction, and investor loans. Compare the structure, cost, and trade-offs before you commit.",
     canonical: "/",
   },
@@ -28,8 +28,8 @@ export const seoMeta = {
     canonical: "/loan-programs",
   },
   about: {
-    title: "About Shalanda Smith | Texas Mortgage Broker | Keys by Shalanda",
-    description: "Meet Shalanda Smith, licensed Texas mortgage broker (NMLS #554554) specializing in VA loans and Central Texas military buyers. Real advice, no fluff.",
+    title: "About Shalanda Smith | Senior Loan Originator | Keys by Shalanda",
+    description: "Meet Shalanda Smith, Senior Loan Originator at Secure Choice Lending (NMLS #554554), serving Texas VA and Central Texas military buyers. Real advice, no fluff.",
     canonical: "/about",
   },
   guide: {
@@ -158,38 +158,38 @@ export const seoMeta = {
     canonical: "/down-payment-assistance-texas",
   },
   roundRockMortgage: {
-    title: "Mortgage Broker Round Rock TX | Keys by Shalanda",
-    description: "Round Rock TX mortgage broker for first-time buyers, tech relocations, and Williamson County move-ups. VA, FHA, conventional, physician, and DPA programs.",
+    title: "Round Rock TX Mortgage Loans | Keys by Shalanda",
+    description: "Round Rock TX mortgage guidance for first-time buyers, tech relocations, and Williamson County move-ups. VA, FHA, conventional, physician, and DPA programs.",
     canonical: "/round-rock-tx-mortgage",
   },
   georgetownMortgage: {
-    title: "Mortgage Broker Georgetown TX | Keys by Shalanda",
-    description: "Georgetown TX mortgage broker for Sun City, historic square, and Williamson County buyers. VA, FHA, conventional, physician, renovation, and DPA programs.",
+    title: "Georgetown TX Mortgage Loans | Keys by Shalanda",
+    description: "Georgetown TX mortgage guidance for Sun City, historic square, and Williamson County buyers. VA, FHA, conventional, physician, renovation, and DPA programs.",
     canonical: "/georgetown-tx-mortgage",
   },
   sanAntonioMortgage: {
-    title: "Mortgage Broker San Antonio TX | Keys by Shalanda",
-    description: "San Antonio TX mortgage broker for military families, first-time buyers, and Bexar County move-ups. JBSA, VA, FHA, conventional, physician, and DPA programs.",
+    title: "San Antonio TX Mortgage Loans | Keys by Shalanda",
+    description: "San Antonio TX mortgage guidance for military families, first-time buyers, and Bexar County move-ups. JBSA, VA, FHA, conventional, physician, and DPA programs.",
     canonical: "/san-antonio-tx-mortgage",
   },
   templeTxMortgage: {
-    title: "Mortgage Broker Temple TX | Bell County | Keys by Shalanda",
-    description: "Temple TX mortgage broker for Baylor Scott and White professionals, Belton ISD families, and Bell County buyers. Physician, VA, FHA, and conventional loans.",
+    title: "Temple TX Mortgage Loans | Bell County | Keys by Shalanda",
+    description: "Temple TX mortgage guidance for Baylor Scott and White professionals, Belton ISD families, and Bell County buyers. Physician, VA, FHA, and conventional loans.",
     canonical: "/temple-tx-mortgage",
   },
   houstonMortgage: {
-    title: "Mortgage Broker Houston TX | Keys by Shalanda",
-    description: "Houston TX mortgage broker for Texas Medical Center physicians, Energy Corridor professionals, VA buyers, and first-time buyers. Flood zone guidance built in.",
+    title: "Houston TX Mortgage Loans | Keys by Shalanda",
+    description: "Houston TX mortgage guidance for Texas Medical Center physicians, Energy Corridor professionals, VA buyers, and first-time buyers. Flood zone guidance built in.",
     canonical: "/houston-tx-mortgage",
   },
   austinMortgage: {
-    title: "Mortgage Broker Austin TX | Keys by Shalanda",
-    description: "Austin TX mortgage broker for tech relocations, first-time buyers, and Travis County move-ups. VA, FHA, conventional, physician, jumbo, and DPA programs.",
+    title: "Austin TX Mortgage Loans | Keys by Shalanda",
+    description: "Austin TX mortgage guidance for tech relocations, first-time buyers, and Travis County move-ups. VA, FHA, conventional, physician, jumbo, and DPA programs.",
     canonical: "/austin-tx-mortgage",
   },
   dallasMortgage: {
-    title: "Mortgage Broker Dallas TX | DFW | Keys by Shalanda",
-    description: "Dallas TX mortgage broker for DFW first-time buyers, physicians, VA buyers, and move-up families. VA, FHA, conventional, physician, and DPA options in Dallas County.",
+    title: "Dallas TX Mortgage Loans | DFW | Keys by Shalanda",
+    description: "Dallas TX home loans for DFW first-time buyers, physicians, VA buyers, and move-up families. VA, FHA, conventional, physician, and DPA options in Dallas County.",
     canonical: "/dallas-tx-mortgage",
   },
   apply: {

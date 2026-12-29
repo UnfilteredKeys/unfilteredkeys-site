@@ -293,7 +293,7 @@ const KilleenVaLoan = () => {
             </div>
             <div style={{ backgroundColor: "rgba(166, 107, 70, 0.07)", border: `1px solid var(--cl-cognac)`, borderRadius: radius, padding: 24 }}>
               <p style={{ fontSize: 11, letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--cl-cognac-ink)", fontFamily: "'Outfit', sans-serif", marginBottom: 12 }}>What's actually true</p>
-              <p style={{ fontSize: 14, color: "var(--cl-taupe-strong)", lineHeight: 1.65, margin: 0 }}>A broker with 50+ lenders can find the right fit for files builder lenders decline. Lower credit scores, higher DTI, manual underwriting — we have lenders who work with all of it. And the builder's incentive frequently follows you.</p>
+              <p style={{ fontSize: 14, color: "var(--cl-taupe-strong)", lineHeight: 1.65, margin: 0 }}>A brokerage with 50+ lenders can find the right fit for files builder lenders decline. Lower credit scores, higher DTI, manual underwriting — we have lenders who work with all of it. And the builder's incentive frequently follows you.</p>
             </div>
           </div>
 

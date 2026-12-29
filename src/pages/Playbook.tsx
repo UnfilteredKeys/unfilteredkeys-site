@@ -621,8 +621,8 @@ const PlaybookPage = () => {
         <section className="g-about">
           <div className="g-about-inner">
             <div className="g-about-photo-wrap">
-              <img src={headshot} alt="Shalanda Smith — Mortgage Broker, Keys by Shalanda" className="g-about-photo" />
-              <div className="g-about-badge">Shalanda Smith<br />NMLS #554554<br />Mortgage Broker</div>
+              <img src={headshot} alt="Shalanda Smith, Senior Loan Originator, Keys by Shalanda" className="g-about-photo" />
+              <div className="g-about-badge">Shalanda Smith<br />NMLS #554554<br />Senior Loan Originator</div>
             </div>
             <div className="g-about-content">
               <div className="g-section-tag">About Shalanda</div>
@@ -632,7 +632,7 @@ const PlaybookPage = () => {
               <p>That's what this playbook is for. And if questions come up about your specific situation, that's what a strategy call is for.</p>
               <div className="g-about-sig">
                 — Shalanda Smith
-                <span>Founder, Keys by Shalanda · NMLS #554554</span>
+                <span>Senior Loan Originator · NMLS #554554</span>
               </div>
             </div>
           </div>
