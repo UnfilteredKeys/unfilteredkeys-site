@@ -4,31 +4,40 @@ import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 
 const connect = "https://connect.securechoicelending.com/go/shalanda-smith";
-const howIWork = [
-  "I review the LES line by line before you write the offer. Allotments, debts and BAH get checked on day one, not day 30.",
-  "I can handle a manual underwrite. When the automated system says no, I know what the guidelines actually allow.",
-  "I give you straight answers early. If a file has a problem, you hear it from me before the contract deadlines get tight.",
-  "You get updates at every milestone, so you're never chasing the status.",
-  "20+ years in mortgage, most of it VA loans for military families across Texas.",
+
+const checks = [
+  [
+    "The monthly payment",
+    "A home with higher property taxes or HOA dues can cost more each month than a similarly priced home across town. I compare taxes, insurance and dues for the address with your buyer's budget.",
+  ],
+  [
+    "Cash at closing",
+    "A larger seller credit is not always usable in full. If your offer proposes one, I check how much your buyer could actually apply to closing costs before you rely on that number.",
+  ],
+  [
+    "The buyer's plan",
+    "A business owner may need income documentation reviewed, an investor may need projected rent considered, and a new build may turn on the completion timeline. I look at the buyer's plan before it becomes a timing problem.",
+  ],
 ];
+
 const resources = [
-  { to: "/calculators/bah-housing-budget", label: "BAH & Buying Power Calculator" },
-  { to: "/calculators/va-entitlement", label: "VA Entitlement Calculator" },
-  { to: "/calculators/va-funding-fee", label: "VA Funding Fee Calculator" },
-  { to: "/va-appraisal-checklist", label: "VA Appraisal Checklist" },
-  { to: "/guide", label: "Texas Home Buyers Guide" },
-  { to: "/playbook", label: "90-Day Playbook" },
-  { to: "/blog", label: "Unfiltered Keys blog", note: ", with real files and what to watch for" },
+  { to: "/calculators/texas-mortgage-payment", label: "Texas Mortgage Payment Calculator" },
+  { to: "/self-employed-mortgages-texas", label: "Self-Employed & Asset-Based Mortgages" },
+  { to: "/investors", label: "Investor Financing" },
+  { to: "/construction-renovation-loans-texas", label: "Construction & Renovation" },
+  { to: "/guide", label: "Texas Homebuyer Guide" },
+  { to: "/va-loan-texas", label: "VA Loans in Texas" },
 ];
+
 const tools = [
-  ["Property Canvas", "enter an address and get property details, an open house canvas, market analysis and a financing flyer in a few clicks."],
-  ["Pre-approval updates", "update an existing pre-approval letter for our shared buyer when the offer price or terms change, within the parameters I've approved, without waiting on me."],
-  ["Jasper AI assistant", "ask loan questions in plain English, work through a buyer scenario, or get help explaining a loan option to a client without mortgage jargon."],
-  ["Studio and Creator Content", "create marketing images, videos and social posts for your listings."],
-  ["Seller Net Sheet", "estimate your seller's proceeds after commissions, title and escrow."],
-  ["Temporary Rate Buydown calculator", "show buyers what a 3-2-1, 2-1 or 1-0 buydown costs, which is useful when you're negotiating seller concessions."],
-  ["QR Studio", "branded QR codes for your signs, flyers and listings."],
-  ["Your own CRM", "manage your contacts and follow-ups. Your CRM is private. I can't see your contacts or your data."],
+  ["Property Canvas", "Property details, an open house canvas, market analysis and a financing flyer."],
+  ["Pre-approval updates", "Update an existing letter for our shared buyer within approved parameters when the price or terms change."],
+  ["Jasper AI assistant", "Ask loan questions or work through a buyer scenario in plain English."],
+  ["Studio and Creator Content", "Create marketing images, videos and social posts for your listings."],
+  ["Seller Net Sheet", "Estimate seller proceeds after commissions, title and escrow."],
+  ["Temporary Rate Buydown calculator", "Compare the cost of 3-2-1, 2-1 and 1-0 buydowns when discussing seller concessions."],
+  ["QR Studio", "Create branded QR codes for signs, flyers and listings."],
+  ["Your own CRM", "Manage contacts and follow-ups. I can't see your contacts or your data."],
 ];
 
 function Section({ title, children, tone = "" }: { title: string; children: ReactNode; tone?: string }) {
@@ -40,29 +49,44 @@ function ConnectButton({ label }: { label: string }) {
 }
 
 export default function Agents() {
-  return <div className="houston-va">
-    <SEO title="Texas Real Estate Agents | VA Loan Support | Keys by Shalanda"
-      description="How Shalanda Smith works with Texas real estate agents: LES review before the offer, manual underwrite experience, clear updates, and Secure Choice Connect tools."
-      canonical="/agents" />
+  return <div className="houston-va agents-page">
+    <SEO
+      title="For Texas Real Estate Agents | Keys by Shalanda"
+      description="For Texas real estate agents: review the payment, cash at closing and buyer plan before an offer, with buyer resources and Secure Choice Connect tools."
+      canonical="/agents"
+    />
     <section className="hva-section hva-hero"><div className="hva-container">
-      <h1 className="hva-title">Agents: here's what real lender support looks like.</h1>
-      <p className="hva-copy">You don't need a lender who disappears after the pre-approval. You need one who reads the file before you write the offer, tells you the truth early, and keeps you updated until closing.</p>
+      <p className="agent-eyebrow">For Texas real estate agents</p>
+      <h1 className="hva-title">A financing partner for your next offer</h1>
+      <p className="hva-copy agent-intro">Two homes can have the same asking price and very different monthly payments. Before your buyer makes an offer, let’s look at the numbers for that address.</p>
+      <p className="agent-byline">I’m Shalanda Smith, a Senior Loan Originator with 20+ years in banking and lending.</p>
     </div></section>
-    <Section title="How I work with your buyers">
-      <ul className="hva-list">{howIWork.map(i => <li key={i}>{i}</li>)}</ul>
+
+    <Section title="What I check before you write an offer">
+      <div className="agent-checks">
+        {checks.map(([title, body]) => <article className="agent-check" key={title}><h3>{title}</h3><p>{body}</p></article>)}
+      </div>
+      <p className="agent-contract">Under contract, I communicate issues, next steps and timing as they develop, without promising outcomes or sharing private information.</p>
     </Section>
-    <Section title="Resources for your buyers (open to everyone)" tone="bg-muted">
-      <ul className="hva-list hva-links-list">{resources.map(r => <li key={r.to}><Link className="hva-contact" to={r.to}>{r.label}</Link>{r.note ?? ""}</li>)}</ul>
+
+    <Section title="Resources for your buyers" tone="bg-muted">
+      <div className="agent-resources">
+        {resources.map((resource) => <Link className="agent-resource" to={resource.to} key={resource.to}>{resource.label}</Link>)}
+      </div>
     </Section>
+
     <Section title="Secure Choice Connect: tools for agents, at no cost">
-      <p className="mb-5">Secure Choice built Connect for real estate agents. It's secure, it costs you nothing, and these tools are yours to use:</p>
-      <ul className="hva-list">{tools.map(([name, desc]) => <li key={name}><strong>{name}:</strong> {desc}</li>)}</ul>
+      <p>Secure Choice built Connect for real estate agents. It is secure and available to you at no cost.</p>
+      <div className="agent-tools">
+        {tools.map(([name, description]) => <article className="agent-tool" key={name}><h3>{name}</h3><p>{description}</p></article>)}
+      </div>
       <ConnectButton label="Get access to Connect" />
     </Section>
-    <section className="hva-section hva-dark"><div className="hva-container">
+
+    <section className="hva-section agent-close"><div className="hva-container">
       <h2 className="hva-heading">Let's talk about your next buyer.</h2>
       <ConnectButton label="Open my Secure Choice Connect page" />
-      <p className="mt-5">Call or text: <a className="hva-contact" href="tel:2549359331">254-935-9331</a></p>
+      <p className="agent-phone">Call or text: <a className="hva-contact" href="tel:2549359331">254-935-9331</a></p>
     </div></section>
   </div>;
 }
