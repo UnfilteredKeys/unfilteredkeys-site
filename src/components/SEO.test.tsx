@@ -19,16 +19,17 @@ describe("share image", () => {
       </HelmetProvider>,
     );
     await waitFor(() => expect(metas('meta[property="og:image"]')).toEqual([SHARE_IMAGE]));
-    expect(SHARE_IMAGE).toBe("https://shalandasmith.com/og-card.png");
+    expect(SHARE_IMAGE).toBe("https://shalandasmith.com/og-card-olive.png");
     expect(metas('meta[name="twitter:image"]')).toEqual([SHARE_IMAGE]);
     expect(metas('meta[property="og:image:alt"]')).toEqual([SHARE_IMAGE_ALT]);
     expect(metas('meta[name="twitter:image:alt"]')).toEqual([SHARE_IMAGE_ALT]);
+    expect(metas('meta[property="og:site_name"]')).toEqual(["Keys by Shalanda"]);
     expect(SHARE_IMAGE_ALT).toContain("NMLS #554554");
     expect(SHARE_IMAGE_ALT).toContain("NMLS #1689518");
   });
 
   it("ships the card as a 1200x630 PNG", () => {
-    const png = fs.readFileSync(path.resolve(process.cwd(), "public/og-card.png"));
+    const png = fs.readFileSync(path.resolve(process.cwd(), "public/og-card-olive.png"));
     expect(png.subarray(1, 4).toString()).toBe("PNG");
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
   });

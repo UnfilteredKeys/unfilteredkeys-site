@@ -18,7 +18,7 @@ interface SEOProps {
 const SITE_NAME = "Keys by Shalanda";
 const BASE_URL = "https://shalandasmith.com";
 // Branded 1200x630 link card (source: scripts/og-card.html). Social crawlers need the absolute production address.
-export const SHARE_IMAGE = `${BASE_URL}/og-card.png`;
+export const SHARE_IMAGE = `${BASE_URL}/og-card-olive.png`;
 export const SHARE_IMAGE_ALT =
   "Keys by Shalanda, powered by Secure Choice Lending. Shalanda Smith, NMLS #554554. Secure Choice Lending, NMLS #1689518.";
 
@@ -67,6 +67,7 @@ export default function SEO({
       <meta property="og:image:alt" content={SHARE_IMAGE_ALT} />
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:type" content="website" />
+      <meta property="og:site_name" content={SITE_NAME} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       {description && <meta name="twitter:description" content={description} />}

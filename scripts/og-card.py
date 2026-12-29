@@ -1,4 +1,4 @@
-"""Exports scripts/og-card.html to public/og-card.png at exactly 1200x630.
+"""Exports scripts/og-card.html to public/og-card-olive.png at exactly 1200x630.
 Checks that the brand fonts loaded and that every text line sits inside the
 centre 630px square, so square crops keep all of the copy."""
 import asyncio, json, sys
@@ -6,7 +6,7 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "public" / "og-card.png"
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "public" / "og-card-olive.png"
 
 async def main():
     async with async_playwright() as p:
