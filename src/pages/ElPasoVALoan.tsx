@@ -26,11 +26,11 @@ const apply = "https://scl.my1003app.com/554554/register";
 
 /* ── BAH DATA ──────────────────────────────────────────────────────────────── */
 const bahRows = [
-  { grade: "E-5", bah: "$1,629" },
-  { grade: "E-6", bah: "$1,809" },
-  { grade: "E-7", bah: "$2,100" },
-  { grade: "O-3", bah: "$2,250" },
-  { grade: "O-4", bah: "$2,550" },
+  { grade: "E-5", bah: "$1,845" },
+  { grade: "E-6", bah: "$2,118" },
+  { grade: "E-7", bah: "$2,169" },
+  { grade: "O-3", bah: "$2,262" },
+  { grade: "O-4", bah: "$2,385" },
 ];
 
 /* ── NEIGHBORHOODS ─────────────────────────────────────────────────────────── */
@@ -293,7 +293,7 @@ const ElPasoVALoan = () => {
       <section style={{ backgroundColor: "var(--cl-stone)", padding: "40px 0" }}>
         <div style={{ ...container, textAlign: "center" }}>
           <p style={{ fontSize: 11, color: "var(--cl-taupe-strong)", lineHeight: 1.75, maxWidth: 800, margin: "0 auto", marginBottom: 16 }}>
-            Shalanda Smith · NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · NMLS #1689518 · Licensed in Texas · Equal Housing Opportunity · This page is for educational purposes only and does not constitute a loan commitment or rate guarantee. BAH figures based on 2026 DoD rates. El Paso County market data subject to change.
+            Shalanda Smith · NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · NMLS #1689518 · Licensed in Texas · Equal Housing Opportunity · This page is for educational purposes only and does not constitute a loan commitment or rate guarantee. BAH figures based on 2027 DoD rates, effective January 1, 2027. El Paso County market data subject to change.
           </p>
           <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap", fontSize: 12 }}>
             <Link to="/va-loan-texas" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>VA Loans Texas</Link>

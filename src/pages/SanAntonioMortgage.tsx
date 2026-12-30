@@ -72,12 +72,12 @@ const installations = [
 ];
 
 const bahRows = [
-  { grade: "E-5 w/ dependents",  rate: "$1,827" },
-  { grade: "E-6 w/ dependents",  rate: "$2,094" },
-  { grade: "E-7 w/ dependents",  rate: "$2,178" },
-  { grade: "O-3 w/ dependents",  rate: "$2,358" },
-  { grade: "O-4 w/ dependents",  rate: "$2,412" },
-  { grade: "O-5 w/ dependents",  rate: "$2,430" },
+  { grade: "E-5 w/ dependents",  rate: "$1,818" },
+  { grade: "E-6 w/ dependents",  rate: "$2,061" },
+  { grade: "E-7 w/ dependents",  rate: "$2,079" },
+  { grade: "O-3 w/ dependents",  rate: "$2,094" },
+  { grade: "O-4 w/ dependents",  rate: "$2,271" },
+  { grade: "O-5 w/ dependents",  rate: "$2,421" },
 ];
 
 const neighborhoods = [
@@ -145,7 +145,7 @@ const texasItems = [
   { badge: "VA disability property tax exemption", body: "Texas provides a complete property tax exemption for veterans with a 100% service-connected disability rating on their primary residence. On a $300,000 San Antonio home at Bexar County's effective rate of approximately 2.1%, this saves roughly $6,300 per year. File with Bexar County Appraisal District after closing with your VA award letter. Partial exemptions apply at lower disability ratings." },
   { badge: "Bexar County property tax rates", body: "Bexar County effective property tax rates run approximately 2.0% to 2.4% depending on your specific address and the taxing entities at that location. Property taxes here run about 2.0% to 2.4% of the home's value each year, so build them into your monthly budget. We always quote full PITI." },
   { badge: "Homestead exemption", body: "Texas takes $140,000 off your primary home's value before school taxes are figured, or $200,000 if you're 65 or older or have a qualifying disability. File Form 50-114 with Bexar Appraisal District after you close. It isn't automatic, and what you save depends on your school district's tax rate." },
-  { badge: "BAH and your purchase price", body: "All four JBSA installations share Military Housing Area code TX285. Your BAH rate is identical regardless of which installation is on your orders. 2026 rates decreased approximately 2.9% from 2025 — new arrivals receive 2026 rates; if you were already receiving 2025 rates, DoD rate protection typically preserves your higher rate. An E-6 with dependents receives $2,094/month in BAH. Run your numbers in the BAH calculator to see the price range it may support." },
+  { badge: "BAH and your purchase price", body: "All four JBSA installations share Military Housing Area code TX285. Your BAH rate is identical regardless of which installation is on your orders. 2027 rates are down slightly from 2026 at many pay grades. New arrivals receive the 2027 rate. If you were already stationed here at a higher rate, DoD rate protection typically preserves it. An E-6 with dependents receives $2,061/month in BAH. Run your numbers in the BAH calculator to see the price range it may support." },
   { badge: "PCS timing strategy", body: "Peak PCS season at JBSA runs May through August — approximately 4,500 shipments annually. If your orders are in hand before April, you have real leverage: sellers know you're serious and on a timeline, and inventory is at its highest before summer competition heats up. Contact us the day your orders drop." },
   { badge: "Option period", body: "Texas contracts include a 5 to 10 day option period during which you can exit for any reason and keep your earnest money. Use it for inspection — always. VA appraisals include a Minimum Property Requirements review, but MPR is not a home inspection. Get a separate third-party inspection regardless." },
   { badge: "Community property", body: "Texas is a community property state. If you are married your spouse may need to sign certain loan documents even if they are not on the loan. Standard procedure in Texas — not a red flag, just plan for it at closing." },
@@ -153,8 +153,8 @@ const texasItems = [
 
 const faqs = [
   { q: "Why is San Antonio called Military City USA?", a: "Joint Base San Antonio is one of the largest military installations in the Department of Defense — three primary locations (Lackland, Fort Sam Houston, and Randolph) plus eight other operating locations and 266 mission partners. More than 80,000 active duty personnel and their families are stationed here at any given time, plus a massive veteran and retired military population that chose to stay after separation. San Antonio has had continuous military presence since Spanish colonial times." },
-  { q: "How does BAH work at JBSA — do all three installations get the same rate?", a: "Yes. All four JBSA installations — Lackland, Fort Sam Houston, Randolph, and Camp Bullis — share Military Housing Area code TX285. Your BAH rate is determined by your pay grade and dependency status, not by which installation is on your orders. 2026 rates decreased approximately 2.9% from 2025. Always verify your exact rate at travel.dod.mil." },
-  { q: "Can I actually buy a home with my BAH in San Antonio?", a: "Many military buyers do. An E-6 with dependents receives $2,094/month in BAH. Run your numbers in the BAH calculator to see the price range it may support. Popular areas to compare include Schertz, Cibolo, Universal City, and the northwest corridors near Lackland." },
+  { q: "How does BAH work at JBSA — do all three installations get the same rate?", a: "Yes. All four JBSA installations — Lackland, Fort Sam Houston, Randolph, and Camp Bullis — share Military Housing Area code TX285. Your BAH rate is determined by your pay grade and dependency status, not by which installation is on your orders. 2027 rates take effect January 1, 2027. Always verify your exact rate at travel.dod.mil." },
+  { q: "Can I actually buy a home with my BAH in San Antonio?", a: "Many military buyers do. An E-6 with dependents receives $2,061/month in BAH. Run your numbers in the BAH calculator to see the price range it may support. Popular areas to compare include Schertz, Cibolo, Universal City, and the northwest corridors near Lackland." },
   { q: "Is San Antonio affordable compared to other major Texas cities?", a: "It's the most affordable major metro in Texas. Median home price around $300,000 in 2026 — compared to roughly $390,000 in Round Rock, $405,000 in Georgetown, and $575,000 in Austin proper. The market has held up better than Austin during the post-2022 correction because it's anchored by military, healthcare, and government employment rather than speculative tech growth." },
   { q: "Which neighborhoods are best for each JBSA installation?", a: "Lackland families tend to land in Alamo Ranch, Helotes, and the 151/1604 southwest corridor. Fort Sam families favor Schertz, Live Oak, Converse, and Stone Oak. Randolph families concentrate in Universal City (shortest commute), Schertz (best schools and resale), and Cibolo (newer construction). All three installations are Bexar County or adjacent." },
   { q: "How does the VA loan work for buyers with a disability rating?", a: "A VA disability rating affects your purchase in two ways. First, a 10% or higher rating exempts you from the VA funding fee — typically 1.25% to 3.3% of the loan amount. On a $300,000 purchase that's $3,750 to $9,900 in savings at closing. Second, a 100% service-connected disability rating in Texas qualifies you for a complete property tax exemption — approximately $6,300/year savings. Both benefits stack." },
@@ -283,16 +283,16 @@ const SanAntonioMortgage = () => {
           </div>
 
           {/* BAH Table */}
-          <h3 style={{ fontFamily: "'Lora', serif", fontSize: 22, fontWeight: 700, color: "var(--cl-charcoal)", marginBottom: 8 }}>2026 JBSA BAH — MHA TX285</h3>
+          <h3 style={{ fontFamily: "'Lora', serif", fontSize: 22, fontWeight: 700, color: "var(--cl-charcoal)", marginBottom: 8 }}>2027 JBSA BAH — MHA TX285</h3>
           <p style={{ color: "var(--cl-taupe-strong)", marginBottom: 20, fontSize: 14, lineHeight: 1.7 }}>
-            All four JBSA installations share the same BAH rate. Your payment is identical whether your orders say Lackland, Fort Sam, Randolph, or Camp Bullis. Rates decreased approximately 2.9% from 2025.
+            All four JBSA installations share the same BAH rate. Your payment is identical whether your orders say Lackland, Fort Sam, Randolph, or Camp Bullis. Rates take effect January 1, 2027, and are down slightly from 2026 at every pay grade shown.
           </p>
           <div style={{ overflowX: "auto", background: "rgba(255, 255, 255, 0.6)", borderRadius: radius, border: "1px solid var(--cl-line)" }}>
             <table className="sa-bah" style={{ width: "100%", borderCollapse: "collapse", color: "var(--cl-charcoal)" }}>
               <thead>
                 <tr style={{ background: "rgba(255, 255, 255, 0.6)" }}>
                   <th style={{ padding: "14px 20px", textAlign: "left", fontSize: 12, fontFamily: "'Outfit', sans-serif", textTransform: "uppercase", letterSpacing: "1px", color: "var(--cl-cognac-ink)" }}>Pay Grade</th>
-                  <th style={{ padding: "14px 20px", textAlign: "right", fontSize: 12, fontFamily: "'Outfit', sans-serif", textTransform: "uppercase", letterSpacing: "1px", color: "var(--cl-cognac-ink)" }}>2026 BAH w/ Dependents</th>
+                  <th style={{ padding: "14px 20px", textAlign: "right", fontSize: 12, fontFamily: "'Outfit', sans-serif", textTransform: "uppercase", letterSpacing: "1px", color: "var(--cl-cognac-ink)" }}>2027 BAH w/ Dependents</th>
                 </tr>
               </thead>
               <tbody>
