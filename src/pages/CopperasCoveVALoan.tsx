@@ -38,7 +38,7 @@ const neighborhoods = [
   { name: "Copperas Cove", price: "$210K–$245K", color: "var(--cl-cognac-ink)", tag: "West gate access", desc: "Most residents are Fort Hood families or veterans. Copperas Cove ISD. Closest city to the west gate — minimal commute, maximum affordability." },
   { name: "Kempner", price: "$195K–$235K", color: "var(--cl-charcoal)", tag: "USDA-eligible · Rural", desc: "Lampasas County. Some addresses qualify for USDA financing, which may not require a down payment. Quieter, larger lots, longer drive to post but significant savings on purchase price." },
   { name: "Lampasas", price: "$210K–$250K", color: "var(--cl-taupe-strong)", tag: "Small town · Strong schools", desc: "20 miles west on US-190. Small town with strong school district. Popular with veterans who want distance from the base community and a slower pace." },
-  { name: "Gatesville", price: "$185K–$225K", color: "var(--cl-olive-mid)", tag: "Most affordable · Coryell County", desc: "Most affordable in Coryell County. 25 miles west of Copperas Cove. Rural setting. For buyers who prioritize land and space over commute time." },
+  { name: "Gatesville", price: "$185K–$225K", color: "var(--cl-olive-mid)", tag: "Most affordable · Coryell County", desc: "Most affordable in Coryell County. About 25 miles north of Copperas Cove. Rural setting. For buyers who prioritize land and space over commute time." },
 ];
 
 /* ── BUILDERS ──────────────────────────────────────────────────────────────── */
@@ -50,7 +50,7 @@ const texasItems = [
   { badge: "Property taxes", body: "Coryell County runs 1.60%–1.95% of assessed value annually — lower than Bell County. Property taxes here run about 1.60% to 1.95% of the home's value each year, so build them into your monthly budget. We always quote your full PITI — never just principal and interest." },
   { badge: "USDA overlap", body: "Several Copperas Cove and Kempner zip codes qualify for USDA Rural Development financing. VA-eligible buyers rarely need it, but family members or non-veteran co-borrowers may benefit." },
   { badge: "VA disability exemption", body: "100% service-connected disability = full property tax exemption on your Texas primary residence. File with Coryell County Appraisal District after closing using your VA award letter." },
-  { badge: "Homestead exemption", body: "Texas reduces your taxable home value by $100,000. File in the year you close. Doesn't happen automatically." },
+  { badge: "Homestead exemption", body: "Texas takes $140,000 off your primary home's value before school taxes are figured, or $200,000 if you're 65 or older or have a qualifying disability. File Form 50-114 with Coryell Central Appraisal District after you close. It isn't automatic, and what you save depends on your school district's tax rate." },
   { badge: "Option period", body: "Texas contracts give you 5–10 days to back out for any reason and keep your earnest money. Use it for inspection. Don't waive it to look competitive — especially on new construction." },
 ];
 
@@ -142,7 +142,7 @@ const CopperasCoveVALoan = () => {
 
           <div style={{ borderLeft: `4px solid var(--cl-charcoal)`, backgroundColor: "var(--cl-ivory)", borderRadius: radius, padding: "20px 24px" }}>
             <p style={{ fontSize: 15, color: "var(--cl-charcoal)", lineHeight: 1.65, margin: 0 }}>
-              Renting a 3BR in Copperas Cove runs $1,300–$1,600/month. If your payment lands close to what you pay in rent, buying lets you build equity instead. E-5 with a small gap is still building wealth. E-6 and above? BAH covers the full payment with room to spare.
+              Renting a 3BR in Copperas Cove runs $1,300–$1,600/month. If your payment lands close to what you pay in rent, buying lets you build equity instead. Whether your BAH covers the full payment depends on the price, rate, taxes and insurance, so run your numbers before you shop.
             </p>
           </div>
         </div>

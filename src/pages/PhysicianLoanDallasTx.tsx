@@ -38,7 +38,7 @@ const secondaryBtn: React.CSSProperties = {
 
 const cards = [
   { label: "Student Loans", body: "Most physician loan programs exclude student loan debt from DTI entirely or use your IBR payment — not the 1% of balance standard. UT Southwestern residents carrying $300K+ in loans see the biggest benefit here." },
-  { label: "Start Date Flexibility", body: "Attending physicians can close up to 90 days before their start date with an executed offer letter. No paycheck required to qualify." },
+  { label: "Start Date Flexibility", body: "Some programs let attending physicians close up to 90 days before their start date using a signed employment contract, subject to lender approval." },
   { label: "No PMI", body: "None, even with a low or no down payment. Avoiding PMI can noticeably lower your monthly cost compared with a conventional loan with a small down payment." },
   { label: "Down Payment Options", body: "Low or no down payment options, with limits that depend on the loan amount, the lender and your profile. We shop 50+ lenders to find the best structure." },
   { label: "Residents and Fellows", body: "UT Southwestern residents and fellows are among the most underserved physician loan borrowers in Texas — high future earning potential, high current debt. We specialize in structuring these files correctly." },
@@ -83,7 +83,7 @@ export default function PhysicianLoanDallasTx() {
           <div style={{ maxWidth: 880, margin: "0 auto" }}>
             <h2 style={{ ...headingFont, fontSize: "2rem", marginBottom: 24, color: "var(--cl-charcoal)" }}>Why Physician Loans Exist</h2>
             <p style={{ fontSize: "1.05rem", lineHeight: 1.75 }}>
-              Conventional loan underwriting was designed for W-2 employees with 5+ years of work history and minimal debt. That profile fits almost no physician at the point of buying their first home. You finished residency with $200K–$400K in student loans, you started an attending position recently, and you have limited savings — not the 20% down a conventional loan wants to see. Physician loans underwrite differently — future income accepted via offer letter, student loans excluded or IBR payment used, and no PMI, with low or no down payment options, depending on the loan amount, the lender and your profile.
+              Conventional loan underwriting was designed for W-2 employees with 5+ years of work history and minimal debt. That profile fits almost no physician at the point of buying their first home. You finished residency with $200K–$400K in student loans, you started an attending position recently, and you have limited savings — not the down payment it takes to avoid mortgage insurance on a conventional loan. Physician loans underwrite differently — future income accepted via offer letter, student loans excluded or IBR payment used, and no PMI, with low or no down payment options, depending on the loan amount, the lender and your profile.
             </p>
           </div>
         </section>
@@ -155,7 +155,7 @@ export default function PhysicianLoanDallasTx() {
                 UT Southwestern Medical Center
               </div>
               <p style={{ color: "var(--cl-charcoal)", fontSize: "1rem", lineHeight: 1.7 }}>
-                UT Southwestern trains more residents and fellows than almost any system in Texas. If you're buying during or right after residency at UTSW, you qualify with your signed contract — no W-2 required. Physician loans for Dallas buyers at this stage offer low or no down payment options with student debt excluded from DTI. Preston Hollow, Lakewood, and Uptown are all within reach.
+                UT Southwestern trains more residents and fellows than almost any system in Texas. If you're buying during or right after residency at UTSW, some programs may accept your signed contract as income. Some also offer low or no down payment options and more favorable student debt treatment. Approval depends on the lender and your full file.
               </p>
             </div>
 
@@ -164,7 +164,7 @@ export default function PhysicianLoanDallasTx() {
                 Baylor Scott & White · Texas Health Resources
               </div>
               <p style={{ color: "var(--cl-charcoal)", fontSize: "1rem", lineHeight: 1.7 }}>
-                Attending physicians joining BSW or Texas Health are frequently relocating from other states or moving from renting to owning in Frisco, Southlake, and McKinney — $700K–$1.1M range. Doctor loans in Dallas at these price points close without PMI and without the 20% down a conventional loan demands.
+                Attending physicians joining BSW or Texas Health are frequently relocating from other states or moving from renting to owning in Frisco, Southlake, and McKinney — $700K–$1.1M range. Some doctor loans at these price points have no PMI and a lower down payment, depending on the lender and your profile.
               </p>
             </div>
 

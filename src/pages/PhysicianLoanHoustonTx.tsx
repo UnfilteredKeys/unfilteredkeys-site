@@ -37,8 +37,8 @@ const secondaryBtn: React.CSSProperties = {
 };
 
 const cards = [
-  { label: "Student Loans", body: "Most physician loan programs exclude student loan debt from DTI entirely or use your IBR payment — not the 1% of balance standard. On a $300K+ student loan balance, that difference alone moves many TMC physicians from denied to approved." },
-  { label: "Start Date Flexibility", body: "Attending physicians can close up to 90 days before their start date with an executed offer letter. No paycheck required to qualify." },
+  { label: "Student Loans", body: "Most physician loan programs exclude student loan debt from DTI entirely or use your IBR payment — not the 1% of balance standard. On a $300K+ student loan balance, that difference can change what you may qualify for." },
+  { label: "Start Date Flexibility", body: "Some programs let attending physicians close up to 90 days before their start date using a signed employment contract, subject to lender approval." },
   { label: "No PMI", body: "None, even with a low or no down payment. Avoiding PMI can noticeably lower your monthly cost compared with a conventional loan with a small down payment." },
   { label: "Down Payment Options", body: "Low or no down payment options, with limits that depend on the loan amount, the lender and your profile. We shop 50+ lenders to find the best fit." },
   { label: "Flood Zone Awareness", body: "Many TMC-adjacent Houston neighborhoods require flood insurance that adds $150–$400/month to your payment. We build flood zone status into your budget from the first call — not as a surprise at closing." },
@@ -83,7 +83,7 @@ export default function PhysicianLoanHoustonTx() {
           <div style={{ maxWidth: 880, margin: "0 auto" }}>
             <h2 style={{ ...headingFont, fontSize: "2rem", marginBottom: 24, color: "var(--cl-charcoal)" }}>Why Physician Loans Exist</h2>
             <p style={{ fontSize: "1.05rem", lineHeight: 1.75 }}>
-              Conventional loan underwriting was designed for W-2 employees with 5+ years of work history and minimal debt. That profile fits almost no physician at the point of buying their first home. You finished residency with $200K–$400K in student loans, you started an attending position recently, and you have limited savings — not the 20% down a conventional loan wants to see. Physician loans underwrite differently — future income accepted via offer letter, student loans excluded or IBR payment used, and no PMI, with low or no down payment options, depending on the loan amount, the lender and your profile.
+              Conventional loan underwriting was designed for W-2 employees with 5+ years of work history and minimal debt. That profile fits almost no physician at the point of buying their first home. You finished residency with $200K–$400K in student loans, you started an attending position recently, and you have limited savings — not the down payment it takes to avoid mortgage insurance on a conventional loan. Physician loans underwrite differently — future income accepted via offer letter, student loans excluded or IBR payment used, and no PMI, with low or no down payment options, depending on the loan amount, the lender and your profile.
             </p>
           </div>
         </section>
@@ -155,7 +155,7 @@ export default function PhysicianLoanHoustonTx() {
                 MD Anderson Cancer Center · Houston Methodist
               </div>
               <p style={{ color: "var(--cl-charcoal)", fontSize: "1rem", lineHeight: 1.7 }}>
-                Fellowship-trained oncologists, surgeons, and specialists finishing at MD Anderson or Houston Methodist are some of the highest-earning physicians in Texas — and some of the most loan-ready. Physician mortgage loans in Houston at this stage use your executed offer letter to qualify, exclude student debt from DTI, and offer low or no down payment options. West University, Bellaire, and Tanglewood are within range.
+                Fellowship-trained oncologists, surgeons, and specialists finishing at MD Anderson or Houston Methodist are some of the highest-earning physicians in Texas — and some of the most loan-ready. Physician mortgage loans in Houston at this stage may accept your signed offer letter as income, treat student debt more favorably, and offer low or no down payment options, depending on the lender and your profile.
               </p>
             </div>
 
@@ -164,7 +164,7 @@ export default function PhysicianLoanHoustonTx() {
                 Baylor College of Medicine · UTHealth Houston
               </div>
               <p style={{ color: "var(--cl-charcoal)", fontSize: "1rem", lineHeight: 1.7 }}>
-                Residents and fellows training at Baylor or UTHealth carry high student loan balances against modest stipend income. Physician loans for Houston doctors at this stage underwrite on future attending income — not what you're earning during training. You can close before your first paycheck.
+                Residents and fellows training at Baylor or UTHealth carry high student loan balances against modest stipend income. Physician loans for Houston doctors at this stage may count future attending income when you have a signed contract. Some programs let you close before your start date, subject to lender approval.
               </p>
             </div>
 

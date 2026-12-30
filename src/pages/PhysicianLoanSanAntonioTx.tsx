@@ -37,8 +37,8 @@ const secondaryBtn: React.CSSProperties = {
 };
 
 const cards = [
-  { label: "Student Loans", body: "Most physician loan programs exclude student loan debt from DTI entirely or use your IBR payment — not the 1% of balance standard. On a $300K balance, that difference can move you from denied to approved." },
-  { label: "Start Date Flexibility", body: "Attending physicians can close up to 90 days before their start date with an executed offer letter. You don't need a single paycheck to qualify." },
+  { label: "Student Loans", body: "Most physician loan programs exclude student loan debt from DTI entirely or use your IBR payment — not the 1% of balance standard. On a $300K balance, that difference can change what you may qualify for." },
+  { label: "Start Date Flexibility", body: "Some programs let attending physicians close up to 90 days before their start date using a signed employment contract, subject to lender approval." },
   { label: "No PMI", body: "None, even with a low or no down payment. Avoiding PMI can noticeably lower your monthly cost compared with a conventional loan with a small down payment." },
   { label: "Down Payment Options", body: "Low or no down payment options, with limits that depend on the loan amount, the lender and your profile. We shop 50+ lenders to match your exact file." },
   { label: "Military Medical Dual Benefit", body: "BAMC and Wilford Hall physicians often qualify for both VA loan and physician loan programs. We run both scenarios side by side so you choose the better structure for your file." },
@@ -83,7 +83,7 @@ export default function PhysicianLoanSanAntonioTx() {
           <div style={{ maxWidth: 880, margin: "0 auto" }}>
             <h2 style={{ ...headingFont, fontSize: "2rem", marginBottom: 24, color: "var(--cl-charcoal)" }}>Why Physician Loans Exist</h2>
             <p style={{ fontSize: "1.05rem", lineHeight: 1.75 }}>
-              Conventional loan underwriting was designed for W-2 employees with 5+ years of work history and minimal debt. That profile fits almost no physician at the point of buying their first home. You finished residency with $200K–$400K in student loans, you started an attending position 3 months ago, and you have limited savings — not the 20% down a conventional loan wants to see. Physician loans are portfolio products that underwrite differently — future income accepted via offer letter, student loans excluded or IBR payment used, and no PMI, with low or no down payment options, depending on the loan amount, the lender and your profile.
+              Conventional loan underwriting was designed for W-2 employees with 5+ years of work history and minimal debt. That profile fits almost no physician at the point of buying their first home. You finished residency with $200K–$400K in student loans, you started an attending position 3 months ago, and you have limited savings — not the down payment it takes to avoid mortgage insurance on a conventional loan. Physician loans are portfolio products that underwrite differently — future income accepted via offer letter, student loans excluded or IBR payment used, and no PMI, with low or no down payment options, depending on the loan amount, the lender and your profile.
             </p>
           </div>
         </section>
@@ -155,7 +155,7 @@ export default function PhysicianLoanSanAntonioTx() {
                 BAMC · Wilford Hall Ambulatory Surgical Center
               </div>
               <p style={{ color: "var(--cl-charcoal)", fontSize: "1rem", lineHeight: 1.7 }}>
-                Military physicians at BAMC and Wilford Hall often qualify for both VA loans and physician loan programs. We run both side by side on every military physician file — VA loan benefits versus physician loan flexibility. Whichever puts more cash back in your pocket is the one we use.
+                Military physicians at BAMC and Wilford Hall often qualify for both VA loans and physician loan programs. We run both side by side on every military physician file — VA loan benefits versus physician loan flexibility. You see both, then choose the one that fits.
               </p>
             </div>
 
@@ -164,7 +164,7 @@ export default function PhysicianLoanSanAntonioTx() {
                 UT Health San Antonio · University Health
               </div>
               <p style={{ color: "var(--cl-charcoal)", fontSize: "1rem", lineHeight: 1.7 }}>
-                Residents and fellows training at UT Health San Antonio are buying in Alamo Heights, Terrell Hills, and Stone Oak — $450K–$650K range. Physician loans at this stage qualify on your signed residency or attending contract, student debt excluded from DTI, and low or no down payment options. No paycheck required.
+                Residents and fellows training at UT Health San Antonio are buying in Alamo Heights, Terrell Hills, and Stone Oak — $450K–$650K range. Some physician loans may accept your signed residency or attending contract as income, treat student debt more favorably, and offer low or no down payment options. Approval depends on the lender and your full file.
               </p>
             </div>
 
@@ -173,7 +173,7 @@ export default function PhysicianLoanSanAntonioTx() {
                 Methodist Healthcare · Baptist Health System
               </div>
               <p style={{ color: "var(--cl-charcoal)", fontSize: "1rem", lineHeight: 1.7 }}>
-                Attending physicians joining Methodist or Baptist networks in San Antonio are frequently within 1–3 years of completing training. These files close cleanly with offer letter income, even when W-2 history is short. Neighborhoods like Shavano Park and The Dominion are within reach with low or no down payment options, depending on the loan amount, the lender and your profile.
+                Attending physicians joining Methodist or Baptist networks in San Antonio are frequently within 1–3 years of completing training. Some programs may accept offer letter income even when W-2 history is short. Low or no down payment options may be available, depending on the loan amount, the lender and your profile.
               </p>
             </div>
 

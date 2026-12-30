@@ -48,7 +48,7 @@ const practicalCards = [
 const texasItems = [
   { badge: "Property taxes", body: "Bell County runs 1.85%–2.20% of assessed value annually. Property taxes here run about 1.85% to 2.20% of the home's value each year, so build them into your monthly budget. We always quote your full PITI — never just principal and interest." },
   { badge: "VA disability exemption", body: "100% service-connected disability = full property tax exemption on your Texas primary residence. Partial ratings receive a scaled reduction. File with Bell County Appraisal District after closing using your VA award letter. Thousands saved annually — file it." },
-  { badge: "Homestead exemption", body: "Texas reduces your taxable home value by $100,000. File in the year you close. Doesn't happen automatically." },
+  { badge: "Homestead exemption", body: "Texas takes $140,000 off your primary home's value before school taxes are figured, or $200,000 if you're 65 or older or have a qualifying disability. File Form 50-114 with the Bell County appraisal district after you close. It isn't automatic, and what you save depends on your school district's tax rate." },
   { badge: "Option period", body: "Texas contracts give you 5–10 days to back out for any reason and keep your earnest money. Use it for inspection. Don't waive it to look competitive — especially on new construction." },
   { badge: "Community property", body: "If you're married, your spouse may need to sign certain loan documents even if they're not on the loan. Standard in Texas — not a red flag." },
 ];
@@ -124,7 +124,7 @@ const KilleenVaLoan = () => {
 
           <div style={{ borderLeft: `4px solid var(--cl-charcoal)`, backgroundColor: "var(--cl-ivory)", borderRadius: radius, padding: "20px 24px" }}>
             <p style={{ fontSize: 15, color: "var(--cl-charcoal)", lineHeight: 1.65, margin: 0 }}>
-              Renting a 3BR near Fort Hood runs $1,400–$1,800/month. If your payment lands close to what you pay in rent, buying lets you build equity instead. E-5 with a small gap is still building wealth. E-6 and up? BAH covers the full payment.
+              Renting a 3BR near Fort Hood runs $1,400–$1,800/month. If your payment lands close to what you pay in rent, buying lets you build equity instead. Whether your BAH covers the full payment depends on the price, rate, taxes and insurance, so run your numbers before you shop.
             </p>
           </div>
         </div>

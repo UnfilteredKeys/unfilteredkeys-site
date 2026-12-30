@@ -148,7 +148,7 @@ const texasItems = [
   },
   {
     badge: "Homestead exemption",
-    body: "Texas reduces your taxable home value by $100,000 for your primary residence. File with Bell County Appraisal District in the year you close — it does not happen automatically. On a $274,000 home this saves roughly $1,600 to $1,800 per year depending on your effective rate. Don't miss the filing window.",
+    body: "Texas takes $140,000 off your primary home's value before school taxes are figured, or $200,000 if you're 65 or older or have a qualifying disability. File Form 50-114 with the Bell County appraisal district after you close. It isn't automatic, and what you save depends on your school district's tax rate.",
   },
   {
     badge: "VA disability exemption",

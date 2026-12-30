@@ -45,8 +45,8 @@ const neighborhoods = [
 /* ── TEXAS-SPECIFIC ────────────────────────────────────────────────────────── */
 const texasItems = [
   { badge: "Property taxes", body: "El Paso County runs 2.45% of assessed value annually — higher than most Texas military markets. Property taxes here run about 2.45% of the home's value each year, so build them into your monthly budget. Always factor full PITI before you set your price range — never just principal and interest." },
-  { badge: "VA disability exemption", body: "100% service-connected disability = full property tax exemption on your Texas primary residence. On a $250K El Paso home that eliminates $5,000–$6,500 annually. File Form 50-135 with El Paso Central Appraisal District after closing using your VA award letter." },
-  { badge: "Homestead exemption", body: "Texas reduces your taxable home value by $100,000. File Form 50-114 with El Paso Central Appraisal District in the year you close. Not automatic." },
+  { badge: "VA disability exemption", body: "100% service-connected disability = full property tax exemption on your Texas primary residence. On a $250K El Paso home that eliminates $5,000–$6,500 annually. File Form 50-114 with El Paso Central Appraisal District after closing using your VA award letter." },
+  { badge: "Homestead exemption", body: "Texas takes $140,000 off your primary home's value before school taxes are figured, or $200,000 if you're 65 or older or have a qualifying disability. File Form 50-114 with El Paso Central Appraisal District after you close. It isn't automatic, and what you save depends on your school district's tax rate." },
   { badge: "No state income tax", body: "Texas military pay, BAH, and all other income are not taxed at the state level. Cross-border buyers purchasing in New Mexico do not get this benefit — factor it into the cross-border comparison." },
   { badge: "William Beaumont Army Medical Center", body: "WBAMC is the primary military medical facility for Fort Bliss. Proximity to WBAMC is a factor for many families when choosing a neighborhood — Northeast El Paso is closest." },
 ];
@@ -54,7 +54,7 @@ const texasItems = [
 /* ── COMMON SCENARIOS ──────────────────────────────────────────────────────── */
 const scenarios = [
   "Active duty E-5 PCSing to Fort Bliss, buying in Northeast El Paso or East Side to stay within BAH, first VA loan use, full entitlement available.",
-  "O-3 or O-4 buying in West El Paso or Upper Valley — well above BAH coverage — using VA loan to avoid the 20% down payment conventional requires.",
+  "O-3 or O-4 buying in West El Paso or Upper Valley — well above BAH coverage — using a VA loan, which may not require a down payment for eligible borrowers.",
   "Veteran separating at Fort Bliss, staying in El Paso long-term, first-time homebuyer using accumulated VA entitlement.",
   "Military family considering Sunland Park or Anthony, NM for property tax savings — needs cross-border comparison run before deciding.",
 ];
@@ -90,7 +90,7 @@ const ElPasoVALoan = () => {
             <em style={{ color: "var(--cl-cognac-ink)", fontStyle: "italic" }}>The El Paso, TX VA Loan Guide</em>
           </h1>
           <p style={{ fontSize: 17, color: "var(--cl-taupe-strong)", lineHeight: 1.65, maxWidth: 620, marginBottom: 32 }}>
-            Fort Bliss is the second-largest Army installation in the country. El Paso is the only major Texas VA market where junior enlisted buyers can purchase at or near BAH without compromise — median home price is $240K–$260K, well below the national average.
+            Fort Bliss is the second-largest Army installation in the country. El Paso is a Texas market where junior enlisted buyers may find homes with a payment close to their BAH — median home price is $240K–$260K, well below the national average.
           </p>
           <div className="kvl-hero-btns" style={{ display: "flex", gap: 12, marginBottom: 40, flexWrap: "wrap" }}>
             <a href={apply} target="_blank" rel="noopener noreferrer" className="kvl-hero-btn" style={{ backgroundColor: "var(--cl-olive)", color: "var(--cl-white)", fontWeight: 600, fontSize: 15, padding: "14px 32px", borderRadius: radius, textDecoration: "none", textAlign: "center" }}>Apply Now</a>
@@ -139,7 +139,7 @@ const ElPasoVALoan = () => {
 
           <div style={{ borderLeft: `4px solid var(--cl-charcoal)`, backgroundColor: "var(--cl-ivory)", borderRadius: radius, padding: "20px 24px" }}>
             <p style={{ fontSize: 15, color: "var(--cl-charcoal)", lineHeight: 1.65, margin: 0 }}>
-              El Paso's property taxes run 2.45% — higher than most Texas markets. That's what creates the gap for junior enlisted at the median price. The fix is buying slightly below median. At $200K–$215K in the northeast or east side, E-5 and E-6 buyers close the gap and stay within BAH. We run your exact numbers by neighborhood before you shop a single home.
+              El Paso's property taxes run 2.45% — higher than most Texas markets. That's what creates the gap for junior enlisted at the median price. The fix is buying slightly below median. At $200K–$215K in the northeast or east side, E-5 and E-6 buyers may be able to narrow that gap. We run your exact numbers by neighborhood before you shop a single home.
             </p>
           </div>
         </div>
@@ -163,7 +163,7 @@ const ElPasoVALoan = () => {
             ))}
           </div>
           <p style={{ fontSize: 15, color: "var(--cl-taupe-strong)", lineHeight: 1.7, margin: 0, maxWidth: 880 }}>
-            El Paso is the strongest BAH-to-purchase-price ratio of any major Texas military market. The city's affordability means O-3s and above have flexibility across every neighborhood. Junior enlisted buying in Northeast El Paso or the East Side can land in the $190K–$230K range — comfortably within BAH. No other Texas military city gives E-4s and E-5s this kind of purchasing power with a VA loan.
+            El Paso is the strongest BAH-to-purchase-price ratio of any major Texas military market. The city's affordability means O-3s and above have flexibility across every neighborhood. Junior enlisted buying in Northeast El Paso or the East Side often look in the $190K–$230K range. Whether BAH covers the payment depends on the rate, taxes and insurance.
           </p>
         </div>
       </section>
@@ -240,7 +240,7 @@ const ElPasoVALoan = () => {
             <div style={{ backgroundColor: "var(--cl-ivory)", border: `1px solid var(--cl-charcoal)`, borderRadius: radius, padding: 24 }}>
               <p style={{ fontSize: 11, letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--cl-charcoal)", fontFamily: "'Outfit', sans-serif", marginBottom: 12 }}>Option B — Convert to rental</p>
               <p style={{ fontSize: 14, color: "var(--cl-charcoal)", lineHeight: 1.65, margin: 0 }}>
-                VA requires occupancy at origination — not forever. Once you PCS, you can rent the property. El Paso's rental market is driven by Fort Bliss with 35,000+ active duty personnel plus a large civilian support workforce — structural rental demand that holds through market cycles. With the right property manager, you can own and operate from any duty station.{" "}
+                VA requires occupancy at origination — not forever. Once you PCS, you can rent the property. El Paso's rental market is driven by Fort Bliss with 35,000+ active duty personnel plus a large civilian support workforce that needs housing. Rental income is never guaranteed, so plan for vacancies and repairs. With the right property manager, you can own and operate from any duty station.{" "}
                 <Link to="/pcs-to-portfolio" style={{ color: "var(--cl-cognac-ink)", fontWeight: 600, textDecoration: "none" }}>Military wealth strategy guide →</Link>
               </p>
             </div>

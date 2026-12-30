@@ -43,8 +43,8 @@ const secondaryBtnDark: React.CSSProperties = {
 };
 
 const cards = [
-  { label: "Student Loans", body: "Most physician loan programs exclude student loan debt from DTI entirely or use your IBR payment — not the standard 1% of balance calculation. On a $300K student loan balance, that difference alone can move you from denied to approved." },
-  { label: "Start Date Flexibility", body: "Attending physicians can close up to 90 days before their start date with an executed offer letter. You don't need a single paycheck to qualify." },
+  { label: "Student Loans", body: "Most physician loan programs exclude student loan debt from DTI entirely or use your IBR payment — not the standard 1% of balance calculation. On a $300K student loan balance, that difference can change what you may qualify for." },
+  { label: "Start Date Flexibility", body: "Some programs let attending physicians close up to 90 days before their start date using a signed employment contract, subject to lender approval." },
   { label: "No PMI", body: "None, even with a low or no down payment. Avoiding PMI can noticeably lower your monthly cost compared with a conventional loan with a small down payment." },
   { label: "Down Payment Options", body: "Low or no down payment options, with limits that depend on the loan amount, the lender and your profile. We shop 50+ lenders to match your exact file." },
   { label: "Who Qualifies", body: "MD, DO, DDS, DMD, DVM, PharmD — and in many programs: residents, fellows, NPs, PAs, and CRNAs. Eligible designations vary by lender; ask us to match your credentials." },
@@ -89,7 +89,7 @@ export default function PhysicianLoanAustinTx() {
           <div style={{ maxWidth: 880, margin: "0 auto" }}>
             <h2 style={{ ...headingFont, fontSize: "2rem", marginBottom: 24, color: "var(--cl-charcoal)" }}>Why Physician Loans Exist</h2>
             <p style={{ fontSize: "1.05rem", lineHeight: 1.75 }}>
-              Conventional loan underwriting was designed for W-2 employees with 5+ years of work history and minimal debt. That profile fits almost no physician at the point of buying their first home. You finished residency with $200K–$400K in student loans, you started an attending position 3 months ago, and you have $40K saved — not the 20% down a conventional loan wants to see. Physician loans are portfolio products designed by lenders who understand your income trajectory. They underwrite differently — future income accepted via offer letter, student loans excluded or IBR payment used, and no PMI, with low or no down payment options, depending on the loan amount, the lender and your profile.
+              Conventional loan underwriting was designed for W-2 employees with 5+ years of work history and minimal debt. That profile fits almost no physician at the point of buying their first home. You finished residency with $200K–$400K in student loans, you started an attending position 3 months ago, and you have $40K saved — not the down payment it takes to avoid mortgage insurance on a conventional loan. Physician loans are portfolio products designed by lenders who understand your income trajectory. They underwrite differently — future income accepted via offer letter, student loans excluded or IBR payment used, and no PMI, with low or no down payment options, depending on the loan amount, the lender and your profile.
             </p>
           </div>
         </section>
@@ -161,7 +161,7 @@ export default function PhysicianLoanAustinTx() {
                 Dell Medical School · UT Dell Seton
               </div>
               <p style={{ color: "var(--cl-charcoal)", fontSize: "1rem", lineHeight: 1.7 }}>
-                Residents and fellows at Dell Med are buying in Mueller, East Austin, and Hyde Park — $500K–$700K range. Most qualify with a signed residency contract, student debt excluded from DTI, and low or no down payment options. Physician loans in Austin at this stage don't require a single paycheck.
+                Residents and fellows at Dell Med are buying in Mueller, East Austin, and Hyde Park — $500K–$700K range. Some programs accept a signed residency contract, treat student debt more favorably, and offer low or no down payment options. Approval depends on the lender and your full file.
               </p>
             </div>
 
