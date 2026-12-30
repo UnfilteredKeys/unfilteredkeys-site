@@ -461,7 +461,7 @@ const KilleenVaLoan = () => {
       <section style={{ backgroundColor: "var(--cl-stone)", padding: "40px 0" }}>
         <div style={{ ...container, textAlign: "center" }}>
           <p style={{ fontSize: 11, color: "var(--cl-taupe-strong)", lineHeight: 1.75, maxWidth: 800, margin: "0 auto", marginBottom: 16 }}>
-            Shalanda Smith · NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · NMLS #1689518 · Licensed in Texas · Equal Housing Opportunity · This page is for educational purposes only and does not constitute a loan commitment or rate guarantee. BAH figures based on 2026 DoD rates. Market data subject to change.
+            Shalanda Smith · NMLS #554554 · Keys by Shalanda · Powered by Secure Choice Lending · NMLS #1689518 · Licensed in Texas · Equal Housing Opportunity · This page is for educational purposes only and does not constitute a loan commitment or rate guarantee. BAH figures based on 2027 DoD rates, effective January 1, 2027. Market data subject to change.
           </p>
           <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap", fontSize: 12 }}>
             <Link to="/va-loan-texas" style={{ color: "var(--cl-cognac-ink)", textDecoration: "none" }}>VA Loans Texas</Link>
